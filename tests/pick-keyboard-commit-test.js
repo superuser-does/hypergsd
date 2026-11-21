@@ -193,10 +193,10 @@ t("matrix/field set: clear icon before change (clear is tooltip-only)", (() => {
   return !!clear && clear.text === "" && !!change && btns.indexOf(clear) < btns.indexOf(change); })(), "clear must be icon-only, tooltip-named, before change");
 let clearW = null;
 (function f(n){ if(!n||clearW) return; if(Array.isArray(n)) return n.forEach(f);
-  const p = n.parseTreeNode; if(p && p.tag === "$button" && String((p.attributes||{}).actions && p.attributes.actions.value || "").indexOf('$value=""') !== -1) { clearW = n; return; }
+  const p = n.parseTreeNode; if(p && p.tag === "$button" && String((p.attributes||{}).class && p.attributes.class.value || "").indexOf("hgsd-clear-button") !== -1) { clearW = n; return; }
   if(n.children) n.children.forEach(f); })(setR.w.children);
 if (clearW) clearW.invokeActionString(clearW.getAttribute("actions"), clearW, {type: "click"});
-t("matrix/clear click empties the field", (wiki.getTiddler("Host action").fields.gsd_contact || "") === "");
+t("matrix/clear click removes the field", wiki.getTiddler("Host action").fields.gsd_contact === undefined);
 const hideSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" clear-button="hide" />';
 let suppressed = true;
 (function f(n){ if(!n) return; if(Array.isArray(n)) return n.forEach(f);

@@ -156,7 +156,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/gsd-
     (n.children || []).forEach(f); })(r.w);
   t("clear: button present in set state", !!btn, true);
   btn.invokeActionString(btn.getAttribute("actions"), btn, {type: "click"});
-  t("clear: field blanked", field("ZZ host", "gsd_project"), "");
+  t("clear: field removed from the target", field("ZZ host", "gsd_project"), undefined);
   t("clear: pick temp blanked (no stale box text)", String(field("$:/temp/hypergsd/add-project-ZZ host", "hgsd-pick") || ""), "");
   r.w.refresh(wiki.changedTiddlers, r.c);
   let input = null, link = null;
