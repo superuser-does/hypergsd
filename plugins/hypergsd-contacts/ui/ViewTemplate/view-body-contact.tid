@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd-contacts/ui/ViewTemplate/view-body-contact
 [function[hgsd-row-feature-runs]] [function[hgsd-member-feature-runs]] [function[hgsd-chassis-strip-feature-runs]] [<base-whitelist>] +[join[ ]]
 \end
 
-<% if [is[current]tag[$:/GSD/Contact]] %>
+<% if [all[current]tag[$:/GSD/Contact]] %>
 <div class="project-view-template">
 <!-- Freezes the view against the global refresh cycle. Scoped by SUBTRACTION runs (a second :and chain would wipe the first's output): the additive runs let item/config changes and ALL temps through, then the subtraction runs drop OTHER hosts' temps, so a toggle or collapse in one view refreshes only that view. A host name that is a prefix/suffix of another host's over-refreshes — never under-refreshes. Feature-owned runs (row fragments, ContactAction members, strips hosted on their lists) are derived from hgsd-refresh-whitelist declarations. -->
 <$let this-list-prefix={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>] }}} >

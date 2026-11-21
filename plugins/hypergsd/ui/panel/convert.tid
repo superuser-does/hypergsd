@@ -5,7 +5,7 @@ title: $:/plugins/yan/hypergsd/ui/panel/convert
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Sections/
-<%if [is[current]tag[$:/GSD/Action]gsd_complete[false]] %>
+<%if [all[current]tag[$:/GSD/Action]gsd_complete[false]] %>
 <div>
   <div>
     <$hgsd.convert

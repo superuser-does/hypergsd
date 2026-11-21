@@ -148,7 +148,13 @@ plugins/hypergsd/
 │   │                            tagging[]; ambient host-title; output = modal
 │   │                            links)
 │   └── widgets/                 all hgsd-* (refresh.js is the only JS file)
-│       ├── refresh.js           <$refresh> widget (refresh inhibitor)
+│       ├── refresh.js           <$refresh> widget (refresh inhibitor; evaluates
+│       │                        the subfilter with ITSELF as widget context, so
+│       │                        scoped runs — suffix<currentTiddler>, subtraction
+│       │                        pairs, match<viewing-title> — resolve at the
+│       │                        gate's own host: a null context falls back to the
+│       │                        root widget, where those variables are empty and
+│       │                        every scope test degenerates into admit-all)
 │       ├── hgsd-list.tid        $hgsd.list + hgsd-render-inner + hgsd-item (primary
 │       │                        rendering engine; Global/View). VIEW STRIP: grouping,
 │       │                        sort and a persistent config home. Strip tag-list
@@ -1088,9 +1094,25 @@ click-with-dashboard 1.6s → ~1.05s (browser; the residue is the
 membership rebuild). The view-panel gate scopes picker temps per panel — the FIRST
 run pair `[prefix[$:/temp/hypergsd/add-]] :and[suffix<currentTiddler>]` (order
 matters: `:and` replaces output so far; later runs append) so typing into one
-panel's picker refreshes only that panel — the MODAL chassis carries the same
-scoped pair FIRST (`:and[suffix<new-data-title>]`), without which typing into the
-modal's pickers never filtered the dropdown. The project/contact view templates
+panel's picker refreshes only that panel; the pair resolves because refresh.js
+evaluates the whitelist in the gate's own scope (§ refresh.js above). BELOW the
+body gate, every section member transcludes through a PER-MEMBER gate
+(hgsd-transclude-member in section-portions.tid): a member carrying an
+`hgsd-refresh-whitelist` field gets its declared runs INSTEAD of the host's
+blanket temp runs (`member-gate-base`, set by view-body for panels and
+new-gsd-modal for the modal — dashboards set none and skip the gate, their
+chassis whitelist already composing member declarations), so picker typing
+reaches the sections rendering that picker and no sibling; an undeclared
+member keeps blanket admission and never freezes (shipped declarations:
+project, prereq, dependant, contact, context, tickler). The host's
+member-gate-common runs apply to every member, declared or not — the modal's
+data/state temps, without which a declared section starves on its own host's
+direct writes (clearing Of project, instant commits, the type select). The relationship rows
+sit behind their own freeze inside prereq/dependants (type-gate + deletions
+only) — typing never re-runs the reverse-lookup scan. The MODAL chassis carries
+ONE unscoped add- prefix (nothing behind the mask can write add- temps, so the
+single run admits exactly the modal's own drafts) plus the same member-gate
+mechanism below. The project/contact view templates
 scope by SUBTRACTION runs (only one `:and` chain is possible per filter — a
 second would wipe the first's output): additive runs admit all
 gsd-list/show-completed temps, then

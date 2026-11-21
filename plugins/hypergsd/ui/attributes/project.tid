@@ -2,6 +2,7 @@ caption: {{$:/language/hypergsd/Sections/Project/Caption}}
 description: {{$:/language/hypergsd/Sections/Project/Description}}
 tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/1 $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/1
 title: $:/plugins/yan/hypergsd/ui/attributes/project
+hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-project-]] [prefix[$:/state/popup/pick-project-]]
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Sections/

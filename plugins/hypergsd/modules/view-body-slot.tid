@@ -22,7 +22,7 @@ title: $:/plugins/yan/hypergsd/modules/view-body-slot
   member-default={{{ [<position-member>get[hgsd-default]] }}}
   member-side={{{ [<member-config>get[text]else<member-default>] }}}
   member-type={{{ [<position-member>get[hgsd-type-tag]] }}} }>
-<%if [is[current]tag<member-type>] %>
+<%if [all[current]tag<member-type>] %>
 <%if [<member-side>match<side>] %>
 <$list filter="[list<position-member>]" variable="position-body"><$transclude $tiddler=<<position-body>> $mode="block"/></$list>
 <%endif%>

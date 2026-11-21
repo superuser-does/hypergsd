@@ -2,10 +2,11 @@ caption: {{$:/language/hypergsd/Sections/PrereqOf/Caption}}
 description: {{$:/language/hypergsd/Sections/PrereqOf/Description}}
 tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/1
 title: $:/plugins/yan/hypergsd/ui/panel/dependants
+hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-dependant-]] [prefix[$:/state/popup/pick-dependant-]]
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Sections/
-<%if [is[current]tag[$:/GSD/Action]] %>
+<%if [all[current]tag[$:/GSD/Action]] %>
 <!-- Mirror of the DependsOn section, writing the OTHER side through the same shared twins: hgsd-prereq-row with direction "item" (the × trims THIS action's title off the row item's list), $hgsd.pick-append with direction "item" (the picked action gains THIS title as its prerequisite). viewing-title is load-bearing: $list owns currentTiddler as its iteration variable, so the loop filter cannot read <currentTiddler> directly — the let snapshots it before the loop. -->
 <$let viewing-title=<<currentTiddler>> >
 <div class="hgsd-interactive">
@@ -13,9 +14,12 @@ title: $:/plugins/yan/hypergsd/ui/panel/dependants
   <div class={{{ [[$:/config/hypergsd/print-blank-fields]get[text]else[show]match[hide]then[hgsd-print-hide-blank]] }}}>
     <<lingo PrereqOf/Label>>
     <br />
+    <!-- Rows freeze: the reverse-relationship scan (every action's gsd_prerequisites tested against the viewing title) re-runs only for real data changes, never for the add-row's typing — the pick temp refreshes the add-row alone. Item edits and deletions ride the type-gate run; the viewing action's own edits are the host title, also a type-gate hit. -->
+    <$refresh subfilter="[subfilter<hgsd-type-gate>] [!is[tiddler]]">
     <$list filter="[tag[$:/GSD/Action]] :filter[get[gsd_prerequisites]enlist-input[]match<viewing-title>] +[sort[gsd_complete]]" variable="dependant-item">
       <$transclude $variable="hgsd-prereq-row" item=<<dependant-item>> direction="item"/>
     </$list>
+    </$refresh>
     <!-- The label names the add-row's picker and cannot start at the visible caption: the section's rows render between caption and picker, and a label's whole content becomes the input's accessible name — every row title and × button would join it. $edit-text forwards no id, so for/id cannot reach the widget's input either; the sr-only caption inside the label is the one naming path, its text a deliberate duplicate of the visible caption. The commit buttons ride inside the label, their captions trailing the accessible name, the accepted cost of caller-owned label markup -->
     <label><span class="hgsd-screen-reader-only"><<lingo PrereqOf/Label>></span>
     <$hgsd.pick-append

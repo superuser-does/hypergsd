@@ -12,7 +12,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/list-items/priority
 <$let item-title=<<currentTiddler>>
   item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Type]] :and[get[hgsd-type]] }}}>
 <%if [<item-type>match[action]] [<item-type>match[project]] %>
-<%if [is[current]gsd_complete[false]] %>
+<%if [all[current]gsd_complete[false]] %>
 <$let priority-letter={{{ [<item-title>get[gsd_priority]else[]trim[]] }}}>
 <span class={{{ [<priority-letter>minlength[1]then[hgsd-row-priority hgsd-priority-]addsuffix<priority-letter>else[hgsd-row-priority]] }}}>
 <$select class="hgsd-priority-select" tooltip={{$:/language/hypergsd/Lists/Priorities/Row/Hint}}

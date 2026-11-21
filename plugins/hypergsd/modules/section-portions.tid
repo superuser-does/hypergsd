@@ -42,11 +42,25 @@ title: $:/plugins/yan/hypergsd/modules/section-portions
 \end
 
 <!-- The ONE member transclusion point (all three loops in the chassis above route through it). Panel folding: when the caller passes a fold-state title (the panel chassis passes the tiddler's CORE fold state, $:/state/folded/<title> — same tiddler, same orientation, as the body's own reveal, so the built-in fold bar/toolbar button folds body and sections together), members whose folded visibility is "hide" render inside a reveal keyed on that state; members set to "show" render bare and stay visible while folded. Config lives at <fold-visibility-base><member> (text show/hide, default hide — Status and Complete ship "show"), read fresh each render so the Settings select takes effect on the next admitted cycle (the config prefix is already gate-admitted). No fold-state (the modal and the dashboard wrapper) means no wrapping at all — the modal never folds. -->
-\procedure hgsd-transclude-member(member)
+\procedure hgsd-transclude-member-body(member)
 <%if [<fold-state>!match[]] :and[<fold-visibility-base>addsuffix<member>get[text]else[hide]match[hide]] %>
 <$reveal tag="div" class="hgsd-fold-slot" type="nomatch" stateTitle=<<fold-state>> text="hide" default="show" retain="yes" animate="yes"><$transclude $tiddler=<<member>> $mode="block"/></$reveal>
 <%else%>
 <$transclude $tiddler=<<member>> $mode="block"/>
+<%endif%>
+\end
+
+<!-- Per-member refresh gate (panel and modal hosts; dashboards set no member-gate-base and skip it — the chassis whitelist already composes their member declarations). A member carrying an hgsd-refresh-whitelist field gets its declared runs INSTEAD of the host's blanket temp runs (the member-temp-runs else picks one or the other), so a picker's typing reaches the sections that render that picker and no sibling. An undeclared member keeps blanket admission and never freezes — an extension shipping a picker without a declaration merely over-refreshes, same as before this gate existed. The host's member-gate-common runs apply to EVERY member, declared or not: they carry the host's own drafting state that any section may display (the modal's data/state temps — a declared section would otherwise starve on the host's direct writes: clearing Of project, instant commits, type switches). The composition is pure text assembly — every piece rides a variable run and join; a bare operational run ([subfilter<type-gate>], [prefix<…>]) in a whitelist-composing filter EVALUATES over the default source, costing a full-wiki walk per derivation and emitting titles instead of text. -->
+\procedure hgsd-transclude-member(member)
+<%if [<member-gate-base>!match[]] %>
+<$let member-gate-fixed="[subfilter<hgsd-type-gate>] [!is[tiddler]] [prefix<visibility-base>] [prefix[$:/config/hypergsd]] [prefix[$:/state/hypergsd]] [prefix[$:/state/folded/]] [match<tag-list>] [tag<tag-list>] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]]"
+  member-temp-runs={{{ [<member>get[hgsd-refresh-whitelist]else<member-gate-base>] }}}>
+<$refresh subfilter={{{ [<member-gate-fixed>] [<member-gate-common>] [<member-temp-runs>] +[join[ ]] }}}>
+<$transclude $variable="hgsd-transclude-member-body" member=<<member>>/>
+</$refresh>
+</$let>
+<%else%>
+<$transclude $variable="hgsd-transclude-member-body" member=<<member>>/>
 <%endif%>
 \end
 

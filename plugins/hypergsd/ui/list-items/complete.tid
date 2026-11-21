@@ -5,9 +5,9 @@ title: $:/plugins/yan/hypergsd/ui/list-items/complete
 
 \whitespace trim
 
-<%if [is[current]tag[$:/GSD/Action]][is[current]tag[$:/GSD/Project]] %>
+<%if [all[current]tag[$:/GSD/Action]][all[current]tag[$:/GSD/Project]] %>
 <div class="hgsd-interactive">
-  <%if [is[current]gsd_complete[true]] %>
+  <%if [all[current]gsd_complete[true]] %>
     <input type="checkbox" data-tiddler=<<currentTiddler>> data-hgsd-action="complete" checked>
   <%else%>
     <input type="checkbox" data-tiddler=<<currentTiddler>> data-hgsd-action="complete">

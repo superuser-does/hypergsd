@@ -8,11 +8,12 @@ title: $:/plugins/yan/hypergsd/ui/ViewTemplate/view-body
   <!-- Centralised O(1) event listener for all UI controls in this panel. $change carries keyboard pill selection (status, priority rides its own catcher): arrow keys fire change, not click, and the handler's chain no-ops for inputs without data-hgsd-action (pickers inside hgsd-interactive). -->
   <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> $change=<<hgsd-handle-click>> >
   <div class="gsd-list-item gsd-panel">
-    <!-- SECTION CONTEXT: dual-context sections (ui/attributes) read these instead of hard-coding currentTiddler — the modal chassis sets the same names around its loop. -->
+    <!-- section-type rides all[current] (the title itself, not a walk of every tiddler title — the is[current] form scans the whole default source per evaluation, and this filter runs on every admitted refresh). member-gate-base is the blanket per-section admission hgsd-transclude-member falls back to for undeclared members: every hypergsd temp (pick drafts, the date temp) plus pick popups, already host-scoped by this body's own gate above. -->
     <$let section-target=<<currentTiddler>>
       section-mode="panel"
       section-status-target=<<currentTiddler>>
-      section-type={{{ [all[current]tags[]tag[$:/tags/hypergsd/Type]get[hgsd-type]] }}}>
+      section-type={{{ [all[current]tags[]tag[$:/tags/hypergsd/Type]get[hgsd-type]] }}}
+      member-gate-base="[prefix[$:/temp/hypergsd/]] [prefix[$:/temp/hgsd-date/]] [prefix[$:/state/popup/pick-]]">
     <$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsdPanel/visibility/" fold-state={{{ [[$:/state/folded/]addsuffix<currentTiddler>] }}} fold-visibility-base="$:/config/hypergsdPanel/folded/"/>
     </$let>
   </div>

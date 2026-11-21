@@ -1,0 +1,40 @@
+title: wiki-test/modal-clear-refresh
+description: Clearing a set pick-field through the modal member gate refreshes the section into its empty state (a declared section starves on host data-temp writes without the common runs)
+type: text/vnd.tiddlywiki-multiple
+
+title: $:/temp/gsd-new-temp
+gsd_project: P one
+
++
+
+title: $:/temp/gsd-new-state
+gsd_status: next
+
++
+
+title: P one
+tags: $:/GSD/Project
+gsd_status: active
+gsd_complete: false
+
++
+
+title: Output
+
+\whitespace trim
+
+<$let section-target="$:/temp/gsd-new-temp" section-mode="modal" section-status-target="$:/temp/gsd-new-state" section-type="action" member-gate-base="[prefix[$:/temp/hypergsd/]] [prefix[$:/temp/gsd-new-]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]]" member-gate-common="[prefix[$:/temp/gsd-new-temp]] [prefix[$:/temp/gsd-new-state]]">
+<$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/ModalTemplate" visibility-base="$:/config/hypergsdModal/visibility/"/>
+</$let>
+
++
+
+title: Actions
+
+<$action-setfield $tiddler="$:/temp/gsd-new-temp" gsd_project=""/>
+
++
+
+title: ExpectedResult
+
+<p><div class="hgsd-capture"><div><p><label>Type:<br><select value="undefined"><option value="action">action</option><option value="contact">contact</option><option value="project">project</option><option value="reference">reference</option><option value="context">context</option></select></label></p><fieldset class="hgsd-interactive"><legend class="hgsd-screen-reader-only">Status:</legend><ul class="hgsd-radio-group"><li><label class="view-status action-next"><input checked="true" data-hgsd-action="status" data-hgsd-status-field="gsd_action_status" data-status="next" data-tiddler="$:/temp/gsd-new-state" name="$:/temp/gsd-new-state-status" type="radio">next</label></li><li><label class="view-status action-waiting"><input data-hgsd-action="status" data-hgsd-status-field="gsd_action_status" data-status="waiting" data-tiddler="$:/temp/gsd-new-state" name="$:/temp/gsd-new-state-status" type="radio">waiting</label></li><li><label class="view-status action-future"><input data-hgsd-action="status" data-hgsd-status-field="gsd_action_status" data-status="future" data-tiddler="$:/temp/gsd-new-state" name="$:/temp/gsd-new-state-status" type="radio">future</label></li></ul></fieldset><div class="hgsd-print-hide-blank">Of project:<br><div class="gsd-list-item hgsd-sizer-droplist"><label><span class="hgsd-screen-reader-only">Of project:</span><span class="tc-keyboard"><input class="tc-popup-handle hgsd-sizer-select" type="text" value=""><span class="tc-popup-keep tc-reveal" hidden="true"></span></span></label><div></div></div></div></div><div><div class="hgsd-print-hide-blank">Contact:<br><div class="gsd-list-item hgsd-sizer-droplist"><label><span class="hgsd-screen-reader-only">Contact:</span><span class="tc-keyboard"><input class="tc-popup-handle hgsd-sizer-select" type="text" value=""><span class="tc-popup-keep tc-reveal" hidden="true"></span></span></label><div></div></div></div>Context:<br><div class="hgsd-context-entries"></div><label><span class="hgsd-screen-reader-only">Context:</span><div class="hgsd-pick-append-row"><div class="gsd-list-item hgsd-sizer-droplist"><span class="tc-keyboard"><input class="tc-popup-handle hgsd-sizer-select" type="text" value=""><span class="tc-popup-keep tc-reveal" hidden="true"></span></span><div></div></div></div></label><p><label>Realm:<br><select><option value="">– no realm –</option><option value="new">– new realm –</option></select></label></p><span class="hgsd-print-hide-blank-input">Tickler date:<br><label><span class="hgsd-screen-reader-only">Tickler date:</span><input class="hgsd-date-input" type="date" value=""></label></span></div></div></p>

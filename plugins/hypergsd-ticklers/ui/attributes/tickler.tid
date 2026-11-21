@@ -2,6 +2,7 @@ caption: {{$:/language/hypergsd/Sections/Tickler/Caption}}
 description: {{$:/language/hypergsd/Sections/Tickler/Description}}
 tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/2 $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/2
 title: $:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler
+hgsd-refresh-whitelist: [prefix[$:/temp/hgsd-date/]] [prefix[$:/state/popup/pick-]]
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Sections/

@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-project
 [function[hgsd-row-feature-runs]] [function[hgsd-member-feature-runs]] [function[hgsd-chassis-strip-feature-runs]] [<base-whitelist>] +[join[ ]]
 \end
 
-<% if [is[current]tag[$:/GSD/Project]] %>
+<% if [all[current]tag[$:/GSD/Project]] %>
 <div class="project-view-template">
 <!-- Freezes the view against the global refresh cycle. Scoped by SUBTRACTION runs (a second :and chain would wipe the first's output): the additive runs let item/config changes and ALL temps through, then the subtraction runs drop OTHER hosts' temps, so a toggle or collapse in one view refreshes only that view. A host name that is a prefix/suffix of another host's over-refreshes — never under-refreshes. The folded-state prefix (additive, before the subtractions — they only subtract gsd-list temps and show-completed states) reaches the fold reveal the dashboard chassis carries around this view's lists. Member visibility and drag-reorder are admitted by the hgsd-dashboard-portions gate this row now transcludes (the chassis carries its own refresh). Feature-owned runs (row fragments, ProjectView members, strips hosted on their lists) are derived from hgsd-refresh-whitelist declarations. -->
 <$let this-list-prefix={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>] }}} >

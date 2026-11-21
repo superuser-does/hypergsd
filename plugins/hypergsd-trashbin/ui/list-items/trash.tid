@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd-trashbin/ui/list-items/trash
 \import $:/plugins/kookma/trashbin/macros/move-to-trashbin
 
 <%if [[$:/plugins/kookma/trashbin/macros/move-to-trashbin]has[title]] %>
-<%if [is[current]tag[$:/GSD/Action]gsd_complete[true]] [is[current]tag[$:/GSD/Project]gsd_complete[true]] %>
+<%if [all[current]tag[$:/GSD/Action]gsd_complete[true]] [all[current]tag[$:/GSD/Project]gsd_complete[true]] %>
 <div>
   <$button
     class="tc-btn-invisible gsd-muted gsd-button"

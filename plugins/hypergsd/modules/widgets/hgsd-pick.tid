@@ -116,7 +116,13 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \end
 
 \procedure hgsd-pick-scoped()
-<!-- The ambient <scope-list> (realm tags + optional no-realm sentinel) is split into <scope-tags>/<scope-base> by the caller; the sentinel chooses the arithmetic from modules/realm-scopes.tid. -->
+<!-- The ambient <scope-list> (realm tags + optional no-realm sentinel) is split into <scope-tags>/<scope-base> by the caller; the sentinel chooses the arithmetic from modules/realm-scopes.tid. Fast path first: a scope equal to the unrestricted vocabulary (every realm plus the sentinel) makes the arithmetic the identity, so the base list passes through untouched — both sides canonicalised (sort, titlelist) so an explicitly selected everything takes the same branch and the comparison is order-free; any other selection, or a custom realm-scope filter producing a different list, pays the arithmetic. The comparison cost is one tag-map walk over the realm tags — the arithmetic it replaces enumerates every realm member twice. -->
+<$let scope-unrestricted={{{ [subfilter<hgsd-realm-all>] +[sort[]format:titlelist[]join[ ]] }}} >
+<%if [<scope-list>enlist-input[]sort[]format:titlelist[]join[ ]match<scope-unrestricted>] %>
+  <$let scoped-titles=<<scope-base>>>
+    <<hgsd-pick-select>>
+  </$let>
+<%else%>
 <%if [enlist<scope-list>match[no-realm]limit[1]] %>
   <$let scoped-titles={{{ [subfilter<hgsd-scope-include>] +[format:titlelist[]join[ ]] }}}>
     <<hgsd-pick-select>>
@@ -126,6 +132,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
     <<hgsd-pick-select>>
   </$let>
 <%endif%>
+<%endif%>
+</$let>
 \end
 
 \procedure hgsd-pick-ui()

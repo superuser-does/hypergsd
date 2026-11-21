@@ -10,7 +10,7 @@ title: $:/plugins/yan/hypergsd/ui/list-items/status
 <$let item-title=<<currentTiddler>>
   item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Type]] :and[get[hgsd-type]] }}}>
 <%if [<item-type>!match[]] %>
-<%if [is[current]gsd_complete[false]] %>
+<%if [all[current]gsd_complete[false]] %>
 <div class="hgsd-interactive">
 <!-- The label carries the status word as a native title — the glyph is its first letter, and the bare word (no lingo lookup) keeps tooltips alive for replacement vocabularies with no language keys; the title is a hover tooltip only (label content beats title in the accessible-name cascade), so the input carries the full word as aria-label: the label's content is the glyph alone. The radio rides visually hidden (pills.tid), not display-none'd, so the accessibility tree keeps it. -->
 <$list filter="[function[hgsd-status-set],<item-type>]" variable="pill-status">

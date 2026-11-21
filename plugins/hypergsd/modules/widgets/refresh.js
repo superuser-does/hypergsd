@@ -46,6 +46,8 @@ RefreshWidget.prototype.execute = function() {
 
 /*
 Selectively refreshes the widget if needed. Returns true if the widget or any of its children needed re-rendering
+
+The admission filter evaluates with THIS widget as its context so scoped runs (suffix<currentTiddler>, match<viewing-title>, prefix subtraction pairs) resolve host variables — a null context falls back to the root widget, where those variables are empty and every scope test degenerates into admit-all.
 */
 RefreshWidget.prototype.refresh = function(changedTiddlers) {
 	var changedAttributes = this.computeAttributes(),
@@ -58,7 +60,7 @@ RefreshWidget.prototype.refresh = function(changedTiddlers) {
 		$tw.utils.each(changedTiddlers,function(change,title){
 			changedTiddlerTitles.push(title);
 		});
-		filteredChanges = this.wiki.filterTiddlers(this.filter,null,this.wiki.makeTiddlerIterator(changedTiddlerTitles));
+		filteredChanges = this.wiki.filterTiddlers(this.filter,this,this.wiki.makeTiddlerIterator(changedTiddlerTitles));
 		if(this.filter && filteredChanges.length > 0) {
 			return this.refreshChildren(changedTiddlers);
 		} else {

@@ -4,7 +4,7 @@ tags: $:/tags/hypergsd/Fragment/Row/Suffix
 title: $:/plugins/yan/hypergsd/ui/list-items/delete
 
 \whitespace trim
-<%if [is[current]tag[$:/GSD/Action]gsd_complete[true]] [is[current]tag[$:/GSD/Project]gsd_complete[true]] %>
+<%if [all[current]tag[$:/GSD/Action]gsd_complete[true]] [all[current]tag[$:/GSD/Project]gsd_complete[true]] %>
 <div class="hgsd-interactive">
   <button 
     class="tc-btn-invisible gsd-muted gsd-button" 
