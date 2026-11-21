@@ -91,7 +91,7 @@ const addBtn = buttonsWithText(m.w, "add").filter(b => (b.domNodes[0].textConten
 t("Add button rendered for an existing pick", !!addBtn);
 addBtn.invokeActions(addBtn, {type: "click"});
 t("Add appends into the gsd_context list", picked(), ["ZZ alpha"]);
-t("pick temp blanked after the append", (wiki.getTiddler(PICK_TEMP) || {fields: {}}).fields["hgsd-pick"] === "");
+t("pick temp blanked after the append", (wiki.getTiddler(PICK_TEMP) || {fields: {}}).fields["hgsd-pick"] === undefined);
 
 // 6. the pill renders and its × strips the list
 m = renderModal();

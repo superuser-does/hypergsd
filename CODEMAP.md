@@ -341,7 +341,8 @@ same resolved key; a
 │       │                        icon-only clear button between the link and
 │       │                        change (tooltip core Buttons/Clear/Caption;
 │       │                        clear-button="hide" opts out) blanking the field
-│       │                        directly, and hgsd-new-options dials blank->new /
+│       │                        and the pick temp together (the empty state
+│       │                        opens with an empty box), and hgsd-new-options dials blank->new /
 │       │                        typed-existing->nothing (Add is the step) /
 │       │                        typed-new->create-and-add, each declared in row
 │       │                        order through one elseif on the create gate —

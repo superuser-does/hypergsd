@@ -48,7 +48,7 @@ t("own/create: created action with realm+status+project",
   && dep.fields.gsd_status === "next" && dep.fields.gsd_project === "P one" && dep.fields.gsd_complete === "false",
   JSON.stringify(dep && dep.fields));
 t("own/create: appended after old entry", list("Host action", "gsd_prerequisites") === JSON.stringify(["Old dep", "Fresh Dependency"]), list("Host action", "gsd_prerequisites"));
-t("own/create: pick cleared", pickOf(PREREQTEMP) === "");
+t("own/create: pick cleared", pickOf(PREREQTEMP) === undefined);
 
 // 2. own, existing pick: plain append, nothing created
 setPick(PREREQTEMP, "Old dep");
@@ -57,7 +57,7 @@ fireKey(render(prereqSrc, "Host action").w);
 t("own/existing: appended, moved to end (listops dedupe)",
   list("Host action", "gsd_prerequisites") === JSON.stringify(["Fresh Dependency", "Old dep"]), list("Host action", "gsd_prerequisites"));
 t("own/existing: nothing created", wiki.filterTiddlers("[all[tiddlers]]").length === before);
-t("own/existing: pick cleared", pickOf(PREREQTEMP) === "");
+t("own/existing: pick cleared", pickOf(PREREQTEMP) === undefined);
 wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("Host action"), {gsd_prerequisites: "[[Old dep]] [[Fresh Dependency]]"}));
 
 // 3. own, multi-word pick: ONE created tiddler with the exact title
@@ -80,14 +80,14 @@ t("item/create: created with back-link on ITS list",
   && list("Brand New Dependant", "gsd_prerequisites") === JSON.stringify(["Host action"]),
   JSON.stringify(nd && nd.fields));
 t("item/create: viewing tiddler's own list untouched", (wiki.getTiddler("Host action").fields.gsd_prerequisites || "none") === "none");
-t("item/create: pick cleared", pickOf(DEPTEMP) === "");
+t("item/create: pick cleared", pickOf(DEPTEMP) === undefined);
 
 // 5. item, existing pick: viewing title appended to ITS list
 wiki.addTiddler({title: "Plain target", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
 setPick(DEPTEMP, "Plain target");
 fireKey(render(depSrc, "Host action").w);
 t("item/existing: picked tiddler gained the viewing title", list("Plain target", "gsd_prerequisites") === JSON.stringify(["Host action"]), list("Plain target", "gsd_prerequisites"));
-t("item/existing: pick cleared", pickOf(DEPTEMP) === "");
+t("item/existing: pick cleared", pickOf(DEPTEMP) === undefined);
 
 // ---------------------------------------------------------------------------
 // 6. pick-field empty state: typed non-existent pick -> created and SET (modal-style)
@@ -102,7 +102,7 @@ t("field/create: contact created with realm, field SET (not appended)",
   !!tp && tp.fields.tags.indexOf("$:/GSD/Contact") !== -1 && tp.fields.tags.indexOf("$:/GSD/Realm/Home") !== -1
   && wiki.getTiddler("Host action").fields.gsd_contact === "Typed Person",
   JSON.stringify(tp && tp.fields));
-t("field/create: pick cleared", pickOf(CONTACTTEMP) === "");
+t("field/create: pick cleared", pickOf(CONTACTTEMP) === undefined);
 
 // 7. field, existing pick: plain set, nothing created
 wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("Host action"), {gsd_contact: undefined}));

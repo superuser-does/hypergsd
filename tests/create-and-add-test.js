@@ -89,7 +89,7 @@ t("created with contact tag + inherited realm tag",
   JSON.stringify(created && created.fields.tags));
 t("no gsd_status written for contact type", !created || created.fields.gsd_status === undefined);
 t("host field linked", wiki.getTiddler("Host action").fields.gsd_contact === "New Person");
-t("pick-tiddler-title pick cleared", (wiki.getTiddler(ADDTEMP) || {fields: {}}).fields["hgsd-pick"] === "");
+t("pick-tiddler-title pick cleared", (wiki.getTiddler(ADDTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined);
 
 // 5. Editing state: editor state closed on create
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_contact: "Existing contact"});
@@ -138,7 +138,7 @@ t("prereq: created with action tag + realm + next status + inherited project",
 t("prereq: APPENDED to gsd_prerequisites (old entry kept)",
   JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Old dep", "Fresh Dependency"]),
   JSON.stringify(wiki.getTiddler("Host action").fields.gsd_prerequisites));
-t("prereq: pick cleared", (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["hgsd-pick"] === "");
+t("prereq: pick cleared", (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined);
 // plain-add also clears the picker box (create-and-add always did)
 wiki.addTiddler({title: PREREQTEMP, "hgsd-pick": "Old dep"});
 const r7c = render(prereqSrc, "Host action");
@@ -158,7 +158,7 @@ if (prereqAddBtn) {
   fireActions(prereqAddBtn);
   t("prereq: plain add appends and clears the pick",
     JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Fresh Dependency", "Old dep"])
-      && (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["hgsd-pick"] === "",
+      && (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined,
     JSON.stringify($tw.wiki.getTiddler("Host action").fields.gsd_prerequisites));
   // restore the fixture for the dependants cases below
   wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler("Host action"), {gsd_prerequisites: "[[Old dep]] [[Fresh Dependency]]"}));
@@ -222,7 +222,7 @@ if (addBtn) {
   t("dependants: add appends viewing title to the PICKED action's prereqs",
     JSON.stringify($tw.wiki.getTiddlerList("Unrelated action", "gsd_prerequisites")) === JSON.stringify(["Host action"]),
     JSON.stringify($tw.wiki.getTiddler("Unrelated action").fields.gsd_prerequisites));
-  t("dependants: plain add clears the pick", (wiki.getTiddler(DEPTEMP) || {fields: {}}).fields["hgsd-pick"] === "",
+  t("dependants: plain add clears the pick", (wiki.getTiddler(DEPTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined,
     JSON.stringify((wiki.getTiddler(DEPTEMP) || {fields: {}}).fields["hgsd-pick"]));
   t("dependants: viewing tiddler's own prereqs untouched",
     JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Old dep", "Fresh Dependency"]));
@@ -241,7 +241,7 @@ t("dependants: created action's prereqs gain the viewing title",
   JSON.stringify(fresh2 && fresh2.fields.gsd_prerequisites));
 t("dependants: created title NOT written to the viewing tiddler's prereqs",
   JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Old dep", "Fresh Dependency"]));
-t("dependants: pick cleared", (wiki.getTiddler(DEPTEMP) || {fields: {}}).fields["hgsd-pick"] === "");
+t("dependants: pick cleared", (wiki.getTiddler(DEPTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined);
 // negative: existing pick hides the plain new button (Add is the affordance for a typed pick)
 wiki.addTiddler({title: DEPTEMP, "hgsd-pick": "Unrelated action"});
 const r10b = render(depSrc, "Host action");

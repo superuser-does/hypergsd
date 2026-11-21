@@ -43,7 +43,7 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
     <$transclude $variable="hgsd-link-created" created-title={{{ [<createTiddler-title>] }}} link-target={{{ [<target-tiddler>] }}} link-field={{{ [<target-field>] }}} link-kind={{{ [<target-mode>match[append]then[own]else[field]] }}} />
   <%endif%>
   <%if [<pick-tiddler>!match[]] %>
-    <$action-setfield $tiddler={{{ [<pick-tiddler>] }}} $field={{{ [<pick-field>] }}} $value=""/>
+    <$action-deletefield $tiddler={{{ [<pick-tiddler>] }}} $field={{{ [<pick-field>] }}}/>
   <%endif%>
   <%if [<close-state>!match[]] %>
     <$action-setfield $tiddler={{{ [<close-state>] }}} $field="text" $value=""/>

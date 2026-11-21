@@ -31,13 +31,13 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
   <%if [<direction>match[item]] %>
   <$button>
     <$action-listops $tiddler={{{ [<pick-tiddler-title>get[hgsd-pick]] }}} $field=<<field>> $subfilter="[<currentTiddler>]" />
-    <$action-setfield $tiddler=<<pick-tiddler-title>> hgsd-pick=""/>
+    <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
     {{$:/language/EditTemplate/Fields/Add/Button}}
   </$button>
   <%else%>
   <$button>
     <$action-listops $tiddler=<<target>> $field=<<field>> $subfilter="[<pick-tiddler-title>get[hgsd-pick]]" />
-    <$action-setfield $tiddler=<<pick-tiddler-title>> hgsd-pick=""/>
+    <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
     {{$:/language/EditTemplate/Fields/Add/Button}}
   </$button>
   <%endif%>

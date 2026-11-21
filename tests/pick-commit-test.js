@@ -143,6 +143,32 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/gsd-
   t("pick-field empty: pick sets the field", field("ZZ host", "gsd_project"), "ZZ proj one");
 }
 
+// --- pick-field: clear blanks the field AND the pick temp (no stale box text)
+{
+  wiki.deleteTiddler("ZZ host"); wiki.addTiddler({title: "ZZ host", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_project: "ZZ proj one"});
+  wiki.deleteTiddler("$:/temp/hypergsd/add-project-ZZ host");
+  wiki.addTiddler({title: "$:/temp/hypergsd/add-project-ZZ host", "hgsd-pick": "ZZ proj one"});
+  const r = render('<$hgsd.pick-field tiddler="ZZ host" field="gsd_project" list-filter="[tag[$:/GSD/Project]]" id="project" />', "ZZ host");
+  let btn = null;
+  (function f(n) { if (btn || !n || typeof n !== "object") return; if (Array.isArray(n)) return n.forEach(f);
+    const ptn = n.parseTreeNode || {};
+    if (ptn.tag === "$button" && ptn.attributes && ptn.attributes.class && String(ptn.attributes.class.value).indexOf("hgsd-clear-button") !== -1) { btn = n; return; }
+    (n.children || []).forEach(f); })(r.w);
+  t("clear: button present in set state", !!btn, true);
+  btn.invokeActionString(btn.getAttribute("actions"), btn, {type: "click"});
+  t("clear: field blanked", field("ZZ host", "gsd_project"), "");
+  t("clear: pick temp blanked (no stale box text)", String(field("$:/temp/hypergsd/add-project-ZZ host", "hgsd-pick") || ""), "");
+  r.w.refresh(wiki.changedTiddlers, r.c);
+  let input = null, link = null;
+  (function g(n) { if (!n || typeof n !== "object") return; if (Array.isArray(n)) return n.forEach(g);
+    if (n.tag === "input" && n.attributes && n.attributes.class && String(n.attributes.class).indexOf("hgsd-sizer-select") !== -1) input = n;
+    if (n.tag === "a") link = n; if (n.children) n.children.forEach(g); })(r.c.children);
+  t("clear: empty state renders the picker row after refresh", !!input, true);
+  t("clear: box value empty after refresh", input ? String(input.attributes.value || "") : "(no input)", "");
+  t("clear: set-state link gone", link, null);
+  wiki.deleteTiddler("$:/temp/hypergsd/add-project-ZZ host");
+}
+
 // --- pick-field: editing state also clears the edit-mode state
 {
   wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp");

@@ -12,7 +12,7 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
 <$fieldmangler tiddler=<<currentTiddler>>>
   <$action-sendmessage $message="tm-add-tag" $param=<<picked-context>>/>
 </$fieldmangler>
-<$action-setfield $tiddler=<<pick-temp>> hgsd-pick=""/>
+<$action-deletefield $tiddler=<<pick-temp>> $field="hgsd-pick"/>
 <%endif%>
 </$let>
 \end

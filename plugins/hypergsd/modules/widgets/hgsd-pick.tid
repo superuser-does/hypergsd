@@ -79,10 +79,10 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 <%if [<picked-title>match[]] [<picked-title>is[tiddler]] [<new-type>match[]] %>
   <%if [<direction>match[item]] %>
     <$action-listops $tiddler={{{ [<picked-title>] }}} $field={{{ [<field>] }}} $subfilter="[<currentTiddler>]"/>
-    <$action-setfield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick" $value=""/>
+    <$action-deletefield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick"/>
   <%elseif [<direction>match[own]] %>
     <$action-listops $tiddler={{{ [<target>] }}} $field={{{ [<field>] }}} $subfilter="[<picked-title>]"/>
-    <$action-setfield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick" $value=""/>
+    <$action-deletefield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick"/>
   <%else%>
     <$action-setfield $tiddler={{{ [<target>] }}} $field={{{ [<field>] }}} $value={{{ [<picked-title>] }}}/>
   <%endif%>

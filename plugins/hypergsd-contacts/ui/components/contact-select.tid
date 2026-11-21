@@ -10,7 +10,7 @@ hgsd-refresh-whitelist: [prefix[$:/state/popup/pick-contact-filter]] [prefix[$:/
 <$let picked-now={{{ [<pick-tiddler>get[hgsd-pick]else[]] }}}>
 <%if [<picked-now>!match[]is[tiddler]] %>
 <$action-listops $tiddler=<<selection-title>> $field="list" $subfilter="[<picked-now>]"/>
-<$action-setfield $tiddler=<<pick-tiddler>> hgsd-pick=""/>
+<$action-deletefield $tiddler=<<pick-tiddler>> $field="hgsd-pick"/>
 <%endif%>
 </$let>
 \end
