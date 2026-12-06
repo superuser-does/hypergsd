@@ -76,9 +76,10 @@ const unfoldedReveals = foldReveals(unfolded.w);
 t("unfolded: every foldable member wrapped, nothing hidden", [
   unfoldedReveals.length,
   unfoldedReveals.every(r => !(r.domNode && r.domNode.attributes && r.domNode.attributes.hidden))], [foldableExpected, true]);
-t("unfolded: status radios render outside the fold slots", (() => {
-  const radios = findAll(unfolded.c, n => n.tag === "input" && (n.attributes || {}).type === "radio" && (n.attributes || {})["data-hgsd-action"] === "status");
-  return [radios.length, radios.every(r => !inFoldSlot(r))];
+const statusButtons = container => findAll(container, n => n.tag === "button" && (n.attributes.class || "").startsWith("view-status "));
+t("unfolded: status buttons render outside the fold slots", (() => {
+  const buttons = statusButtons(unfolded.c);
+  return [buttons.length, buttons.every(button => !inFoldSlot(button))];
 })(), [3, true]);
 t("unfolded: complete checkbox renders outside the fold slots", (() => {
   const boxes = findAll(unfolded.c, n => n.tag === "input" && (n.attributes || {}).type === "checkbox" && (n.attributes || {})["data-hgsd-action"] === "complete");
@@ -92,9 +93,10 @@ const foldedReveals = foldReveals(folded.w);
 t("folded: all fold slots hidden, Shown sections still rendered", [
   foldedReveals.length,
   foldedReveals.every(r => r.domNode && r.domNode.attributes && r.domNode.attributes.hidden === "true"),
-  findAll(folded.c, n => n.tag === "input" && (n.attributes || {}).type === "radio" && (n.attributes || {})["data-hgsd-action"] === "status").every(r => !inFoldSlot(r)),
+  statusButtons(folded.c).length,
+  statusButtons(folded.c).every(button => !inFoldSlot(button)),
   findAll(folded.c, n => n.tag === "input" && (n.attributes || {}).type === "checkbox" && (n.attributes || {})["data-hgsd-action"] === "complete").every(b => !inFoldSlot(b))],
-  [foldableExpected, true, true, true]);
+  [foldableExpected, true, 3, true, true]);
 
 // ── per-section override flips a member out of the fold ─────────────────────
 resetFixtures();

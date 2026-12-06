@@ -659,10 +659,10 @@ same resolved key; a
 │   (the References sub-plugin adds new-reference-button, Contacts
 │   new-contact-button, to this scope).
 │   Staying Global — modal-blocked: hgsd-pick/-pick-field,
-│   create-and-add, run-after-create, realm-scopes, status-radios,
+│   create-and-add, run-after-create, realm-scopes, status-buttons,
 │   event-handler; chrome-blocked: hgsd-new-button (capture sidebar +
 │   PageControls), hgsd-realm-picker (sidebar). RULE: a WRAPPER file pulls
-│   its transcluded dependencies into its own context — status-radios.tid
+│   its transcluded dependencies into its own context — status-buttons.tid
 │   must be Global because the modal wrapper renders it inside a modal,
 │   where Global/View does not resolve (consumer greps must exclude by
 │   exact file, not substring — a filename-prefix filter hides this exact
@@ -715,7 +715,7 @@ same resolved key; a
     │                            (contact, context, references) arrive as members
     │                            of the same tag list
     ├── buttons/                 3 PageControls buttons
-    ├── components/              10 shared fragments: status-radios (Global — the
+    ├── components/              Shared fragments: status-buttons (Global — the
     │                            dual-context status section renders it in the modal,
     │                            where Global/View resolves not), realm-selection
     │                            (sidebar's checkbox group: the fieldset itself is
@@ -851,12 +851,9 @@ same resolved key; a
     │                            hgsd.new-button. pick-field gained tiddler (write
     │                            target, blank=currentTiddler) and
     │                            new-button="hide" (modal: modals do not stack).
-    │                            Status save logic: ONE renderer
-    │                            hgsd-status-radios(target-tiddler,current-type,
-    │                            current-status), each chassis carries the
-    │                            eventcatcher, the handler's per-type memory write
-    │                            guards to $:/temp/gsd-new-state — see Procedures
-    │                            and Globals.
+    │                            Panels and the modal use hgsd-status-buttons,
+    │                            also used by list rows. Activation writes the
+    │                            saved status or the modal's per-type draft.
     ├── modal/                   2 modal-only sections (type, realm), tag-driven;
     │                            context ships from Contexts
     ├── panel/                   4 panel-only sections (complete/convert/prereq/
@@ -1235,13 +1232,13 @@ Persisted fields (set by modal/panel fragments/handler):
 
 | Field | Values | Set by |
 |---|---|---|
-| `gsd_status` | `next`/`waiting`/`future` (actions), `active`/`future` (projects) — the vocabulary is hardcoded in modules/status-sets; replacement = shadow the whole status-sets tiddler; the shipped lists/sections stay the shipped five | status radios, rows, convert, modal |
+| `gsd_status` | `next`/`waiting`/`future` (actions), `active`/`future` (projects) — the vocabulary is hardcoded in modules/status-sets; replacement = shadow the whole status-sets tiddler; the shipped lists/sections stay the shipped five | status buttons, convert, modal |
 | `gsd_complete` | `true`/`false` | complete fragments/handler. Incomplete is always checked as the positive `gsd_complete[false]` — every creation path seeds the field, so a missing value is not "incomplete"; the one negative check is list-items/body-text (not type-gated, must pass field-less types such as contacts) |
 | `gsd_comp_date` | UTC timestamp `YYYY0MM0DD0hh0mm0ssXXX` | completion actions (cleared on uncomplete) |
 | `gsd_project` | parent project title | project picker, modal |
 | `gsd_contact` | **single** contact title (design decision) | contact picker, delegation |
 | `gsd_prerequisites` | title **list** of actions this one depends on | prereq picker `listops`, panel-link stamp |
-| `gsd_action_status` / `gsd_project_status` | per-type radio memory (modal UI persistence across type switches) | status radios with `data-hgsd-status-field` |
+| `gsd_action_status` / `gsd_project_status` | per-type draft memory (modal UI persistence across type switches) | status buttons in draft mode |
 
 Working-only fields (never persisted on real tiddlers): `hgsd-type`,
 `gsd_status` pick + per-type memory, `gsd_context`
@@ -1280,25 +1277,28 @@ components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (ui/components), `hgsd-create-and-add` (modules/create-and-add),
 `hgsd-run-after-create` (modules/run-after-create) and `hgsd-do-complete`
 (the completion toggle inside the click dispatcher),
-`hgsd-status-radios(target-tiddler,current-type,current-status)`
-(one renderer, both contexts — a ul/li radio list where the label itself is
-the pill, filled by stylesheet `:has(input:checked)`),
+`hgsd-status-buttons(target-tiddler,current-type,presentation,draft,inherited-status)`
+(shared by rows, panels and the new-item modal),
 `hgsd-modal-submit()`, `create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,
 gsd-project,gsd-contact,gsd-update-status,gsd-calling-tiddler,new-title,
 gsd-realm-tags,gsd-context-tags)`, `gsd-select-action`,
 `add-context-actions`, `new-*-button` ×8 (project/contact/views). Pill colours:
 the stylesheet's generated rules read the colours dictionary via `getindex`
-directly. The two pill shapes fork: row pills keep the span + sibling
-combinator, the attribute section's pill is the label itself.
+directly. All status pickers use `$button` widgets with `aria-pressed` for
+saved or draft status and `focusgroup="toolbar wrap"` for one Tab stop and
+arrow-key focus movement where supported. Elsewhere each button remains
+individually tabbable. Only activation writes; the modal writes its state
+tiddler and type-specific memory, not an existing item. List rows use compact
+glyphs and the other surfaces use full labels. The legacy radio renderer can
+still be imported explicitly.
 
-Event delegation contract (all interactive HTML controls):
+Event delegation contract (controls handled by `hgsd-handle-click`):
 `data-tiddler` (target title) + `data-hgsd-action` ∈ {`complete`,`complete-confirmed`,`status`,`delete`}
 + `data-status` (new status) + `data-hgsd-status-field` (optional per-type
 persist); controls must sit inside `.hgsd-interactive` under an `$eventcatcher`
 with selector `.hgsd-interactive input, .hgsd-interactive button` and both
-`$click` and `$change` bound to the handler (keyboard pill changes arrive as
-change events; inputs without data-hgsd-action — pickers inside
-hgsd-interactive — fall through the handler's chain with no writes).
+`$click` and `$change` bound to the handler for legacy status radios. The
+shared status buttons invoke their own actions and do not use this contract.
 
 Completion side-effects — ONE mechanism: raw-HTML checkboxes inside `$eventcatcher` regions
 dispatch to `hgsd-handle-click`, whose `hgsd-do-complete` sets
@@ -1344,9 +1344,9 @@ filters and composed scopes work). Arithmetic + scope-list procedures
 modules/realm-scopes.tid.
 
 Keyboard: `alt+A` / `ctrl+alt+P` open modal (delete gsd_project from temp
-first); `enter`/`escape` bound inside modal via `((hgsd-modal-submit))` /
-`((hgsd-modal-close))` shortcut tiddlers; pickers/panels additionally bind
-enter/escape per-widget.
+first). `((hgsd-modal-submit))` (Enter by default) submits from the title
+input; elsewhere Enter activates the focused control. `((hgsd-modal-close))`
+(Escape by default) closes the modal.
 
 ## 5a. Configuration surface
 
@@ -1575,7 +1575,7 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   Plain inputs (not `<$radio>`) are required so `input:checked + span` CSS
   sibling selectors work; the `checked` attribute is emitted conditionally to
   dodge browser caching bugs.
-- **Per-type status memory**: modal radios persist to `gsd_action_status` /
+- **Per-type status memory**: modal status buttons persist to `gsd_action_status` /
   `gsd_project_status`, restored when the user switches type back and forth;
   validated against `[enlist[next waiting future]match<status>]` /
   `[enlist[active future]…]` with defaults next/active.
@@ -1682,9 +1682,8 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   wrapping flow; the group row also wraps, so a cramped group drops below).
   Panel chassis is a styled `<fieldset class="hgsd-panel-fieldset">` (border
   box; revert option in Panel chrome); modal Attributes is a
-  `<fieldset class="hgsd-modal-attributes">` + visible legend. Status radios
-  are nested named fieldsets (visible legend in the modal, sr-only in the
-  panel). Third-party sections need only the membership tag (+ optional
+  `<fieldset class="hgsd-modal-attributes">` + visible legend. The status
+  buttons have their own named group on every surface. Third-party sections need only the membership tag (+ optional
   Portion/N, /Top or /Full) — spacing/resets inherit from container rules
   (labels flow natively) (documented in readme "Extending HyperGSD").
 - Status system: HARDCODED in `hgsd-status-set/-default` (modules/status-sets,
@@ -1694,8 +1693,8 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   [[project]]` directly. Replacement = shadow the whole status-sets tiddler
   (same title, Global tag, both function names, label/glyph procedures
   re-shipped); the type gate carries a status-sets prefix run so a
-  replacement re-renders frozen panels, modals and rows live. status-radios
-  and the row fragment render ONE loop template over
+  replacement re-renders frozen panels, modals and rows live. The shared
+  status button component renders one loop over
   the set (memory field computed as `gsd_<type>_status`; labels/glyphs fall
   back to the word/first letter when lingo keys are absent), the validations
   and per-type modal cascades are type-generic, view-body's type computation
@@ -1742,7 +1741,7 @@ tiddlers plus both codebases.
 | Rendering | gen-1 JS widgets; gen-2 `$gsd5.*` + dynamic `$:/tags/GSD5*` shadow-tag loops | `$hgsd.*` wikitext widgets; dashboard/list/section composition tag-driven (Lists/*, Panel/ModalTemplate, Capture, Review, ContactAction hooks) |
 | Refresh | default widget refresh | `<$refresh>` freeze wrappers + whitelists; invisible to CPU until GSD item changes |
 | Events | one widget per checkbox/radio | 1 `<$eventcatcher>` per region + raw `<input />`/`<button>` + `data-hgsd-*` contract |
-| Status controls | `<$radio>` widgets | pure HTML radios (`input:checked + span` CSS), conditional `checked` attr |
+| Status controls | GSD5 `<$radio>` widgets | shared `$button` group with `aria-pressed` and native `focusgroup` |
 | Completed items | always rendered | lazy "show completed" toggles (Dashboard, project/contact view templates) |
 | Comments | terse What-one-liners | fully rewritten; Why-only convention (engine gotchas and design decisions survive, narration and change-log residue are gone — history lives in this map) |
 | Item-row hooks | `$:/tags/GSD5ListItemPrefix/Suffix` (11+ tag system) | `$:/tags/hypergsd/ListItem/Prefix`+`/Suffix` via `\procedure hgsd-item()`; fragments are ordinary tagged tiddlers (complete/status → Prefix; comp-date/note/realm/delete → Suffix — realm is the outside-selection globe fragment); ordering = tag-tiddler `list` field first (Suffix ships one pinning comp-date→note→realm→project-link→delete), per-placement visibility $:/config/hypergsd/Fragment/Row/<placement>/visibility/<title> plus ENGINE type suppression — $:/config/hypergsd/Fragment/type-hide/<full member title>/<type> reading hide skips the fragment on that type's rows (hgsd-item's loops gate on both; the Settings → Fragments block is data-driven over the root, with a placement select and one native tick box per type), unlisted append alphabetically; the four row-rendering refresh gates carry `[prefix[$:/tags/hypergsd/ListItem]] [tags[]prefix[$:/tags/hypergsd/ListItem]]` so fragment/tag-tiddler ADDITIONS and edits re-render frozen views live (removals ghost until next refresh — a deleted tiddler matches no whitelist run, same as item deletion, §7); row alignment is container-owned (`.gsd-list-item` and `.hgsd-sizer-droplist` both `align-items: center`, so combined rows — prereq/dependants, panel value lines — never stretch; fragments carry no alignment CSS) |

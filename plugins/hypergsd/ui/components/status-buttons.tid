@@ -1,0 +1,32 @@
+tags: $:/tags/Global
+title: $:/plugins/yan/hypergsd/ui/components/status-buttons
+
+\whitespace trim
+\procedure hgsd-status-buttons(target-tiddler, current-type, presentation:"full", draft:"no", inherited-status)
+<!-- Only activation writes status; focusgroup leaves all the buttons tabbable where it is unsupported. -->
+<$let pill-class={{{ [<presentation>match[compact]then[item-status]else[view-status]] }}}
+  memory-field={{{ [<current-type>addsuffix[_status]addprefix[gsd_]] }}}
+  live-status-filter="[<target-tiddler>get[gsd_status]]"
+  draft-status-filter="[<target-tiddler>has<memory-field>get<memory-field>] ~[function[hgsd-status-set],<current-type>match<inherited-status>] ~[function[hgsd-status-default],<current-type>]"
+  status-filter={{{ [<draft>match[yes]then<draft-status-filter>else<live-status-filter>] }}}>
+<div class="hgsd-status-button-group" role="group" focusgroup="toolbar wrap" aria-label={{$:/language/hypergsd/Sections/Status/Legend}}>
+  <$list filter="[function[hgsd-status-set],<current-type>]" variable="pill-status">
+    <$button class={{{ [<current-type>addsuffix[-]addsuffix<pill-status>addprefix[ ]addprefix<pill-class>] }}}
+      tooltip={{{ [<presentation>match[compact]then<pill-status>] }}}
+      aria-label={{{ [[$:/language/hypergsd/Sections/Status/]addsuffix<pill-status>get[text]] ~[<pill-status>] }}}
+      aria-pressed={{{ [subfilter<status-filter>match<pill-status>then[true]else[false]] }}}>
+      <%if [<draft>match[yes]] %>
+        <$action-setfield $tiddler=<<target-tiddler>> gsd_status=<<pill-status>> $field=<<memory-field>> $value=<<pill-status>> />
+      <%elseif [<target-tiddler>] -[<target-tiddler>gsd_status<pill-status>] %>
+        <$action-setfield $tiddler=<<target-tiddler>> gsd_status=<<pill-status>> />
+      <%endif%>
+      <%if [<presentation>match[compact]] %>
+        <$transclude $variable="hgsd-row-glyph" status=<<pill-status>> />
+      <%else%>
+        <$transclude $variable="hgsd-status-label" status=<<pill-status>> />
+      <%endif%>
+    </$button>
+  </$list>
+</div>
+</$let>
+\end

@@ -29,8 +29,7 @@ const buttonWidgets = w => { const out = []; (function f(n){ if(!n||typeof n!=="
   if(n.parseTreeNode && n.parseTreeNode.tag === "$button") { out.push(n); return; } (n.children||[]).forEach(f); })(w.children); return out; };
 const txt = c => { let s = ""; (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
   if(n.isTiddlyWikiFakeDom) return (n.children||[]).forEach(f); s += (n.textContent||""); })(c); return s; };
-const radios = c => { const out = []; (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
-  if(n.isTiddlyWikiFakeDom) { if(n.tag === "input" && n.attributes && n.attributes.type === "radio") out.push((n.attributes.checked !== undefined ? "[x]" : "[ ]") + (n.attributes["data-status"] || "?")); (n.children||[]).forEach(f); } })(c); return out; };
+const hasStatusRadio = c => /<input[^>]*data-status=/.test(c.innerHTML);
 const buttons = c => { const out = []; (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
   if(n.isTiddlyWikiFakeDom) { if(n.tag === "button") out.push((n.textContent || "").replace(/\s+/g, " ").trim()); (n.children||[]).forEach(f); } })(c); return out; };
 const findButton = (c, label) => { let hit = null; (function f(n){ if(hit||!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
@@ -53,54 +52,51 @@ t("no stale panel/modal titles pinned in either list",
 
 // status: panel branch
 const stPanelR = render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Host action"));
-t("status panel: action radios with waiting checked", radios(stPanelR.c), ["[ ]next", "[x]waiting", "[ ]future"]);
-t("status panel: pill classes computed (colour hooks)", (() => {
-  const out = [];
-  (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
-    if(n.isTiddlyWikiFakeDom){ const cls = (n.attributes||{}).class || ""; if(cls.indexOf("view-status") === 0) out.push(cls); (n.children||[]).forEach(f); } })(stPanelR.c);
-  return out;
-})(), ["view-status action-next", "view-status action-waiting", "view-status action-future"]);
-// radio-list structure: ul > li > label wrapping input + resolved label text;
-// the pill span is gone (the label itself is the pill, filled via :has)
-t("status panel: radio list structure (ul > li > label-wrapped input, no span)", (() => {
-  let ul = null;
-  (function f(n){ if(ul||!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
-    if(n.isTiddlyWikiFakeDom){ if(n.tag === "ul" && (n.attributes||{}).class === "hgsd-radio-group") ul = n; else (n.children||[]).forEach(f); } })(stPanelR.c);
-  if (!ul) return ["no ul found"];
-  const items = (ul.children || []).filter(n => n.isTiddlyWikiFakeDom && n.tag === "li");
-  return [items.length, items.map(li => {
-    const lab = (li.children || []).find(n => n.isTiddlyWikiFakeDom && n.tag === "label");
-    if (!lab) return "no label";
-    const inp = (lab.children || []).find(n => n.isTiddlyWikiFakeDom && n.tag === "input");
-    if (!inp) return "no input";
-    return [(lab.attributes.class.indexOf("view-status") === 0),
-            inp.attributes.name,
-            (lab.children || []).filter(n => n.isTiddlyWikiFakeDom && n.tag === "span").length === 0,
-            txt(lab).length > 0];
-  })];
-})(), [3, [[true, "Host action-status", true, true], [true, "Host action-status", true, true], [true, "Host action-status", true, true]]]);
+t("status panel: action uses the named focusgroup, not radios",
+  [/aria-label="Status:"[^>]*focusgroup="toolbar wrap"[^>]*role="group"/.test(stPanelR.c.innerHTML), hasStatusRadio(stPanelR.c)], [true, false]);
 t("status panel: complete action renders nothing",
   txt(render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Done action")).c), "");
 const stProjR = render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Host project"));
-t("status panel: project radios with active checked", radios(stProjR.c), ["[x]active", "[ ]future"]);
+const statusButtons = w => buttonWidgets(w).filter(button => button.getAttribute("class").startsWith("view-status "));
+const statusButtonStates = w => statusButtons(w).map(button => {
+  const node = button.domNodes[0];
+  return [node.attributes.class, node.attributes["aria-pressed"], txt(node)];
+});
+t("status panel: project buttons with Active pressed", statusButtonStates(stProjR.w),
+  [["view-status project-active", "true", "active"], ["view-status project-future", "false", "future"]]);
+const statusChoices = ({w}) => statusButtonStates(w).map(([, pressed, label]) => `${pressed === "true" ? "[x]" : "[ ]"}${label}`);
+t("status panel: no radios in the live project status picker", hasStatusRadio(stProjR.c), false);
+t("status panel: action pills with Waiting pressed", statusButtonStates(stPanelR.w),
+  [["view-status action-next", "false", "next"], ["view-status action-waiting", "true", "waiting"], ["view-status action-future", "false", "future"]]);
 
 // regression guard (2026-09-12 panel typed every host "action"): the REAL view-body section-type derivation must yield the host's own type — an :and[list[]] operand replaces the accumulator wholesale (list[] ignores its input), so the simplified panelCtx above cannot be the only project-panel coverage
 const viewBodyText = require("fs").readFileSync(__dirname + "/../plugins/hypergsd/ui/ViewTemplate/view-body.tid", "utf8").replace(/^[\s\S]*?\\whitespace trim\n/, "");
-// The whole-panel render also carries other radio sections (priority); the
-// status pills are the radios carrying data-status.
-const realPanelPills = host => radios(render('<$tiddler tiddler="' + host + '">' + viewBodyText + "</$tiddler>").c).filter(s => !/\?/.test(s));
-t("status panel: real view-body types the host (project pills, active checked)", realPanelPills("Host project"), ["[x]active", "[ ]future"]);
-t("status panel: real view-body types the host (action pills, waiting checked)", realPanelPills("Host action"), ["[ ]next", "[x]waiting", "[ ]future"]);
+const realPanel = host => render('<$tiddler tiddler="' + host + '">' + viewBodyText + "</$tiddler>");
+const realProjectPanel = realPanel("Host project");
+t("status panel: real view-body types the host (project buttons)", statusButtonStates(realProjectPanel.w),
+  [["view-status project-active", "true", "active"], ["view-status project-future", "false", "future"]]);
+t("status panel: real view-body types the host (action buttons)", statusChoices(realPanel("Host action")),
+  ["[ ]next", "[x]waiting", "[ ]future"]);
+const [activeButton, futureButton] = statusButtons(realProjectPanel.w);
+const projectChangeCount = wiki.getChangeCount("Host project");
+if (activeButton) fireActions(activeButton);
+t("status panel: activating Active again does not write", wiki.getChangeCount("Host project"), projectChangeCount);
+if (futureButton) fireActions(futureButton);
+t("status panel: activating Future writes the project status", wiki.getTiddler("Host project").fields.gsd_status, "future");
+realProjectPanel.w.refresh({"Host project": {modified: true}});
+t("status panel: the refreshed project marks Future pressed", statusButtonStates(realProjectPanel.w),
+  [["view-status project-active", "false", "active"], ["view-status project-future", "true", "future"]]);
+wiki.setText("Host project", "gsd_status", undefined, "active");
 
 // status: modal branch (cascade — per-type memory beats inherited default)
 wiki.addTiddler({title: "$:/temp/sec-state", "hgsd-type": "action", gsd_action_status: "future"});
 const stModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "action", "$:/temp/sec-temp", "$:/temp/sec-state"));
-t("status modal: per-type memory (future) beats inherited default", radios(stModalR.c), ["[ ]next", "[ ]waiting", "[x]future"]);
+t("status modal: per-type memory (future) beats inherited default", statusChoices(stModalR), ["[ ]next", "[ ]waiting", "[x]future"]);
 wiki.deleteTiddler("$:/temp/sec-state");
 const stModal2R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "action", "$:/temp/sec-temp", "$:/temp/sec-state"));
-t("status modal: inherited valid status used when no memory", radios(stModal2R.c), ["[x]next", "[ ]waiting", "[ ]future"]);
+t("status modal: inherited valid status used when no memory", statusChoices(stModal2R), ["[x]next", "[ ]waiting", "[ ]future"]);
 const stModal3R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "project", "$:/temp/sec-temp", "$:/temp/sec-state"));
-t("status modal: invalid inherited status falls to type default (active)", radios(stModal3R.c), ["[x]active", "[ ]future"]);
+t("status modal: invalid inherited status falls to type default (active)", statusChoices(stModal3R), ["[x]active", "[ ]future"]);
 
 // project: panel branch — pick-field State 1 (empty field) + immediate save
 wiki.addTiddler({title: "$:/temp/hypergsd/add-project-Host action", "hgsd-pick": "Some project"});
@@ -164,24 +160,22 @@ const ctModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd
 t("contact modal: seeded contact shows as the current value (link state)",
   /Ana/.test(txt(ctModalR.c)) && buttons(ctModalR.c).some(x => x.indexOf(L("$:/language/hypergsd/Widgets/Change")) !== -1), true);
 
-// MERGED SAVE LOGIC: simulated hgsd-handle-click fire (the eventcatcher's
-// dom-data-* variables preset) — writes gsd_status + the per-type memory,
-// guarded to the modal state temp
+// Activate the actual status buttons for draft and live writes.
 {
   wiki.deleteTiddler("$:/temp/sec-state");
   wiki.addTiddler({title: "$:/temp/gsd-new-state", "hgsd-type": "action"});
-  const sim = `<$button><$set name="dom-data-tiddler" value="$:/temp/gsd-new-state"><$set name="dom-data-hgsd-action" value="status"><$set name="dom-data-status" value="future"><$set name="dom-data-hgsd-status-field" value="gsd_action_status"><$transclude $variable="hgsd-handle-click" /></$set></$set></$set></$set></$button>`;
-  const r = render(sim);
-  const btn = buttonWidgets(r.w)[0];
-  if (btn) fireActions(btn);
+  const section = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />';
+  const modal = render(modalCtx(section, "action", "$:/temp/sec-temp", "$:/temp/gsd-new-state"));
+  t("status modal: no status radios", hasStatusRadio(modal.c), false);
+  const future = statusButtons(modal.w).find(button => txt(button.domNodes[0]) === "future");
+  if (future) fireActions(future);
   t("click merge: gsd_status + per-type memory land on the state temp",
     [wiki.getTiddler("$:/temp/gsd-new-state").fields.gsd_status, wiki.getTiddler("$:/temp/gsd-new-state").fields.gsd_action_status],
     ["future", "future"]);
   // per-type write guard: a REAL tiddler gets gsd_status but never the memory field
-  const sim2 = `<$button><$set name="dom-data-tiddler" value="Host action"><$set name="dom-data-hgsd-action" value="status"><$set name="dom-data-status" value="next"><$set name="dom-data-hgsd-status-field" value="gsd_action_status"><$transclude $variable="hgsd-handle-click" /></$set></$set></$set></$set></$button>`;
-  const r2 = render(sim2);
-  const btn2 = buttonWidgets(r2.w)[0];
-  if (btn2) fireActions(btn2);
+  const panel = render(panelCtx(section, "Host action"));
+  const next = statusButtons(panel.w).find(button => txt(button.domNodes[0]) === "next");
+  if (next) fireActions(next);
   t("click merge: real tiddler gets gsd_status only (no memory field)",
     [wiki.getTiddler("Host action").fields.gsd_status, wiki.getTiddler("Host action").fields.gsd_action_status],
     ["next", undefined]);
@@ -192,8 +186,8 @@ t("contact modal: seeded contact shows as the current value (link state)",
   wiki.deleteTiddler("$:/temp/sec-state");
   wiki.addTiddler({title: "$:/temp/sec-state", "hgsd-type": "action", gsd_action_status: "waiting", gsd_project_status: "active"});
   const sec = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />';
-  const asAction = radios(render(modalCtx(sec, "action", "$:/temp/sec-temp", "$:/temp/sec-state")).c);
-  const asProject = radios(render(modalCtx(sec, "project", "$:/temp/sec-temp", "$:/temp/sec-state")).c);
+  const asAction = statusChoices(render(modalCtx(sec, "action", "$:/temp/sec-temp", "$:/temp/sec-state")));
+  const asProject = statusChoices(render(modalCtx(sec, "project", "$:/temp/sec-temp", "$:/temp/sec-state")));
   t("type-switch memory: action shows waiting, project shows active", [asAction, asProject],
     [["[ ]next", "[x]waiting", "[ ]future"], ["[x]active", "[ ]future"]]);
   wiki.deleteTiddler("$:/temp/sec-state");
@@ -217,7 +211,7 @@ t("contact modal: seeded contact shows as the current value (link state)",
 {
   wiki.addTiddler({title: "$:/GSD/Action", tags: ["$:/tags/hypergsd/Type"], "hgsd-type": "action", statuses: "next waiting future someday", "default-status": "next"});
   t("tag list statuses field is inert (vocabulary is hardcoded)",
-    radios(render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Host action")).c),
+    statusChoices(realPanel("Host action")),
     ["[x]next", "[ ]waiting", "[ ]future"]);
   wiki.deleteTiddler("$:/GSD/Action");
   wiki.addTiddler({title: "$:/plugins/yan/hypergsd/modules/status-sets", tags: ["$:/tags/Global"], text:
@@ -232,11 +226,11 @@ t("contact modal: seeded contact shows as the current value (link state)",
 <%if [[$:/language/hypergsd/Lists/Row/]addsuffix<status>get[text]] %><$text text={{{ [[$:/language/hypergsd/Lists/Row/]addsuffix<status>get[text]] }}}/><%else%><$text text={{{ [<status>split[]first[]] }}}/><%endif%>
 \\end`});
   t("status-sets shadow override: fourth pill on panel",
-    radios(render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Host action")).c),
+    statusChoices(realPanel("Host action")),
     ["[x]next", "[ ]waiting", "[ ]future", "[ ]someday"]);
   const m = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "action", "$:/temp/sec-temp", "$:/temp/sec-state2", "someday"));
   t("status-sets shadow override: inherited validates in modal cascade",
-    radios(m.c), ["[ ]next", "[ ]waiting", "[ ]future", "[x]someday"]);
+    statusChoices(m), ["[ ]next", "[ ]waiting", "[ ]future", "[x]someday"]);
   t("status-sets shadow override: label falls back to the word",
     txt(m.c).includes("someday"), true);
   const ssText = txt(render('{{||$:/plugins/yan/hypergsd/ui/stylesheet/pills}}').c);
@@ -244,20 +238,20 @@ t("contact modal: seeded contact shows as the current value (link state)",
     [/\.action-someday \{/.test(ssText), /\.action-next \{/.test(ssText), ssText.indexOf("Filter error") === -1], [true, true, true]);
   wiki.deleteTiddler("$:/plugins/yan/hypergsd/modules/status-sets");
   t("override removed: shipped three pills again",
-    radios(render(panelCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />', "Host action")).c),
+    statusChoices(realPanel("Host action")),
     ["[x]next", "[ ]waiting", "[ ]future"]);
   t("empty-set type (reference) renders no pills",
-    radios(render('<$transclude $variable="hgsd-status-radios" target-tiddler="X" current-type="reference" current-status="next" />').c), []);
+    statusChoices(render('<$transclude $variable="hgsd-status-buttons" target-tiddler="X" current-type="reference" />')), []);
 }
 
 // view-body's own section-type resolution (tag list intersection) drives
-// every dual-context section — assert the status fieldset actually renders
+// every dual-context section — assert the status group actually renders
 // through the chassis (a broken filter here silently drops ALL attribute
 // sections; the sections above bypass view-body via panelCtx)
 {
   const r = render('<$tiddler tiddler="Host action"><$transclude $tiddler="$:/plugins/yan/hypergsd/ui/ViewTemplate/view-body" $mode="block" /></$tiddler>');
   const st = (r.c.textContent || "").replace(/\s+/g, " ");
-  t("view-body: status fieldset renders via chassis (tag list type resolution)",
+  t("view-body: status group renders via chassis (tag list type resolution)",
     [!(/Filter error/.test(st)), /next/.test(st), /waiting/.test(st)], [true, true, true]);
 }
 

@@ -40,7 +40,7 @@ const render = () => {
       const cls = n.attributes && n.attributes.class || "";
       const attrs = n.attributes || {};
       if (n.tag === "input" && attrs.type === "checkbox") marks.push("checkbox");
-      else if (n.tag === "input" && attrs.type === "radio") marks.push("status");
+      else if (n.tag === "button" && cls.startsWith("item-status ")) marks.push("status");
       else if (n.tag === "a" && cls.indexOf("gsd-list-item-title") !== -1) marks.push("title");
       else if (n.tag === "a" && cls.indexOf("hgsd-project-link") !== -1) marks.push("project-link");
       else if (n.tag === "a" && cls.indexOf("hgsd-contact-link") !== -1) marks.push("contact-link");
@@ -95,13 +95,13 @@ const t = (name, got, exp) => {
 };
 // completed+dated row: checkbox, title, comp-date, project-link, delete (status AND note both hidden when complete)
 t("completed row order", render().done, ["checkbox", "title", "comp-date", "project-link", "delete"]);
-// open row with body text: checkbox, 3 status radios, title, body-text icon, project-link
+// open row with body text: checkbox, 3 status buttons, title, body-text icon, project-link
 t("open row order", render().open, ["checkbox", "status", "status", "status", "title", "body-text", "project-link"]);
-// colour hooks: pill labels carry computed item-status <type>-<status> classes
+// colour hooks: pill buttons carry computed item-status <type>-<status> classes
 // (a literal {{{ }}} in a quoted class attr once shipped — pills painted nothing)
 t("open row pill classes (colour hooks)", render().openPillClasses,
   ["item-status action-next", "item-status action-waiting", "item-status action-future"]);
-// row glyph tooltips: the label carries the status word as a native title —
+// row glyph tooltips: the button carries the status word as a native title —
 // hover resolves the single-letter glyph (n/w/f) to its word
 t("open row pill titles", render().openPillTitles, ["next", "waiting", "future"]);
 
@@ -157,9 +157,26 @@ wiki.addTiddler({title: "$:/tags/hypergsd/Fragment/Row/Suffix"});
     wiki.addTiddler({title: "A other", tags: ["$:/GSD/Action"], gsd_status: "waiting", gsd_complete: "false"});
     w.refresh({"A other": wiki.getTiddler("A other")});
     t("row freeze: unrelated item edit keeps the row node (no rebuild)", inTree(bRow), true);
-    wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "waiting", gsd_complete: "false", gsd_project: "P one", text: "open with note"});
+    const statusButton = (widget, status) => {
+      const node = widget.domNodes[0];
+      if (widget.parseTreeNode.tag === "$button" && widget.getVariable("item-title") === "B open"
+        && node?.attributes["aria-label"] === status) return widget;
+      return widget.children.map(child => statusButton(child, status)).find(Boolean);
+    };
+    const next = statusButton(w, "next");
+    const waiting = statusButton(w, "waiting");
+    t("before activation: only the saved status is pressed",
+      [next?.domNodes[0].attributes["aria-pressed"], waiting?.domNodes[0].attributes["aria-pressed"]], ["true", "false"]);
+    const changeCount = wiki.getChangeCount("B open");
+    next?.invokeActions(next, {type: "click"});
+    t("activating the saved status does not write", wiki.getChangeCount("B open"), changeCount);
+    waiting?.invokeActions(waiting, {type: "click"});
+    t("activating Waiting writes the row's status", wiki.getTiddler("B open").fields.gsd_status, "waiting");
     w.refresh({"B open": wiki.getTiddler("B open")});
     t("row freeze: own item edit rebuilds the row", inTree(bRow), false);
+    t("after activation: only the new status is pressed",
+      [statusButton(w, "next")?.domNodes[0].attributes["aria-pressed"],
+        statusButton(w, "waiting")?.domNodes[0].attributes["aria-pressed"]], ["false", "true"]);
   }
   wiki.deleteTiddler("A other");
   wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one", text: "open with note"});
