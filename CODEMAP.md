@@ -1444,8 +1444,12 @@ list), and tv-config-toolbar-{class,icons,text} in PageControls buttons.
 
 **Archive/delete buttons** (`Cleanup: completed items.tid`, four type-scoped buttons —
 archive/delete × actions/projects, each gated on its own type's eligible set):
-archive renames every listed item to `$:/GSD/<title>` via core's `tm-rename-tiddler`
-(its relinker follows list fields, so an open story tab tracks the renamed item);
+archive renames each eligible item via core's `tm-rename-tiddler` (its relinker
+follows list fields, so an open story tab tracks the renamed item). Core's
+`unusedtitle` macro uses `$:/GSD/<title>` when free, or adds the first available
+numeric suffix. The title lookup refreshes before each rename so it sees earlier
+renames in the same batch. Existing tiddlers, plugin shadows and titles being
+drafted are not used as destinations.
 delete removes them permanently (`$action-deletetiddler`, one $action-confirm for
 the whole batch — tm-delete-tiddler would prompt per texty item — plus the gated
 $:/StoryList listops, since deletion has no relinker). Both procedures take
@@ -1469,10 +1473,8 @@ stranded-open-actions cleanup filter stops resolving after a project is archived
 the new title). Wikitext text links are NOT relinked (core limitation, same as
 delete). Loop guards: `!is[system]` (no
 re-archiving, and archived rows out of the delete loops), the age threshold, the
-parent-condition parity (type-neutral — projects carry no gsd_project so the run
-passes them), and a collision guard (`:filter[addprefix[$:/GSD/]!has[title]]`,
-shadows included — an action named "Action" must not clobber the tag tiddler; such
-an item stays listed and deletable instead).
+and the parent condition for actions only (completed subprojects of open projects
+remain eligible).
 Archived rows keep tags and completion fields, so every completed list elsewhere
 carries `!is[system]` in its leading run (completed-action/project lists, project-view
 completed-actions, the Contacts sub-plugin's contact-completed list); the delete

@@ -1,6 +1,6 @@
 // Cleanup archive/delete: the GSD/Cleanup page's type-scoped buttons. Archive
-// renames completed actions/projects to $:/GSD/<title> through the core rename
-// inside a TimestampDisable window, so fields and timestamps survive; delete
+// renames completed actions/projects to an unused $:/GSD/ title through the core
+// rename inside a TimestampDisable window, so fields and timestamps survive; delete
 // removes them permanently. Both sit behind $action-confirm dialogs.
 const { boot, makeRender, textOf, findAll, resetFixtures, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
@@ -85,8 +85,9 @@ t("fields survive the rename", [
   wiki.getTiddler("$:/GSD/Old task").fields.gsd_comp_date
 ], ["yan", "body", "$:/GSD/Action", OLD]);
 t("too-young item untouched", !!wiki.getTiddler("Fresh task"), true);
-t("collision guard: item named Action untouched", !!wiki.getTiddler("Action"), true);
-t("collision guard: $:/GSD/Action shadow not overwritten", wiki.tiddlerExists("$:/GSD/Action"), false);
+t("shadow collision: Action archived with a suffix",
+  [wiki.tiddlerExists("Action"), wiki.tiddlerExists("$:/GSD/Action 1")], [false, true]);
+t("shadow collision: $:/GSD/Action not overwritten", wiki.tiddlerExists("$:/GSD/Action"), false);
 t("open items untouched", !!wiki.getTiddler("Open task"), true);
 t("TimestampDisable restored (not yes)", wiki.getTiddlerText("$:/config/TimestampDisable", "").toLowerCase() === "yes", false);
 wiki.setText("Stamp probe", "text", undefined, "x");
@@ -97,22 +98,37 @@ fire(pbtn);
 t("project archived by the projects button", [!!wiki.getTiddler("$:/GSD/P done"), !!wiki.getTiddler("P done")], [true, false]);
 t("projects confirm message is the lingo string", /Archive these completed projects\?/.test(confirmMessage || ""), true);
 
-// re-render: archived rows hidden by default. "Action" stays listed (and keeps the
-// buttons eligible) BY DESIGN: the collision guard cannot archive it — its prefixed
-// target IS the $:/GSD/Action tag tiddler — so the row remains visible and deletable.
 r = render(PAGE, {mode: "block"});
-t("archived rows hidden from cleanup lists", rows(r.c), ["Action"]);
-t("collision-guarded item keeps the buttons rendered",
-  [!!findButton(r.w, ARCH_A), !!findButton(r.w, DEL_A)], [true, true]);
+t("archived rows hidden from cleanup lists", rows(r.c), []);
+t("actions buttons hidden when no unarchived rows remain",
+  [!!findButton(r.w, ARCH_A), !!findButton(r.w, DEL_A)], [false, false]);
 
 // show-archived: rows return with delete buttons (delete stays available for them)
 wiki.addTiddler({title: "$:/config/hypergsd/cleanup-archived-items", text: "show"});
 r = render(PAGE, {mode: "block"});
 const archivedRows = rows(r.c);
 t("show-archived: archived rows listed", [archivedRows.indexOf("$:/GSD/Old task") !== -1, archivedRows.indexOf("$:/GSD/P done") !== -1], [true, true]);
+t("show-archived: suffixed title is listed", archivedRows.includes("$:/GSD/Action 1"), true);
 t("show-archived: fresh task still age-gated out", archivedRows.indexOf("Fresh task") === -1, true);
 const deleteButtons = findAll(r.c, n => n.tag === "button" && (n.attributes || {})["data-hgsd-action"] === "delete");
 t("archived rows keep their delete button", deleteButtons.length >= 2, true);
+
+// ── Numbered destinations are allocated in batch order ────────────────────
+resetFixtures(wiki);
+wiki.addTiddler({title: "$:/GSD/Weekly review", text: "earlier archive"});
+wiki.addTiddler({title: "$:/GSD/Weekly review 1", text: "occupied suffix"});
+for (const title of ["Weekly review", "Weekly review 2", "Review [[notes]]"]) {
+  wiki.addTiddler({title, text: title, tags: ["$:/GSD/Action"], gsd_complete: "true", gsd_comp_date: OLD});
+}
+r = render(PAGE, {mode: "block"});
+fire(findButton(r.w, ARCH_A));
+t("existing archive and numbered tiddler stay intact",
+  [wiki.getTiddlerText("$:/GSD/Weekly review"), wiki.getTiddlerText("$:/GSD/Weekly review 1")],
+  ["earlier archive", "occupied suffix"]);
+t("later items see the destination claimed by an earlier rename in the same batch",
+  [wiki.getTiddlerText("$:/GSD/Weekly review 2"), wiki.getTiddlerText("$:/GSD/Weekly review 2 1")],
+  ["Weekly review", "Weekly review 2"]);
+t("archive title is passed as plain text", wiki.getTiddlerText("$:/GSD/Review [[notes]]"), "Review [[notes]]");
 
 // ── 2. Parent-condition parity and prior-timestamp respect ─────────────────
 resetFixtures(wiki);
@@ -202,6 +218,9 @@ wiki.addTiddler({title: "A prereq", tags: ["$:/GSD/Action"], gsd_status: "next",
 wiki.addTiddler({title: "B dependent", tags: ["$:/GSD/Action"], gsd_status: "future", gsd_complete: "false",
   gsd_prerequisites: "[[A prereq]]", created: "20260101010101111", modified: "20260202020202222"});
 wiki.addTiddler({title: "P project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "true", gsd_comp_date: OLD});
+wiki.addTiddler({title: "$:/GSD/A prereq", text: "prior prerequisite"});
+wiki.addTiddler({title: "$:/GSD/P project", text: "prior project"});
+wiki.addTiddler({title: "Draft of archived P project", "draft.of": "$:/GSD/P project 1", "draft.title": "$:/GSD/P project 1"});
 wiki.addTiddler({title: "C child", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false",
   gsd_project: "P project", created: "20260101010101111", modified: "20260202020202222"});
 wiki.addTiddler({title: "SP sub", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false",
@@ -209,10 +228,13 @@ wiki.addTiddler({title: "SP sub", tags: ["$:/GSD/Project"], gsd_status: "active"
 r = render(PAGE, {mode: "block"});
 fire(findButton(r.w, ARCH_A));
 fire(findButton(r.w, ARCH_P));
-t("prerequisites relinked to the archived title",
-  wiki.filterTiddlers("[[B dependent]get[gsd_prerequisites]enlist-input[]]"), ["$:/GSD/A prereq"]);
-t("child action gsd_project relinked", wiki.getTiddler("C child").fields.gsd_project, "$:/GSD/P project");
-t("subproject gsd_project relinked", wiki.getTiddler("SP sub").fields.gsd_project, "$:/GSD/P project");
+t("prerequisites relinked to the suffixed archive title",
+  wiki.filterTiddlers("[[B dependent]get[gsd_prerequisites]enlist-input[]]"), ["$:/GSD/A prereq 1"]);
+t("project archive skips the occupied title and the title being drafted",
+  [wiki.getTiddlerText("$:/GSD/P project"), wiki.tiddlerExists("$:/GSD/P project 1"), wiki.tiddlerExists("$:/GSD/P project 2")],
+  ["prior project", false, true]);
+t("child action gsd_project relinked", wiki.getTiddler("C child").fields.gsd_project, "$:/GSD/P project 2");
+t("subproject gsd_project relinked", wiki.getTiddler("SP sub").fields.gsd_project, "$:/GSD/P project 2");
 t("stranded open action still surfaces in the open-actions cleanup filter",
   wiki.filterTiddlers("[tag[$:/GSD/Action]gsd_complete[false]] :filter[get[gsd_project]tag[$:/GSD/Project]gsd_complete[true]]"), ["C child"]);
 t("relinked children keep their timestamps (writes inside the window)",
