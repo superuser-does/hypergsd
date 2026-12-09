@@ -1,13 +1,13 @@
 ---
 caption: {{$:/language/hypergsd/Sections/Priority/Caption}}
 description: {{$:/language/hypergsd/Sections/Priority/Description}}
-tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/0
+tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/1
 title: $:/plugins/yan/hypergsd-priorities/ui/panel/priority
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Sections/
 
-<!-- Hairline option blocks over raw radios behind the section's own eventcatcher (the status-pill architecture: the catcher receives the label-forwarded click and hgsd-priority-click writes through the shared hgsd-priority-set). Each row carries its letter as a hook class; the stylesheet's generated rules hang the --priority-* custom properties on it, and the selected block fills via :has(input:checked) — no colour lives in this template, the colours dictionary is the single source. Every block reserves end space for the clear ✕ (so widths never change and translated labels of any width cannot collide with it); the ✕ renders in that slot on the selected row only, its ink riding the same --priority-ink variable. Portion/0 places the column before every other portion; the write re-renders the panel through the type gate, so the section keeps no state of its own. The three stops are written out literally rather than looped — every letter, hook class and label is read directly where it is used. -->
+<!-- Hairline option blocks over raw radios behind the section's own eventcatcher (the status-pill architecture: the catcher receives the label-forwarded click and hgsd-priority-click writes through the shared hgsd-priority-set). Each row carries its letter as a hook class; the stylesheet's generated rules hang the --priority-* custom properties on it, and the selected block fills via :has(input:checked) — no colour lives in this template, the colours dictionary is the single source. Every block reserves end space for the clear ✕ (so widths never change and translated labels of any width cannot collide with it); the ✕ renders in that slot on the selected row only, its ink riding the same --priority-ink variable. Portion/1 groups priority below Complete and Status; the write re-renders the panel through the type gate, so the section keeps no state of its own. The three stops are written out literally rather than looped — every letter, hook class and label is read directly where it is used. -->
 <%if [all[current]tag[$:/GSD/Action]] [all[current]tag[$:/GSD/Project]] %>
 <$let priority-letter={{{ [all[current]get[gsd_priority]] }}}
   radio-name={{{ [<currentTiddler>addsuffix[-priority]] }}}

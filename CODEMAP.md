@@ -1675,6 +1675,11 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   section claims it; untagged sections land in Portion/1; order numeric via
   the strip/nsort/re-prefix in the chassis loop), guarded by
   `$:/config/hypergsd{Panel,Modal}/visibility/<section>` (`else[show]`).
+  Panel defaults: Portion/1 stacks Complete, Status and Priority; Portion/2
+  keeps Project, Depends on and Pre-requisite of; Portion/3 holds Contact
+  and the tickler fields; Portion/4 holds Convert. The modal keeps Type,
+  Status, Project and Realm in Portion/1, with Contact, Context and tickler
+  fields in Portion/2.
   Order single-sourced in each primary tag tiddler's `list` field (drag
   writes an override); a container hugs its content (`width:fit-content`) and
   empty groups collapse via `:empty` (groups are bare `> div`s; orientation

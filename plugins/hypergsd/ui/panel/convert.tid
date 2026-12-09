@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Sections/Convert/Caption}}
 description: {{$:/language/hypergsd/Sections/Convert/Description}}
-tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/1
+tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/4
 title: $:/plugins/yan/hypergsd/ui/panel/convert
 
 \whitespace trim

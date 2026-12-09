@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Sections/Realm/Caption}}
 description: {{$:/language/hypergsd/Sections/Realm/Description}}
-tags: $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/2
+tags: $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/1
 title: $:/plugins/yan/hypergsd/ui/modal/realm
 
 \whitespace trim

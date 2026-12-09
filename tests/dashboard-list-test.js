@@ -1150,7 +1150,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     pickers[COMPLETE].domNodes[0].value, P(1));
   check("picker: options are the two bands + portions in use + next-free",
     (pickers[COMPLETE].domNodes[0].children || []).filter(ch => ch.tag === "option").map(ch => ch.attributes.value),
-    [PANEL + "/Portion/Top", P(0), P(1), P(2), P(3), PANEL + "/Portion/Full"]);
+    [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), PANEL + "/Portion/Full"]);
 
   pick(pickers[COMPLETE], P(2));
   check("picker: pick 2 keeps the tag and swaps the portion", tags(COMPLETE), [PANEL, P(2)].sort());
@@ -1177,18 +1177,16 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
       if(n.domNodes&&n.domNodes[0]&&n.domNodes[0].tag==="select"&&n.getVariable("currentTiddler")===COMPLETE) sw=n; else if(n.children)n.children.forEach(f); })(w2);
     check("picker: Top claim does not bump next-free (no fresh column)",
       (sw.domNodes[0].children||[]).filter(ch=>ch.tag==="option").map(ch=>ch.attributes.value),
-      [PANEL+"/Portion/Top", P(0), P(1), P(2), P(3), PANEL+"/Portion/Full"]);
+      [PANEL+"/Portion/Top", P(1), P(2), P(3), P(4), PANEL+"/Portion/Full"]);
   }
   pick(pickers[COMPLETE], P(1));
 
-  // dual-tag-list member (project section sits in BOTH PanelTemplate and
-  // ModalTemplate with each side's Portion/1): a panel-side pick must retag
-  // only the panel portion, leaving the modal tags untouched
-  check("picker: dual member starts tagged in both tag lists' Portion/1",
-    tags(PROJECT), [MODAL, MODAL + "/Portion/1", PANEL, P(1)].sort());
-  pick(pickers[PROJECT], P(2));
-  check("picker: panel-side pick retags only the panel portion",
+  // A panel-side pick must leave the dual member's modal portion untouched.
+  check("picker: dual member starts in panel portion 2 and modal portion 1",
     tags(PROJECT), [MODAL, MODAL + "/Portion/1", PANEL, P(2)].sort());
+  pick(pickers[PROJECT], P(3));
+  check("picker: panel-side pick retags only the panel portion",
+    tags(PROJECT), [MODAL, MODAL + "/Portion/1", PANEL, P(3)].sort());
 
   wiki.deleteTiddler(COMPLETE); wiki.deleteTiddler(PROJECT);
   wiki.deleteTiddler("$:/state/hypergsd/portion/" + COMPLETE);

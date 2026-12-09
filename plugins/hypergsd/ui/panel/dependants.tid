@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Sections/PrereqOf/Caption}}
 description: {{$:/language/hypergsd/Sections/PrereqOf/Description}}
-tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/1
+tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/2
 title: $:/plugins/yan/hypergsd/ui/panel/dependants
 hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-dependant-]] [prefix[$:/state/popup/pick-dependant-]]
 
