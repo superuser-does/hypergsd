@@ -1683,7 +1683,10 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   (`display: contents`) so all sections share `.hgsd-capture`'s single
   wrapping flow; the group row also wraps, so a cramped group drops below).
   Panel chassis is a styled `<fieldset class="hgsd-panel-fieldset">` (border
-  box; revert option in Panel chrome); modal Attributes is a
+  box; revert option in Panel chrome). A checked completion control fades
+  the whole panel to 76% opacity and 50% greyscale, unchanged by hover or
+  keyboard focus (CSS only, palette-independent; a hidden completion section
+  leaves the panel unchanged). Modal Attributes is a
   `<fieldset class="hgsd-modal-attributes">` + visible legend. The status
   buttons have their own named group on every surface. Third-party sections need only the membership tag (+ optional
   Portion/N, /Top or /Full) — spacing/resets inherit from container rules
