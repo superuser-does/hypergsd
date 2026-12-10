@@ -1653,11 +1653,11 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   on unclaimed tag lists); a portion exists the moment a member claims it;
   untagged members land in Portion/1 (routed by a separate untagged loop —
   else[<variable>] does not parse); order numeric — nsort on the stripped
-  portion numbers, so Portion/9 renders before the picker's next-free 10. Settings: the visibility-list
+  portion numbers. Settings: the visibility-list
   draggable's item template (ui/components/portion-item-template wraps the
   core row + the shared ui/components/portion-picker) retags the member
   (drops its other portion tags, adds the choice; options = the two bands
-  bracketing portions in use + next-free, mirroring visual order — numeric
+  bracketing every number from 1 through next-free, including unused portions — numeric
   only where the host passes bands="no" (the sidebar tabs), which also
   swaps the picker tooltip and the tag-basis sentence to the numbered
   wording; next-free

@@ -912,8 +912,8 @@ wiki.deleteTiddler("A delegated");
   ]);
   check("settings: every capture row carries the numeric Portion picker (options 1-5, no band labels)",
     [rowsOf("new action").length, rowsOf("new action").every(s => /[0-9]+$/.test(s)), String(c.textContent).indexOf("full-width")], [8, true, -1]);
-  check("settings: review rows offer next-free 10 past the shipped Portion/9",
-    rowsOf("Project dashboard").some(s => /123478910$/.test(s)), true);
+  check("settings: review rows offer every number through 10 with no bands",
+    rowsOf("Project dashboard").some(s => /12345678910$/.test(s)), true);
   check("settings: the old block captions are gone", String(c.textContent || "").indexOf("Capture defaults"), -1);
 }
 
@@ -1148,9 +1148,9 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   check("picker: initial display shows the member's current portion (default=, else Portion/1)",
     pickers[COMPLETE].domNodes[0].value, P(1));
-  check("picker: options are the two bands + portions in use + next-free",
+  check("picker: the two bands bracket the numbered range through next-free",
     (pickers[COMPLETE].domNodes[0].children || []).filter(ch => ch.tag === "option").map(ch => ch.attributes.value),
-    [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), PANEL + "/Portion/Full"]);
+    [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL + "/Portion/Full"]);
 
   pick(pickers[COMPLETE], P(2));
   check("picker: pick 2 keeps the tag and swaps the portion", tags(COMPLETE), [PANEL, P(2)].sort());
@@ -1177,7 +1177,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
       if(n.domNodes&&n.domNodes[0]&&n.domNodes[0].tag==="select"&&n.getVariable("currentTiddler")===COMPLETE) sw=n; else if(n.children)n.children.forEach(f); })(w2);
     check("picker: Top claim does not bump next-free (no fresh column)",
       (sw.domNodes[0].children||[]).filter(ch=>ch.tag==="option").map(ch=>ch.attributes.value),
-      [PANEL+"/Portion/Top", P(1), P(2), P(3), P(4), PANEL+"/Portion/Full"]);
+      [PANEL+"/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL+"/Portion/Full"]);
   }
   pick(pickers[COMPLETE], P(1));
 
@@ -1233,9 +1233,17 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   check("next-free: minted portion is then offered as in-use, next-free steps up",
     optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V(3), V("Full")]);
 
-  reset([[V(1)], [V(3)]]);
-  check("next-free: gapped tag list {1,3} offers 4, never a duplicate",
-    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(3), V(4), V("Full")]);
+  reset([[V(2)], [V(4)]]);
+  check("picker: portions 2 and 4 offer the missing 3 and a fresh 5",
+    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(2), V(3), V(4), V(5), V("Full")]);
+
+  reset([[V(2)], [V(9)]]);
+  const scratch = renderScratch();
+  check("picker: portions 2 and 9 offer every number through 10 in order",
+    optionsOf(scratch, rows(0)), [V("Top"), ...Array.from({length: 10}, (_, i) => V(i + 1)), V("Full")]);
+  pick(pickerOf(scratch, rows(0)), V(3));
+  check("picker: picking a gap moves only the selected member",
+    [0, 1].map(i => wiki.getTiddler(rows(i)).fields.tags.slice().sort()), [[REG, V(3)], [REG, V(9)]]);
 
   reset([[V("Full")], []]);
   check("next-free: a Full claim never suppresses the fresh number",
