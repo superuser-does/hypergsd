@@ -34,9 +34,9 @@ const PINS = [
   ["ui/lists/waiting-action-list-by-contact.tid", "list-before", "ui/lists/waiting-action-list"],
   ["ui/lists/future-action-list-by-contact.tid", "list-after", "ui/lists/future-action-list"],
   ["ui/group-by/contact.tid", "list-after", "ui/group-by/project"],
-  ["ui/view-placement/contact.tid", "list-after", "ui/view-placement/project"],
-  ["ui/attributes/contact.tid", "list-before", "ui/modal/realm"]
+  ["ui/view-placement/contact.tid", "list-after", "ui/view-placement/project"]
 ];
+t("ui/attributes/contact.tid has no list-before pin", fieldsOf("ui/attributes/contact.tid")["list-before"] === undefined, fieldsOf("ui/attributes/contact.tid")["list-before"]);
 for (const [rel, field, anchor] of PINS) {
   t("pin present: " + rel + " (" + field + " " + anchor + ")", fieldsOf(rel)[field] === CORE + anchor, JSON.stringify(fieldsOf(rel)[field]));
 }

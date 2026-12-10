@@ -1,6 +1,5 @@
 caption: {{$:/language/hypergsd/Sections/Contact/Caption}}
 description: {{$:/language/hypergsd/Sections/Contact/Description}}
-list-before: $:/plugins/yan/hypergsd/ui/modal/realm
 tags: $:/tags/hypergsd/PanelTemplate $:/tags/hypergsd/PanelTemplate/Portion/3 $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/2
 title: $:/plugins/yan/hypergsd-contacts/ui/attributes/contact
 hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-contact-]] [prefix[$:/state/popup/pick-contact-]]

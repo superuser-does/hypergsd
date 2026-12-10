@@ -30,9 +30,9 @@ const fieldsOf = (rel) => {
 
 // the shipped pins (field, anchor core title) per member
 const PINS = [
-  ["ui/group-by/context.tid", "list-before", "ui/group-by/realm"],
-  ["ui/modal/context.tid", "list-before", "ui/modal/realm"]
+  ["ui/group-by/context.tid", "list-before", "ui/group-by/realm"]
 ];
+t("ui/modal/context.tid has no list-before pin", fieldsOf("ui/modal/context.tid")["list-before"] === undefined, fieldsOf("ui/modal/context.tid")["list-before"]);
 for (const [rel, field, anchor] of PINS) {
   t("pin present: " + rel + " (" + field + " " + anchor + ")", fieldsOf(rel)[field] === CORE + anchor, JSON.stringify(fieldsOf(rel)[field]));
 }
