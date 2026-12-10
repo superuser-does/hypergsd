@@ -130,6 +130,10 @@ When you need to add tags to a tiddler (especially after creation), use `tm-add-
 
 Avoid constructing tag strings with `join[ ]` in filter pipelines — TW's tag storage splits on spaces, so multi-word tags break unless wrapped in `[[...]]`, and the `format:titlelist` + `join` chain is fragile across TW versions. `tm-add-tag` sidesteps all of this.
 
+## Widget definitions and helper procedures
+
+Define helper `\procedure` blocks before the `\widget` block, not inside its body. The parser closes the widget at the first `\end`, so a nested procedure can leave the widget registered with no rendered body. Check the widget definition's parsed `value` when the call renders nothing without an undefined-widget error.
+
 ## Variable scope: procedures vs filter strings in action widgets
 
 Procedure parameters are template variables within `<%if%>` blocks and `<$let>` expressions in the procedure body, but they do NOT reliably resolve inside filter STRINGS passed to action widgets (`$subfilter`, `$tags`, `$filter`). Action widgets evaluate filter strings at action-time where the procedure's parameter scope may be unavailable — they can fall back to `currentTiddler`.

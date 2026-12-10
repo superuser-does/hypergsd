@@ -4,3 +4,8 @@ title: $:/language/hypergsd/Lists/
 # the main plugin; the sub-plugin owns only these keys).
 References: References
 Add/Reference: add new reference
+ReferenceProjectFilter/Filter: Filter by project:
+ReferenceProjectFilter/Choose: -- pick a project --
+ReferenceProjectFilter/Remove/HintA: Remove project
+ReferenceProjectFilter/Remove/HintB: from search
+ReferenceProjectFilter/Add: add to filter

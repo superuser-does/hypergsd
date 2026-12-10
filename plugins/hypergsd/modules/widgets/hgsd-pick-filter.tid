@@ -1,0 +1,40 @@
+tags: $:/tags/Global/View
+title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-filter
+
+\whitespace trim
+\procedure hgsd-add-filter-selection()
+<$let picked-title={{{ [<pick-tiddler>get[hgsd-pick]] }}}>
+  <%if [<picked-title>!match[]is[tiddler]] %>
+    <$action-listops $tiddler=<<selection-title>> $field="list" $subfilter="[<picked-title>]"/>
+    <$action-deletefield $tiddler=<<pick-tiddler>> $field="hgsd-pick"/>
+  <%endif%>
+</$let>
+\end
+\widget $hgsd.pick-filter(id, list-filter, selection-title, pick-tiddler, language-base)
+<span class="hgsd-pick-filter">
+  <span class="gsd-muted"><$text text={{{ [<language-base>addsuffix[/Filter]get[text]] }}}/></span>
+  <$list filter="[<selection-title>get[list]enlist-input[]] +[unique[]sort[title]]" variable="selected-title">
+    <span class="hgsd-pick-filter-entry">
+      <$link to=<<selected-title>>><$text text=<<selected-title>>/></$link>
+      <$button class="tc-btn-invisible hgsd-clear-button" tooltip={{{ [<language-base>addsuffix[/Remove/HintA]get[text]] [<selected-title>] [<language-base>addsuffix[/Remove/HintB]get[text]] +[join[ ]] }}}>
+        <$action-listops $tiddler=<<selection-title>> $field="list" $subfilter="-[<selected-title>]"/>
+        {{$:/core/images/close-button}}
+      </$button>
+    </span>
+  </$list>
+  <$keyboard key="((input-accept))" actions="""<$transclude $variable="hgsd-add-filter-selection"/>""">
+    <$hgsd.pick
+      tiddler=<<pick-tiddler>>
+      id=<<id>>
+      list-filter=<<list-filter>>
+      none-label={{{ [<language-base>addsuffix[/Choose]get[text]] }}}
+      search-mode="extended"
+      commit-kind="append"
+      commit-tiddler=<<selection-title>>
+      commit-field="list"/>
+  </$keyboard>
+  <$button actions="""<$transclude $variable="hgsd-add-filter-selection"/>""">
+    <$text text={{{ [<language-base>addsuffix[/Add]get[text]] }}}/>
+  </$button>
+</span>
+\end

@@ -484,8 +484,9 @@ check("strip sort select: option LABELS render (not just values)",
   ["Recently created", "Oldest created", "Recently modified", "Oldest modified", "Title A–Z", "Title Z–A"]);
 {
   const r = renderRefs();
-  check("strip: flat flex items — two muted labels, the select, then the radios (no wrappers)",
-    r.stripChildren.map(k => k.tag), ["span", "select", "span", "label", "label", "label"]);
+  check("strip: project filter first, then flat sort and grouping controls",
+    r.stripChildren.map(k => k.tag), ["span", "span", "select", "span", "label", "label", "label"]);
+  check("strip: first flex item is the project filter", r.stripChildren[0].cls, "hgsd-pick-filter");
   check("strip: muted labels carry no spacing entities (pair spacing is the flex gap)",
     r.stripMutedTexts, ["Sort by:", "Group by:"]);
   check("strip: the never-styled spacer span is gone", r.stripGapCount, 0);
@@ -498,8 +499,8 @@ const GBT = "$:/plugins/yan/hypergsd/ui/group-by/";
 let refs = renderRefs();
 check("strip flat default: no groups, type-relevant dimensions only",
   [refs.groups.length, refs.strip], [0, ["None", "Projects", "Realms"]]);
-check("strip carries Sort by: then Group by: prompts",
-  renderRefs().stripPrompt, "Sort by:");
+check("strip starts with the project filter prompt",
+  renderRefs().stripPrompt, "Filter by project:add to filter");
 
 // 11. Tick Projects: linked headings, No group plain and last, ungrouped toggle appears
 wiki.addTiddler({title: GST, "hgsd-group": GBT + "project"});

@@ -4,9 +4,14 @@ hgsd-heading: $:/language/hypergsd/Lists/References
 tags: $:/tags/hypergsd/Lists/Reference
 title: $:/plugins/yan/hypergsd-references/ui/lists/references-list
 
-<$hgsd.list
-  list-heading="$:/language/hypergsd/Lists/References"
-  list-filter="[tag[$:/GSD/Reference]]"
-  group-select="yes"
-  sort-select="yes"
-  add-button=<<new-reference-button>> />
+\whitespace trim
+<$let base-filter="[tag[$:/GSD/Reference]]"
+  project-gate=":filter[get[gsd_project]listed[list]match[$:/config/hypergsd/reference-project-filter/selection]]"
+  references-filter={{{ [<base-filter>] [[$:/config/hypergsd/reference-project-filter/selection]get[list]enlist-input[]limit[1]then<project-gate>] +[join[ ]] }}}>
+  <$hgsd.list
+    list-heading="$:/language/hypergsd/Lists/References"
+    list-filter=<<references-filter>>
+    group-select="yes"
+    sort-select="yes"
+    add-button=<<new-reference-button>> />
+</$let>
