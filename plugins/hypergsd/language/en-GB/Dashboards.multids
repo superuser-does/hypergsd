@@ -4,11 +4,12 @@ Cleanup/DaysLabel: Days before actions and projects appear here:&#x2004;
 Cleanup/UncompletedProjectActions: Show completed actions of uncompleted projects
 Cleanup/ArchivedItems: Show archived items
 Cleanup/Archive/Actions: Archive completed actions
-Cleanup/Archive/Actions/Hint: Move completed actions to $:/GSD/ titles, adding a number if a title is taken.
-Cleanup/Archive/Actions/Confirm: Archive these completed actions? Each is renamed to a $:/GSD/ system title - nothing is deleted, and all fields and timestamps are kept unchanged
+Cleanup/Archive/Actions/Hint: Prefix the titles of completed action tiddlers with "$:/GSD/", adding a number if a title is taken.
+Cleanup/Archive/Actions/Confirm: Archive these completed actions? Each action will be prefixed with $:/GSD/. All fields and timestamps will stay as they are.
 Cleanup/Archive/Projects: Archive completed projects
-Cleanup/Archive/Projects/Hint: Move completed projects to $:/GSD/ titles, adding a number if a title is taken.
-Cleanup/Archive/Projects/Confirm: Archive these completed projects? Each is renamed to a $:/GSD/ system title - nothing is deleted, and all fields and timestamps are kept unchanged
+Cleanup/Archive/Projects/Hint: Prefix the titles of completed project tiddlers with "$:/GSD/", adding a number if a title is taken.
+Cleanup/Archive/Projects/Confirm: Archive these completed projects? Each action will be prefixed with $:/GSD/. All fields and timestamps will stay as they are.
+Cleanup/Delete/Caption: Permanently delete items
 Cleanup/Delete/Actions: Delete completed actions
 Cleanup/Delete/Actions/Hint: Permanently delete every completed action listed here from the wiki
 Cleanup/Delete/Actions/Confirm: Delete these completed actions permanently? This cannot be undone

@@ -2,7 +2,8 @@ title: GSD/Cleanup: completed items
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Dashboards/
-
+\procedure cleanup-projects-filter() [tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]]
+\procedure cleanup-actions-filter() [tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]
 \procedure hgsd-cleanup-archive-item()
 <!-- Refresh the title lookup just before each rename so unusedtitle sees destinations claimed earlier in the batch. Trim the base before checking it because unusedtitle trims its result. -->
 <$let tv-action-refresh-policy="always" archive-base={{{ [<archive-item>addprefix[$:/GSD/]trim[]] }}}>
@@ -22,44 +23,31 @@ title: GSD/Cleanup: completed items
   </$wikify>
 </$let>
 \end
-\procedure hgsd-cleanup-archive(item-type:"Actions", confirm-message:"")
+\procedure hgsd-cleanup-archive()
 <$action-confirm $message={{{ [<confirm-message>] }}}>
 <!-- Suppress timestamp updates for the renames and their relinks, then restore the user's prior setting. -->
 <$let prior-timestamps={{{ [[$:/config/TimestampDisable]get[text]else[]] }}}>
 <$action-setfield $tiddler="$:/config/TimestampDisable" text="yes" $timestamp="no" />
-<!-- Match each Cleanup list's eligibility, excluding system titles so archived items cannot be archived again. Only the actions list has the parent condition. -->
-<%if [<item-type>match[Projects]] %>
-<$list filter="[tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]]" variable="archive-item">
+<$list filter=<<eligible-items>> variable="archive-item">
   <$transclude $variable="hgsd-cleanup-archive-item"/>
 </$list>
-<%else%>
-<$list filter="[tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]" variable="archive-item">
-  <$transclude $variable="hgsd-cleanup-archive-item"/>
-</$list>
-<%endif%>
 <$action-setfield $tiddler="$:/config/TimestampDisable" text={{{ [<prior-timestamps>] }}} $timestamp="no"/>
 </$let>
 </$action-confirm>
 \end
-
-<!-- Delete uses the same eligibility as archive, with one confirmation for the batch. Update the story list explicitly because deletion does not relink it. Archived items can only be deleted per row. -->
-\procedure hgsd-cleanup-delete(item-type:"Actions", confirm-message:"")
-<$action-confirm $message={{{ [<confirm-message>] }}}>
-<%if [<item-type>match[Projects]] %>
-<$list filter="[tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]]" variable="delete-item">
-  <$action-deletetiddler $tiddler={{{ [<delete-item>] }}}/>
-  <%if [[$:/StoryList]contains<delete-item>] %>
-    <$action-listops $tiddler="$:/StoryList" $subfilter="-[<delete-item>]"/>
-  <%endif%>
-</$list>
-<%else%>
-<$list filter="[tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]" variable="delete-item">
-  <$action-deletetiddler $tiddler={{{ [<delete-item>] }}}/>
-  <%if [[$:/StoryList]contains<delete-item>] %>
-    <$action-listops $tiddler="$:/StoryList" $subfilter="-[<delete-item>]"/>
-  <%endif%>
-</$list>
+\procedure hgsd-cleanup-archive-button(eligible-items, caption, hint, confirm-message, item-type)
+<%if [subfilter<eligible-items>] %>
+<$button tooltip=<<hint>> actions="""<$transclude $variable="hgsd-cleanup-archive"/>"""><<caption>></$button>
 <%endif%>
+\end
+\procedure hgsd-cleanup-delete(eligible-items, confirm-message)
+<$action-confirm $message={{{ [<confirm-message>] }}}>
+<$list filter=<<eligible-items>> variable="delete-item">
+  <$action-deletetiddler $tiddler={{{ [<delete-item>] }}}/>
+  <%if [[$:/StoryList]contains<delete-item>] %>
+    <$action-listops $tiddler="$:/StoryList" $subfilter="-[<delete-item>]"/>
+  <%endif%>
+</$list>
 </$action-confirm>
 \end
 
@@ -86,37 +74,28 @@ title: GSD/Cleanup: completed items
   show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup-uncompleted-project-actions]get[text]else[hide]match[show]then[true]else[false]] }}}
   archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup-archived-items]get[text]else[hide]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
 
-<!-- The button gates mirror the batch filters so buttons only appear when an eligible item remains. -->
-<%if [tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]] %>
-<$button
-  tooltip={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Actions/Hint}}
-  actions="""<$transclude $variable="hgsd-cleanup-archive" item-type="Actions" confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Actions/Confirm}} />""">
-  <<lingo Cleanup/Archive/Actions>>
-</$button>
-<%endif%>
-<%if [tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]] %>
+<$list filter="[[$:/tags/hypergsd/Cleanup/ArchiveButtons]tagging[]!is[draft]]" variable="archive-button">
+  <$transclude $tiddler=<<archive-button>>/>
+</$list>
+
+<%if [subfilter<cleanup-actions-filter>] [subfilter<cleanup-projects-filter>] %>
+<details>
+<summary><<lingo Cleanup/Delete/Caption>></summary>
+<%if [subfilter<cleanup-actions-filter>] %>
 <$button
   tooltip={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Actions/Hint}}
-  actions="""<$transclude $variable="hgsd-cleanup-delete" item-type="Actions" confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Actions/Confirm}} />""">
+  actions="""<$transclude $variable="hgsd-cleanup-delete" eligible-items=<<cleanup-actions-filter>> confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Actions/Confirm}} />""">
   <<lingo Cleanup/Delete/Actions>>
 </$button>
 <%endif%>
-
-<br />
-
-<%if [tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] %>
-<$button
-  tooltip={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Projects/Hint}}
-  actions="""<$transclude $variable="hgsd-cleanup-archive" item-type="Projects" confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Projects/Confirm}} />""">
-  <<lingo Cleanup/Archive/Projects>>
-</$button>
-<%endif%>
-<%if [tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] %>
+<%if [subfilter<cleanup-projects-filter>] %>
 <$button
   tooltip={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Projects/Hint}}
-  actions="""<$transclude $variable="hgsd-cleanup-delete" item-type="Projects" confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Projects/Confirm}} />""">
+  actions="""<$transclude $variable="hgsd-cleanup-delete" eligible-items=<<cleanup-projects-filter>> confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Delete/Projects/Confirm}} />""">
   <<lingo Cleanup/Delete/Projects>>
 </$button>
+<%endif%>
+</details>
 <%endif%>
 
   <$list filter="[[$:/tags/hypergsd/Lists/Cleanup]] :and[tagging[]]" variable="dashboard-list">

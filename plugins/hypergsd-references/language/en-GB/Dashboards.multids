@@ -1,0 +1,5 @@
+title: $:/language/hypergsd/Dashboards/
+
+Cleanup/Archive/References: Archive references under completed projects
+Cleanup/Archive/References/Hint: Use the project’s completion date and the Cleanup age limit, including projects already archived.
+Cleanup/Archive/References/Confirm: Prefix the titles of reference tiddlers under completed projects with "$:/GSD/", adding a number if a title is taken.

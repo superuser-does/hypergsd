@@ -1442,8 +1442,15 @@ so their leading runs carry NO !is[system]). The cleanup lists break if transclu
 anywhere else. Also `listState` ($qualify name, scoped per
 list), and tv-config-toolbar-{class,icons,text} in PageControls buttons.
 
-**Archive/delete buttons** (`Cleanup: completed items.tid`, four type-scoped buttons —
-archive/delete × actions/projects, each gated on its own type's eligible set):
+**Archive/delete buttons** (`Cleanup: completed items.tid`): the page transcludes
+members of `$:/tags/hypergsd/Cleanup/ArchiveButtons` in tag-list order. Each calls
+`hgsd-cleanup-archive-button` with its eligibility filter, caption, hint and confirmation.
+The same filter gates the button and selects the batch. Core contributes actions
+and projects; References contributes references whose direct project is completed
+and meets the page's age threshold, including already-archived projects. Archiving
+the project alone never archives its references. Archived references disappear from
+`GSD/References` but stay on the project page. The permanent delete buttons remain
+limited to actions and projects, behind a closed disclosure.
 archive renames each eligible item via core's `tm-rename-tiddler` (its relinker
 follows list fields, so an open story tab tracks the renamed item). Core's
 `unusedtitle` macro uses `$:/GSD/<title>` when free, or adds the first available
@@ -1452,12 +1459,8 @@ renames in the same batch. Existing tiddlers, plugin shadows and titles being
 drafted are not used as destinations.
 delete removes them permanently (`$action-deletetiddler`, one $action-confirm for
 the whole batch — tm-delete-tiddler would prompt per texty item — plus the gated
-$:/StoryList listops, since deletion has no relinker). Both procedures take
-`(item-type, confirm-message)` parameters — item-type selects the loop's tag via a
-$let-filtered match (parameters never ride action-time filter strings), and
-confirm-message arrives pre-resolved from each button's static lingo transclusion
-(assembling the lingo key inside a filtered transclusion is off the table: a
-slash-leading operand like addsuffix[/Confirm] parses as a filter error there).
+$:/StoryList listops, since deletion has no relinker). Both operations read the
+confirmation text from the button and evaluate the eligibility filter at click time.
 Timestamps survive archiving because the batch wraps itself in
 `$:/config/TimestampDisable` (getModificationFields reads it live per write): toggle
 yes → rename loop → restore the PRIOR value (absent restores as empty = on; `yes`

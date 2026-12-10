@@ -5,7 +5,7 @@ tags: $:/tags/hypergsd/Lists/Reference
 title: $:/plugins/yan/hypergsd-references/ui/lists/references-list
 
 \whitespace trim
-<$let base-filter="[tag[$:/GSD/Reference]]"
+<$let base-filter="[tag[$:/GSD/Reference]!prefix[$:/GSD/]]"
   project-gate=":filter[get[gsd_project]listed[list]match[$:/config/hypergsd/reference-project-filter/selection]]"
   references-filter={{{ [<base-filter>] [[$:/config/hypergsd/reference-project-filter/selection]get[list]enlist-input[]limit[1]then<project-gate>] +[join[ ]] }}}>
   <$hgsd.list

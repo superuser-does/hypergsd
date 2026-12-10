@@ -11,6 +11,8 @@ CODEMAP.md maps the family surface by surface; when a change alters behaviour an
 
 ## Serving the site edition locally
 
+For user-facing TiddlyWiki testing, deliver a full project edition built with `npm run build:site` (`output/single-file.html`) or an existing edition rendered with the `tiddlywiki` CLI. Do not deliver piecemeal demos or fixture-only wikis; a full edition preserves the real plugin, theme and configuration interactions. Keep disposable fixtures for automated checks only.
+
 The site wiki lives at `editions/site/`, and its `plugins/` folder is a STAGED, generated copy of the repository root's `plugins/` — never edit anything under it. `npm run serve` re-stages and listens (raw equivalent: `rm -rf editions/site/plugins && cp -r plugins editions/site/plugins && tiddlywiki ./editions/site --listen`); `npm run build:site` re-stages for a build. A plugin source edit therefore needs a re-stage plus a server restart before the wiki serves it; a wiki-content edit under `editions/site/tiddlers/` needs only the restart (the playwright skill's restart rule).
 
 ## The download editions (what ships where)
@@ -42,6 +44,11 @@ The `$:/tags/hypergsd/Type` tag list tiddler carries NO `list` field — members
 **Membership and portion are separate tags.** A list renders on a dashboard only through the plain membership tag (`$:/tags/hypergsd/Lists/<Page>`); the `…/Portion/N` tag positions an EXISTING member, and the Settings portion picker retags but cannot ADD membership — its visibility-list host enumerates `[<tag-list>]tagging[]` members only, so a non-member never appears there to be picked. Symptom signature: "moved a list to Portion/3" (in Settings or by hand-tagging the portion alone) renders NOTHING — no third column, not even a wrapped third section — because the portions loop's `:and[tagging[]]` drops the list entirely. The entry move is tagging MEMBERSHIP (an override tiddler for a plugin-shipped list); after that the picker manages placement. Confusion is easy because one list can be a member of several tag lists (future-action-list belongs to Lists/Action, not Lists/Dashboard) — check WHICH list's settings surface you are editing before concluding the layout ignored you.
 
 Which fragment renders on an item's page is tag-dispatched: the view-body slot pulls in everything tagged `$:/tags/hypergsd/ViewPlacement`, and each placement member's own filter picks its type and side — sub-plugins add page panels with zero main-plugin coupling (the references panel arrives purely as a ViewPlacement member).
+
+### Cleanup archive buttons
+
+- Add optional archive operations as members of `$:/tags/hypergsd/Cleanup/ArchiveButtons` in the plugin that owns the item type. Pass the unevaluated eligibility filter to `hgsd-cleanup-archive-button` so the render gate and click-time batch use the same rule. Test against the core-only fixture to catch accidental dependencies on an optional member.
+- Keep the parent's eligibility independent of the reference's archive state: an archived parent can still qualify, an archived reference cannot. Exercise the confirmation and rename in a disposable browser wiki as well as the headless fixture; core only registers the rename message handler in the browser.
 
 ### Realms (tag-based)
 Realms use a tag prefix system: `$:/GSD/Realm/Work`, `$:/GSD/Realm/Home`, etc. Because they start with `$:/`, they are system tags and don't clutter the tag pills.

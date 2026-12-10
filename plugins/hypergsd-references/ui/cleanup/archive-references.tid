@@ -1,0 +1,10 @@
+list-after: $:/plugins/yan/hypergsd/ui/cleanup/archive-projects
+tags: $:/tags/hypergsd/Cleanup/ArchiveButtons
+title: $:/plugins/yan/hypergsd-references/ui/cleanup/archive-references
+
+\whitespace trim
+<$transclude $variable="hgsd-cleanup-archive-button"
+  eligible-items="[tag[$:/GSD/Reference]!is[system]!is[draft]] :filter[get[gsd_project]tag[$:/GSD/Project]!is[draft]gsd_complete[true]!days:gsd_comp_date<age-in-days>]"
+  caption={{$:/language/hypergsd/Dashboards/Cleanup/Archive/References}}
+  hint={{$:/language/hypergsd/Dashboards/Cleanup/Archive/References/Hint}}
+  confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Archive/References/Confirm}}/>

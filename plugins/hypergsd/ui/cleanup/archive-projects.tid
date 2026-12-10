@@ -1,0 +1,10 @@
+tags: $:/tags/hypergsd/Cleanup/ArchiveButtons
+title: $:/plugins/yan/hypergsd/ui/cleanup/archive-projects
+
+\whitespace trim
+<$transclude $variable="hgsd-cleanup-archive-button"
+  eligible-items=<<cleanup-projects-filter>>
+  item-type="Projects"
+  caption={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Projects}}
+  hint={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Projects/Hint}}
+  confirm-message={{$:/language/hypergsd/Dashboards/Cleanup/Archive/Projects/Confirm}}/>

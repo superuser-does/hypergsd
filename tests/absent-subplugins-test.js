@@ -20,6 +20,10 @@ const render = (src, cur) => {
   return {w, c, text};
 };
 
+t("core-only Cleanup has only action and project archive members",
+  wiki.filterTiddlers("[[$:/tags/hypergsd/Cleanup/ArchiveButtons]tagging[]]"),
+  ["$:/plugins/yan/hypergsd/ui/cleanup/archive-actions", "$:/plugins/yan/hypergsd/ui/cleanup/archive-projects"]);
+
 // 1. type tag list: contact member gone
 t("type tag list has no contact member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]").indexOf("$:/GSD/Contact") === -1);
 

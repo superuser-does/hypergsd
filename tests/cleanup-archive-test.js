@@ -19,24 +19,22 @@ $tw.rootWidget.addEventListener("tm-rename-tiddler", function(event) {
 const PAGE = "GSD/Cleanup: completed items";
 const OLD = "20200101000000000", RECENT = "29991231235959999";
 
-// the buttons, identified by the procedure invocation their actions carry
-const findButton = (w, needle) => {
+const findButton = (w, caption) => {
   let found = null;
   (function f(n) {
     if (found || !n || typeof n !== "object") return;
     if (Array.isArray(n)) return n.forEach(f);
     if (n.parseTreeNode && n.parseTreeNode.tag === "$button") {
-      const a = n.parseTreeNode.attributes.actions;
-      if (a && typeof a.value === "string" && a.value.indexOf(needle) !== -1) { found = n; return; }
+      if (textOf(n.domNodes[0]).trim() === caption) { found = n; return; }
     }
     (n.children || []).forEach(f);
   })(w.children);
   return found;
 };
-const ARCH_A = 'hgsd-cleanup-archive" item-type="Actions';
-const ARCH_P = 'hgsd-cleanup-archive" item-type="Projects';
-const DEL_A = 'hgsd-cleanup-delete" item-type="Actions';
-const DEL_P = 'hgsd-cleanup-delete" item-type="Projects';
+const ARCH_A = "Archive completed actions";
+const ARCH_P = "Archive completed projects";
+const DEL_A = "Delete completed actions";
+const DEL_P = "Delete completed projects";
 let confirmMessage = null;
 const fire = (btn, ok) => btn.invokeActionString(btn.actions, btn, {type: "click",
   event: {view: {confirm: m => { confirmMessage = m; return ok !== false; }}}});
@@ -261,5 +259,31 @@ t("projects button archives ALL listed subprojects",
   [true, true, true]);
 t("live parent itself untouched (not completed)", !!wiki.getTiddler("Live parent"), true);
 t("actions still honour the parent-condition (config hide)", !!wiki.getTiddler("Done action under live parent"), true);
+
+resetFixtures(wiki);
+for (const [title, complete, date] of [["Finished", "true", OLD], ["$:/GSD/Already filed", "true", OLD], ["Current", "false", OLD], ["Recent", "true", RECENT]]) {
+  wiki.addTiddler({title, tags: ["$:/GSD/Project"], gsd_complete: complete, gsd_comp_date: date});
+}
+for (const [title, parent] of [["Notes", "Finished"], ["Old notes", "$:/GSD/Already filed"], ["Keep", "Current"], ["Not yet", "Recent"], ["Unassigned", ""], ["Orphan", "Missing"], ["$:/GSD/Notes", "Finished"]]) {
+  wiki.addTiddler({title, tags: ["$:/GSD/Reference"], gsd_project: parent, modified: "20260202020202222", text: title});
+}
+wiki.addTiddler({title: "Draft reference", tags: ["$:/GSD/Reference"], "draft.of": "Notes", gsd_project: "Finished"});
+r = render(PAGE, {mode: "block"});
+const referenceCaption = "Archive references under completed projects";
+const referenceButton = findButton(r.w, referenceCaption);
+t("Cleanup offers the separate reference archive operation", !!referenceButton, true);
+if (referenceButton) {
+  fire(referenceButton, false);
+  t("cancelling keeps references in place", wiki.tiddlerExists("Notes"), true);
+  fire(referenceButton);
+  t("completed and already archived parents qualify", ["$:/GSD/Notes 1", "$:/GSD/Old notes"].map(title => wiki.getTiddlerText(title)), ["Notes", "Old notes"]);
+  t("reference keeps project and timestamp", [wiki.getTiddler("$:/GSD/Old notes").fields.gsd_project, iso("$:/GSD/Old notes", "modified")], ["$:/GSD/Already filed", "2026-02-02T02:02:02.222Z"]);
+  t("ineligible references and both parents stay put", ["Keep", "Not yet", "Unassigned", "Orphan", "Draft reference", "Finished", "$:/GSD/Already filed"].every(title => wiki.tiddlerExists(title)), true);
+  t("no repeat batch", textOf(render(PAGE, {mode: "block"}).c).includes(referenceCaption), false);
+  const dashboardRows = rows(render("GSD/References", {mode: "block"}).c);
+  t("References shows unarchived notes, not filed ones", [dashboardRows.includes("Keep"), dashboardRows.includes("$:/GSD/Old notes")], [true, false]);
+  const projectPanel = render("$:/plugins/yan/hypergsd-references/ui/ViewTemplate/project-references", {mode: "block", variables: {"section-target": "$:/GSD/Already filed"}});
+  t("filed notes remain visible on their project", rows(projectPanel.c).includes("$:/GSD/Old notes"), true);
+}
 
 finish("CLEANUP-ARCHIVE");
