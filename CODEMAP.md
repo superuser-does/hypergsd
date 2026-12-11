@@ -960,6 +960,8 @@ Manual row order is a native `list` field on `$:/keepstate/hypergsd/list-order/<
 
 `$hgsd-ordered-list` uses core list refresh to patch moved rows, including on the first move. `$hgsd-order-rows` delegates native link drag events for one rendered list, marks a destination in the DOM, validates current eligibility on drop, and leaves other targets to the wiki's own drag-and-drop handlers.
 
+Both list gates scope view-setting writes (`list-view/<host>/<heading>`) and default-setting writes (`list-default/<heading>`) by exact title. Sort, group and include-ungrouped changes reach every copy of the affected view; a changed default also reaches other hosts using that heading. Shared settings such as the visible SortBy members still reach all lists.
+
 ViewTemplate path: `view-body-top`/`view-body-bottom` (both `$:/tags/ViewTemplate`,
 before/after core body, looping the `$:/tags/hypergsd/ViewPlacement` tag list:
 per member, the type-tag match + `hgsd-config`/`hgsd-default` side pick the

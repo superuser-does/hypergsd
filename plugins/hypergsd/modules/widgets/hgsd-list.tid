@@ -52,12 +52,14 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 \end
 
 <!-- Gate compositions: base runs (engine-owned, unevaluated data until the subfilter runs) plus the derivations above; subfilter-tag-inputs fingerprints the three tag lists so the joined string re-derives only on membership or member-field changes. -->
+\procedure hgsd-list-settings-scope() -[prefix[$:/config/hypergsd/list-view/]!match<view-state-title>] -[prefix[$:/config/hypergsd/list-default/]!match<list-default-heading>]
+
 \function hgsd-list-inner-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [!is[tiddler]] [match<listState>] [match<manual-order-title>] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
-[function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] +[join[ ]]
+[function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] [<hgsd-list-settings-scope>] +[join[ ]]
 \end
 
 \function hgsd-list-outer-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/Type]] [prefix[$:/GSD/Realm/]] [prefix[$:/config/hypergsd]] [prefix[$:/temp/gsd-list/]] [match<manual-order-title>] [!is[tiddler]] -[is[draft]] -[prefix[$:/temp/gsd-list/]!prefix<list-fold-prefix>] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
-[function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] +[join[ ]]
+[function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] [<hgsd-list-settings-scope>] +[join[ ]]
 \end
 
 <!-- Drop-time validation uses the same membership calculation as render, without relying on the last rendered rows. -->
@@ -292,19 +294,20 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   manual-order-title={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]addsuffix<order-member>] }}}
   view-state-title={{{ [[$:/config/hypergsd/list-view/]addsuffix<currentTiddler>addsuffix[/]addsuffix<effective-heading>] }}}
   list-fold-prefix={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}}
-  list-default-heading={{{ [[$:/config/hypergsd/list-default/]addsuffix<effective-heading>] }}}
-  effective-sort-default={{{ [<list-default-heading>get[hgsd-sort]else<sort-default>] }}}
+  list-default-heading={{{ [[$:/config/hypergsd/list-default/]addsuffix<effective-heading>] }}}>
+<$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
+<$let effective-sort-default={{{ [<list-default-heading>get[hgsd-sort]else<sort-default>] }}}
   effective-group-default={{{ [<list-default-heading>get[hgsd-group]else<group-default>] }}}
   sort-view-choice={{{ [<view-state-title>get[hgsd-sort]else[]] }}}
   effective-sort-member={{{ [<sort-view-choice>addprefix[$:/config/hypergsd/SortBy/hidden/]get[text]else[show]match[show]then<sort-view-choice>] [<effective-sort-default>addprefix[$:/config/hypergsd/SortBy/hidden/]get[text]else[show]match[show]then<effective-sort-default>] +[first[1]] }}}
   sort-lookup={{{ [<effective-sort-member>get[hgsd-sort-filter]else[]] }}}
   sort-expression={{{ [<sort-select>match[yes]then<sort-lookup>else[]] }}}>
-<$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
   <$set name=realm-scope-filter value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
   <$let hgsd-titles={{{ [function[hgsd-list-eligible]format:titlelist[]join[ ]] }}}>
     <$transclude $variable="hgsd-render-inner" hgsd-titles=<<hgsd-titles>> />
   </$let>
   </$set>
+</$let>
 </$refresh>
 </$let>
 </$qualify>
