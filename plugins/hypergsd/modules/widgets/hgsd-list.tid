@@ -20,7 +20,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
       <%endif%>
     <%endif%>
   </$list>
-  <$link class="gsd-list-item-title" to=<<currentTiddler>>><$view field="title" /></$link>
+  <$link class="gsd-list-item-title" to=<<currentTiddler>> data-hgsd-order-title=<<currentTiddler>>><$view field="title" /></$link>
   <$list filter="[[$:/tags/hypergsd/Fragment/Row/Suffix]] :and[tagging[]]" variable="list-item">
     <%if [[$:/config/hypergsd/Fragment/Row/Suffix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
       <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]else[show]match[hide]] %>
@@ -60,6 +60,19 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 [function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] +[join[ ]]
 \end
 
+<!-- Drop-time validation uses the same membership calculation as render, without relying on the last rendered rows. -->
+\procedure hgsd-sweep-eligible() [subfilter<realm-member-filter>] :filter[get[gsd_project]get[gsd_status]else[active]match[active]]
+
+\function hgsd-list-eligible()
+[subfilter<list-filter>!is[draft]format:titlelist[]join[ ]] :let[title[scope-base]]
+[subfilter<realm-scope-filter>format:titlelist[]join[ ]] :let[title[scope-list]]
+[enlist<scope-list>!match[no-realm]format:titlelist[]join[ ]] :let[title[scope-tags]]
+[enlist<scope-list>match[no-realm]then<hgsd-scope-include>else<hgsd-scope-exclude>] :let[title[realm-member-filter]]
+[<future-items-sweep>match[yes]] :filter[title[$:/config/hypergsd/dashboard-future-project-items]get[text]else[hide]match[hide]] :map[<hgsd-sweep-eligible>]
+:else[<realm-member-filter>] :let[title[eligible-filter]]
+[subfilter<eligible-filter>]
+\end
+
 <!-- One grouping-strip radio. The label resolves via lingo with the raw key as fallback, so third-party members need no language tiddlers. Reads view-state-title from its invocation scope (render-inner). -->
 \procedure hgsd-strip-radio(strip-member)
 <$radio tiddler=<<view-state-title>> field="hgsd-group" value=<<strip-member>> default=<<effective-group-default>>>
@@ -88,8 +101,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 <!-- The ONE grouped renderer (tag list strip and legacy group-by both feed it; the caller binds group-filter — a per-item filter emitting group key(s) as tiddler titles with currentTiddler = the item, evaluated via subfilter so variable operands like get<group-by> resolve — plus member-label-filter (optional heading display filter, currentTiddler = the group title; empty means the title) and show-ungrouped (yes/no)). Keys: the member filter emits per-item key(s); tag-based members emit several and such items rightly render under every group. Keyless items fall to the trailing No group container, gated as a whole and hidden when show-ungrouped is no. `current-group` stays ambient for the rows so ListItem fragments can suppress themselves under their own group heading. CONSTRAINT: the :map expressions must live in $list filter attributes — a triple-brace $let attribute holding a multi-item :map evaluates to EMPTY (single-item works, which makes it look fine in hand probes). The :and[unique[]sort[]] tail dedupes+orders the mapped keys (intersection with their own deduped set; a +[unique[]] append does NOT dedupe). COST: G groups × N items subfilter evaluations — fine at shipped list sizes, reconsider before pointing the strip at very large lists. -->
 \procedure hgsd-render-grouped()
 <$let hgsd-grouped="true">
+<$hgsd-order-rows grouped="yes">
   <$list filter="[enlist<hgsd-titles>] :map:flat[subfilter<group-filter>] :and[unique[]sort[title]!match[]]" variable="current-group">
-    <div class="tc-menu-list-item hgsd-project-list">
+    <div class="tc-menu-list-item hgsd-project-list" data-hgsd-order-group="named" data-hgsd-order-group-title=<<current-group>>>
       <div class="hgsd-group-title">
         <!-- Members with synthetic keys (not tiddler titles) declare hgsd-synthetic-keys — plain headings; everyone else links (missing-title keys are intentional: realm/project links navigate-create) -->
         <$let plain-heading={{{ [<effective-group>get[hgsd-synthetic-keys]else[no]match[yes]] }}}>
@@ -100,36 +114,42 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
         <%endif%>
         </$let>
       </div>
-      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>match<current-group>limit[1]]" rows-filter={{{ [<loop-base>] [<sort-expression>] [<manual-order-run>] +[join[ ]] }}} >
-      <$list filter=<<rows-filter>>>
+      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>match<current-group>limit[1]]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
+      <$hgsd-ordered-list filter=<<rows-filter>>>
         <<hgsd-item>>
-      </$list>
+      </$hgsd-ordered-list>
       </$let>
+      <div class="hgsd-order-end" aria-hidden="true"></div>
     </div>
   </$list>
   <%if [<show-ungrouped>!match[no]] %>
     <%if [enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]limit[1]] %>
-    <div class="tc-menu-list-item hgsd-project-list">
+    <div class="tc-menu-list-item hgsd-project-list" data-hgsd-order-group="ungrouped">
       <div class="hgsd-group-title">{{$:/language/hypergsd/Lists/NoGroup}}</div>
-      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]]" rows-filter={{{ [<loop-base>] [<sort-expression>] [<manual-order-run>] +[join[ ]] }}} >
-      <$list filter=<<rows-filter>>>
+      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
+      <$hgsd-ordered-list filter=<<rows-filter>>>
         <<hgsd-item>>
-      </$list>
+      </$hgsd-ordered-list>
       </$let>
+      <div class="hgsd-order-end" aria-hidden="true"></div>
     </div>
     <%endif%>
   <%endif%>
+</$hgsd-order-rows>
 </$let>
 \end
 
 <!-- The ONE flat renderer: hgsd-grouped="false" lets row fragments supply the context the headings carry (the project-link icon, e.g.). -->
 \procedure hgsd-render-flat()
 <$let hgsd-grouped="false">
-  <$let loop-base="[enlist<hgsd-titles>]" rows-filter={{{ [<loop-base>] [<sort-expression>] [<manual-order-run>] +[join[ ]] }}} >
-  <$list filter=<<rows-filter>>>
+<$hgsd-order-rows>
+  <$let loop-base="[enlist<hgsd-titles>]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
+  <$hgsd-ordered-list filter=<<rows-filter>>>
     <<hgsd-item>>
-  </$list>
+  </$hgsd-ordered-list>
   </$let>
+  <div class="hgsd-order-end" aria-hidden="true"></div>
+</$hgsd-order-rows>
 </$let>
 \end
 
@@ -229,8 +249,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     </$let>
 
     <!-- Branch selection: the strip's chosen member (group-filter from the tag list, label-filter, ungrouped from the strip's toggle) or the legacy group-by field (subfilter resolves its variable operand; no label filter; No group always shown). group-select wins when both are passed. -->
-    <$let apply-manual-order="+[hgsd-manual-order<manual-order-title>]"
-      manual-order-run={{{ [<manual-order-title>has[list]then<apply-manual-order>] }}}>
     <%if [<group-select>match[yes]] %>
       <%if [<effective-group>!match[none]!match[]] %>
         <$let group-filter={{{ [<effective-group>get[hgsd-group-filter]else[]] }}}
@@ -252,7 +270,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     <%else%>
       <<hgsd-render-flat>>
     <%endif%>
-    </$let>
 
     </$let>
     </$eventcatcher>
@@ -281,26 +298,11 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   sort-lookup={{{ [<effective-sort-member>get[hgsd-sort-filter]else[]] }}}
   sort-expression={{{ [<sort-select>match[yes]then<sort-lookup>else[]] }}}>
 <$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
-<!-- all-titles is the single draft gate: drafts inherit the base tiddler's fields and tags, so every list-filter would otherwise match them mid-edit. Inline on the candidates only — a per-list -[is[draft]] run sweeps the whole wiki per evaluation. -->
-<$let future-items-visibility={{{ [[$:/config/hypergsd/dashboard-future-project-items]get[text]else[hide]] }}}
-  all-titles={{{ [subfilter<list-filter>!is[draft]format:titlelist[]join[ ]] }}}>
-
   <$set name=realm-scope-filter value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
-  <!-- ONE derivation: the sentinel picks the scope arithmetic, the sweep gate picks the optional active-parent run — both resolved as strings (angle-form then<var> transports filter text wholesale) and joined into the rows filter, the composition the renderers' sort-expression already uses -->
-  <$let scope-list={{{ [subfilter<realm-scope-filter>] +[format:titlelist[]join[ ]] }}}
-    scope-base=<<all-titles>>
-    scope-tags={{{ [enlist<scope-list>!match[no-realm]format:titlelist[]join[ ]] }}}
-    sweep-guarded=":filter[get[gsd_project]get[gsd_status]else[active]match[active]]"
-    sweep-run={{{ [<future-items-sweep>match[yes]then<sweep-guarded>] :filter[<future-items-visibility>match[hide]] }}}
-    scope-include-run="[subfilter<hgsd-scope-include>]"
-    scope-exclude-run="[subfilter<hgsd-scope-exclude>]"
-    rows-filter={{{ [enlist<scope-list>match[no-realm]then<scope-include-run>else<scope-exclude-run>] [<sweep-run>] +[join[ ]] }}}
-    hgsd-titles={{{ [subfilter<rows-filter>] +[format:titlelist[]join[ ]] }}} >
+  <$let hgsd-titles={{{ [function[hgsd-list-eligible]format:titlelist[]join[ ]] }}}>
     <$transclude $variable="hgsd-render-inner" hgsd-titles=<<hgsd-titles>> />
   </$let>
   </$set>
-
-</$let>
 </$refresh>
 </$let>
 </$qualify>

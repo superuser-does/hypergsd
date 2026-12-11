@@ -7,6 +7,8 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/print
   .hgsd-clear-button,
   button:has(> .hgsd-new-hint),
   .gsd-list-new-button,
+  .hgsd-reset-list-order,
+  .hgsd-order-end,
   .gsd-gsdpanel-button,
   .gsd-button {
     display: none;

@@ -6,6 +6,12 @@ module-type: library
 (function() {
 "use strict";
 
+exports.applyOrder = function(automatic, saved) {
+	const remaining = new Set(automatic);
+	const arranged = saved.filter(title => remaining.delete(title));
+	return arranged.concat(Array.from(remaining));
+};
+
 exports.move = function(wiki, record, automatic, visible, source, before) {
 	const sourceIndex = visible.indexOf(source);
 	const destinationIndex = before === null ? visible.length : visible.indexOf(before);

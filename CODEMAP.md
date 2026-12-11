@@ -958,6 +958,8 @@ ui/dashboards/*            tag-driven loops ($:/tags/hypergsd*List; order =
 
 Manual row order is a native `list` field on `$:/keepstate/hypergsd/list-order/<host>/<member>`; inline lists use their qualified heading declaration instead of a member title. Each renderer applies this order after its automatic sort, without changing membership. `modules/manual-list-order.js` seeds from the effective sort and moves only the displayed group's slots. Reset deletes the record independently of the view's sort and group settings.
 
+`$hgsd-ordered-list` uses core list refresh to patch moved rows, including on the first move. `$hgsd-order-rows` delegates native link drag events for one rendered list, marks a destination in the DOM, validates current eligibility on drop, and leaves other targets to the wiki's own drag-and-drop handlers.
+
 ViewTemplate path: `view-body-top`/`view-body-bottom` (both `$:/tags/ViewTemplate`,
 before/after core body, looping the `$:/tags/hypergsd/ViewPlacement` tag list:
 per member, the type-tag match + `hgsd-config`/`hgsd-default` side pick the

@@ -30,6 +30,21 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
   margin-inline-start: 0.5em;
 }
 
+.hgsd-order-end {
+  block-size: 0.5em;
+}
+
+[data-hgsd-order-marker] {
+  box-shadow: inset 0 2px currentColor;
+}
+
+@media (forced-colors: active) {
+  [data-hgsd-order-marker] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
 /* Rows: gap is the sole spacing between members — invisible buttons carry no padding and flex never renders inter-widget whitespace, so nothing else separates the controls; the panel chassis is excluded because its children are the portion bands, which space themselves by margin. */
 .gsd-list-item:not(.gsd-panel) {
   display: flex;
