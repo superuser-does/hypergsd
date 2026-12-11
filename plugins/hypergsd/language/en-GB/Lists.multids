@@ -14,7 +14,7 @@ Subprojects: Sub-projects
 NoNextActions: Projects without next actions
 IncompleteActionsUnderCompletedProjects: Incomplete actions under completed projects
 NoGroup: No group
-ResetManualOrder: Reset to automatic sort
+ResetManualOrder: reset to automatic sort
 ShowCompletedLists: show completed projects…
 HideCompletedLists: hide completed projects
 ShowCompletedActions: show completed actions…

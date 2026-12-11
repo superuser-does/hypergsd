@@ -23,7 +23,7 @@ dashboard.w.refresh(changed(record));
 t("saved rows come first and absent rows are not displayed", rows(dashboard.c), ["Order Charlie", "Order Alpha", "Order Bravo"]);
 const actions = render("GSD/Action dashboard", {variables: {currentTiddler: "GSD/Action dashboard"}});
 t("the same member on another host does not inherit the order", rows(actions.c).filter(title => title.startsWith("Order ")), ["Order Alpha", "Order Bravo", "Order Charlie"]);
-const reset = findByTag(dashboard.c, "button").find(node => textOf(node) === "Reset to automatic sort");
+const reset = findByTag(dashboard.c, "button").find(node => textOf(node) === "reset to automatic sort");
 t("a saved order exposes reset", Boolean(reset), true);
 if (reset) {
   let resetWidget;

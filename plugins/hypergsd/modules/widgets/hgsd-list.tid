@@ -160,19 +160,21 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   effective-group={{{ [<group-view-choice>match[none]] [<group-view-choice>!match[none]addprefix[$:/config/hypergsd/GroupBy/hidden/]get[text]else[show]match[show]then<group-view-choice>] [<effective-group-default>addprefix[$:/config/hypergsd/GroupBy/hidden/]get[text]else[show]match[show]then<effective-group-default>] +[first[1]] }}}>
 <!-- "none" is the None radio's SENTINEL VALUE: get[] on an existing-but-empty field emits nothing, so "" cannot distinguish an explicit None choice from no choice (a group-default then wrongly resurrected grouping). -->
 <div class="tw-menu-list-item">
-  <span class="gsd-list-heading">
-    <$checkbox tiddler=<<listState>> field="text" checked="hide" unchecked="show" default="show">
-      <$reveal state=<<listState>> type="match" text="hide" default="show" retain="yes" class="hgsd-fold-chevron">{{$:/core/images/chevron-down}}</$reveal>
-      <<effective-heading>>
-    </$checkbox>
-    <<add-button>>
+  <div class="tc-flex hgsd-list-header">
+    <span class="gsd-list-heading">
+      <$checkbox tiddler=<<listState>> field="text" checked="hide" unchecked="show" default="show">
+        <$reveal state=<<listState>> type="match" text="hide" default="show" retain="yes" class="hgsd-fold-chevron">{{$:/core/images/chevron-down}}</$reveal>
+        <<effective-heading>>
+      </$checkbox>
+      <<add-button>>
+    </span>
     <%if [<manual-order-title>has[list]] %>
       <$button class="tc-btn-invisible hgsd-reset-list-order">
         <$action-deletetiddler $tiddler=<<manual-order-title>> />
         {{$:/language/hypergsd/Lists/ResetManualOrder}}
       </$button>
     <%endif%>
-  </span>
+  </div>
   <hr />
   <$reveal state=<<listState>> type="match" text="show" default="show" retain="yes">
     <!-- Freezes this list against the global refresh cycle. No broad $:/state/hypergsd run: a changed hgsd-titles string busts the gate via hgsd-filter-buster, so a state run would only add cross-list amplification. Feature-owned state prefixes are DERIVED — the row fragments' and this heading's Strip members' hgsd-refresh-whitelist fields, composed by hgsd-list-inner-whitelist (file top) with the fingerprint cache on the three tag lists. The view strip below reads its config tiddler inside this gate — the config prefix run already carries those writes. -->

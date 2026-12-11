@@ -144,7 +144,23 @@ async function run(browser) {
   await link(charlie).waitFor({timeout: 5000});
   await recordReady([alpha, bravo, charlie]);
   assert.deepEqual(await visible(), [alpha, bravo, charlie]);
-  await section.getByRole("button", {name: "Reset to automatic sort"}).click();
+  const reset = section.getByRole("button", {name: "reset to automatic sort", exact: true});
+  const header = section.locator(".hgsd-list-header");
+  const headerGeometry = () => header.evaluate(element => {
+    const heading = element.querySelector(".gsd-list-heading").getBoundingClientRect();
+    const button = element.querySelector(".hgsd-reset-list-order").getBoundingClientRect();
+    return {headingRight: heading.right, headingBottom: heading.bottom, buttonLeft: button.left, buttonTop: button.top, buttonRight: button.right, headerRight: element.getBoundingClientRect().right};
+  });
+  await reset.waitFor();
+  const wide = await headerGeometry();
+  assert.ok(wide.buttonLeft > wide.headingRight && wide.buttonTop < wide.headingBottom);
+  assert.ok(Math.abs(wide.headerRight - wide.buttonRight) < 1);
+  const narrowStyle = await page.addStyleTag({content: ".hgsd-list-header:has(.hgsd-reset-list-order) { inline-size: 15ch; }"});
+  const narrow = await headerGeometry();
+  assert.ok(narrow.buttonTop >= narrow.headingBottom);
+  assert.ok(Math.abs(narrow.headerRight - narrow.buttonRight) < 1);
+  await narrowStyle.evaluate(element => element.remove());
+  await reset.click();
   await page.waitForFunction(record => !$tw.wiki.tiddlerExists(record), record);
   console.log("PASS end-of-list drop, unchanged end drop, server reload and reset");
 

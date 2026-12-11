@@ -1,6 +1,17 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
 
+.hgsd-list-header {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1em;
+}
+
+.hgsd-reset-list-order {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
 .gsd-list-heading {
   position: relative;
   font-weight: 600;
