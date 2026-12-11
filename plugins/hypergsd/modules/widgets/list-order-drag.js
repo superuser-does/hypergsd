@@ -80,8 +80,21 @@ ListOrderDrag.prototype.hover = function(event) {
 
 ListOrderDrag.prototype.mark = function(target) {
 	if (this.marker === target) return;
-	this.marker?.removeAttribute("data-hgsd-order-marker");
-	target?.setAttribute("data-hgsd-order-marker", "");
+	if (this.marker) {
+		this.marker.removeAttribute("data-hgsd-order-marker");
+		this.marker.classList.remove("tc-droppable", "tc-dragover");
+		this.placeholder.remove();
+	}
+	if (target) {
+		if (!this.placeholder) {
+			this.placeholder = this.document.createElement("span");
+			this.placeholder.className = "tc-droppable-placeholder hgsd-order-placeholder";
+			this.placeholder.setAttribute("aria-hidden", "true");
+		}
+		target.classList.add("tc-droppable", "tc-dragover");
+		target.setAttribute("data-hgsd-order-marker", "");
+		target.prepend(this.placeholder);
+	}
 	this.marker = target;
 };
 

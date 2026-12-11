@@ -78,13 +78,38 @@ async function run(browser) {
       return accepted;
     }, {source: sourceNode, target: targetNode});
   }
+  const row = link(alpha).locator("..");
+  const restingRow = await row.boundingBox();
   await drag(link(charlie), [link(bravo), link(alpha)], true, async () => {
-    assert.equal(await section.locator("[data-hgsd-order-marker]").count(), 1);
+    const marker = section.locator("[data-hgsd-order-marker].tc-droppable.tc-dragover");
+    assert.equal(await marker.count(), 1);
+    const style = await marker.evaluate(element => {
+      const placeholder = element.querySelector(":scope > .tc-droppable-placeholder");
+      const reference = document.createElement("div");
+      reference.className = "tc-droppable tc-dragover";
+      reference.style.position = "absolute";
+      const corePlaceholder = document.createElement("span");
+      corePlaceholder.className = "tc-droppable-placeholder";
+      reference.append(corePlaceholder);
+      document.body.append(reference);
+      const {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents} = getComputedStyle(placeholder);
+      const result = {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents, nativeColour: getComputedStyle(corePlaceholder).borderTopColor, tint: getComputedStyle(element).backgroundColor};
+      reference.remove();
+      return result;
+    });
+    assert.equal(style.borderTopStyle, "dashed");
+    assert.equal(style.borderTopColor, style.nativeColour);
+    assert.equal(style.borderTopWidth, "2px");
+    assert.equal(style.borderBottomWidth, "0px");
+    assert.equal(style.pointerEvents, "none");
+    assert.notEqual(style.tint, "rgba(0, 0, 0, 0)");
+    assert.deepEqual(await row.boundingBox(), restingRow);
     assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   });
   assert.deepEqual(await page.evaluate(() => [reorderProbe.writes, reorderProbe.changes]), [[], []]);
   assert.ok(await page.evaluate(() => reorderProbe.nativeStarts > 0));
   assert.equal(await section.locator("[data-hgsd-order-marker]").count(), 0);
+  assert.equal(await section.locator(".hgsd-order-placeholder").count(), 0);
   assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   await drag(link(charlie), [link(alpha)]);
   await page.waitForFunction(record => $tw.wiki.tiddlerExists(record), record, {timeout: 3000});

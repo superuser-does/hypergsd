@@ -35,13 +35,23 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
 }
 
 [data-hgsd-order-marker] {
-  box-shadow: inset 0 2px currentColor;
+  position: relative;
+  background-color: color-mix(in srgb, <<colour dropzone-background>> 18%, transparent);
+}
+
+/* Use the theme's dashed placeholder border without making space for another row. */
+[data-hgsd-order-marker].tc-droppable.tc-dragover > .hgsd-order-placeholder {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0;
+  border-width: 2px 0 0;
+  pointer-events: none;
 }
 
 @media (forced-colors: active) {
-  [data-hgsd-order-marker] {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
+  [data-hgsd-order-marker].tc-droppable.tc-dragover > .hgsd-order-placeholder {
+    border-block-start-color: Highlight;
   }
 }
 
