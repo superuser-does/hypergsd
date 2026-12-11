@@ -80,6 +80,7 @@ async function run(browser) {
   }
   const row = link(alpha).locator("..");
   const restingRow = await row.boundingBox();
+  const restingBackground = await row.evaluate(element => getComputedStyle(element).backgroundColor);
   await drag(link(charlie), [link(bravo), link(alpha)], true, async () => {
     const marker = section.locator("[data-hgsd-order-marker].tc-droppable.tc-dragover");
     assert.equal(await marker.count(), 1);
@@ -93,7 +94,7 @@ async function run(browser) {
       reference.append(corePlaceholder);
       document.body.append(reference);
       const {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents} = getComputedStyle(placeholder);
-      const result = {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents, nativeColour: getComputedStyle(corePlaceholder).borderTopColor, tint: getComputedStyle(element).backgroundColor};
+      const result = {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents, nativeColour: getComputedStyle(corePlaceholder).borderTopColor, background: getComputedStyle(element).backgroundColor};
       reference.remove();
       return result;
     });
@@ -102,7 +103,7 @@ async function run(browser) {
     assert.equal(style.borderTopWidth, "2px");
     assert.equal(style.borderBottomWidth, "0px");
     assert.equal(style.pointerEvents, "none");
-    assert.notEqual(style.tint, "rgba(0, 0, 0, 0)");
+    assert.equal(style.background, restingBackground);
     assert.deepEqual(await row.boundingBox(), restingRow);
     assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   });

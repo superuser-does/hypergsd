@@ -36,7 +36,6 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
 
 [data-hgsd-order-marker] {
   position: relative;
-  background-color: color-mix(in srgb, <<colour dropzone-background>> 18%, transparent);
 }
 
 /* Use the theme's dashed placeholder border without making space for another row. */
