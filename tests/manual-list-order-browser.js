@@ -82,7 +82,7 @@ async function run(browser) {
   const restingRow = await row.boundingBox();
   const restingBackground = await row.evaluate(element => getComputedStyle(element).backgroundColor);
   await drag(link(charlie), [link(bravo), link(alpha)], true, async () => {
-    const marker = section.locator("[data-hgsd-order-marker].tc-droppable.tc-dragover");
+    const marker = section.locator(".tc-droppable.tc-dragover:has(> .hgsd-order-placeholder)");
     assert.equal(await marker.count(), 1);
     const style = await marker.evaluate(element => {
       const placeholder = element.querySelector(":scope > .tc-droppable-placeholder");
@@ -109,7 +109,6 @@ async function run(browser) {
   });
   assert.deepEqual(await page.evaluate(() => [reorderProbe.writes, reorderProbe.changes]), [[], []]);
   assert.ok(await page.evaluate(() => reorderProbe.nativeStarts > 0));
-  assert.equal(await section.locator("[data-hgsd-order-marker]").count(), 0);
   assert.equal(await section.locator(".hgsd-order-placeholder").count(), 0);
   assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   await drag(link(charlie), [link(alpha)]);

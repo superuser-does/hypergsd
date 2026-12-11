@@ -81,7 +81,6 @@ ListOrderDrag.prototype.hover = function(event) {
 ListOrderDrag.prototype.mark = function(target) {
 	if (this.marker === target) return;
 	if (this.marker) {
-		this.marker.removeAttribute("data-hgsd-order-marker");
 		this.marker.classList.remove("tc-droppable", "tc-dragover");
 		this.placeholder.remove();
 	}
@@ -92,7 +91,6 @@ ListOrderDrag.prototype.mark = function(target) {
 			this.placeholder.setAttribute("aria-hidden", "true");
 		}
 		target.classList.add("tc-droppable", "tc-dragover");
-		target.setAttribute("data-hgsd-order-marker", "");
 		target.prepend(this.placeholder);
 	}
 	this.marker = target;

@@ -34,12 +34,12 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
   block-size: 0.5em;
 }
 
-[data-hgsd-order-marker] {
+.tc-droppable.tc-dragover:has(> .hgsd-order-placeholder) {
   position: relative;
 }
 
 /* Use the theme's dashed placeholder border without making space for another row. */
-[data-hgsd-order-marker].tc-droppable.tc-dragover > .hgsd-order-placeholder {
+.tc-droppable.tc-dragover > .tc-droppable-placeholder.hgsd-order-placeholder {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
@@ -49,7 +49,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
 }
 
 @media (forced-colors: active) {
-  [data-hgsd-order-marker].tc-droppable.tc-dragover > .hgsd-order-placeholder {
+  .tc-droppable.tc-dragover > .tc-droppable-placeholder.hgsd-order-placeholder {
     border-block-start-color: Highlight;
   }
 }
