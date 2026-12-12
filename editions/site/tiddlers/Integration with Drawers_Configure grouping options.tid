@@ -1,10 +1,12 @@
 created: 20261116165509694
-modified: 20261116165558778
-tags: 
+modified: 20261212182207000
+tags:
 title: Integration with Drawers/Configure grouping options
 type: text/vnd.tiddlywiki
 
-The //Group by// options are provided by a single filter: search it for `offered-members`. Each grouping option is named twice: a `...-member` line with its title above the filter, and a `...-member` run inside it.
+The //Group by// options are provided by a single filter. To find it, search [[Drawers/GSD]] for `offered-members`.
+
+Each grouping option is named twice: a `...-member` line with its title above the filter, and a `...-member` run inside it.
 
 !! Removing a grouping option
 
