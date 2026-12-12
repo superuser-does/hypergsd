@@ -1,4 +1,4 @@
-caption: {{$:/language/hypergsd/Toolbar/Dashboard/Caption}}
+caption: {{$:/plugins/yan/hypergsd/images/dashboard}} {{$:/language/hypergsd/Toolbar/Dashboard/Caption}}
 description: {{$:/language/hypergsd/Toolbar/Dashboard/Description}}
 tags: $:/tags/PageControls
 title: $:/plugins/yan/hypergsd/ui/buttons/dashboard-button
