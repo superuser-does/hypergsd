@@ -110,7 +110,14 @@ t("untick Errands: only the Errands box unticks", boxStates(), [true, false, tru
 }
 t("retick Errands: full again (sorted compare)", storedList(), FULL.slice().sort());
 
-// ── sentinel untick: realmed-only view ───────────────────────────────────────
+setSel(["no-realm", ...fixture.realms]);
+{
+  const {w} = renderWidget('<$transclude $tiddler="' + COMPONENT + '" $mode="block" />');
+  clickBox(findCheckboxes(w)[0], true);
+}
+t("rechecking the sentinel moves it to the end without duplicating it", wiki.getTiddler(SEL).getFieldString("list"), $tw.utils.stringifyList(FULL));
+
+// ── sentinel untick: realmed-only view ────────────────────────────────────────
 {
   const {w} = renderWidget('<$transclude $tiddler="' + COMPONENT + '" $mode="block" />');
   clickBox(findCheckboxes(w)[0], false);

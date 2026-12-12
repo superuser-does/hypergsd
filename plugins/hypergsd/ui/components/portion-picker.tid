@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd/ui/components/portion-picker
 <span class="hgsd-portion-picker" title={{{ [<hint-title>get[text]] }}}>
 <$let state-title={{{ [[$:/state/hypergsd/portion/]addsuffix<currentTiddler>] }}}
   state-ref={{{ [[$:/state/hypergsd/portion/]addsuffix<currentTiddler>addsuffix[!!text]] }}}>
-  <$select tiddler=<<state-title>> default={{{ [all[current]tags[]prefix<portion-prefix>first[]else<default-portion>] }}} actions="<$action-listops $tiddler=<<currentTiddler>> $tags='+[!prefix<portion-prefix>] [list<state-ref>] +[unique[]]'/>">
+  <$select tiddler=<<state-title>> default={{{ [all[current]tags[]prefix<portion-prefix>first[]else<default-portion>] }}} actions="<$action-listops $tiddler=<<currentTiddler>> $tags='+[!prefix<portion-prefix>] [list<state-ref>]'/>">
     <%if [<portion-bands>!match[no]] %><option value=<<top-portion>>>{{$:/language/hypergsd/Settings/PanelModal/PortionTop}}</option><%endif%>
     <$list filter="[range<next-free-portion-number>addprefix<portion-prefix>]" variable="portion-option">
       <option value=<<portion-option>>><$text text={{{ [<portion-option>removeprefix<portion-prefix>] }}}/></option>

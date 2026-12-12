@@ -265,11 +265,10 @@ same resolved key; a
 │       │                        :map/:filter expressions MUST live in $list
 │       │                        filter attributes — a triple-brace $let attr
 │       │                        with a multi-item :map silently evaluates EMPTY;
-│       │                        :map:flat for multi-key items;
-│       │                        :and[unique[]sort[title]!match[]] dedupes — a
-│       │                        merged +[unique[]…] run does too (5.4.1 probe;
-│       │                        the old non-dedupe claim was the triple-brace
-│       │                        bug). The scoped
+│       │                        :map:flat for multi-key items; unique[] is
+│       │                        required for repeated mapped keys, since
+│       │                        neither :and nor + deduplicates its own
+│       │                        run's output. The scoped
 │       │                        list-group prefix pair is whitelisted in THREE
 │       │                        gates (chassis, outer derivation, inner freeze)
 │       │                        — miss one and the strip freezes shut live.

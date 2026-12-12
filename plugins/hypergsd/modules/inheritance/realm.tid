@@ -8,7 +8,7 @@ title: $:/plugins/yan/hypergsd/modules/inheritance/realm
   new-realm-name={{{ [[$:/temp/gsd-new-realm-name]get[text]else[]] }}}
   final-realm={{{ [<raw-realm>match[new]then<new-realm-name>else<raw-realm>] }}}
   effective-realm-tag={{{ [<final-realm>!match[NoRealm]!match[none]!match[]then[$:/GSD/Realm/]addsuffix<final-realm>] }}} >
-<$list filter="[enlist<effective-realm-tag>] [<calling-tiddler>tags[]prefix[$:/GSD/Realm/]] +[unique[]]" variable="realm-tag-item">
+<$list filter="[enlist<effective-realm-tag>] [<calling-tiddler>tags[]prefix[$:/GSD/Realm/]]" variable="realm-tag-item">
 <$action-sendmessage $message="tm-add-tag" $param=<<realm-tag-item>>/>
 </$list>
 </$let>

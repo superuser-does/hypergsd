@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd/ui/components/placement-picker
   state-ref={{{ [[$:/state/hypergsd/placement/]addsuffix<currentTiddler>addsuffix[!!text]] }}}>
 <label class="hgsd-placement-picker">
   <span class="gsd-muted">{{$:/language/hypergsd/Settings/Fragments/Placement/Label}}</span>
-  <$select class="tc-tiny-gap-left" tiddler=<<state-title>> default={{{ [all[current]tags[]prefix[$:/tags/hypergsd/Fragment/]] +[first[1]] }}} actions="<$action-listops $tiddler=<<currentTiddler>> $tags='+[!prefix[$:/tags/hypergsd/Fragment/]] [list<state-ref>] +[unique[]]'/>">
+  <$select class="tc-tiny-gap-left" tiddler=<<state-title>> default={{{ [all[current]tags[]prefix[$:/tags/hypergsd/Fragment/]] +[first[1]] }}} actions="<$action-listops $tiddler=<<currentTiddler>> $tags='+[!prefix[$:/tags/hypergsd/Fragment/]] [list<state-ref>]'/>">
     <$list filter="[all[shadows+tiddlers]prefix[$:/tags/hypergsd/Fragment/]] +[sort[title]]" variable="placement-option">
       <option value=<<placement-option>>>
         <$tiddler tiddler=<<placement-option>>>

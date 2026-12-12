@@ -11,7 +11,7 @@ title: $:/plugins/yan/hypergsd/ui/components/visibility-list
   top-portion={{{ [<tag-list>addsuffix[/Portion/Top]] }}}
   full-portion={{{ [<tag-list>addsuffix[/Portion/Full]] }}}>
 <!-- nested: a later attribute of the SAME let cannot read its siblings -->
-<$let next-free-portion-number={{{ [<tag-list>] :and[tagging[]] :and[tags[]prefix<portion-prefix>!match<full-portion>!match<top-portion>] [<tag-list>addsuffix[/Portion/1]] +[unique[]removeprefix<portion-prefix>nsort[]last[1]add[1]] }}}
+<$let next-free-portion-number={{{ [<tag-list>] :and[tagging[]] :and[tags[]prefix<portion-prefix>!match<full-portion>!match<top-portion>] [<tag-list>addsuffix[/Portion/1]] +[removeprefix<portion-prefix>nsort[]last[1]add[1]] }}}
   portion-bands=<<bands>>>
 <%if [<note>!match[no]] %>
 <p>//{{$:/language/hypergsd/Settings/TagBasis/Prompt}}&#x20;<$macrocall $name="tag" tag=<<tag-list>>/><%if [<portions>!match[no]] %><br /><%if [<bands>!match[no]] %>{{$:/language/hypergsd/Settings/TagBasis/Portions}}<%else%>{{$:/language/hypergsd/Settings/TagBasis/Portions/Numbered}}<%endif%>.<%endif%>//</p>
