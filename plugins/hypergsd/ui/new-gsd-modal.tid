@@ -62,10 +62,11 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
 \end
 
 \procedure hgsd-modal-submit()
+<$let final-title={{{ [[$:/temp/gsd-new-title]get[hgsd-title]trim[]] }}}>
+<%if [<final-title>!match[]] %>
   <!-- The per-type draft takes priority over inherited and default statuses; types without a status set pass the raw value through. -->
   <!-- Project resolution and the status cascade stay here (core relationships); contact/realm/context inheritance lives in $:/tags/hypergsd/Inheritance members applied inside create-gsd-tiddler at the point of creation. -->
   <$let final-type={{{ [<new-state>get[hgsd-type]else<gsd-type>] }}}
-    final-title={{{ [[$:/temp/gsd-new-title]get[hgsd-title]] }}}
     raw-status={{{ [<new-state>get[gsd_status]else<gsd-status>] }}}
     final-project={{{ [<new-data-title>has[gsd_project]then<new-data-title>get[gsd_project]else<gsd-project>] :and[tag[$:/GSD/Project]] }}} >
     <!-- Resolved optional values are written back to the DATA temp (validated: :and[tag] runs above), replacing whatever the pick sections left — then create-gsd-tiddler's pass-through copies them. Delete first so a blank resolution leaves NO field rather than a stale one. -->
@@ -100,6 +101,8 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
   <$action-deletetiddler $tiddler=<<new-state>> />
   <$action-deletetiddler $tiddler="$:/temp/gsd-new-title" />
   <%endif%>
+<%endif%>
+</$let>
 \end
 <$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state">
   <$keyboard tag="div" key="((hgsd-modal-close))" actions="""<$action-sendmessage $message="tm-close-tiddler" />""">

@@ -233,11 +233,11 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   const {selects} = collect(c);
   t("own contexts excluded from options", selects[0], [""]);
   // typed unknown name -> create button appears; firing it creates + registers + applies
-  wiki.addTiddler({title: temp, "hgsd-pick": "Brand new ctx"});
+  wiki.addTiddler({title: temp, "hgsd-pick": "  Brand new ctx  "});
   w.refresh({[temp]: {modified: true}});
-  const createBtns = findButtonByTooltip(w, "Create tiddler Brand new ctx and add it");
+  const createBtns = findButtonByTooltip(w, "Create tiddler   Brand new ctx   and add it");
   t("combined create-and-add button offered for unknown name", createBtns.length >= 1, true);
-  t("combined label sandwiches the typed name", createBtns[createBtns.length - 1].domNodes[0].textContent, "create Brand new ctx and add");
+  t("combined label sandwiches the typed name", createBtns[createBtns.length - 1].domNodes[0].textContent, "create   Brand new ctx   and add");
   createBtns[createBtns.length - 1].invokeActions(createBtns[createBtns.length - 1], {type: "click"});
   t("context tiddler created", wiki.tiddlerExists("Brand new ctx"), true);
   t("context registered", (wiki.getTiddler("Brand new ctx").fields.tags || []).indexOf("GSD/Contexts") !== -1, true);

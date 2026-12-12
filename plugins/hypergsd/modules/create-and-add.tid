@@ -25,11 +25,13 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 \end
 
 \procedure hgsd-create-and-add-actions(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", new-project:"", target-mode:"set", new-prereq:"")
+<$let base-title={{{ [<typed-pick>trim[]] }}}>
+<%if [<base-title>!match[]] %>
 <$let type-tag={{{ [function[hgsd-type-tag],<new-type>] }}} >
 <$let new-tags={{{ [<currentTiddler>tags[]prefix[$:/GSD/Realm/]] [<type-tag>]
   +[format:titlelist[]join[ ]] }}}>
 <!-- The tag-list filter runs BEFORE the concatenation: applied to the joined list it would drop the realm tags (they carry no hgsd-type field). -->
-<$action-createtiddler $basetitle={{{ [<typed-pick>] }}} tags={{{ [<new-tags>] }}} >
+<$action-createtiddler $basetitle={{{ [<base-title>] }}} tags={{{ [<new-tags>] }}} >
   <!-- Follow-up actions nest inside $action-createtiddler: it publishes createTiddler-title only on its own subtree at invoke time (the invokeActions propagation walk refreshes each child action before firing it, so the filter forms below resolve the variable then). -->
   <$transclude $variable="hgsd-seed-core-fields" create-title={{{ [<createTiddler-title>] }}} seed-type={{{ [<new-type>] }}} seed-status={{{ [<new-status>] }}} seed-complete="false"/>
   <%if [<new-project>!match[]] %>
@@ -62,6 +64,8 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
   <%endif%>
 </$action-createtiddler>
 </$let>
+</$let>
+<%endif%>
 </$let>
 \end
 

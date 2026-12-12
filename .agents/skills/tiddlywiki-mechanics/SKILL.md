@@ -353,6 +353,8 @@ The pill chain: `tag-pill` (outer wrapper — `tc-tag-list-item` + `data-tag-tit
 
 # Tiddler namespaces and persistence
 
+- **Trim typed titles in the creation action.** The navigator trims `draft.title` before validation and collision checking, but `$action-createtiddler` passes `$basetitle` unchanged to `generateNewTitle()` and treats an empty base as a request for the default title. Use `trim[]` and reject a blank result before invoking the action. Keep picker lookups exact, and link or navigate with the actual `createTiddler-title` after numbering.
+
 - **Read saved tiddlers without booting the target wiki.** Boot TiddlyWiki against a disposable fixture to register the deserialisers, then use `$tw.loadTiddlersFromPath()` on the target tiddler directory. Parse title lists with `$tw.utils.parseStringArray()` and distinguish absent fields from empty ones. For `.tid` wiki-test fixtures, parse the embedded sections separately using `tests/wiki-tests.js` as the reference; the filesystem loader reads only the outer tiddler.
 - **Check persistence in the target edition.** The default Node sync filter excludes `$:/state/`, whereas single-file export contents depend on the save template. `$:/config/SaverFilter` decides which changes mark the wiki dirty, not what the template serialises. Verify the exact `title:` on disk or the record in the exported JSON store; a title in `$:/StoryList` is only a reference. Test refresh admission separately from persistence.
 

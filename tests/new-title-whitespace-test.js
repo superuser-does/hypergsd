@@ -1,0 +1,107 @@
+"use strict";
+
+const { boot, makeRender, resetFixtures, t, finish } = require("./lib/harness");
+const { $tw, wiki, doc } = boot();
+const render = makeRender(wiki, doc, $tw);
+const titleDraft = "$:/temp/gsd-new-title";
+const realmDraft = "$:/temp/gsd-new-realm-name";
+const realmState = "$:/state/hypergsd/effective-realm";
+const modal = "$:/plugins/yan/hypergsd/ui/new-gsd-modal";
+const fieldPicker = '<$hgsd.pick-field field="gsd_contact" list-filter="[tag[$:/GSD/Contact]]" id="contact" new-type="contact" />';
+const appendPicker = '<$hgsd.pick-append field="gsd_prerequisites" list-filter="[tag[$:/GSD/Action]]" id="prereq" new-type="action" />';
+const contactDraft = "$:/temp/hypergsd/add-contact-Host";
+const prerequisiteDraft = "$:/temp/hypergsd/add-prereq-Host";
+const setPick = (title, value) => wiki.addTiddler({title, "hgsd-pick": value});
+
+function findWidget(widget, tag, predicate) {
+  if (widget.parseTreeNode.tag === tag && predicate(widget)) return widget;
+  for (const child of widget.children || []) {
+    const found = findWidget(child, tag, predicate);
+    if (found) return found;
+  }
+}
+
+function button(widget, className) {
+  return findWidget(widget, "$button", candidate => candidate.getAttribute("class") === className);
+}
+
+function click(widget) {
+  const event = {type: "click"};
+  widget.invokeActions(widget, event);
+  if (widget.actions) widget.invokeActionString(widget.actions, widget, event);
+}
+
+function pressEnter(widget) {
+  const keyboard = findWidget(widget, "$keyboard", candidate => candidate.getAttribute("key") === "enter");
+  keyboard.invokeActionString(keyboard.getAttribute("actions"), keyboard, {type: "keydown"});
+}
+
+function submit(value) {
+  wiki.addTiddler({title: titleDraft, "hgsd-title": value});
+  const { w } = render(modal, { mode: "block", variables: {
+    currentTiddler: "$:/temp/gsd-new-state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false"
+  }});
+  click(button(w, "gsd-new-modal-btn"));
+}
+
+function reset() {
+  resetFixtures(wiki);
+  wiki.addTiddler({title: "$:/config/hypergsd/new-action-navigate", text: "no"});
+  wiki.addTiddler({title: "Host", tags: ["$:/GSD/Action"], gsd_complete: "false"});
+}
+
+reset();
+wiki.addTiddler({title: "Team  call", text: "keep me"});
+submit("\tTeam  call  ");
+t("modal trims before numbering an existing title", wiki.tiddlerExists("Team  call 1"), true);
+t("modal preserves the existing tiddler", wiki.getTiddlerText("Team  call"), "keep me");
+t("modal does not store the padded title", wiki.tiddlerExists("\tTeam  call  "), false);
+
+const beforeBlank = wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]");
+submit(" \t ");
+t("blank modal submission creates nothing", wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]"), beforeBlank);
+t("blank modal submission retains its draft", wiki.getTiddler(titleDraft)?.fields["hgsd-title"], " \t ");
+
+wiki.addTiddler({title: realmState, text: "new"});
+wiki.addTiddler({title: realmDraft, text: "  Shared  realm\t"});
+submit("With realm");
+t("new realm uses one trimmed tag with internal spaces intact", wiki.getTiddler("With realm")?.fields.tags, ["$:/GSD/Action", "$:/GSD/Realm/Shared  realm"]);
+wiki.addTiddler({title: realmDraft, text: "   "});
+submit("Without realm");
+t("blank new realm adds no tag", wiki.getTiddler("Without realm")?.fields.tags, ["$:/GSD/Action"]);
+
+reset();
+const renderField = () => render(null, {text: fieldPicker, variables: {currentTiddler: "Host"}}).w;
+const renderAppend = () => render(null, {text: appendPicker, variables: {currentTiddler: "Host"}}).w;
+setPick(contactDraft, "  New  contact ");
+click(button(renderField(), "hgsd-create-and-add"));
+t("picker button creates a trimmed title", wiki.tiddlerExists("New  contact"), true);
+t("picker button links to the actual title", wiki.getTiddler("Host").fields.gsd_contact, "New  contact");
+wiki.addTiddler({title: "$:/state/hypergsd/edit-gsd_contact-Host", text: "yes"});
+setPick(contactDraft, " \t ");
+pressEnter(renderField());
+t("whitespace-only Enter does not clear an existing field", wiki.getTiddler("Host").fields.gsd_contact, "New  contact");
+
+wiki.addTiddler({title: "Existing action", tags: ["$:/GSD/Action"]});
+setPick(prerequisiteDraft, "  Existing action ");
+pressEnter(renderAppend());
+t("picker creation trims before numbering a collision", wiki.tiddlerExists("Existing action 1"), true);
+t("picker Enter links to the newly created title", wiki.getTiddlerList("Host", "gsd_prerequisites"), ["Existing action 1"]);
+t("picker Enter did not create the padded title", wiki.tiddlerExists("  Existing action "), false);
+
+setPick(prerequisiteDraft, "  New dependency\t");
+pressEnter(renderAppend());
+t("picker Enter creates and links the trimmed title", [wiki.tiddlerExists("New dependency"), wiki.getTiddlerList("Host", "gsd_prerequisites")], [true, ["Existing action 1", "New dependency"]]);
+setPick(prerequisiteDraft, "   ");
+const beforeBlankPick = wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]");
+pressEnter(renderAppend());
+t("picker Enter with whitespace only creates nothing", wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]"), beforeBlankPick);
+t("picker Enter with whitespace only adds nothing", wiki.getTiddlerList("Host", "gsd_prerequisites"), ["Existing action 1", "New dependency"]);
+
+wiki.addTiddler({title: " Legacy action ", tags: ["$:/GSD/Action"]});
+wiki.addTiddler({title: "Legacy action", tags: ["$:/GSD/Action"]});
+setPick(prerequisiteDraft, " Legacy action ");
+pressEnter(renderAppend());
+t("picker preserves an exact match to a legacy padded title", wiki.getTiddlerList("Host", "gsd_prerequisites"), ["Existing action 1", "New dependency", " Legacy action "]);
+
+finish("NEW TITLE WHITESPACE");
