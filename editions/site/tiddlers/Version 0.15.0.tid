@@ -1,0 +1,44 @@
+caption: 0.15.0
+created: 20261212191129139
+creator: Yannis Anthymidis
+modified: 20261212191545082
+modifier: Yannis Anthymidis
+released: 20261212191113000
+tags: [[Version history]]
+title: Version 0.15.0
+type: text/vnd.tiddlywiki
+
+!! Plugin changes
+
+!!! New features
+
+* You can now manually sort by dragging tiddler titles in any list. The sort is stored just for the list you are looking at, such as a project list or dashboard-specific list.
+* You now see the built-in warning when using `| [ ] { }` in a picker field, just like when you normally create a new tiddler
+* You can now archive references under completed projects
+* Added plus button to context page lists and most dashboard lists
+
+!!! Usability improvements
+
+* Changed status pills (next/waiting/future, etc) to rely on HTML buttons, so to make ~HyperGSD fully keyboard-accessible. This requires `focusgroup` attribute support which is currently only supported by Chromium 150+.
+* Action/project panels become slightly muted (greyed out and transparent) when marked as complete.
+* Rearranged panel and modal items for better usability
+* Made modal more responsive in general
+* Pinned a settings tab for the main plugin for convenience. I did this as a unique tiddler because it otherwise appears as `ui/control-panel/` I thought about doing it for others but decided against it on the basis that the settings are very intermixed between different tabs, even for `hypergsd-priorities`
+* Made all inputs more semantic so they are more accessible, especially with voice input. This has meant more HTML element noise but it is all for a better user experience
+* Improved performance of pickers with more refresh.js trickery
+* Using the archive buttons on the Cleanup tiddler will now archive all tiddlers in scope. Previously an already-existing tiddler with the same title would have been skipped and not archived. The new behaviour is to add a number using the same built-in mechanism that the "new tiddler" button does.
+
+!!! Bug fixes
+
+* Fixed regression whereby clicking the clear button a field in the modal did not actually clear the field (because of the temp tiddler staying intact)
+* Fixed bug where creating projects from "new" on the panel would not trigger a refresh, so new projects would not appear in the dashboard.
+* Fixed display for gaps in Portions (e.g. 3 and then 6 would not offer options inbetween); the select box in settings now shows the full range of "Portion" options if any gaps exist.
+* Fixed contextualise button fragment (i.e. the button that appears on rows) so that "create and add" appears as you type
+* ~HyperGSD tiddlers now render correctly when opening in new windows
+* Improved logic so that grouping options always appear, even if there are no tiddlers in the list. In this section as a user should reasonably expect list controls to remain stable.
+* New tiddler titles created via ~HyperGSD now have their leading/trailing whitespace trimmed, which addressed strange behaviour
+
+!! Beyond the plugin
+
+* Added integration with Euthymious's [[Drawers plugin|https://drawers.tiddlyhost.com/]]
+* ~HyperGSD is now available on the [[TiddlyWiki Community Plugin Library|https://tw-cpl.netlify.app/]] //(CPL)//
