@@ -185,7 +185,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   t("add button present", addBtns.length >= 1, true);
   addBtns[addBtns.length - 1].invokeActions(addBtns[addBtns.length - 1], {type: "click"});
   t("add tags the row", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
-  t("add clears the pick", wiki.getTiddler(temp).fields["hgsd-pick"], "");
+  t("add removes the pick field", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
   // multi-word tag
   wiki.addTiddler({title: temp, "hgsd-pick": "@out and about"});
   const {w: w2, temp: temp2} = renderOpen("GSD/Test");
@@ -242,7 +242,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   t("context tiddler created", wiki.tiddlerExists("Brand new ctx"), true);
   t("context registered", (wiki.getTiddler("Brand new ctx").fields.tags || []).indexOf("GSD/Contexts") !== -1, true);
   t("row tagged with new context", wiki.getTiddler("B open").fields.tags.indexOf("Brand new ctx") !== -1, true);
-  t("create clears the pick", wiki.getTiddler(temp).fields["hgsd-pick"], "");
+  t("create removes the pick field", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
 }
 
 // --- 5. known name -> no create button ---
@@ -397,3 +397,4 @@ const pills = (vars) => {
   wiki.deleteTiddler(b.state); wiki.deleteTiddler(b.pop); wiki.deleteTiddler(b.temp);
 }
 console.log(fails === 0 ? "ALL CONTEXTUALISE CASES PASS" : fails + " FAILURE(S)");
+process.exitCode = fails === 0 ? 0 : 1;
