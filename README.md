@@ -85,10 +85,6 @@ Wiki-test cases (`tests/wiki-tests/*.tid`, after upstream TiddlyWiki's own suite
 
 ## Licence
 
-Unless otherwise mentioned, everything is licensed under the [Apache Licence 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Copyright 2026 Ioannis Anthymidis).
+The HyperGSD plugin family is licensed under the  [Apache Licence, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Copyright 2026 Ioannis Anthymidis), except where otherwise noted.
 
-Exceptions:
-
-* The main HyperGSD plugin derives from Roma Quintin Hicks's [GSD5](https://gsd5.tiddlyhost.com/) (MIT; the notice is retained in the main plugin's licence tiddler).
-* HyperGSD Trashbin depends on Mohammad Rahmani's [Trashbin](https://github.com/kookma/TW-Trashbin) plugin (MIT licence)
-* HyperGSD Ticklers ships a [Lucide](https://lucide.dev) calendar icon by Cole Bemis (MIT). It was almost entirely rewritten from the original GSD5 Ticklers plugin.
+See the Licence tiddler at `editions/tiddlers/Licence.tid` for  exceptions and included third-party plugins. For plugin-specific licence notices, see the `plugins/<relevant plugin>/licence.tid` file in each plugin's directory.
