@@ -137,7 +137,7 @@ plugins/hypergsd/
 │   │                            deletions, drafts out)
 │   ├── inheritance/             the main plugin's $:/tags/hypergsd/Inheritance
 │   │                            members: informal-tags.tid (the caller's
-│   │                            non-$:/ tags flow onto the new item; a blank
+│   │                            non-system, non-type tags flow onto the new item; a blank
 │   │                            calling-tiddler inherits nothing) and realm.tid
 │   │                            (effective realm + the caller's realm tags,
 │   │                            deduped)
@@ -992,7 +992,9 @@ $:/tags/hypergsd/Lists/ContextAction tag list and visibility base — its
 lists are `$hgsd.list` blocks: next/waiting/future for the context plus the
 Portion/Full projects member (every project tagged with the context, the
 subprojects sort, !is[system] keeps archived renames out), pinned by
-the tag tiddler's list field, per-block visibility
+the tag tiddler's list field. Each heading's + opens the matching action
+status or an active project, adding the viewed context to the modal's
+editable `gsd_context` list. Per-block visibility:
 `$:/config/hypergsd/Lists/ContextAction/visibility/*`, Settings → Context page
 drag tab; group-by-project via the shared $:/state/hypergsd/context-group
 toggle — the view's own fold reveal nests a second one around heading and
@@ -1024,7 +1026,7 @@ re-render the sections) → `hgsd-modal-submit` (project resolution + status cas
 `create-gsd-tiddler` (tags + fields + side-effects, §5) — which transcludes
 `$:/tags/hypergsd/Inheritance` members at the point of creation (contract
 vars create-title/new-type/calling-tiddler/new-data-title/new-state; core ships
-informal-tags — caller's non-`$/:` tags flow onto the new item, blank caller =
+informal-tags — caller's tags except system and registered type tags, blank caller =
 nothing — and realm; HyperGSD-Contexts ships context-tags; the contract is
 Inheritance; plain tag scan, removable by untagging; runs only in the submit
 action — no render path).

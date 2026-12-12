@@ -40,6 +40,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
     <%if [<gsd-contact>!is[blank]] %>
       <$action-setfield $tiddler="$:/temp/gsd-new-temp" gsd_contact=<<gsd-contact>> />
     <%endif%>
+    <%if [<gsd-context>!is[blank]] %>
+      <$action-listops $tiddler="$:/temp/gsd-new-state" $field="gsd_context" $subfilter="[<gsd-context>]"/>
+    <%endif%>
     <!-- Inherit realm from parent tiddler only if user hasn't explicitly set one -->
     <%if [<gsd-realm>!is[blank]] %>
       <%if [[$:/state/hypergsd/effective-realm]!has[text]] %>

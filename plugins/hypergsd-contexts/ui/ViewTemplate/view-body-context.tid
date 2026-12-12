@@ -4,6 +4,17 @@ title: $:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Lists/
+\procedure new-context-item(item-type, item-status, hint)
+<$hgsd.new-button
+  gsd-type=<<item-type>>
+  gsd-status=<<item-status>>
+  gsd-complete="false"
+  gsd-context=<<currentTiddler>>
+  tooltip={{{ [<hint>get[text]] }}}
+  class="gsd-list-new-button tc-btn-invisible" >
+  {{$:/core/images/new-button}}
+</$hgsd.new-button>
+\end
 
 <!-- Gate composition for the context page's freeze (below): row fragment runs, ContextAction member runs and the transitive strip runs (section-portions.tid's derivations), plus the base. The contexts fragment's pick temp arrives via its own hgsd-refresh-whitelist declaration — no hand-copied run. -->
 \function hgsd-view-body-context-whitelist(base-whitelist:"[tag[GSD/Contexts]] [subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/Type]] [tag[$:/tags/hypergsd/Lists/ContextAction]] [prefix[$:/tags/hypergsd/Lists/ContextAction]] [prefix[$:/config/hypergsd]] [prefix[$:/state/hypergsd]] [prefix[$:/state/folded/]] [prefix[$:/temp/gsd-list]] [prefix[$:/state/popup/pick-]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] [prefix<this-order-host-prefix>] [!is[tiddler]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!prefix<this-order-host-prefix>]")

@@ -141,6 +141,31 @@ t("first picked context applied as a tag", tags2.indexOf("ZZ fresh context") !==
 t("second picked context applied as a tag", tags2.indexOf("ZZ alpha") !== -1, JSON.stringify(tags2));
 t("unpicked context not applied", tags2.indexOf("ZZ beta") === -1, JSON.stringify(tags2));
 
+const contextView = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context" $mode="block"/>\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "ZZ ctx"}});
+contextView.render(doc.createElement("div"));
+const quickAdds = findAll(contextView, widget => widget.parseTreeNode?.tag === "$button" && widget.getAttribute("class", "").includes("gsd-list-new-button"));
+t("context list quick-adds", quickAdds.length === 4, quickAdds.length);
+const opened = [];
+contextView.addEventListener("tm-modal", event => { opened.push(event.paramObject); return false; });
+for (const button of quickAdds) {
+  wiki.deleteTiddler("$:/temp/gsd-new-state");
+  button.invokeActions(button, {type: "click"});
+  t("quick-add selects the entire context title", picked(), ["ZZ ctx"]);
+  const parameters = opened.at(-1);
+  if (!parameters) continue;
+  const title = "ZZ context quick-add " + parameters["gsd-status"];
+  wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": title});
+  const modal = renderModal(parameters);
+  const create = findAll(modal.w, widget => widget.parseTreeNode?.tag === "$button" && widget.getAttribute("class") === "gsd-new-modal-btn")[0];
+  create.invokeActionString("<<hgsd-modal-submit>>", create, {type: "click"});
+  const item = wiki.getTiddler(title);
+  t(title + " inherits the context", item?.fields.tags.includes("ZZ ctx"));
+  t(title + " is not itself a context", !item?.fields.tags.includes("GSD/Contexts"));
+  wiki.deleteTiddler(title);
+}
+t("context list modal defaults", opened.map(parameters => [parameters["gsd-type"], parameters["gsd-status"], parameters["gsd-complete"]]).sort(),
+  [["action", "future", "false"], ["action", "next", "false"], ["action", "waiting", "false"], ["project", "active", "false"]]);
+
 ["ZZ inherit probe", "ZZ multi probe", "ZZ fresh context", "ZZ alpha", "ZZ beta", "ZZ proj", "ZZ ctx", "ZZ person", PICK_TEMP,
  "$:/state/hypergsd/effective-realm", "$:/temp/gsd-new-state", "$:/temp/gsd-new-temp", "$:/temp/gsd-new-title",
  "$:/state/hypergsd/create-another"].forEach(x => wiki.deleteTiddler(x));

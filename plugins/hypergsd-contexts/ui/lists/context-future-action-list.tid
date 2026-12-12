@@ -7,5 +7,6 @@ title: $:/plugins/yan/hypergsd-contexts/ui/lists/context-future-action-list
 <$hgsd.list
   list-heading="$:/language/hypergsd/Lists/FutureActions"
   list-filter="[tag[$:/GSD/Action]tag<currentTiddler>gsd_status[future]gsd_complete[false]]"
+  add-button="<<new-context-item action future $:/language/hypergsd/Lists/Add/Future>>"
   group-by="gsd_project"
   group-state={{{ [{$:/state/hypergsd/context-group}match[false]then[false]else[true]] }}}/>
