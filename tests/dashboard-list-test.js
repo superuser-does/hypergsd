@@ -496,7 +496,10 @@ check("strip sort select: option LABELS render (not just values)",
   check("strip: muted labels carry no spacing entities (pair spacing is the flex gap)",
     r.stripMutedTexts, ["Sort by:", "Group by:"]);
   check("strip: the never-styled spacer span is gone", r.stripGapCount, 0);
-  check("strip: select and checkbox carry no class hooks", [r.stripSelectClass, r.stripChildren.some(k => k.cls.indexOf("hgsd-group-ungrouped") !== -1)], ["", false]);
+  check("strip: sort label and select carry the print hide hook",
+    [r.stripChildren[1].cls, r.stripSelectClass], ["gsd-muted hgsd-print-hide", "hgsd-print-hide"]);
+  check("strip: grouping labels carry the print selection hook",
+    r.stripChildren.filter(k => k.tag === "label").map(k => k.cls.split(" ").includes("hgsd-group-option")), [true, true, true]);
 }
 
 // 10. Grouping strip (list-level, tag list-driven): flat default offering every dimension
@@ -515,6 +518,8 @@ check("grouped headings", refs.groups, ["P one|link", "P two|link", "No group|pl
 check("grouped: no empty containers", refs.emptyContainers, 0);
 check("strip with active dimension gains the ungrouped toggle",
   refs.strip, ["None", "Projects", "Realms", "include ungrouped"]);
+check("strip: include ungrouped carries the print hide hook",
+  refs.stripChildren.some(k => k.tag === "label" && k.cls === "tc-checkbox hgsd-print-hide"), true);
 
 // 11c. Radio selection state: None selected while flat; the chosen member selected otherwise
 const stripStates = () => {

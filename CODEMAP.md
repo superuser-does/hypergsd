@@ -917,7 +917,9 @@ same resolved key; a
     │                            sections, lists, pills, colour-manager,
     │                            hgsd-status-colours (status→colour dictionary),
     │                            print (@media print — hides interactive
-    │                            controls on paper via the hook classes, and
+    │                            controls on paper via the hook classes;
+    │                            dashboard strips retain only the selected
+    │                            grouping label and active filters; also hides
     │                            blank fields — single-value pickers,
     │                            empty prerequisite/dependant sections, the
     │                            unset tickler date — when Behaviour's print

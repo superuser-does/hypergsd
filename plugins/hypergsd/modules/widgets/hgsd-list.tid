@@ -77,7 +77,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 
 <!-- One grouping-strip radio. The label resolves via lingo with the raw key as fallback, so third-party members need no language tiddlers. Reads view-state-title from its invocation scope (render-inner). -->
 \procedure hgsd-strip-radio(strip-member)
-<$radio tiddler=<<view-state-title>> field="hgsd-group" value=<<strip-member>> default=<<effective-group-default>>>
+<$radio class="hgsd-group-option" tiddler=<<view-state-title>> field="hgsd-group" value=<<strip-member>> default=<<effective-group-default>>>
   <span class="tc-tiny-gap-left"><$transclude $variable="hgsd-view-label" view-member=<<strip-member>> view-key-field="hgsd-group-key" view-lingo-base="$:/language/hypergsd/Lists/GroupBy/"/></span>
 </$radio>
 \end
@@ -208,8 +208,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     </$list>
     <$refresh hgsd-choice-buster={{{ [<view-state-title>get[hgsd-group]else[]addsuffix[|]addsuffix[<view-state-title>get[hgsd-ungrouped]else[yes]]addsuffix[|]addsuffix[<view-state-title>get[hgsd-sort]else[]] }}} >
       <%if [<sort-select>match[yes]] %>
-        <span class="gsd-muted">{{$:/language/hypergsd/Lists/SortBy}}</span>
-        <$select tiddler=<<view-state-title>> field="hgsd-sort" default=<<effective-sort-member>>>
+        <span class="gsd-muted hgsd-print-hide">{{$:/language/hypergsd/Lists/SortBy}}</span>
+        <$select class="hgsd-print-hide" tiddler=<<view-state-title>> field="hgsd-sort" default=<<effective-sort-member>>>
           <$list filter="[[$:/tags/hypergsd/SortBy]] :and[tagging[]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/SortBy/hidden/]get[text]else[show]match[show]] :map:flat[get[hgsd-sort-category]] :and[unique[]sort[title]!match[]]" variable="sort-cat">
             <optgroup label={{{ [[$:/language/hypergsd/Lists/SortBy/Category/]addsuffix<sort-cat>get[text]else<sort-cat>] }}}>
               <$list filter="[[$:/tags/hypergsd/SortBy]] :and[tagging[]] :filter[get[hgsd-sort-category]match<sort-cat>] :filter[<currentTiddler>addprefix[$:/config/hypergsd/SortBy/hidden/]get[text]else[show]match[show]]" variable="sort-member">
@@ -228,7 +228,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
       <%endif%>
       <%if [<offered-group-members>!match[]] %>
         <span class="gsd-muted">{{$:/language/hypergsd/Lists/GroupBy}}</span>
-        <$radio tiddler=<<view-state-title>> field="hgsd-group" value="none" default={{{ [<effective-group-default>match[]then[none]else<effective-group-default>] }}}>
+        <$radio class="hgsd-group-option" tiddler=<<view-state-title>> field="hgsd-group" value="none" default={{{ [<effective-group-default>match[]then[none]else<effective-group-default>] }}}>
           <span class="tc-tiny-gap-left">{{$:/language/hypergsd/Lists/GroupBy/None}}</span>
         </$radio>
         <$list filter="[enlist<offered-group-members>]" variable="group-member">
@@ -236,6 +236,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
         </$list>
         <%if [<effective-group>!match[none]!match[]] %>
         <$checkbox
+          class="hgsd-print-hide"
           filter="""[<view-state-title>get[hgsd-ungrouped]else[yes]match[yes]]"""
           checkactions="""<$action-setfield $tiddler=<<view-state-title>> $field="hgsd-ungrouped" $value="yes"/>"""
           uncheckactions="""<$action-setfield $tiddler=<<view-state-title>> $field="hgsd-ungrouped" $value="no"/>""">
