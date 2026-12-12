@@ -134,7 +134,9 @@ plugins/hypergsd/
 │   │                            view-body-top/bottom; carries its own refresh
 │   │                            gate (type gate + ViewPlacement tag/prefix runs
 │   │                            + the state/config/popup/temp prefixes +
-│   │                            deletions, drafts out)
+│   │                            deletions, drafts out); scopes panel add temps
+│   │                            to the host without filtering out the fragment
+│   │                            and placement bodies' declared runs
 │   ├── inheritance/             the main plugin's $:/tags/hypergsd/Inheritance
 │   │                            members: informal-tags.tid (the caller's
 │   │                            non-system, non-type tags flow onto the new item; a blank

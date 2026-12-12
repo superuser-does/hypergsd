@@ -10,7 +10,7 @@ title: $:/plugins/yan/hypergsd/modules/view-body-slot
 [[$:/tags/hypergsd/ViewPlacement]] :and[tagging[]] :and[get[list]enlist-input[]] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
 \end
 
-\function hgsd-view-slot-whitelist(base-whitelist:"[prefix[$:/temp/hypergsd/add-]] :and[suffix<currentTiddler>] [subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/ViewPlacement]] [prefix[$:/tags/hypergsd/ViewPlacement]] [tag[$:/tags/hypergsd/Type]] [prefix[$:/state/hypergsd]] [prefix[$:/state/folded/]] [prefix[$:/temp/gsd-list]] [prefix[$:/state/popup/pick-]] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] [prefix<this-order-host-prefix>] [!is[tiddler]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!prefix<this-order-host-prefix>]")
+\function hgsd-view-slot-whitelist(base-whitelist:"[prefix[$:/temp/hypergsd/add-]suffix<currentTiddler>] [subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/ViewPlacement]] [prefix[$:/tags/hypergsd/ViewPlacement]] [tag[$:/tags/hypergsd/Type]] [prefix[$:/state/hypergsd]] [prefix[$:/state/folded/]] [prefix[$:/temp/gsd-list]] [prefix[$:/state/popup/pick-]] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] [prefix<this-order-host-prefix>] [!is[tiddler]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!prefix<this-order-host-prefix>]")
 [function[hgsd-row-feature-runs]] [function[hgsd-placement-body-feature-runs]] [<base-whitelist>] +[join[ ]]
 \end
 

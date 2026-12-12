@@ -63,7 +63,7 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
       <div>
         <$button tooltip={{$:/language/hypergsd/Lists/Contextualise/Hint}}>
           <$transclude $variable="hgsd-contextualise-add" />
-          {{$:/language/hypergsd/Lists/Contextualise/Add}}
+          {{$:/language/EditTemplate/Fields/Add/Button}}
         </$button>
         <%if [<pick-temp>get[hgsd-pick]!match[]] :and[!is[tiddler]] %>
           <!-- The combined create-«typed»-and-add button (the shared shell, upstream CreateAdd lingo): the own-kind listops appends the created title to the row's tags, the same write tm-add-tag performs. Riding the shared core, the created context also inherits the row's realm tags and runs the AfterCreation rules (both harmless here — panel-link gates on source=modal, priorities on action types), and context-type creations stay in place, so the reveal stays open for more picks. -->

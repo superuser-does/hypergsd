@@ -176,6 +176,34 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
        typeof n.getAttribute === "function" && n.getAttribute("tooltip") === tooltip &&
        !(typeof n.set === "string"));
 
+// Type with the popup open through the actual project view placement chain.
+{
+  const project = "Context picker project";
+  const action = "Context picker action";
+  wiki.addTiddler({title: project, tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false"});
+  wiki.addTiddler({title: action, tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: project});
+  const body = '<$transclude $variable="hgsd-view-body-slot" side="bottom"/>';
+  const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"),
+    {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: project, storyTiddler: project}});
+  w.render(doc.createElement("div"));
+  const write = fields => {
+    wiki.addTiddler(fields);
+    w.refresh({[fields.title]: {modified: true}});
+  };
+  const toggle = findWidgets(w, widget => widget.set?.startsWith("$:/state/hypergsd/contextualise-" + action + "-"))[0];
+  write({title: toggle.set, text: "open"});
+  const input = findWidgets(w, widget => widget.parseTreeNode.tag === "$edit-text" &&
+    widget.getAttribute("tiddler")?.startsWith("$:/temp/hypergsd/add-context-" + action + "-"))[0];
+  const popup = input.getAttribute("focusPopup");
+  const temp = input.getAttribute("tiddler");
+  write({title: popup, text: "(0,0,1,1)"});
+  const createButtons = () => findButtonByTooltip(w, "Create tiddler @Project probe and add it");
+  t("project view: no create button before typing", createButtons().length, 0);
+  write({title: temp, "hgsd-pick": "@Project probe"});
+  t("project view: typing alone shows create and add with the popup still open", createButtons().length, 1);
+  for (const title of [toggle.set, popup, temp, action, project]) wiki.deleteTiddler(title);
+}
+
 // --- 3. add flow: pick an existing context, fire the Add button ---
 {
   const {w, state, pop, temp} = renderOpen("GSD/Test");
@@ -183,6 +211,8 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   w.refresh({[temp]: {modified: true}});
   const addBtns = findButtonByTooltip(w, "Add a context");
   t("add button present", addBtns.length >= 1, true);
+  t("add button uses the core caption", addBtns[addBtns.length - 1].domNodes[0].textContent,
+    wiki.getTiddlerText("$:/language/EditTemplate/Fields/Add/Button"));
   addBtns[addBtns.length - 1].invokeActions(addBtns[addBtns.length - 1], {type: "click"});
   t("add tags the row", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
   t("add removes the pick field", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
