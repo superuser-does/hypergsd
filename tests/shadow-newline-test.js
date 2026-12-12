@@ -5,8 +5,8 @@ $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw
 global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
-wiki.addTiddler({title: "P active", tags: ["$:/GSD/Project"], gsd_status: "active"});
-wiki.addTiddler({title: "P future", tags: ["$:/GSD/Project"], gsd_status: "future"});
+wiki.addTiddler({title: "P active", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
+wiki.addTiddler({title: "P future", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "future"});
 wiki.addTiddler({title: "A under active", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P active"});
 wiki.addTiddler({title: "B under future", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P future"});
 wiki.addTiddler({title: "C no project", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});

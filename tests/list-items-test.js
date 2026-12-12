@@ -5,7 +5,7 @@ global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
 
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A done noted", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true",
   gsd_comp_date: "20260820120000000", gsd_project: "P one"});
 wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one", text: "open with note"});

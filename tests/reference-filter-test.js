@@ -9,7 +9,7 @@ const popup = "$:/state/popup/pick-reference-project-filter-" + page;
 const pick = "$:/temp/hypergsd/reference-project-filter/pick";
 const viewState = "$:/config/hypergsd/list-view/" + page + "/References";
 const projects = ["ZZ First project", "ZZ Second project", "ZZ Other project"];
-projects.forEach(title => wiki.addTiddler({ title, tags: ["$:/GSD/Project"] }));
+projects.forEach(title => wiki.addTiddler({ title, tags: ["$:/GSD/Project"], gsd_complete: "false" }));
 wiki.addTiddler({ title: "ZZ Other contact", tags: ["$:/GSD/Contact"] });
 wiki.addTiddler({ title: contactSelection, list: "[[ZZ Other contact]]" });
 const references = ["ZZ Reference first", "ZZ Reference second", "ZZ Reference other", "ZZ Reference unassigned"];

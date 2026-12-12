@@ -12,7 +12,7 @@ const PER_REALM = 95;
 const REALMLESS = 25; // 5*95 + 25 = 500
 
 module.exports = function seedRealmFixture(wiki) {
-  NAMES.forEach(r => wiki.addTiddler({title: "P " + r, tags: ["$:/GSD/Project"], gsd_status: "active"}));
+  NAMES.forEach(r => wiki.addTiddler({title: "P " + r, tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"}));
   NAMES.forEach(r => {
     for (let i = 1; i <= PER_REALM; i++)
       wiki.addTiddler({

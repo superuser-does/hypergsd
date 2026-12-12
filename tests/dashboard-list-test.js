@@ -7,7 +7,7 @@ const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js
 const wiki = $tw.wiki, doc = fd.fakeDocument;
 
 // Fixture data: a few items so lists exercise rows, but assertions target list titles.
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A next", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "A wait", tags: ["$:/GSD/Action"], gsd_status: "waiting", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "A done", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true", gsd_comp_date: "20260820120000000", gsd_project: "P one"});
@@ -928,7 +928,7 @@ wiki.deleteTiddler("A delegated");
   const textOf = (c) => { let s = ""; (function f(x) { if (Array.isArray(x)) return x.forEach(f);
     if (x && typeof x === "object" && x.isTiddlyWikiFakeDom) return (x.children || []).forEach(f); s += (x && x.textContent) || ""; })(c.children); return s; };
   // setup: one visible action + one project
-  wiki.addTiddler({title: "P gate", tags: ["$:/GSD/Project"], gsd_status: "active"});
+  wiki.addTiddler({title: "P gate", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
   wiki.addTiddler({title: "A gateone", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P gate"});
   const w = mk(), c = doc.createElement("div"); w.render(c);
   check("gate: action row present on first render", textOf(c).includes("A gateone"), true);

@@ -219,7 +219,7 @@ t("clear click leaves the history untouched", JSON.stringify(historyOf("TK clear
 t("clear click hides the button on re-render", !findClearButton(render(panelSrc("TK clearing"))));
 wiki.deleteTiddler("TK clearing");
 wiki.deleteTiddler("TK undated");
-wiki.addTiddler({title: "TK project", tags: "$:/GSD/Project", gsd_status: "active"});
+wiki.addTiddler({title: "TK project", tags: "$:/GSD/Project", gsd_complete: "false", gsd_status: "active"});
 t("panel section hidden on a project", txt(render(panelSrc("TK project")).c) === "");
 
 // ── Shift buttons (panel-only, on the date section; they move the DATE) ─────

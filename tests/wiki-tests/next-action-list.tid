@@ -5,6 +5,7 @@ type: text/vnd.tiddlywiki-multiple
 title: P one
 tags: $:/GSD/Project
 gsd_status: active
+gsd_complete: false
 
 +
 

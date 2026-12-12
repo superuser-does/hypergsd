@@ -126,7 +126,7 @@ t("capture sidebar hides the new-reference entry", capRef.text.indexOf("new refe
 const reviewRef = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/review-sidebar" />');
 t("review sidebar hides the References link", reviewRef.text.indexOf("References") === -1);
 // a project renders without the References section even though core transcludes the template path
-wiki.addTiddler({title: "Orphan project", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "Orphan project", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "Orphan ref", tags: ["$:/GSD/Reference"], gsd_project: "Orphan project"});
 const projView = render('<$tiddler tiddler="Orphan project"><$transclude $tiddler="$:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-project" $mode="block" /></$tiddler>', "Orphan project");
 t("project view hides the References section", projView.text.indexOf("References") === -1);

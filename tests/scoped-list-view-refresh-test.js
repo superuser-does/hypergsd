@@ -14,7 +14,7 @@ const record = "$:/keepstate/hypergsd/list-order/Host/inline/";
 const targetTitles = ["Item A", "Item B", "Item C", "Item D"];
 
 resetFixtures(wiki);
-for (const project of ["Project A", "Project B"]) wiki.addTiddler({title: project, gsd_status: "active", tags: ["$:/GSD/Project"]});
+for (const project of ["Project A", "Project B"]) wiki.addTiddler({title: project, gsd_status: "active", tags: ["$:/GSD/Project"], gsd_complete: "false"});
 for (const [index, title] of targetTitles.entries()) {
   wiki.addTiddler({title, gsd_project: index % 2 ? "Project B" : "Project A", tags: ["$:/GSD/Action"]});
 }

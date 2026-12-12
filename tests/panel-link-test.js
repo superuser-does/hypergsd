@@ -74,9 +74,9 @@ const fireFallback = (src, cur) => {
 };
 
 // hgsd-modal-submit in its invocation scope (the create-another harness shape)
-const submitVia = (caller, type, status, update) => {
+const submitVia = (caller, type, status, update, complete = "false") => {
   const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]">'
-    + '<$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state" gsd-type="' + type + '" gsd-status="' + status + '" gsd-complete="false" gsd-project="" gsd-contact="" gsd-update-status="' + (update || "no") + '" gsd-calling-tiddler="' + caller + '">'
+    + '<$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state" gsd-type="' + type + '" gsd-status="' + status + '" gsd-complete="' + complete + '" gsd-project="" gsd-contact="" gsd-update-status="' + (update || "no") + '" gsd-calling-tiddler="' + caller + '">'
     + '<$button><$transclude $variable="hgsd-modal-submit" /></$button>'
     + '</$let></$importvariables>';
   const w = render(body, caller);
@@ -101,9 +101,10 @@ t("project row: stamp kind/field/type", [stateFields()["hgsd-link-kind"], stateF
 t("project row: row target forwarded as calling tiddler", params && params["gsd-calling-tiddler"], "Host action");
 wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Parent"});
 wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-submitVia("Host action", "project", "active");
+submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-update-status"], params["gsd-complete"] ?? "");
 t("project row: host gains the created project", wiki.getTiddler("Host action").fields.gsd_project, "Fresh Parent");
 t("project row: created carries the project tag", ((wiki.getTiddler("Fresh Parent") || {fields: {tags: []}}).fields.tags || []).indexOf("$:/GSD/Project") !== -1);
+t("project row: created project qualifies for the active projects list", wiki.filterTiddlers("[tag[$:/GSD/Project]gsd_status[active]gsd_complete[false]]").includes("Fresh Parent"));
 wiki.deleteTiddler("Fresh Parent"); cleanTemps();
 
 // 2. Project field on a project page ("Sub-project of:"): the created project becomes the current project's parent
@@ -112,7 +113,7 @@ t("subproject row: stamp field/gsd_project/project", [stateFields()["hgsd-link-k
 t("subproject row: target is the viewed project", params && params["gsd-calling-tiddler"], "Host project");
 wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Grandparent"});
 wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-submitVia("Host project", "project", "active");
+submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-update-status"], params["gsd-complete"] ?? "");
 t("subproject row: viewed project gains the created parent", wiki.getTiddler("Host project").fields.gsd_project, "Fresh Grandparent");
 wiki.deleteTiddler("Fresh Grandparent"); cleanTemps();
 wiki.addTiddler({title: "Host project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false"});

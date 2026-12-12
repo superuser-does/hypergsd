@@ -16,7 +16,7 @@ const setConfig = (v) => wiki.addTiddler({title: "$:/config/hypergsd/close-on-co
 // Seed: 250 actions for the dashboard surface + a 120-item click pool with a
 // realistic 15-entry river of multi-word titles.
 const N_ITEMS = 250, N_CLICKS = 120;
-for (let p = 1; p <= 5; p++) wiki.addTiddler({title: "ZZB P" + p, tags: ["$:/GSD/Project"], gsd_status: "active"});
+for (let p = 1; p <= 5; p++) wiki.addTiddler({title: "ZZB P" + p, tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 const statuses = ["next", "waiting", "future"];
 for (let i = 1; i <= N_ITEMS; i++) {
   const fields = {title: "ZZB A" + String(i).padStart(3, "0"), text: "bench " + i, tags: ["$:/GSD/Action"], gsd_status: statuses[i % 3], gsd_complete: "false"};

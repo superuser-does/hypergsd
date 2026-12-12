@@ -9,7 +9,7 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 
 \procedure hgsd-seed-core-fields(create-title, seed-type, seed-status, seed-complete)
 <%if [<seed-type>match[action]] [<seed-type>match[project]] %>
-  <$action-setfield $tiddler={{{ [<create-title>] }}} gsd_status={{{ [<seed-status>] }}} gsd_complete={{{ [<seed-complete>] }}} />
+  <$action-setfield $tiddler={{{ [<create-title>] }}} gsd_status={{{ [<seed-status>] }}} gsd_complete={{{ [<seed-complete>!match[]else[false]] }}} />
 <%endif%>
 \end
 

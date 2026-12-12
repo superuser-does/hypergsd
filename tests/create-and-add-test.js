@@ -121,7 +121,7 @@ wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp");
 
 // 7. Prereq panel: append semantics + project inheritance
 wiki.deleteTiddler(EDITPOP);
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "Old dep", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one", gsd_prerequisites: ["Old dep"]});
 const PREREQTEMP = "$:/temp/hypergsd/add-prereq-Host action";
@@ -370,7 +370,7 @@ const createVia = (title, type, tempFields) => {
 let cf = createVia("GT one", "action", null);
 t("no temp: NO gsd_project/gsd_contact fields created", [cf.gsd_project, cf.gsd_contact], [undefined, undefined]);
 t("explicit status/complete always written", [cf.gsd_status, cf.gsd_complete], ["next", "false"]);
-wiki.addTiddler({title: "GT project", tags: ["$:/GSD/Project"]});
+wiki.addTiddler({title: "GT project", tags: ["$:/GSD/Project"], gsd_complete: "false"});
 cf = createVia("GT two", "action", {gsd_project: "GT project", gsd_contact: ""});
 t("temp values copied; blank skipped", [cf.gsd_project, cf.gsd_contact], ["GT project", undefined]);
 cf = createVia("GT three", "action", {gsd_stakeholder: "Alice"});

@@ -9,7 +9,7 @@ const wiki = $tw.wiki, doc = fd.fakeDocument;
 let fails = 0;
 const t = (name, ok, extra) => { if (!ok) fails++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !extra ? "" : " " + extra)); };
 
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "Done thing", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true",
   gsd_comp_date: "20260830120000000", gsd_project: "P one"});
 wiki.addTiddler({title: "Open thing", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});

@@ -8,7 +8,7 @@ $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw
 global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "W item", tags: ["$:/GSD/Action", "$:/GSD/Realm/Work"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "H item", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "N item", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
@@ -148,7 +148,7 @@ setSel(undefined);
 t("row globe: pristine selection has none", rowGlobes("N item"), 0);
 
 // ── Panel pick-field placement: globe between the value link and the change button ──
-wiki.addTiddler({title: "P ord", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P ord", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A ord", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P ord"});
 setSel(["Work"]);
 const order = (() => {
@@ -185,7 +185,7 @@ wiki.addTiddler({title: "@NoRealm ctx", tags: ["GSD/Contexts"]});
 t("context-typed target renders no globe (contexts carry no realms)", warningGlobes("@NoRealm ctx"), 0);
 wiki.deleteTiddler("@NoRealm ctx");
 // the globe renders beside every pick-field value link and prereq row through direct calls, not family membership
-wiki.addTiddler({title: "P ord3", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P ord3", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A ord3", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P ord3"});
 const pickFieldGlobes = attrs => {
   const src = '<$tiddler tiddler="A ord3"><$hgsd.pick-field field="gsd_project" id="li3" ' + attrs + ' /></$tiddler>';

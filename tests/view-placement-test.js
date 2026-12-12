@@ -25,7 +25,7 @@ function t(name, got, want) {
 }
 
 wiki.addTiddler({title: "A one", tags: ["$:/GSD/Action"]});
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"]});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false"});
 wiki.addTiddler({title: "C one", tags: ["$:/GSD/Contact"]});
 wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
 

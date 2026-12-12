@@ -8,9 +8,9 @@ global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
 
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
-wiki.addTiddler({title: "P two", tags: ["$:/GSD/Project"], gsd_status: "active"});
-wiki.addTiddler({title: "Planning poker set", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
+wiki.addTiddler({title: "P two", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
+wiki.addTiddler({title: "Planning poker set", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 
 const G = '<$importvariables filter="[[\$:/core/ui/PageMacros]] [all[shadows+tiddlers]tag[\$:/tags/Macro]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global/View]!is[draft]]">';
 const render = (host, fieldVal) => {
@@ -65,7 +65,7 @@ wiki.deleteTiddler("Z pick host");
 // Popup reveals open on a 4-part coordinate state "(x,y,w,h)", so
 // pre-setting pop renders the list.
 {
-  wiki.addTiddler({title: "Draft of P one", tags: ["$:/GSD/Project"], gsd_status: "active", "draft.of": "P one", "draft.title": "P one"});
+  wiki.addTiddler({title: "Draft of P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active", "draft.of": "P one", "draft.title": "P one"});
   wiki.addTiddler({title: "Z pick draft host"});
   wiki.addTiddler({title: "$:/state/popup/pick-draftgate-GSD/Test", text: "(0,0,0,0)"});
   const src = G + "\n\n" +

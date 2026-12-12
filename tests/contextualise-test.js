@@ -11,7 +11,7 @@ wiki.addTiddler({title: "@Phone", tags: ["GSD/Contexts"]});
 wiki.addTiddler({title: "@out and about", tags: ["GSD/Contexts"]});
 wiki.addTiddler({title: "A done", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true", gsd_comp_date: "20260820120000000"});
 wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "P two done", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "true"});
 wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
 wiki.addTiddler({title: "$:/state/hypergsd/current-realm", text: "NoRealm"});

@@ -37,7 +37,7 @@ const list = (title, field) => JSON.stringify($tw.wiki.getTiddlerList(title, fie
 // 1. pick-append direction="own" (DependsOn panel): typed non-existent pick
 const PREREQTEMP = "$:/temp/hypergsd/add-prereq-Host action";
 const prereqSrc = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/panel/prereq" />';
-wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "Old dep", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one", gsd_prerequisites: ["Old dep"]});
 setPick(PREREQTEMP, "Fresh Dependency");

@@ -28,7 +28,7 @@ function renderDrawer() {
   return {text: textOf(c), radios, headings, groupBlocks, rowsIn, strays};
 }
 
-wiki.addTiddler({title: "ZZ P one", tags: ["$:/GSD/Project"], gsd_status: "active"});
+wiki.addTiddler({title: "ZZ P one", tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "ZZ P1-a", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_status: "next", gsd_project: "ZZ P one", gsd_priority: "C"});
 wiki.addTiddler({title: "ZZ P1-b", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_status: "next", gsd_project: "ZZ P one", gsd_priority: "A"});
 wiki.addTiddler({title: "ZZ P1-w", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_status: "waiting", gsd_project: "ZZ P one", gsd_priority: "A"});

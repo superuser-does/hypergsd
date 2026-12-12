@@ -24,7 +24,7 @@ const headings = root => {
 // project with one next action, and a literal-declaration member.
 const past = global.$tw.utils.stringifyDate(new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - 5 * 86400000));
 wiki.addTiddler({title: "TK due", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_tickler_date: past});
-wiki.addTiddler({title: "P one", tags: "$:/GSD/Project", gsd_status: "active"});
+wiki.addTiddler({title: "P one", tags: "$:/GSD/Project", gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A next", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "$:/plugins/yan/hypergsd-ticklers/ui/lists/probe-literal", tags: "$:/tags/hypergsd/Lists/Ticklers",
   text: '<$hgsd.list list-heading="My hardcoded list" list-filter="[tag[$:/GSD/Action]has[gsd_tickler_date]]" group-select="yes"/>'});

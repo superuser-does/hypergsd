@@ -11,7 +11,7 @@ const wiki = $tw.wiki, doc = fd.fakeDocument;
 
 const N_ITEMS = 250;
 // seed projects, contexts, actions — deterministic
-for (let p = 1; p <= 5; p++) wiki.addTiddler({title: "ZZB P" + p, tags: ["$:/GSD/Project"], gsd_status: "active"});
+for (let p = 1; p <= 5; p++) wiki.addTiddler({title: "ZZB P" + p, tags: ["$:/GSD/Project"], gsd_complete: "false", gsd_status: "active"});
 for (let c = 1; c <= 5; c++) wiki.addTiddler({title: "@ZZB ctx" + c, tags: ["$:/tags/hypergsd/Context"], text: ""});
 const statuses = ["next", "waiting", "future"];
 for (let i = 1; i <= N_ITEMS; i++) {
