@@ -87,4 +87,4 @@ Wiki-test cases (`tests/wiki-tests/*.tid`, after upstream TiddlyWiki's own suite
 
 The HyperGSD plugin family is licensed under the  [Apache Licence, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) (Copyright 2026 Ioannis Anthymidis), except where otherwise noted.
 
-See the Licence tiddler at `editions/tiddlers/Licence.tid` for  exceptions and included third-party plugins. For plugin-specific licence notices, see the `plugins/<relevant plugin>/licence.tid` file in each plugin's directory.
+See the Licence tiddler at `editions/site/tiddlers/Licence.tid` for  exceptions and included third-party plugins. For plugin-specific licence notices, see the `plugins/<relevant plugin>/licence.tid` file in each plugin's directory.
