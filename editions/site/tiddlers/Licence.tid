@@ -7,23 +7,13 @@ type: text/vnd.tiddlywiki
 
 Copyright 2026 Ioannis Anthymidis
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.<br />
-You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<br />
-See the License for the specific language governing permissions and limitations under the License.
-
----
-
-The whole plugin family of ''HyperGSD'' and each sub-plugin hosted here is licensed under the Apache Licence, Version 2.0.
+The whole plugin family of ''HyperGSD'' and each sub-plugin hosted here is licensed under the [[Apache Licence, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]].
 
 Exceptions:
 
 * The main plugin derives from Roma Quintin Hicks's [[GSD5|https://gsd5.tiddlyhost.com/]] (MIT licence, //roma.hicks//). The required MIT licence notice for the derived portions is retained in the [[core plugin's licence tiddler|$:/plugins/yan/hypergsd/licence]].
-* The main plugin ships with [[refresh.js|$:/plugins/yan/hypergsd/modules/widgets/refresh.js]] (3-clause BSD licence, Saq Imtiaz)
-* The main plugin includes the icon [[$:/plugins/yan/hypergsd/images/sort-variant-off]], [[created by Piotr Ładoński and Michael Irigoyen|https://github.com/Templarian/MaterialDesign/issues/6333]] as part of [[Pictogrammers Material Design Icons|https://pictogrammers.com/mdi/]] (Apache Licence, Version 2.0)
+* The main plugin ships with [[refresh.js|$:/plugins/sq/widgets/refresh.js]] (3-clause BSD licence, Saq Imtiaz)
+* The main plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]], [[created by Piotr Ładoński and Michael Irigoyen|https://github.com/Templarian/MaterialDesign/issues/6333]] as part of [[Pictogrammers Material Design Icons|https://pictogrammers.com/library/mdi/]] ([[Apache Licence, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]])
 
 Third-party components, not part of the HyperGSD project:
 

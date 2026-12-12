@@ -2,13 +2,9 @@ title: $:/plugins/yan/hypergsd/licence
 
 Copyright 2026 Ioannis Anthymidis
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.<br />
-You may obtain a copy of the License at
+SPDX-License-Identifier: Apache-2.0
 
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.<br />
-See the License for the specific language governing permissions and limitations under the License.
+[[Apache License, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]]
 
 ---
 
@@ -44,7 +40,7 @@ SOFTWARE.
 
 ---
 
-The plugin includes [[refresh.js]] by Saq Imtiaz, licensed under the 3-clause BSD licence.
+The plugin includes [[refresh.js|$:/plugins/sq/widgets/refresh.js]] by Saq Imtiaz, licensed under the 3-clause BSD licence.
 
 <<<
 
@@ -62,4 +58,4 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ---
 
-The plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]] from Pictogrammers' Material Design Icons. [[Original contribution by Piotr Ładoński|https://github.com/Templarian/MaterialDesign/issues/6333]]; published icon [[credited to Michael Irigoyen|https://pictogrammers.com/library/mdi/icon/sort-variant-off/]]. Licensed under the [[Apache License, Version 2.0|https://www.apache.org/licenses/LICENSE-2.0]] and adapted for use in ~TiddlyWiki.
+The plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]] from Pictogrammers' Material Design Icons. [[Original contribution by Piotr Ładoński|https://github.com/Templarian/MaterialDesign/issues/6333]]; published icon [[credited to Michael Irigoyen|https://pictogrammers.com/library/mdi/icon/sort-variant-off/]]. Licensed under the [[Apache License, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]] and adapted for use in ~TiddlyWiki.

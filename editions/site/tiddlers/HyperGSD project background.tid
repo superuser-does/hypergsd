@@ -15,7 +15,7 @@ type: text/vnd.tiddlywiki
 * Let GSD be freely mixed in with a general-purpose wiki
 * Support the community, for all the support it has given me through this amazing software, and beyond.
 
-By applying many ~TiddlyWiki optimisation techniques, such as refresh management, event delegation, and tag index lookups, ~HyperGSD has reached a point of almost entirely decoupling the task-management UI from the global refresh cycle. It is virtually invisible to the CPU until you interact with it directly, thanks chiefly to [[refresh.js|https://gist.github.com/saqimtiaz/e9611a5dd37ac247fc16aa3d4dfb3e23]] by Saq Imtiaz.
+By applying many ~TiddlyWiki optimisation techniques, such as refresh management, event delegation, and tag index lookups, ~HyperGSD has reached a point of almost entirely decoupling the task-management UI from the global refresh cycle. It is virtually invisible to the CPU until you interact with it directly, thanks chiefly to [[refresh.js|$:/plugins/sq/widgets/refresh.js]] by Saq Imtiaz.
 
 Having a much faster, integrated wiki also led to questions on how to make ~HyperGSD more efficient and useful.
 I was then free to implement multiple dependencies and picker fields that let you type-to-link items, offering a better experience than the limited select boxes of old.
