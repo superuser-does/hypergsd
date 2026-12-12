@@ -1,13 +1,13 @@
 created: 20261112194847000
 creator: Yannis Anthymidis
-modified: 20261114150618574
+modified: 20261212180149000
 modifier: Yannis Anthymidis
 title: Licence
 type: text/vnd.tiddlywiki
 
 Copyright 2026 Ioannis Anthymidis
 
-The whole plugin family of ''HyperGSD'' and each sub-plugin hosted here is licensed under the [[Apache Licence, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]].
+The whole plugin family of ''~HyperGSD'' and each sub-plugin hosted here is licensed under the [[Apache Licence, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]].
 
 Exceptions:
 
@@ -19,4 +19,4 @@ Third-party components, not part of the HyperGSD project:
 
 * [[HyperGSD Trashbin|$:/plugins/yan/hypergsd-trashbin]] depends on and links parts of the [[Trashbin Plugin|https://kookma.github.io/TW-Trashbin/]] (MIT licence, [[Mohammad Rahmani|https://github.com/kookma]]), which itself ships with this wiki and its complete editions
 * [[Relink|$:/plugins/flibbles/relink]] which ships with this wiki and its editions (3-clause BSD licence, Cameron Fischer)
-* [[TiddlyWiki 5|https://github.com/TiddlyWiki/TiddlyWiki5]] itself (3-clause BSD licence, UnaMesa Association)
+* [[TiddlyWiki 5|https://github.com/TiddlyWiki/TiddlyWiki5]] itself (3-clause BSD licence, ~UnaMesa Association)

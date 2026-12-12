@@ -15,7 +15,7 @@ First public release.
 * Added a warning for when the tiddler being converted has pre-requisites of its own
 * The Cleanup tiddler now lets you archive tiddlers behind `$:/GSD/`, so they don't come up in your search -- but also without having to delete them.
 * Creating and adding actions/projects from within the story river now honours your navigation setting
-* A print stylesheet has been introduced meaning it is more useful if you choose to print the page or use Eric Shulman's //PrintTiddler//. Interactable elements that wouldn't be useful are now always hidden.
+* A print stylesheet has been introduced meaning it is more useful if you choose to print the page or use Eric Shulman's //~PrintTiddler//. Interactable elements that wouldn't be useful are now always hidden.
 * Added a setting to configure whether blank fields should be included (e.g. if "Subproject of" is blank, it won't appear in the print view).
 
 !! Improved
