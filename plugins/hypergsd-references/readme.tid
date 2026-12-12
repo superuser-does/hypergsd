@@ -9,6 +9,4 @@ Each reference is tagged with <<tag-pill $:/GSD/Reference>> and can be put under
 
 Your collected references can be viewed either in project panels, or all together in the [[GSD/References]] dashboard. As with most things in ~HyperGSD, you can filter the dashboard using your realm selector.
 
-Use //Filter by project// to show references linked to any of the projects you select. Remove all selected projects to see the full list again, including references that aren’t linked to a project.
-
 [[HyperGSD website|https://superuser-does.github.io/hypergsd/]] · [[Plugin source code|https://github.com/superuser-does/hypergsd/tree/main/plugins/hypergsd-references]]
