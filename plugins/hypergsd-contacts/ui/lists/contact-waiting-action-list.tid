@@ -7,4 +7,4 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-waiting-action-list
 <$hgsd.list
   list-heading="$:/language/hypergsd/Lists/WaitingActions"
   list-filter="[tag[$:/GSD/Action]gsd_contact<currentTiddler>gsd_status[waiting]gsd_complete[false]]"
-  add-button=<<new-contact-waiting-button>>/>
+  add-button="<<hgsd-new-button-action waiting>>" />

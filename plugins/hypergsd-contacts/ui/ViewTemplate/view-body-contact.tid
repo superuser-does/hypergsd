@@ -17,9 +17,10 @@ title: $:/plugins/yan/hypergsd-contacts/ui/ViewTemplate/view-body-contact
 <!-- Centralised O(1) event listener for all checkboxes and buttons in this view. -->
 <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
   <!-- Every block is a $hgsd.list invocation, so realm scoping, grouping, frozen refresh and the shared row composer all apply. Member visibility and drag-reorder are admitted by the hgsd-dashboard-portions gate this row now transcludes (the chassis carries its own refresh); the completed list is a Portion/Full member that self-toggles via $hgsd.toggle. section-target carries the contact past the chassis's block-mode transclusion, mirroring view-body-project. -->
-  <$set name="section-target" value=<<currentTiddler>>>
+  <$let section-target=<<currentTiddler>> hgsd-new-contact=<<currentTiddler>>
+    hgsd-new-realm={{{ [all[current]tags[]prefix[$:/GSD/Realm/]removeprefix[$:/GSD/Realm/]limit[1]] }}}>
     <$transclude $variable="hgsd-dashboard-portions" tag-list=<<tag-list>> visibility-base="$:/config/hypergsd/Lists/ContactAction/visibility/"/>
-  </$set>
+  </$let>
 </$eventcatcher>
 </$refresh>
 </$let>

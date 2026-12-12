@@ -16,9 +16,10 @@ title: $:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-project
 <$refresh subfilter={{{ [function[hgsd-view-body-project-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/ProjectView $:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
 <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
 <!-- section-target carries the project into the chassis (currentTiddler is already the project here — the chassis's block-mode transclusion sets thisTiddler, not currentTiddler — but the explicit binding keeps the members' filters independent of that scoping fact). -->
-<$set name="section-target" value=<<currentTiddler>>>
+<$let section-target=<<currentTiddler>> hgsd-new-project=<<currentTiddler>>
+  hgsd-new-realm={{{ [all[current]tags[]prefix[$:/GSD/Realm/]removeprefix[$:/GSD/Realm/]limit[1]] }}}>
 <$transclude $variable="hgsd-dashboard-portions" tag-list=<<tag-list>> visibility-base="$:/config/hypergsd/ProjectView/visibility/"/>
-</$set>
+</$let>
 </$eventcatcher>
 </$refresh>
 </$let>

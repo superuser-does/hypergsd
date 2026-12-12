@@ -1,0 +1,30 @@
+tags: $:/tags/Global/View
+title: $:/plugins/yan/hypergsd/ui/components/new-item-buttons
+
+\whitespace trim
+\procedure hgsd-new-button-action(status:"next")
+<$transclude $variable="hgsd-new-item-list-button"
+  item-type="action"
+  status=<<status>>
+  hint={{{ [<status>sentencecase[]addprefix[$:/language/hypergsd/Lists/Add/]get[text]] ~[[$:/language/hypergsd/Toolbar/NewAction/Hint]get[text]] }}} />
+\end
+\procedure hgsd-new-button-project(status:"active")
+<$transclude $variable="hgsd-new-item-list-button"
+  item-type="project"
+  status=<<status>>
+  hint={{{ [<hgsd-new-project>!is[blank]then[$:/language/hypergsd/Lists/Add/Subproject]] :filter[<status>match[active]] ~[[$:/language/hypergsd/Toolbar/NewProject/Hint]] +[get[text]] }}} />
+\end
+\procedure hgsd-new-item-list-button(item-type, status, hint)
+<$hgsd.new-button
+  gsd-type=<<item-type>>
+  gsd-status=<<status>>
+  gsd-complete="false"
+  gsd-project=<<hgsd-new-project>>
+  gsd-contact=<<hgsd-new-contact>>
+  gsd-context=<<hgsd-new-context>>
+  gsd-realm=<<hgsd-new-realm>>
+  tooltip=<<hint>>
+  class="gsd-list-new-button tc-btn-invisible" >
+  {{$:/core/images/new-button}}
+</$hgsd.new-button>
+\end

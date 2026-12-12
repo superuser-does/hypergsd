@@ -581,7 +581,7 @@ same resolved key; a
 │   GSD/References page, the references-list block (the sole
 │   $:/tags/hypergsd/Lists/Reference member + its visibility multids and
 │   Settings Lists tab), the capture button, the shared
-│   new-reference-button ($:/tags/Global/View) and the project view's
+│   hgsd-new-button-reference ($:/tags/Global/View) and the project view's
 │   References section — the section lives in ui/ViewTemplate/
 │   project-references, transcluded in place by core's view-body-project
 │   behind a has[title] gate on the type tiddler (core keeps only the gate
@@ -657,9 +657,9 @@ same resolved key; a
 │   edit-mode PREVIEW only (core ViewTemplate.tid imports it; the
 │   EditTemplate imports NOTHING extra, so edit-mode chrome sees only
 │   Global; there is no Global/Page tag). Global/View-tagged: hgsd-list,
-│   hgsd-convert, view-body-slot, both view-body-*-buttons files, type-gate
-│   (the References sub-plugin adds new-reference-button, Contacts
-│   new-contact-button, to this scope).
+│   hgsd-convert, view-body-slot, new-item-buttons, the compatibility
+│   view-body-*-buttons files and type-gate (References and Contacts
+│   supply their own standard button procedures in the same scope).
 │   Staying Global — modal-blocked: hgsd-pick/-pick-field,
 │   create-and-add, run-after-create, realm-scopes, status-buttons,
 │   event-handler; chrome-blocked: hgsd-new-button (capture sidebar +
@@ -1808,10 +1808,15 @@ families; flat rows carry only the project-link suffix icon
 (tooltip = project title); hgsd-grouped
 stays set by the engine as a documented fragment contract. Its gate reads
 "false" — absent (pick fields and other non-engine callers) means suppressed.
-`new-reference-button` is a single shared component
-(ui/components/new-reference-button.tid in the References sub-plugin, $:/tags/Global/View, full-path transclusions
-only): project-page calls pass project+realm, the dashboard call passes neither
-(blank gsd-project/gsd-realm mean "no inheritance" in $hgsd.new-button).
+List headings reuse `hgsd-new-button-<type>` procedures through the existing
+`add-button` slot. Quote the call (e.g. `add-button="<<hgsd-new-button-action waiting>>"`)
+so the heading invokes the procedure with its arguments and defaults intact.
+Project/contact/context views bind `hgsd-new-project`, `hgsd-new-contact`,
+`hgsd-new-context` and/or `hgsd-new-realm` around their lists. The buttons
+forward these values to `$hgsd.new-button` without inspecting the caller's
+type or changing the creation-time inheritance rules. The References
+sub-plugin's `hgsd-new-button-reference` uses project and realm; the References
+dashboard sets neither. The prior procedure names remain compatibility wrappers.
 Traps: (a) an <optgroup> tag without its
 closing `>` makes the attribute scanner absorb the following <option> tag as
 attributes, so the select offers only its descending options (fakeDOM option

@@ -5,15 +5,9 @@ title: $:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Lists/
 \procedure new-context-item(item-type, item-status, hint)
-<$hgsd.new-button
-  gsd-type=<<item-type>>
-  gsd-status=<<item-status>>
-  gsd-complete="false"
-  gsd-context=<<currentTiddler>>
-  tooltip={{{ [<hint>get[text]] }}}
-  class="gsd-list-new-button tc-btn-invisible" >
-  {{$:/core/images/new-button}}
-</$hgsd.new-button>
+<$let hgsd-new-context=<<currentTiddler>> hgsd-new-project="" hgsd-new-contact="" hgsd-new-realm="">
+  <$transclude $variable="hgsd-new-item-list-button" item-type=<<item-type>> status=<<item-status>> hint={{{ [<hint>get[text]] }}} />
+</$let>
 \end
 
 <!-- Gate composition for the context page's freeze (below): row fragment runs, ContextAction member runs and the transitive strip runs (section-portions.tid's derivations), plus the base. The contexts fragment's pick temp arrives via its own hgsd-refresh-whitelist declaration — no hand-copied run. -->
@@ -44,9 +38,9 @@ title: $:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context
 
   <!-- The shared dashboard chassis over the ContextAction blocks (the contact view's shape): the three action blocks are untagged, so they stack in Portion/1 exactly as before; the projects block claims Portion/Full, the band below the actions. Member visibility, drag-reorder and Portion claims are the chassis's own. section-target carries the context past the chassis's block-mode transclusion. -->
   <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
-    <$set name="section-target" value=<<currentTiddler>>>
+    <$let section-target=<<currentTiddler>> hgsd-new-context=<<currentTiddler>> >
       <$transclude $variable="hgsd-dashboard-portions" tag-list=<<tag-list>> visibility-base="$:/config/hypergsd/Lists/ContextAction/visibility/"/>
-    </$set>
+    </$let>
   </$eventcatcher>
 </div>
 </$reveal>

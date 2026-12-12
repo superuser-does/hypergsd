@@ -13,5 +13,5 @@ title: $:/plugins/yan/hypergsd-references/ui/lists/references-list
     list-filter=<<references-filter>>
     group-select="yes"
     sort-select="yes"
-    add-button=<<new-reference-button>> />
+    add-button="<<hgsd-new-button-reference>>" />
 </$let>

@@ -11,5 +11,5 @@ title: $:/plugins/yan/hypergsd/ui/project-view/future-actions
   list-heading="$:/language/hypergsd/Lists/FutureActions"
   list-filter="[tag[$:/GSD/Action]!is[draft]gsd_project<currentTiddler>gsd_status[future]gsd_complete[false]]"
   realm-scope=""
-  add-button=<<new-future-action-button>>/>
+  add-button="<<hgsd-new-button-action future>>" />
 </$set>

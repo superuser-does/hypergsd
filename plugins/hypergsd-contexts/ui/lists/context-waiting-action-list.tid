@@ -7,6 +7,6 @@ title: $:/plugins/yan/hypergsd-contexts/ui/lists/context-waiting-action-list
 <$hgsd.list
   list-heading="$:/language/hypergsd/Lists/WaitingActions"
   list-filter="[tag[$:/GSD/Action]tag<currentTiddler>gsd_status[waiting]gsd_complete[false]]"
-  add-button="<<new-context-item action waiting $:/language/hypergsd/Lists/Add/Waiting>>"
+  add-button="<<hgsd-new-button-action waiting>>"
   group-by="gsd_project"
   group-state={{{ [{$:/state/hypergsd/context-group}match[false]then[false]else[true]] }}}/>
