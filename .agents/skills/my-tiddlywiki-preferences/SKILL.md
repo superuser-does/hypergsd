@@ -15,6 +15,7 @@ description: How I want TiddlyWiki work done — British English, names spelled 
 - **Versioning**: releases are `X.Y.0`; the in-flight working version is `X.Y.1`. Never bump or edit version numbers yourself — versioning is entirely the user's move; the scheme here is context for reading versions, not an instruction to change them.
 - **Park, don't delete**: when a shipped plugin member stops being used on a surface, untag it from the page/tag list rather than deleting the tiddler — external references by title (user overrides, visibility configs, lingo keys) keep resolving.
 - **Never change tiddlers in a wiki's `tiddlers/` folder without permission** — the folder is the user's live content, not a build artefact; ask before creating, editing or deleting anything there.
+- **Recommend changes to human-written documents; do not edit them directly.** This covers every README file, regardless of extension or case (including `readme.tid`), and any file in `editions/site/tiddlers/` with a non-empty `creator` or `modifier` field. Check the tiddler headers before editing site documentation.
 - **Never tick items off the user's own task list** — completing a GSD action (stamping `gsd_complete`/`gsd_comp_date`) is the user's move, even after they verify the work.
 - **Never delete shadow tiddlers without asking first** — they may contain intentional overrides.
 - **Users don't know CSS**: prefer markup-level/native mechanisms over new stylesheet rules; when the markup can do it, delete the rule.

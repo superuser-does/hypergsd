@@ -123,6 +123,12 @@ Caveats from real test runs:
 
 ## Step 3: local browser testing
 
+### Hand off a runnable test edition
+
+Use the full project edition for a preview someone else will try; a reduced scratch wiki is for internal comparison. If the standard build does not already exercise the feature, copy the edition and stage the current source plugins in a disposable directory. Import synthetic examples only into that copy: a CLI `--load` against a filesystem edition can persist writes. Seed a representative case and, where relevant, an unaffected comparison. Set `$:/DefaultTiddlers` in the disposable edition so the relevant views open without manual navigation; never reset `$:/StoryList` in a shared wiki.
+
+Build the single-file export with the edition's normal target. Open the exact export in a fresh browser session without injecting data or appending a navigation fragment. Check that the examples and controls are visible on launch, exercise the feature, and deliver the original export without saving browser changes into it.
+
 A TiddlyWiki node-server folder serves itself, and plugins auto-load: every subfolder of the wiki's `plugins/` directory is included as a plugin (no `tiddlywiki.info` changes needed). A repository that keeps its plugin sources outside the wiki stages them into that folder — the hypergsd repository's workflow is in the hypergsd-maintenance skill.
 
 ```bash

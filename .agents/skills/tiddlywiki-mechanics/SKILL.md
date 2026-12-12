@@ -353,7 +353,10 @@ The pill chain: `tag-pill` (outer wrapper — `tc-tag-list-item` + `data-tag-tit
 
 # Tiddler namespaces and persistence
 
-- `$:/state/*` and `$:/temp/*` tiddlers are excluded from saving — they vanish on every reload. Anything a user sets that should survive sessions (selections, preferences) belongs under `$:/config/*`. Symptom of getting it wrong: UI shows the pristine/all-defaults view with unticked controls after each reload while the underlying feature silently resets.
+- **Read saved tiddlers without booting the target wiki.** Boot TiddlyWiki against a disposable fixture to register the deserialisers, then use `$tw.loadTiddlersFromPath()` on the target tiddler directory. Parse title lists with `$tw.utils.parseStringArray()` and distinguish absent fields from empty ones. For `.tid` wiki-test fixtures, parse the embedded sections separately using `tests/wiki-tests.js` as the reference; the filesystem loader reads only the outer tiddler.
+- **Check persistence in the target edition.** The default Node sync filter excludes `$:/state/`, whereas single-file export contents depend on the save template. `$:/config/SaverFilter` decides which changes mark the wiki dirty, not what the template serialises. Verify the exact `title:` on disk or the record in the exported JSON store; a title in `$:/StoryList` is only a reference. Test refresh admission separately from persistence.
+
+- Use `$:/config/*` for user preferences that should survive sessions. Do not rely on `$:/state/*` or `$:/temp/*` for durable preferences: a value that appears correct in the current session can fall back to its default on reload.
 
 # Sub-plugins and plugin fields
 
