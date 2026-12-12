@@ -422,7 +422,7 @@ same resolved key; a
 │   type-member tiddler): plugins/hypergsd-contacts ships the contact type +
 │   all contact surfaces incl. the waiting-by-contact
 │   action list (grouped by contact; a $:/tags/hypergsd/Lists/Waiting member
-│   — the visible default on the Actions waiting page — plus a hidden
+│   — visible in Portion/2 on the Actions waiting page — plus a hidden
 │   Dashboard membership), and the Contacts page's multi-contact search:
 │   contact-select (ui/components) is a member of the engine's Strip tag
 │   list ($:/tags/hypergsd/Strip, bound to the "Actions by contact" heading
@@ -453,8 +453,7 @@ same resolved key; a
 │   Contact settings tab do nothing there. The Contact link row suffix
 │   (ui/list-items/contact-link) is the gsd_contact twin of the core
 │   project link (same storyTiddler/current-group suppression,
-│   target-title tooltip), and a Convert/Warning fragment ships alongside
-│   (seeds moved so the flat waiting list is the default without it). Its
+│   target-title tooltip), and a Convert/Warning fragment ships alongside. Its
 │   view template is ENGINE-POWERED: four $hgsd.list blocks tagged
 │   $:/tags/hypergsd/Lists/ContactAction (next/waiting/future/completed
 │   for the contact) replace hardcoded <$list>s — the GSD5 hook is live,
@@ -1650,8 +1649,9 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   order follows the tag list). The waiting list is the sole Portion/2
   member (renders after Portion/1's members regardless of tag-list
   position). Every by-contact list is seeded hidden on the main dashboard
-  (available in its Settings drag rows), the flat waiting list seeded hidden
-  on the Actions waiting page. ui/tags/HyperGSD/Lists/ContactAction + its
+  (available in its Settings drag rows). The Actions waiting page shows
+  the flat list in Portion/1 and, with Contacts installed, the by-contact
+  list in Portion/2. ui/tags/HyperGSD/Lists/ContactAction + its
   multids are LIVE: the contact page's four lists (next/waiting/future/
   completed for the contact) are $hgsd.list blocks tagged with the hook
   (below).
@@ -1817,9 +1817,10 @@ stays set by the engine as a documented fragment contract. Its gate reads
 List headings reuse `hgsd-new-button-<type>` procedures through the existing
 `add-button` slot. Quote the call (e.g. `add-button="<<hgsd-new-button-action waiting>>"`)
 so the heading invokes the procedure with its arguments and defaults intact.
-The main dashboard's shared action and project list members supply button wikitext
-only under the Dashboard tag-list scope. The completed lists pass `gsd-complete="true"`
-through the same modal; the tickler and by-contact lists supply no button.
+Shared action and project dashboard members supply their own buttons regardless
+of which dashboard renders them. The completed lists pass `gsd-complete="true"`
+through the same modal. The waiting-by-contact list offers a waiting-action button;
+the other by-contact lists, ticklers and projects without next actions do not.
 Project/contact/context views bind `hgsd-new-project`, `hgsd-new-contact`,
 `hgsd-new-context` and/or `hgsd-new-realm` around their lists. The buttons
 forward these values to `$hgsd.new-button` without inspecting the caller's

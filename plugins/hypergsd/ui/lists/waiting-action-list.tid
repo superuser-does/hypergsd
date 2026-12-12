@@ -11,4 +11,4 @@ title: $:/plugins/yan/hypergsd/ui/lists/waiting-action-list
   group-default="$:/plugins/yan/hypergsd/ui/group-by/project"
   sort-select="yes"
   future-items-sweep="yes"
-  add-button={{{ [<tag-list>match[$:/tags/hypergsd/Lists/Dashboard]then[<<hgsd-new-button-action waiting>>]] }}} />
+  add-button="<<hgsd-new-button-action waiting>>" />

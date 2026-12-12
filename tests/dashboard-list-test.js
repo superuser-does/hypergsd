@@ -1,5 +1,6 @@
 // Dashboard list composition: tag-driven loops, visibility gating, order via
 // the tag list (core-owned list field plus member list-before/list-after pins).
+const { makeRender, findByClass, findByTag, textOf: nodeText } = require("./lib/harness");
 const $tw = require("/home/yan/tiddlywiki/tw5source/boot/boot.js").TiddlyWiki();
 $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw.boot.startup();
 global.$tw = $tw;
@@ -188,11 +189,16 @@ wiki.deleteTiddler("$:/state/hypergsd/show-completed/actions@GSD/Test");
 wiki.deleteTiddler("$:/state/hypergsd/show-completed/projects@GSD/Test");
 wiki.deleteTiddler(vis("hypergsd/Lists/Dashboard", "$:/plugins/yan/hypergsd/ui/lists/completed-action-list"));
 
-// 6. Waiting page: seeded default renders only the by-contact view; enabling adds the flat list
-check("waiting default = by-contact only", render("GSD/Actions waiting"), ["Waiting actions by contact"]);
-wiki.addTiddler({title: vis("hypergsd/Lists/Waiting", "$:/plugins/yan/hypergsd/ui/lists/waiting-action-list"), text: "show"});
-check("waiting page with flat list enabled", render("GSD/Actions waiting"),
-  ["Waiting actions by contact", "Waiting actions"]);
+// 6. Waiting page: the two lists have separate portions and visibility settings
+const renderWaiting = makeRender(wiki, doc, $tw);
+const waitingPortions = () => findByClass(renderWaiting("GSD/Actions waiting").c, "hgsd-portion-columns")[0].children;
+check("waiting page shows both lists in separate portions", waitingPortions().map(portion =>
+  findByClass(portion, "gsd-list-heading").map(heading => [nodeText(findByTag(heading, "label")[0]), findByClass(heading, "gsd-list-new-button").length])),
+  [[["Waiting actions", 1]], [["Waiting actions by contact", 1]]]);
+const flatWaitingVisibility = vis("hypergsd/Lists/Waiting", "$:/plugins/yan/hypergsd/ui/lists/waiting-action-list");
+wiki.addTiddler({title: flatWaitingVisibility, text: "hide"});
+check("waiting page honours a saved flat-list visibility override", render("GSD/Actions waiting"), ["Waiting actions by contact"]);
+wiki.deleteTiddler(flatWaitingVisibility);
 
 // 7. No Next Action page renders the tagged list tiddler (deduplicated)
 check("no-next-action page", render("GSD/Projects without next actions"), ["Projects without next actions"]);
@@ -862,30 +868,16 @@ wiki.deleteTiddler(GST);
 }
 
 // 12b. Waiting-by-contact lists ONLY actions that carry a contact: the
-// contactless "A wait" must not render (and no trailing No group container),
-// the delegated one renders under its contact's heading. Drop test 6's
-// override first so the page is back to its seeded default (by-contact only).
-wiki.deleteTiddler(vis("hypergsd/Lists/Waiting", "$:/plugins/yan/hypergsd/ui/lists/waiting-action-list"));
+// contactless "A wait" must not render in that portion (and no trailing No group container),
+// the delegated one renders under its contact's heading.
 wiki.addTiddler({title: "A delegated", tags: ["$:/GSD/Action"], gsd_status: "waiting", gsd_complete: "false", gsd_contact: "C one"});
 {
-  const body = G + '\n\n<$transclude $tiddler="GSD/Actions waiting" />\n\n</$importvariables>';
-  const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
-  const c = doc.createElement("div"); w.render(c);
-  const groups = [], rows = [];
-  (function f(n) {
-    if (!n || typeof n !== "object") return;
-    if (Array.isArray(n)) return n.forEach(f);
-    if (!n.isTiddlyWikiFakeDom) return;
-    const cls = (n.attributes || {}).class || "";
-    if (cls.indexOf("hgsd-group-title") !== -1)
-      groups.push((n.children || []).map(x => x.textContent || "").join("").trim());
-    if (cls.indexOf("gsd-list-item-title") !== -1)
-      rows.push((n.children || []).map(x => x.textContent || "").join("").trim());
-    (n.children || []).forEach(f);
-  })(c);
-  check("by-contact: contactless waiting action excluded", rows.indexOf("A wait"), -1);
-  check("by-contact: delegated action present under its contact", [rows.indexOf("A delegated") !== -1, groups.indexOf("C one") !== -1], [true, true]);
-  check("by-contact: no trailing No group container", groups.indexOf("No group"), -1);
+  const [flat, byContact] = waitingPortions();
+  const rows = portion => findByClass(portion, "gsd-list-item-title").map(nodeText);
+  const groups = findByClass(byContact, "hgsd-group-title").map(nodeText);
+  check("flat waiting list includes both waiting actions", rows(flat).sort(), ["A delegated", "A wait"]);
+  check("by-contact portion shows only the delegated action", rows(byContact), ["A delegated"]);
+  check("by-contact portion has only the named contact group", groups, ["C one"]);
 }
 wiki.deleteTiddler("A delegated");
 

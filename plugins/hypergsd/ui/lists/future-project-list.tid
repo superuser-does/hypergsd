@@ -11,4 +11,4 @@ title: $:/plugins/yan/hypergsd/ui/lists/future-project-list
   sort-select="yes"
   sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"
   future-items-sweep="yes"
-  add-button={{{ [<tag-list>match[$:/tags/hypergsd/Lists/Dashboard]then[<<hgsd-new-button-project future>>]] }}} />
+  add-button="<<hgsd-new-button-project future>>" />

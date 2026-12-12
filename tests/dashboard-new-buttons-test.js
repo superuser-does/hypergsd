@@ -40,7 +40,7 @@ for (const type of ["action", "project"]) {
 
 const { w, c } = renderPage(dashboard);
 const byHeading = buttonsByHeading(c);
-for (const heading of ["Ticklers requiring action", "Next actions by contact", "Waiting actions by contact", "Future actions by contact"]) {
+for (const heading of ["Ticklers requiring action", "Next actions by contact", "Future actions by contact"]) {
   t(heading + " has no quick-add", byHeading.get(heading)?.length, 0);
 }
 let parameters;
@@ -48,6 +48,7 @@ w.addEventListener("tm-modal", event => { parameters = event.paramObject; return
 for (const [heading, type, status, complete] of [
   ["Next actions", "action", "next", "false"],
   ["Waiting actions", "action", "waiting", "false"],
+  ["Waiting actions by contact", "action", "waiting", "false"],
   ["Future actions", "action", "future", "false"],
   ["Active projects", "project", "active", "false"],
   ["Future projects", "project", "future", "false"],
@@ -70,8 +71,18 @@ for (const [heading, type, status, complete] of [
     t(heading + " creates an item already completed", [fields?.gsd_complete, fields?.gsd_status], [complete, status]);
   }
 }
-for (const page of ["GSD/Action dashboard", "GSD/Project dashboard", "GSD/Actions waiting", "GSD/Actions completed", "GSD/Projects completed"]) {
-  const pageRender = renderPage(page);
-  t(page + " retains its lists without quick-add buttons", [findByClass(pageRender.c, "gsd-list-heading").length > 0, quickAdds(pageRender.c).length], [true, 0]);
+wiki.addTiddler({ title: "$:/config/hypergsd/Lists/Action/visibility/$:/plugins/yan/hypergsd/ui/lists/future-action-list", text: "show" });
+for (const [page, completedType, headings] of [
+  ["GSD/Action dashboard", "actions", ["Next actions", "Waiting actions", "Future actions", "Completed actions"]],
+  ["GSD/Project dashboard", "projects", ["Active projects", "Future projects", "Completed projects"]],
+  ["GSD/Actions completed", null, ["Completed actions"]],
+  ["GSD/Projects completed", null, ["Completed projects"]]
+]) {
+  if (completedType) wiki.addTiddler({ title: `$:/state/hypergsd/show-completed/${completedType}@${page}`, text: "show" });
+  const buttons = buttonsByHeading(renderPage(page).c);
+  t(page + " offers one quick-add per list heading", [...buttons].map(([heading, items]) => [heading, items.length]).sort(),
+    headings.map(heading => [heading, 1]).sort());
 }
+const noNextAction = buttonsByHeading(renderPage("GSD/Projects without next actions").c);
+t("Projects without next actions has no quick-add", noNextAction.get("Projects without next actions")?.length, 0);
 finish("DASHBOARD NEW BUTTONS");

@@ -2,7 +2,7 @@ caption: {{$:/language/hypergsd/Settings/Lists/WaitingByContact/Caption}}
 description: {{$:/language/hypergsd/Settings/Lists/WaitingByContact/Hint}}
 hgsd-heading: $:/language/hypergsd/Lists/WaitingByContact
 list-before: $:/plugins/yan/hypergsd/ui/lists/waiting-action-list
-tags: $:/tags/hypergsd/Lists/Dashboard $:/tags/hypergsd/Lists/Waiting
+tags: $:/tags/hypergsd/Lists/Dashboard $:/tags/hypergsd/Lists/Waiting $:/tags/hypergsd/Lists/Waiting/Portion/2
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/waiting-action-list-by-contact
 
 <$hgsd.list
@@ -11,4 +11,5 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/waiting-action-list-by-contact
   group-select="yes"
   group-default="$:/plugins/yan/hypergsd-contacts/ui/group-by/contact"
   sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"/>
+  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"
+  add-button="<<hgsd-new-button-action waiting>>" />

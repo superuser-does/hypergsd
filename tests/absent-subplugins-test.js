@@ -1,5 +1,6 @@
 // Degradation: HyperGSD WITHOUT the Contacts sub-plugin — every contact surface
 // disappears, legacy gsd_contact data stays untouched and unwarned.
+const { findByClass, findByTag, textOf } = require("./lib/harness");
 const $tw = require("/home/yan/tiddlywiki/tw5source/boot/boot.js").TiddlyWiki();
 $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-absent"]; $tw.boot.startup();
 global.$tw = $tw;
@@ -39,10 +40,14 @@ t("capture sidebar keeps the main entries", ["new action", "new project", "Defau
 t("modal sections have no contact", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/ModalTemplate]]")
   .every(x => x.indexOf("contact") === -1));
 
-// 4. waiting page: flat waiting list is the default (by-contact moved with its seeds)
+// 4. waiting page: only the first portion is present without Contacts
 wiki.addTiddler({title: "A wait", tags: ["$:/GSD/Action"], gsd_status: "waiting", gsd_complete: "false"});
 const waiting = render('<$transclude $tiddler="GSD/Actions waiting" />');
-t("waiting page shows the flat list by default", waiting.text.indexOf("Waiting actions") !== -1 && waiting.text.indexOf("By Contact") === -1);
+const waitingPortions = findByClass(waiting.c, "hgsd-portion-columns")[0].children;
+t("waiting page shows only the flat waiting portion with its quick-add", waitingPortions.map(portion => [
+  findByClass(portion, "gsd-list-heading").map(heading => textOf(findByTag(heading, "label")[0])),
+  findByClass(portion, "gsd-list-new-button").length
+]), [[["Waiting actions"], 1]]);
 
 // 5. convert: legacy gsd_contact data produces NO contact warning
 wiki.addTiddler({title: "Legacy action", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_contact: "Ghost"});
