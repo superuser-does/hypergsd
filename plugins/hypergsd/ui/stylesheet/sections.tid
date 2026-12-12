@@ -90,7 +90,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
 .hgsd-panel-fieldset {
   border: 1px solid <<colour tiddler-info-border>>;
   min-width: 0;
-  &:has(input[data-hgsd-action="complete"]:checked) {
+  &[data-hgsd-complete="true"] {
     opacity: 0.7;
     filter: grayscale(0.3);
   }

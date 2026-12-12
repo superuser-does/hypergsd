@@ -345,6 +345,7 @@ The pill chain: `tag-pill` (outer wrapper — `tc-tag-list-item` + `data-tag-tit
 
 # Refresh and focus
 
+- **For styling-only state, bind an attribute on the existing HTML element rather than wrapping it in a `$list` whose result changes.** Core updates ordinary HTML attributes in place, but changing the list item replaces its DOM and can drop focus. Benchmark one changed tiddler at a time with the real widget subtree, include browser layout, and check node identity and focus separately.
 - A `$let` whose value derives from a tiddler the user is typing into will `refreshSelf` on every keystroke and recreate its whole subtree — if an `edit-text` input sits inside, focus is lost per character. Keep such lets narrow (wrap only the dependent widget) or avoid the let: read the temp inline in the gate (`[<temp>get[field]!match[]] :and[…]`) and pass the value as an inline `{{{ … }}}` attribute on the consuming widget — then only that widget's subtree rebuilds.
 
 # Tiddler namespaces and persistence

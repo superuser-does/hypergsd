@@ -6,7 +6,7 @@ const render = makeRender(wiki, doc, $tw);
 const stylesheet = textOf(render("$:/plugins/yan/hypergsd/ui/stylesheet/sections").c);
 
 // Browser checks cover computed opacity; this guards the stylesheet's wikitext transport.
-t("completed panels carry a constant fade and half greyscale",
-  /&:has\(input\[data-hgsd-action="complete"\]:checked\)\s*\{\s*opacity:\s*0\.76;\s*filter:\s*grayscale\(0\.5\);\s*\}/.test(stylesheet), true);
+t("the panel's own completion attribute applies the fade and greyscale",
+  /&\[data-hgsd-complete="true"\]\s*\{\s*opacity:\s*0\.7;\s*filter:\s*grayscale\(0\.3\);\s*\}/.test(stylesheet), true);
 
 finish("PANEL MUTED");

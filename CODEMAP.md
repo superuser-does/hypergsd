@@ -966,7 +966,7 @@ ViewTemplate path: `view-body-top`/`view-body-bottom` (both `$:/tags/ViewTemplat
 before/after core body, looping the `$:/tags/hypergsd/ViewPlacement` tag list:
 per member, the type-tag match + `hgsd-config`/`hgsd-default` side pick the
 hook, the `list` field orders the bodies) → shared
-`view-body` panel (styled `<fieldset>` chassis; sections from two tag loops over
+`view-body` panel (styled `<fieldset>` chassis; `data-hgsd-complete` reflects the viewed tiddler's own `gsd_complete` field, so only `true` dims the panel, even if the Complete section is hidden; sections from two tag loops over
 ``$:/tags/hypergsd/PanelTemplate` portioned via modules/section-portions (Portion/N + the Top/Full bands), visibility-guarded; the chassis passes the
 core fold state so sections configured Hidden fold with the tiddler —
 see hgsd-transclude-member; both this gate and the slot gate admit
