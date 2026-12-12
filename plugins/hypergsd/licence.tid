@@ -62,4 +62,4 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ---
 
-The plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]] by Pictogrammers and [[credited upstream to Michael Irigoyen|https://pictogrammers.com/library/mdi/icon/sort-variant-off/]]. Licensed under the [[Apache License, Version 2.0|https://www.apache.org/licenses/LICENSE-2.0]] and adapted for use in ~TiddlyWiki.
+The plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]] from Pictogrammers' Material Design Icons. [[Original contribution by Piotr Ładoński|https://github.com/Templarian/MaterialDesign/issues/6333]]; published icon [[credited to Michael Irigoyen|https://pictogrammers.com/library/mdi/icon/sort-variant-off/]]. Licensed under the [[Apache License, Version 2.0|https://www.apache.org/licenses/LICENSE-2.0]] and adapted for use in ~TiddlyWiki.

@@ -23,7 +23,7 @@ Exceptions:
 
 * The main plugin derives from Roma Quintin Hicks's [[GSD5|https://gsd5.tiddlyhost.com/]] (MIT licence, //roma.hicks//). The required MIT licence notice for the derived portions is retained in the [[core plugin's licence tiddler|$:/plugins/yan/hypergsd/licence]].
 * The main plugin ships with [[refresh.js|$:/plugins/yan/hypergsd/modules/widgets/refresh.js]] (3-clause BSD licence, Saq Imtiaz)
-* The main plugin includes the icon [[$:/plugins/yan/hypergsd/images/sort-variant-off]] by Pictogrammers [[credited upstream to Michael Irigoyen|https://pictogrammers.com/library/mdi/icon/sort-variant-off/]] (Apache Licence, Version 2.0)
+* The main plugin includes the icon [[$:/plugins/yan/hypergsd/images/sort-variant-off]], [[created by Piotr Ładoński and Michael Irigoyen|https://github.com/Templarian/MaterialDesign/issues/6333]] as part of [[Pictogrammers Material Design Icons|https://pictogrammers.com/mdi/]] (Apache Licence, Version 2.0)
 
 Third-party components, not part of the HyperGSD project:
 
