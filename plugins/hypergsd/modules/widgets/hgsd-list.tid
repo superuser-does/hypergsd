@@ -171,10 +171,11 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
       <<add-button>>
     </span>
     <%if [<manual-order-title>has[list]] %>
-      <$button class="tc-btn-invisible hgsd-reset-list-order">
+      <$button class="tc-btn-invisible hgsd-reset-list-order" tooltip={{$:/language/hypergsd/Lists/ResetManualOrder}}>
         <$action-deletetiddler $tiddler=<<manual-order-title>> />
-        {{$:/language/hypergsd/Lists/ResetManualOrder}}
+        {{$:/plugins/yan/hypergsd/images/sort-variant-off}}
       </$button>
+
     <%endif%>
   </div>
   <hr />

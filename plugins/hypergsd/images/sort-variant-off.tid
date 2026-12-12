@@ -1,0 +1,6 @@
+licence: Apache-2
+tags: $:/tags/Image
+title: $:/plugins/yan/hypergsd/images/sort-variant-off
+
+\parameters (size:"22pt")
+<svg width=<<size>> height=<<size>> class="tc-image-sort-variant-off tc-image-button" viewBox="0 0 24 24"><path transform="translate(0.35 -0.25)" stroke="currentColor" stroke-width="0.5" stroke-linejoin="round" d="M20.84 22.73L11.11 13H3V11H9.11L6.11 8H3V6H4.11L1.11 3L2.39 1.73L22.11 21.46L20.84 22.73ZM15 11H14.2L15 11.8V11ZM21 8V6H9.2L11.2 8H21ZM3 18H9V16H3V18Z"/></svg>
