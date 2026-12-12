@@ -656,10 +656,14 @@ same resolved key; a
 │   ControlPanel included). $:/tags/Global/View = ViewTemplate subtree +
 │   edit-mode PREVIEW only (core ViewTemplate.tid imports it; the
 │   EditTemplate imports NOTHING extra, so edit-mode chrome sees only
-│   Global; there is no Global/Page tag). Global/View-tagged: hgsd-list,
-│   hgsd-convert, view-body-slot, new-item-buttons, the compatibility
-│   view-body-*-buttons files and type-gate (References and Contacts
-│   supply their own standard button procedures in the same scope).
+│   Global; there is no Global/Page tag). The default core single-tiddler
+│   window skips the ViewTemplate imports and siblings. modules/startup/window.js
+│   supplies ui/window-template for default tm-open-window requests. It imports
+│   the view scope and renders the actual core body plus the HyperGSD family's
+│   ViewTemplate contributions in order. Shadow ownership and parent-plugin
+│   metadata discover installed sub-plugins; ViewPlacement and the panel/list
+│   tags work unchanged, with no additional window registration.
+│   Explicit window templates bypass this integration.
 │   Staying Global — modal-blocked: hgsd-pick/-pick-field,
 │   create-and-add, run-after-create, realm-scopes, status-buttons,
 │   event-handler; chrome-blocked: hgsd-new-button (capture sidebar +
@@ -1048,7 +1052,7 @@ section-mode gate, so no section passes anything), and
 Refresh guards (whitelists passed as `subfilter` to `<$refresh>`):
 all four GSD gates (view-body, view-body-project, view-body-contact, list
 engine) open on listed types via the GENERIC run (draft-immune: [!is[draft]tags[]] heads the chain — drafts inherit the base tiddler's tags, so without the head every editor keystroke opened every gate carrying the subfilter)
-`[subfilter<hgsd-type-gate>]` (a `$:/tags/Global/View` \procedure — every consumer renders inside a ViewTemplate, and harnesses import the tag explicitly)
+`[subfilter<hgsd-type-gate>]` (a `$:/tags/Global/View` \procedure shared by panels and dashboards, imported by both story and HyperGSD window templates)
 `[tags[]] :and[tag[$:/tags/hypergsd/Type]]` — input-driven: emits the
 known-type tags carried by the changed tiddlers; extension types work
 with zero core edits). It MUST stay a plain additive subfilter run — inlining

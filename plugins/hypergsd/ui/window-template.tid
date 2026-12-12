@@ -1,0 +1,41 @@
+title: $:/plugins/yan/hypergsd/ui/window-template
+
+\whitespace trim
+\procedure hgsd-window-body-member()
+[<currentTiddler>match[$:/core/ui/ViewTemplate/body]] [<currentTiddler>shadowsource[]match[$:/plugins/yan/hypergsd]] [<currentTiddler>shadowsource[]get[parent-plugin]match[$:/plugins/yan/hypergsd]]
+\end
+\define containerClasses()
+tc-page-container tc-page-view-$(storyviewTitle)$ tc-language-$(languageTitle)$
+\end
+\import [subfilter{$:/core/config/GlobalImportFilter}]
+
+<$vars
+	tv-config-toolbar-icons={{$:/config/Toolbar/Icons}}
+	tv-config-toolbar-text={{$:/config/Toolbar/Text}}
+	tv-config-toolbar-class={{$:/config/Toolbar/ButtonClass}}
+	tv-show-missing-links={{$:/config/MissingLinks}}
+	storyviewTitle={{$:/view}}
+	languageTitle={{{ [{$:/language}get[name]] }}}>
+
+<div class=<<containerClasses>>>
+
+<$navigator story="$:/StoryList" history="$:/HistoryList">
+
+<$importvariables filter="[all[shadows+tiddlers]tag[$:/tags/Macro/View]!is[draft]] [all[shadows+tiddlers]tag[$:/tags/Global/View]!is[draft]]">
+<$let storyTiddler=<<currentTiddler>>>
+<!-- Retain ViewTemplate order and leave the original body cascade in charge of authored content. -->
+<$list filter="[all[shadows+tiddlers]tag[$:/tags/ViewTemplate]!is[draft]] :filter[subfilter<hgsd-window-body-member>]" variable="listItem">
+<%if [<listItem>match[$:/core/ui/ViewTemplate/body]] %>
+<$transclude tiddler="$:/core/ui/ViewTemplate/body" mode="block"/>
+<%else%>
+<$transclude tiddler=<<listItem>>/>
+<%endif%>
+</$list>
+</$let>
+</$importvariables>
+
+</$navigator>
+
+</div>
+
+</$vars>
