@@ -29,7 +29,7 @@ exports.move = function(wiki, record, automatic, visible, source, before) {
 	const group = new Set(visible);
 	let position = 0;
 	const list = sequence.map(title => group.has(title) ? arrangedGroup[position++] : title);
-	wiki.addTiddler(new $tw.Tiddler(wiki.getCreationFields(), wiki.getTiddler(record), {title: record, list}, wiki.getModificationFields()));
+	wiki.setText(record, "list", undefined, list);
 	return true;
 };
 })();

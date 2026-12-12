@@ -34,12 +34,13 @@ async function run(browser) {
   await section.scrollIntoViewIfNeeded();
   await page.evaluate(() => {
     const wiki = $tw.wiki, addTiddler = wiki.addTiddler;
-    window.reorderProbe = {writes: [], changes: [], nativeStarts: 0};
+    window.reorderProbe = {writes: [], changes: [], nativeStarts: 0, pageRefreshes: 0};
     wiki.addTiddler = function(tiddler) {
       reorderProbe.writes.push(tiddler.fields.title);
       return addTiddler.apply(this, arguments);
     };
     wiki.addEventListener("change", changes => reorderProbe.changes.push(Object.keys(changes)));
+    $tw.hooks.addHook("th-page-refreshed", () => { reorderProbe.pageRefreshes++; });
     document.addEventListener("dragstart", () => reorderProbe.nativeStarts++, true);
   });
   const point = async locator => {
@@ -58,7 +59,7 @@ async function run(browser) {
     for (const target of targets) {
       const end = await point(target);
       await page.mouse.move(...end, {steps: 6});
-      await page.mouse.move(...end);
+      await page.mouse.move(...await point(target));
     }
     if (beforeRelease) await beforeRelease();
     if (cancel) await page.keyboard.press("Escape");
@@ -80,6 +81,8 @@ async function run(browser) {
   }
   const row = link(alpha).locator("..");
   const restingRow = await row.boundingBox();
+  const restingLink = await link(alpha).boundingBox();
+  const restingNode = await row.elementHandle();
   const restingBackground = await row.evaluate(element => getComputedStyle(element).backgroundColor);
   await drag(link(charlie), [link(bravo), link(alpha)], true, async () => {
     const marker = section.locator(".tc-droppable.tc-dragover:has(> .hgsd-order-placeholder)");
@@ -87,29 +90,34 @@ async function run(browser) {
     const style = await marker.evaluate(element => {
       const placeholder = element.querySelector(":scope > .tc-droppable-placeholder");
       const reference = document.createElement("div");
-      reference.className = "tc-droppable tc-dragover";
+      reference.className = "tc-links-draggable-list tc-droppable tc-dragover";
       reference.style.position = "absolute";
       const corePlaceholder = document.createElement("span");
       corePlaceholder.className = "tc-droppable-placeholder";
       reference.append(corePlaceholder);
-      document.body.append(reference);
-      const {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents} = getComputedStyle(placeholder);
-      const result = {borderTopStyle, borderTopColor, borderTopWidth, borderBottomWidth, pointerEvents, nativeColour: getComputedStyle(corePlaceholder).borderTopColor, background: getComputedStyle(element).backgroundColor};
+      element.append(reference);
+      const border = node => {
+        const style = getComputedStyle(node);
+        return [style.borderTop, style.borderRight, style.borderBottom, style.borderLeft];
+      };
+      const result = {border: border(placeholder), nativeBorder: border(corePlaceholder), height: placeholder.getBoundingClientRect().height, nativeHeight: corePlaceholder.getBoundingClientRect().height, pointerEvents: getComputedStyle(placeholder).pointerEvents, background: getComputedStyle(element).backgroundColor};
       reference.remove();
       return result;
     });
-    assert.equal(style.borderTopStyle, "dashed");
-    assert.equal(style.borderTopColor, style.nativeColour);
-    assert.equal(style.borderTopWidth, "2px");
-    assert.equal(style.borderBottomWidth, "0px");
+    assert.deepEqual(style.border, style.nativeBorder);
+    assert.match(style.border[0], /dashed/);
+    assert.ok(style.height > 0);
+    assert.equal(style.height, style.nativeHeight);
     assert.equal(style.pointerEvents, "none");
     assert.equal(style.background, restingBackground);
-    assert.deepEqual(await row.boundingBox(), restingRow);
+    assert.ok((await link(alpha).boundingBox()).y > restingLink.y);
+    assert.equal(await row.evaluate((element, original) => element === original, restingNode), true);
     assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   });
-  assert.deepEqual(await page.evaluate(() => [reorderProbe.writes, reorderProbe.changes]), [[], []]);
+  assert.deepEqual(await page.evaluate(() => [reorderProbe.writes, reorderProbe.changes, reorderProbe.pageRefreshes]), [[], [], 0]);
   assert.ok(await page.evaluate(() => reorderProbe.nativeStarts > 0));
   assert.equal(await section.locator(".hgsd-order-placeholder").count(), 0);
+  assert.deepEqual(await row.boundingBox(), restingRow);
   assert.deepEqual(await visible(), [alpha, bravo, charlie]);
   await drag(link(charlie), [link(alpha)]);
   await page.waitForFunction(record => $tw.wiki.tiddlerExists(record), record, {timeout: 3000});

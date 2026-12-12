@@ -81,7 +81,7 @@ ListOrderDrag.prototype.hover = function(event) {
 ListOrderDrag.prototype.mark = function(target) {
 	if (this.marker === target) return;
 	if (this.marker) {
-		this.marker.classList.remove("tc-droppable", "tc-dragover");
+		this.marker.classList.remove("tc-links-draggable-list", "tc-droppable", "tc-dragover");
 		this.placeholder.remove();
 	}
 	if (target) {
@@ -90,7 +90,7 @@ ListOrderDrag.prototype.mark = function(target) {
 			this.placeholder.className = "tc-droppable-placeholder hgsd-order-placeholder";
 			this.placeholder.setAttribute("aria-hidden", "true");
 		}
-		target.classList.add("tc-droppable", "tc-dragover");
+		target.classList.add("tc-links-draggable-list", "tc-droppable", "tc-dragover");
 		target.prepend(this.placeholder);
 	}
 	this.marker = target;

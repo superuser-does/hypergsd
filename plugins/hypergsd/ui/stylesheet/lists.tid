@@ -42,27 +42,18 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
 }
 
 .hgsd-order-end {
-  block-size: 0.5em;
+  padding-block-end: 0.5em;
 }
 
-.tc-droppable.tc-dragover:has(> .hgsd-order-placeholder) {
-  position: relative;
+.gsd-list-item.tc-dragover:has(> .hgsd-order-placeholder) {
+  flex-wrap: wrap;
+  row-gap: 0;
 }
 
-/* Use the theme's dashed placeholder border without making space for another row. */
+/* Give the core placeholder its own line above the row controls. */
 .tc-droppable.tc-dragover > .tc-droppable-placeholder.hgsd-order-placeholder {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  block-size: 0;
-  border-width: 2px 0 0;
+  flex-basis: 100%;
   pointer-events: none;
-}
-
-@media (forced-colors: active) {
-  .tc-droppable.tc-dragover > .tc-droppable-placeholder.hgsd-order-placeholder {
-    border-block-start-color: Highlight;
-  }
 }
 
 /* Rows: gap is the sole spacing between members — invisible buttons carry no padding and flex never renders inter-widget whitespace, so nothing else separates the controls; the panel chassis is excluded because its children are the portion bands, which space themselves by margin. */
