@@ -39,6 +39,10 @@ All database queries route through TW's C-level tag index for instant lookups.
 
 The `$:/tags/hypergsd/Type` tag list tiddler carries NO `list` field — membership comes from the tag index, and the type dropdown's order is engine-determined (title-sorted); pin a specific position with `list-before`/`list-after` on an individual type tiddler.
 
+### Dashboard grouping and sorting relevance
+
+Lead each row-producing `list-filter` run with a literal registered type `tag[]` and keep subsequent operators row-preserving so available options stay stable when the list empties. Classify the core parse tree (`modules/list-filter-types.js`), not substrings: a subtraction or `:filter` predicate can mention another type without returning its rows. Leave unfamiliar or title-changing operators on the row-tag fallback. Explicit `group-members` remains authoritative, including its exemption from GroupBy visibility defaults.
+
 ### List membership vs portion placement
 
 **Membership and portion are separate tags.** A list renders on a dashboard only through the plain membership tag (`$:/tags/hypergsd/Lists/<Page>`); the `…/Portion/N` tag positions an EXISTING member, and the Settings portion picker retags but cannot ADD membership — its visibility-list host enumerates `[<tag-list>]tagging[]` members only, so a non-member never appears there to be picked. Symptom signature: "moved a list to Portion/3" (in Settings or by hand-tagging the portion alone) renders NOTHING — no third column, not even a wrapped third section — because the portions loop's `:and[tagging[]]` drops the list entirely. The entry move is tagging MEMBERSHIP (an override tiddler for a plugin-shipped list); after that the picker manages placement. Confusion is easy because one list can be a member of several tag lists (future-action-list belongs to Lists/Action, not Lists/Dashboard) — check WHICH list's settings surface you are editing before concluding the layout ignored you.

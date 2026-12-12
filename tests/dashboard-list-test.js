@@ -611,6 +611,18 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
   check("action list offers every dimension (contact/context declare action)",
     stripOf('list-heading="TX" list-filter="[tag[$:/GSD/Action]]" group-select="yes"'),
     ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
+  check("empty action list offers the same dimensions as a populated action list",
+    stripOf('list-heading="TX empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" group-select="yes"'),
+    ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
+  check("an action tag in an exclusion does not classify an empty project list as actions",
+    stripOf('list-heading="TX subtract" list-filter="[tag[$:/GSD/Project]tag[ZZ absent tag]] -[tag[$:/GSD/Action]get[gsd_project]]" group-select="yes"'),
+    ["None", "Projects", "Realms", "Priority"]);
+  check("an empty union of typed runs offers the dimensions of both types",
+    stripOf('list-heading="TX union" list-filter="[tag[$:/GSD/Reference]tag[ZZ absent tag]] [tag[$:/GSD/Action]tag[ZZ absent tag]]" group-select="yes"'),
+    ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
+  check("a title-changing operator falls back to the types of the actual results",
+    stripOf('list-heading="TX transform" list-filter="[tag[$:/GSD/Action]get[gsd_project]tag[$:/GSD/Project]]" group-select="yes"'),
+    ["None", "Projects", "Realms", "Priority"]);
   check("group-members overwrite wins over relevance",
     stripOf('list-heading="TY" list-filter="[tag[$:/GSD/Reference]]" group-select="yes" group-members="[[$:/plugins/yan/hypergsd-contacts/ui/group-by/contact]] [[$:/plugins/yan/hypergsd/ui/group-by/realm]]"'),
     ["None", "Contacts", "Realms"]);
@@ -629,12 +641,13 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
     const c = doc.createElement("div"); w.render(c);
     const out = [];
-    (function f(n) {
+    (function f(n, inStrip) {
       if (!n || typeof n !== "object") return;
-      if (Array.isArray(n)) return n.forEach(f);
       if (!n.isTiddlyWikiFakeDom) return;
-      if (n.tag === "option") out.push(String((n.attributes || {}).value || ""));
-      (n.children || []).forEach(f);
+      const attributes = n.attributes || {};
+      const isInStrip = inStrip || attributes.class === "hgsd-group-strip";
+      if (isInStrip && n.tag === "option") out.push(String(attributes.value || ""));
+      (n.children || []).forEach(child => f(child, isInStrip));
     })(c);
     return out;
   };
@@ -647,6 +660,9 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
   const actionOpts = sortOptionsOf('list-heading="TA" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" sort-select="yes"');
   check("sort-only ACTION list offers both typed members",
     [actionOpts.indexOf("ZZ typed cat sort") !== -1, actionOpts.indexOf("ZZ typed bare sort") !== -1], [true, true]);
+  check("empty sort-only action list offers the same options",
+    sortOptionsOf('list-heading="TA empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" sort-select="yes"'),
+    actionOpts);
   wiki.deleteTiddler("ZZ typed cat sort"); wiki.deleteTiddler("ZZ typed bare sort"); wiki.deleteTiddler("ZZ act2"); wiki.deleteTiddler("R2");
 }
 
@@ -1455,9 +1471,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     [relSort.divs, relSort.hasSelect, relSort.radios.length, relSort.hasGroupLabel], [1, true, 0, false]);
   wiki.deleteTiddler("$:/config/hypergsd/GroupBy/hidden/" + GBT2 + "realm");
 
-  // an empty list still offers the universal dimension
-  const emptyList = stripInfo('list-heading="ZZ empty" list-filter="[tag[$:/GSD/Action]gsd_status[nonexistent]]" group-select="yes"');
-  check("auto-hide: empty list keeps universal dimensions",
+  const emptyList = stripInfo('list-heading="ZZ empty" list-filter="[tag[ZZ absent tag]]" group-select="yes"');
+  check("auto-hide: an empty list of unknown type keeps universal dimensions",
     emptyList.radios, ["None", "Realms"]);
 
   // every member unticked: hidden config alone empties the set

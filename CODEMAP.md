@@ -243,9 +243,12 @@ same resolved key; a
 │       │                        (leading None = flat) per $:/tags/hypergsd/GroupBy
 │       │                        member; members may declare hgsd-types (absent =
 │       │                        universal) and the strip offers only dimensions
-│       │                        matching the list's own items' types (derived
-│       │                        INSIDE the buster gate — item edits never re-run
-│       │                        it); group-members="<filter>" overwrites the
+│       │                        matching the list's types. Grouping and sorting
+│       │                        derive them from list-filter's leading registered
+│       │                        type tags via modules/list-filter-types.js, even
+│       │                        when scoped rows are empty. Unrecognised filter
+│       │                        shapes fall back to the visible rows' types.
+│       │                        group-members="<filter>" overwrites the
 │       │                        offered set outright (type relevance skipped),
 │       │                        composing from hgsd-group-default = the
 │       │                        GroupBy tag-index enumeration in render order
