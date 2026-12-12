@@ -7,7 +7,7 @@ title: Widgets
 ! ~HyperGSD Widgets
 
 ;[[$hgsd.list|hgsd.list widget]]
-:Realm-aware, refresh-frozen list engine used by every dashboard. See its own page for the full parameter table and examples.
+:Realm-aware list engine used by dashboards. See its own page for the parameter table and examples, or [[list creation buttons|Procedures and Globals]] for the standard + buttons.
 
 ;[[<$hgsd.toggle>|$:/plugins/yan/hypergsd/modules/widgets/hgsd-toggle]]
 :Disclosure wrapper: children render behind a show/hide button pair over the standard reveal idiom. Default state is per hosting page (`$:/state/hypergsd/show-completed/<page>`, shared by members using the default together); `state`/`state-prefix`/`class` override, and `unwrap-tag-lists` renders children bare when the member is a tag's whole content (the dedicated Completed pages). Used by the dashboard completed lists (the pair passing explicit `…/actions@<page>` / `…/projects@<page>` states so the two toggle independently) and the project view's completed member.

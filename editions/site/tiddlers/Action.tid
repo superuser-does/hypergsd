@@ -29,4 +29,4 @@ Actions may also carry any number of context tags (see [[Context|Context]]) and 
 The attributes panel for actions is assembled from [[PanelTemplate|PanelTemplate]] sections; its placement defaults to ''bottom'' (`$:/config/hypergsd/Placement/Action`).
 
 ! Best Practice
-Create actions with `<$hgsd.new-button>` so realm, project and context are inherited from the calling tiddler.
+On a project, contact or context page, use the + beside the action list to preselect the corresponding project, contact or context. For your own lists, use `hgsd-new-button-action` (see [[list creation buttons|Procedures and Globals]]). Use [[$hgsd.new-button|hgsd.new-button widget]] directly for a custom button.

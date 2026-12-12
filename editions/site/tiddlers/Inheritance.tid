@@ -14,8 +14,7 @@ Each member is transcluded with these variables:
 
 * `create-title` — the tiddler being created
 * `new-type` — its GSD type
-* `calling-tiddler` — the tiddler whose panel the creation came from; blank
-  when invoked outside the story river (toolbar, sidebar)
+* `calling-tiddler` — the caller supplied by the creation button, usually the tiddler whose panel or list heading opened the modal; normally blank for toolbar and sidebar buttons
 * `new-data-title`, `new-state` — the modal's two temps
 
 Tag rules send `tm-add-tag` within the surrounding fieldmangler (they render
@@ -26,18 +25,11 @@ Field values are the attribute sections' responsibility at pick time.
 
 !! Shipped members
 
-* `HyperGSD` — ''tag inheritance'': the caller's tags flow onto the new item,
-  except `$:/`-prefixed (system) tags — type, realm and tickler families must
-  never leak, and deliberate system-tag relationships ship their own rule
-  instead. A blank calling-tiddler (creation outside the story river)
-  inherits nothing. Users switch this off in Settings → Behaviour
-  (''Inherit the tiddler's tags when creating from its panel'',
-  `$:/config/hypergsd/inherit-tags`); realm and context rules are unaffected.
-* `HyperGSD` — ''realm tags'': the modal's effective-realm state (NoRealm/none
-  guards; a typed new-realm name wins) plus the caller's realm tags, unique.
-* `HyperGSD-Contexts` — ''context tags'': the modal's picked context, the
-  effective-context state and the caller's context tags, validated as
-  contexts, for types that take contexts.
+* `HyperGSD` — ''tag inheritance'': the caller's tags flow onto the new item, except `$:/`-prefixed system tags and registered [[type tags|Type tag list]]. For example, the non-system type tag `GSD/Contexts` is not copied from a context tiddler. A blank caller contributes nothing. Users can turn this off in Settings → Behaviour (`$:/config/hypergsd/inherit-tags`); realm and context rules are unaffected.
+* `HyperGSD` — ''realm tags'': the modal's effective-realm state (NoRealm/none guards; a typed new-realm name wins) plus the caller's realm tags, unique.
+* `HyperGSD-Contexts` — ''context tags'': the modal's selected contexts, the effective-context state and the caller's context tags, validated as contexts, for types that take contexts.
+
+[[List creation buttons|Procedures and Globals]] can supply editable defaults when the modal opens. The inheritance rules are separate and run only on submit.
 
 !! Removal
 

@@ -2,7 +2,38 @@ caption: Procedures and Globals
 tags: Documentation [[HyperGSD API]]
 title: Procedures and Globals
 
-Besides widgets, ~HyperGSD exports procedures on the `$:/tags/Global` tag (plus shared components under `$:/plugins/yan/hypergsd/ui/components/` and chassis procedures in `modules/section-portions`). They are implementation surfaces you can call from custom content, but their parameter contracts are internal — unlike widgets, they may change between releases.
+Besides widgets, ~HyperGSD exports procedures for use in wikitext. The standard list buttons below are intended for custom lists. Other globals are implementation details and may change between releases.
+
+! List creation buttons
+
+Use these procedures in [[$hgsd.list|hgsd.list widget]]'s `add-button` slot or directly in a tiddler's body. They render the standard + button and open the new-item modal. They are available in the ViewTemplate and edit preview (`$:/tags/Global/View`).
+
+| !Procedure call | !What it creates |
+|`<<hgsd-new-button-action>>` |A next action. Pass `waiting` or `future` for another status. |
+|`<<hgsd-new-button-project>>` |An active project. Pass `future` for a future project. |
+|`<<hgsd-new-button-contact>>` |A contact (requires the Contacts plugin). |
+|`<<hgsd-new-button-reference>>` |A reference (requires the References plugin). |
+
+The same procedure works on a project, contact, context or ordinary page. The built-in views supply their own defaults; an ordinary page needs no special tags or setup. To supply a default on your own dashboard, wrap just the relevant lists in a `$let`:
+
+```
+<$let hgsd-new-project="House renovation">
+  <$hgsd.list
+    list-heading="Waiting for house renovation"
+    list-filter="[tag[$:/GSD/Action]gsd_project<hgsd-new-project>gsd_status[waiting]gsd_complete[false]]"
+    add-button="<<hgsd-new-button-action waiting>>" />
+</$let>
+```
+
+Keep the quotes around the `add-button` call so its arguments and defaults are resolved in the heading. The `list-filter` decides which items appear. The scoped variables only supply defaults to buttons; they don't filter rows automatically.
+
+| !Optional variable | !Value | !Buttons that use it |
+|`hgsd-new-project` |Project tiddler title |Action, project, reference |
+|`hgsd-new-contact` |Contact tiddler title |Action (the contact picker is action-only) |
+|`hgsd-new-context` |One context tiddler title, including any spaces |Action, project |
+|`hgsd-new-realm` |Realm name without `$:/GSD/Realm/`; used when no effective realm is set |Action, project, reference |
+
+The older button procedure names still work. For custom button content, sidebar controls or a new item type, use [[$hgsd.new-button|hgsd.new-button widget]] directly.
 
 ! Globals
 

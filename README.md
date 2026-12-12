@@ -35,23 +35,6 @@ Each sub-plugin needs the main plugin installed.
 
 ## Development
 
-### Add a creation button to your own list
-
-Use the existing `add-button` slot. For example, this lists incomplete waiting actions and gives the heading a **+** that opens a new waiting action:
-
-```html
-<$hgsd.list
-  list-heading="Waiting actions"
-  list-filter="[tag[$:/GSD/Action]gsd_status[waiting]gsd_complete[false]]"
-  add-button="<<hgsd-new-button-action waiting>>" />
-```
-
-Keep the quotes around the call so TiddlyWiki evaluates it in the heading. Use `<<hgsd-new-button-action>>` for a next action, or pass `waiting` or `future`. `<<hgsd-new-button-project>>` defaults to active and accepts `future`. The Contacts and References plugins provide `<<hgsd-new-button-contact>>` and `<<hgsd-new-button-reference>>` respectively.
-
-The same button works on any page. Project, contact and context views supply their own defaults. If your dashboard should preselect a project, wrap its lists in `<$let hgsd-new-project="House renovation">…</$let>`. Action and project buttons also accept scoped `hgsd-new-contact`, `hgsd-new-context` and `hgsd-new-realm`; reference buttons use project and realm. Only buttons inside that scope use those defaults. A scope changes what the button preselects, not which rows the list shows.
-
-### Build the site
-
 The main wiki lives in the `editions/site/` edition. TiddlyWiki automatically loads every folder under a wiki's `plugins/` directory, so both scripts below stage a copy of the root `plugins/` into `editions/site/plugins/` (gitignored) before doing anything:
 
 ```

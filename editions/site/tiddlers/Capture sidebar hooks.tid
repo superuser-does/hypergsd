@@ -17,7 +17,7 @@ The capture sidebar renders its entries — the members of `$:/tags/hypergsd/Cap
 ;Portion/4
 :The realm note.
 
-A button is usually a single `<$hgsd.new-button>` invocation with its own `lingo-base` (tooltip/aria via full-path transclusions in attribute position). The button for a type shipped by a sub-plugin must live in that sub-plugin: absence of the plugin removes the member (and its strings) structurally, with no existence gate needed. A portion whose members are all absent renders no gap.
+A button is usually a single `<$hgsd.new-button>` invocation with its own `lingo-base` (tooltip/aria via full-path transclusions in attribute position). Use the widget directly here: the [[standard list buttons|Procedures and Globals]] are scoped to tiddler views and edit previews, not the sidebar. The button for a type shipped by a sub-plugin must live in that sub-plugin: absence of the plugin removes the member (and its strings) structurally, with no existence gate needed. A portion whose members are all absent renders no gap.
 
 Within-portion order is the engine's tag-list order — the tag list's `list` field first, then member `list-before`/`list-after` pins (the new-reference button pins itself after the core new-project button), then engine order; a user-level `list` field (written by the drag list below) overrides the pins. Order and visibility are configured in Settings → Sidebar: one drag list for the whole tab, a numeric Portion picker on every row (pick a number in use, or the next-free number it offers to start a fresh portion), and the checkbox hides an entry — `$:/config/hypergsd/Capture/visibility/<title>`, default show. The review sidebar works the same way over `$:/tags/hypergsd/Review`.
 

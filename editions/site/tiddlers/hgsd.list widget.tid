@@ -16,11 +16,11 @@ The `$hgsd.list` widget is the single list engine behind every dashboard and reu
 |sort-select |`no` |`yes` renders the Sort by select ahead of the grouping strip, driven by the `$:/tags/hypergsd/SortBy` tag list. |
 |group-default |_(empty)_ |A GroupBy tiddler title applied while no strip choice exists. |
 |sort-default |modified-desc member |A SortBy tiddler title applied while no strip choice exists. |
-
-Default precedence, group and sort alike: the per-instance view state (`$:/config/hypergsd/list-view/<host>/<heading>`) wins, then the per-list default (`$:/config/hypergsd/list-default/<heading>` — written by the Group by / Sort by pickers on the list's Settings page, keyed by the heading so one default serves every host the list renders on), then these parameters. Lists sharing a heading share a default.
-|add-button |— |Content transcluded into the list header (typically a `<<new-…-button>>` invocation). |
+|add-button |— |Wikitext rendered in the heading, even when the list is empty. For a standard + button, pass a quoted call such as `add-button="<<hgsd-new-button-action>>"`. See [[list creation buttons|Procedures and Globals]]. Omit it for a heading with no creation button. |
 |future-items-sweep |`no` |`yes` hides items whose parent project (the tiddler named by `gsd_project`) is not active, when `$:/config/hypergsd/dashboard-future-project-items` is `hide`. Items without a parent always pass. |
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |''Always evaluated'' — same contract as [[$hgsd.pick|hgsd.pick widget]]: output = allowed realm tags + optional `no-realm` sentinel; omitted = the review sidebar's selection; `""` falls back to `hgsd-realm-all` (everything); any other value evaluated as given |
+
+Default precedence, group and sort alike: the per-instance view state (`$:/config/hypergsd/list-view/<host>/<heading>`) wins, then the per-list default (`$:/config/hypergsd/list-default/<heading>` — written by the Group by / Sort by pickers on the list's Settings page, keyed by the heading so one default serves every host the list renders on), then these parameters. Lists sharing a heading share a default.
 
 !! Realm scoping
 
@@ -39,14 +39,15 @@ Rows come from `\procedure hgsd-item()`: tiddlers tagged `$:/tags/hypergsd/Fragm
 
 ! Examples
 
-Next Actions for a dashboard, grouped by project, hiding items parked under future projects:
+Next actions for a dashboard, grouped by project, with a + button and with items under future projects hidden:
 
 ```
 <$hgsd.list
   list-heading="Next Actions"
-  list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]] +[sort[title]]"
+  list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]"
   group-by="gsd_project"
-  future-items-sweep="yes"/>
+  future-items-sweep="yes"
+  add-button="<<hgsd-new-button-action>>" />
 ```
 
 A flat list of everything tagged with a custom extension type `$:/GSD/Stakeholder` (see [[Type tag list|Type tag list]]):
