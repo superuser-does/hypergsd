@@ -1,0 +1,25 @@
+title: Panel completion attribute
+tags: Documentation [[HyperGSD API]]
+
+The HyperGSD view panel exposes the viewed tiddler's own `gsd_complete` field on its `.hgsd-panel-fieldset` element:
+
+```
+data-hgsd-complete={{!!gsd_complete}}
+```
+
+`{{!!gsd_complete}}` is a TiddlyWiki field reference for the current tiddler. It sets the HTML attribute; CSS reads the attribute, not the tiddler field directly.
+
+!! Styling completed panels
+
+Match the exact string `"true"`. Testing for the presence of `[data-hgsd-complete]` alone also matches panels whose field is `false` or missing.
+
+```
+.hgsd-panel-fieldset[data-hgsd-complete="true"] {
+  opacity: 0.7;
+  filter: grayscale(0.3);
+}
+```
+
+This is the shipped rule. Completing a prerequisite or dependant does not dim the viewed panel. Hiding the Complete section does not affect the attribute, and changing the field updates it without replacing the panel.
+
+See also [[Panel chrome]] and [[Fields and State]].
