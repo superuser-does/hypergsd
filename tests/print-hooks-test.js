@@ -42,16 +42,16 @@ t("print stylesheet is @media print only", printCss.indexOf("@media print") !== 
 t("priorities print block hides its own clear hook", /@media print[\s\S]*\.hgsd-priority-clear/.test(textOf("$:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities")));
 // the priorities rewire: generated letter rules, the print line-ink swap, and no abbreviated names
 const prioSheet = textOf("$:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities");
-t("priorities stylesheet defines the generated custom properties", prioSheet.indexOf("&#x2D;&#x2D;priority-line") !== -1 && prioSheet.indexOf("hgsd-priority-") !== -1);
+t("priorities stylesheet defines the generated custom properties", prioSheet.indexOf("--priority-line:") !== -1 && prioSheet.indexOf("hgsd-priority-") !== -1);
 {
 	const printBlock = prioSheet.substring(prioSheet.indexOf("@media print"));
-	t("priorities print swap takes the line ink for the outline only (text and icons keep their ink in every media)", /^\s*border-color: var\(&#x2D;&#x2D;priority-line\)/m.test(printBlock) && !/^\s*color:/m.test(printBlock), printBlock.replace(/\s+/g, " "));
+	t("priorities print swap takes the line ink for the outline only (text and icons keep their ink in every media)", /^\s*border-color: var\(--priority-line\)/m.test(printBlock) && !/^\s*color:/m.test(printBlock), printBlock.replace(/\s+/g, " "));
 }
 const fs = require("fs");
 const prioSources = [];
 (function walk(d) { for (const e of fs.readdirSync(d, {withFileTypes: true})) { const p = d + "/" + e.name; if (e.isDirectory()) walk(p); else if (e.name.endsWith(".tid")) prioSources.push(p); } })(__dirname + "/../plugins/hypergsd-priorities");
 t("no abbreviated prio- names ship in the priorities plugin", prioSources.every(p => fs.readFileSync(p, "utf8").indexOf("prio-") === -1), prioSources.filter(p => fs.readFileSync(p, "utf8").indexOf("prio-") !== -1).join(" "));
-// the generated rules as wikified output: the dictionary values land in the CSS (entity dashes decode to --)
+// The generated rules must carry the dictionary values in the rendered CSS.
 {
 	const sp = wiki.parseTiddler("$:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities");
 	const sw = wiki.makeWidget(sp, {document: doc, parentWidget: $tw.rootWidget});
@@ -60,7 +60,7 @@ t("no abbreviated prio- names ship in the priorities plugin", prioSources.every(
 		if (x.isTiddlyWikiFakeDom || x.tag !== undefined) { s += (x.textContent || ""); (x.children || []).forEach(g); return; } s += (x.text || ""); (x.children || []).forEach(g); })(n); return s; })(sc);
 	t("generated letter rules carry the dictionary colours", cssText.indexOf(".hgsd-priority-A {--priority-fill:#B3261E;--priority-ink:#FFFFFF;--priority-line:#8B1A14;") !== -1, cssText.substring(cssText.indexOf(".hgsd-priority-A"), 120));
 	t("generated option rules read the dictionary directly", cssText.indexOf('option[value="A"]') !== -1 && cssText.indexOf("#B3261E") !== -1);
-	t("wikified sheet keeps the custom-property dashes (comments excluded — prose dashes typography-convert in comments, harmlessly)", ((c) => c.indexOf("--priority-fill") !== -1 && c.indexOf("\u2013priority") === -1)(cssText.replace(/\/\*[\s\S]*?\*\//g, "")));
+	t("wikified sheet keeps the custom-property dashes in references", cssText.includes("var(--priority-fill)") && !cssText.includes("var(\u2013priority-fill)"));
 }
 // the redundancy removal: the shared lists stylesheet no longer sizes the clear ×
 // (core's button svg.tc-image-button rule owns that inside every button host)

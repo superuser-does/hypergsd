@@ -1,5 +1,6 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd/ui/stylesheet/pick-filter
+type: text/css
 
 .hgsd-pick-filter {
   display: flex;

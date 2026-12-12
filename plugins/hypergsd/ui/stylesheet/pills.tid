@@ -1,26 +1,27 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd/ui/stylesheet/pills
 
-<!-- Use entities for custom-property dashes so the wikitext typography rule cannot turn them into an en dash. -->
+\rules only commentinline entity filteredtranscludeinline html macrocallinline
+
 button.item-status {
   position: relative;
   background: transparent;
-  border: 1px solid <<colour sidebar-controls-foreground>>;
+  border: 1px solid var(--tpc-sidebar-controls-foreground);
   border-radius: 0;
   padding: 0;
   font: inherit;
   font-weight: 600;
   min-inline-size: max(24px, 1.5em);
   min-block-size: 24px;
-  color: <<colour sidebar-controls-foreground>>;
+  color: var(--tpc-sidebar-controls-foreground);
   &[aria-pressed=true] {
-    background-color: var(&#x2D;&#x2D;pill-bg);
-    color: var(&#x2D;&#x2D;pill-fg);
-    border-color: var(&#x2D;&#x2D;pill-fg);
+    background-color: var(--pill-bg);
+    color: var(--pill-fg);
+    border-color: var(--pill-fg);
   }
   &:focus-visible {
     z-index: 1;
-    outline: 2px solid <<colour foreground>>;
+    outline: 2px solid var(--tpc-foreground);
     outline-offset: 1px;
   }
 }
@@ -30,7 +31,7 @@ button.item-status {
 <$list variable="status-colour-status" filter="[function[hgsd-status-set],<status-colour-type>]">
 <$let pill-class={{{ [<status-colour-type>addsuffix[-]addsuffix<status-colour-status>] }}}
   pill-border-index={{{ [<status-colour-type>addsuffix[-]addsuffix<status-colour-status>addsuffix[-border]] }}}>
-.<$text text=<<pill-class>>/>&#x20;{&#x2D;&#x2D;pill-bg:{{{ [[$:/plugins/yan/hypergsd/ui/stylesheet/hgsd-status-colours]getindex<pill-class>else[#888888]] }}};&#x2D;&#x2D;pill-fg:{{{ [[$:/plugins/yan/hypergsd/ui/stylesheet/hgsd-status-colours]getindex<pill-border-index>else[#666666]] }}};
+.<$text text=<<pill-class>>/>&#x20;{--pill-bg:{{{ [[$:/plugins/yan/hypergsd/ui/stylesheet/hgsd-status-colours]getindex<pill-class>else[#888888]] }}};--pill-fg:{{{ [[$:/plugins/yan/hypergsd/ui/stylesheet/hgsd-status-colours]getindex<pill-border-index>else[#666666]] }}};
 }
 </$let>
 </$list>
@@ -52,12 +53,12 @@ button.item-status {
 /* Radios remain in the accessibility tree; their visible labels carry the pill styling. */
 .view-status {
   display: inline-block;
-  border: 1px solid <<colour sidebar-controls-foreground>>;
+  border: 1px solid var(--tpc-sidebar-controls-foreground);
   min-width: 5em;
   padding-inline: 0.6em;
   text-align: center;
   font-weight: 600;
-  color: <<colour sidebar-controls-foreground>>;
+  color: var(--tpc-sidebar-controls-foreground);
   & input[type=radio] {
     position: absolute;
     width: 1px;
@@ -71,14 +72,14 @@ button.item-status {
   }
   &:has(input:checked),
   &[aria-pressed=true] {
-    background-color: var(&#x2D;&#x2D;pill-bg);
-    color: var(&#x2D;&#x2D;pill-fg);
-    border-color: var(&#x2D;&#x2D;pill-fg);
+    background-color: var(--pill-bg);
+    color: var(--pill-fg);
+    border-color: var(--pill-fg);
   }
   &:has(input:focus-visible),
   &:focus-visible {
     z-index: 1;
-    outline: 2px solid <<colour foreground>>;
+    outline: 2px solid var(--tpc-foreground);
     outline-offset: 1px;
   }
 }

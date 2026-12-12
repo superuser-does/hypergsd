@@ -1,6 +1,8 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
 
+\rules only entity filteredtranscludeinline html macrocallinline
+
 /* Each row: the block plus (on the selected row) the clear ✕ inside the block's reserved slot. Logical properties throughout, so RTL mirrors for free — no floats. */
 .hgsd-priority-row {
   position: relative;
@@ -11,7 +13,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   display: block;
   padding-block: 0.15em;
   padding-inline: 0.6em 1.9em;
-  border: 1px solid <<colour tiddler-info-border>>;
+  border: 1px solid var(--tpc-tiddler-info-border);
   font-weight: 600;
   cursor: pointer;
 }
@@ -30,12 +32,12 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
 
 /* The selected block: fill and text/icons ink from the letter's custom properties, in every media (print included — the browser drops the fill on paper, the ink stays). */
 .hgsd-priority-option:has(input:checked) {
-  background-color: var(&#x2D;&#x2D;priority-fill);
-  color: var(&#x2D;&#x2D;priority-ink);
+  background-color: var(--priority-fill);
+  color: var(--priority-ink);
 }
 
 .hgsd-priority-option:has(input:focus-visible) {
-  outline: 2px solid <<colour foreground>>;
+  outline: 2px solid var(--tpc-foreground);
   outline-offset: 1px;
 }
 
@@ -46,7 +48,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   top: 50%;
   translate: 0 -50%;
   padding: 0;
-  color: var(&#x2D;&#x2D;priority-ink);
+  color: var(--priority-ink);
 }
 
 .hgsd-priority-clear svg {
@@ -58,8 +60,8 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   flex-shrink: 0;
   margin-inline-start: 0.35em;
   display: inline-flex;
-  background-color: var(&#x2D;&#x2D;priority-fill);
-  color: var(&#x2D;&#x2D;priority-ink);
+  background-color: var(--priority-fill);
+  color: var(--priority-ink);
 }
 
 .hgsd-priority-select {
@@ -67,7 +69,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   background-color: transparent;
 }
 
-/* Dropdown colours and the letter hooks, generated per letter from the colours dictionary (the pills.tid shape): the $select widget rebuilds <option> nodes itself and drops foreign attributes, so the stylesheet owns the mapping and the dictionary stays the single source. The dashes are written &#x2D;&#x2D; because stylesheet tiddlers render through wikitext, whose typography rule converts a literal -- to an en-dash. */
+/* The stylesheet generates dropdown colours and letter hooks from the same dictionary because the select widget rebuilds options without their custom attributes. */
 <$list variable="priority-colour-letter" filter="[enlist[A B C]]">
 <$let priority-ink-index={{{ [<priority-colour-letter>addsuffix[-ink]] }}}
   priority-line-index={{{ [<priority-colour-letter>addsuffix[-line]] }}}>
@@ -75,7 +77,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   background-color: {{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-colour-letter>else[#d9d9d9]] }}};
   color: {{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-ink-index>else[#5c5c5c]] }}};
 }
-.hgsd-priority-<$text text=<<priority-colour-letter>>/>&#x20;{&#x2D;&#x2D;priority-fill:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-colour-letter>else[#d9d9d9]] }}};&#x2D;&#x2D;priority-ink:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-ink-index>else[#5c5c5c]] }}};&#x2D;&#x2D;priority-line:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-line-index>else[#5c5c5c]] }}};
+.hgsd-priority-<$text text=<<priority-colour-letter>>/>&#x20;{--priority-fill:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-colour-letter>else[#d9d9d9]] }}};--priority-ink:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-ink-index>else[#5c5c5c]] }}};--priority-line:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-line-index>else[#5c5c5c]] }}};
 }
 </$let>
 </$list>
@@ -98,6 +100,6 @@ table.hgsd-priority-config td:first-child {
     display: none;
   }
   .hgsd-priority-option:has(input:checked) {
-    border-color: var(&#x2D;&#x2D;priority-line);
+    border-color: var(--priority-line);
   }
 }

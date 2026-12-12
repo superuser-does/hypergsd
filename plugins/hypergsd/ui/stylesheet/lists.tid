@@ -1,5 +1,6 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd/ui/stylesheet/lists
+type: text/css
 
 .hgsd-list-header {
   flex-wrap: wrap;

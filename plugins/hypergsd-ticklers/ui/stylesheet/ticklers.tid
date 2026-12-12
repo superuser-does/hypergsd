@@ -1,5 +1,6 @@
 tags: $:/tags/Stylesheet
 title: $:/plugins/yan/hypergsd-ticklers/ui/stylesheet/ticklers
+type: text/css
 
 .hgsd-tickler-repeat-input {
   width: 4.5em;
