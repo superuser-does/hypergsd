@@ -33,7 +33,7 @@ type: text/vnd.tiddlywiki
 * Fixed regression whereby clicking the clear button a field in the modal did not actually clear the field (because of the temp tiddler staying intact)
 * Fixed bug where creating projects from "new" on the panel would not trigger a refresh, so new projects would not appear in the dashboard.
 * Fixed display for gaps in Portions (e.g. 3 and then 6 would not offer options inbetween); the select box in settings now shows the full range of "Portion" options if any gaps exist.
-* Fixed contextualise button fragment (i.e. the button that appears on rows) so that "create and add" appears as you type
+* Fixed contextualise button fragment (i.e. the button that appears on rows) so that <button>create and add</button> //consistently// appears as you type
 * ~HyperGSD tiddlers now render correctly when opening in new windows
 * Improved logic so that grouping options always appear, even if there are no tiddlers in the list. In this section as a user should reasonably expect list controls to remain stable.
 * New tiddler titles created via ~HyperGSD now have their leading/trailing whitespace trimmed, which addressed strange behaviour
