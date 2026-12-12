@@ -29,6 +29,8 @@ Add/Next: add new next action
 Add/Waiting: add new waiting action
 Add/Future: add new future action
 Add/Subproject: add new active subproject
+Add/CompletedAction/Hint: Add a completed action
+Add/CompletedProject/Hint: Add a completed project
 GroupBy/project: Projects
 GroupBy/realm: Realms
 GroupBy/status: Status

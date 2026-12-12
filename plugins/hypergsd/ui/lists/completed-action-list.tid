@@ -19,5 +19,6 @@ title: $:/plugins/yan/hypergsd/ui/lists/completed-action-list
   list-filter="[tag[$:/GSD/Action]gsd_complete[true]!is[system]]"
   group-select="yes"
   sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/completed-desc"/> <!-- rows take their order from the strip (completed-desc sinks undated legacy items; ties fall to the default title order) -->
+  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/completed-desc"
+  add-button={{{ [<tag-list>match[$:/tags/hypergsd/Lists/Dashboard]then[<<hgsd-new-completed-list-button action next $:/language/hypergsd/Lists/Add/CompletedAction/Hint>>]] }}} /> <!-- rows take their order from the strip (completed-desc sinks undated legacy items; ties fall to the default title order) -->
 </$hgsd.toggle>

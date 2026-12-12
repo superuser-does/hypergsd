@@ -14,11 +14,18 @@ title: $:/plugins/yan/hypergsd/ui/components/new-item-buttons
   status=<<status>>
   hint={{{ [<hgsd-new-project>!is[blank]then[$:/language/hypergsd/Lists/Add/Subproject]] :filter[<status>match[active]] ~[[$:/language/hypergsd/Toolbar/NewProject/Hint]] +[get[text]] }}} />
 \end
-\procedure hgsd-new-item-list-button(item-type, status, hint)
+\procedure hgsd-new-completed-list-button(item-type, status, hint-title)
+<$transclude $variable="hgsd-new-item-list-button"
+  item-type=<<item-type>>
+  status=<<status>>
+  hint={{{ [<hint-title>get[text]] }}}
+  complete="true" />
+\end
+\procedure hgsd-new-item-list-button(item-type, status, hint, complete:"false")
 <$hgsd.new-button
   gsd-type=<<item-type>>
   gsd-status=<<status>>
-  gsd-complete="false"
+  gsd-complete=<<complete>>
   gsd-project=<<hgsd-new-project>>
   gsd-contact=<<hgsd-new-contact>>
   gsd-context=<<hgsd-new-context>>

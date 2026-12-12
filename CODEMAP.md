@@ -1811,6 +1811,9 @@ stays set by the engine as a documented fragment contract. Its gate reads
 List headings reuse `hgsd-new-button-<type>` procedures through the existing
 `add-button` slot. Quote the call (e.g. `add-button="<<hgsd-new-button-action waiting>>"`)
 so the heading invokes the procedure with its arguments and defaults intact.
+The main dashboard's shared action and project list members supply button wikitext
+only under the Dashboard tag-list scope. The completed lists pass `gsd-complete="true"`
+through the same modal; the tickler and by-contact lists supply no button.
 Project/contact/context views bind `hgsd-new-project`, `hgsd-new-contact`,
 `hgsd-new-context` and/or `hgsd-new-realm` around their lists. The buttons
 forward these values to `$hgsd.new-button` without inspecting the caller's

@@ -19,5 +19,6 @@ title: $:/plugins/yan/hypergsd/ui/lists/completed-project-list
   list-filter="[tag[$:/GSD/Project]gsd_complete[true]!is[system]]"
   group-select="yes"
   sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/completed-desc" />
+  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/completed-desc"
+  add-button={{{ [<tag-list>match[$:/tags/hypergsd/Lists/Dashboard]then[<<hgsd-new-completed-list-button project active $:/language/hypergsd/Lists/Add/CompletedProject/Hint>>]] }}} />
 </$hgsd.toggle>
