@@ -11,9 +11,9 @@ CODEMAP.md maps the family surface by surface; when a change alters behaviour an
 
 ## Serving the site edition locally
 
-For user-facing TiddlyWiki testing, deliver a full project edition built with `npm run build:site` (`output/single-file.html`) or an existing edition rendered with the `tiddlywiki` CLI. Do not deliver piecemeal demos or fixture-only wikis; a full edition preserves the real plugin, theme and configuration interactions. Keep disposable fixtures for automated checks only.
+For user-facing TiddlyWiki testing, deliver a full project edition built with `npm run build:site:dev` (`output/dev/index.html`) or an existing edition rendered with the `tiddlywiki` CLI. Do not deliver piecemeal demos or fixture-only wikis; a full edition preserves the real plugin, theme and configuration interactions. Keep disposable fixtures for automated checks only.
 
-The site wiki lives at `editions/site/`, and its `plugins/` folder is a STAGED, generated copy of the repository root's `plugins/` — never edit anything under it. `npm run serve` re-stages and listens (raw equivalent: `rm -rf editions/site/plugins && cp -r plugins editions/site/plugins && tiddlywiki ./editions/site --listen`); `npm run build:site` re-stages for a build. A plugin source edit therefore needs a re-stage plus a server restart before the wiki serves it; a wiki-content edit under `editions/site/tiddlers/` needs only the restart (the playwright skill's restart rule).
+Use `npm run serve:site:dev` for working plugins or `npm run serve:site:release` for the highest reachable `vX.Y.Z` plugin snapshot. Both save to the live `editions/site/tiddlers/`; test writes only in a disposable checkout. Use `-- --tag vX.Y.Z` for an older release. `scripts/edition.js` passes `++` plugin paths directly; never stage plugins inside the edition. Restart after source edits. `npm run build:all:release` builds both outputs from one snapshot under `output/release/`. Test `serve:library:dev` or `serve:library:release` on port 8081 through the library iframe protocol, not just the landing page.
 
 ## The download editions (what ships where)
 
@@ -23,7 +23,7 @@ The site's two download buttons (in "Download a full wiki with HyperGSD") send `
 - **Plugin members ship whole**: the template's `saveTiddlerAndShadowsFilter` runs `plugintiddlers[]` over every listed plugin, so anything moved into a listed plugin rides along everywhere that plugin is listed. The per-title list is the only gate for non-plugin tiddlers.
 - **The site build ships everything**: `build:site` renders `$:/plugins/tiddlywiki/tiddlyweb/save/offline`, whose filter is `[is[tiddler]]` minus exclusions, so every real tiddler in the wiki ships, all of `editions/site/tiddlers/` included.
 - The edition tiddlers themselves are wiki content (`editions/site/tiddlers/$__editions_hypergsd_download-*.tid`); the ask-first rule for that folder applies to edits.
-- Headless verification (after staging plugins): `tiddlywiki ./editions/site --output <dir> --render '[[$:/editions/hypergsd/download-empty]]' 'download-empty.html' 'text/plain'`, same shape for the other edition and for the `save/offline` template. With the home-visibility tiddler present, the editions carry core's shadow (hide) only, while the site render carries the show override.
+- Verify the download recipes by clicking both buttons in the offline `output/dev/index.html` build and booting each downloaded file. With the home-visibility tiddler present, the editions carry core's shadow (hide) only, while the site render carries the show override.
 
 ## Core architecture
 
@@ -187,6 +187,6 @@ Run the WHOLE battery after any change (`npm test` in the repo) — expectations
 
 ## Directory constraints
 - **Plugin source**: the canonical source is THIS repository — `plugins/<name>/` (main plugin plus the six sub-plugins). Any copies inside another wiki's `plugins/` directory are generated; never edit them directly, and never use `$tw.wiki.addTiddler()` to modify plugin tiddlers.
-- **The site wiki lives at `editions/site/`**: its `tiddlers/` folder holds the plugin family's documentation tiddlers (tagged `Documentation`/`HyperGSD API`) — never treat that folder as scratch space. Serving and the staged `editions/site/plugins/` copy: see Serving the site edition locally above. `editions/plugin-library/` is a build-only edition that produces the deployed plugin library.
+- **The site wiki lives at `editions/site/`**: its `tiddlers/` folder holds the plugin family's documentation tiddlers (tagged `Documentation`/`HyperGSD API`) — never treat that folder as scratch space. Plugin source selection: see Serving the site edition locally above. `editions/plugin-library/` is a build-only edition that produces the deployed plugin library.
 - **Tests**: the headless battery and fixture wikis live in the repo's `tests/` (`npm test`). Conventions for writing or modifying tests live in the tiddlywiki-develop-with-playwright skill.
 - **Shadow tiddlers**: Tiddlers in `editions/site/tiddlers/` override plugin tiddlers with the same `title:` field. Shadows can only come from historical in-memory pushes (no longer used) or intentional user overrides — the local-first workflow never creates them. If a plugin change doesn't take effect, check for a shadow; ask before deleting any shadow found (the grep recipe is the mechanics skill's Shadow tiddlers section; the ask-first rule is the preferences skill's).

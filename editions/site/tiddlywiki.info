@@ -9,16 +9,10 @@
         "tiddlywiki/snowwhite"
     ],
     "build": {
-        "index": [
-            "--render",
-            "$:/core/save/all",
-            "index.html",
-            "text/plain"
-        ],
         "single-file": [
             "--render",
             "$:/plugins/tiddlywiki/tiddlyweb/save/offline",
-            "single-file.html",
+            "index.html",
             "text/plain"
         ],
         "emptyexternalcore": [
@@ -29,25 +23,6 @@
             "--render",
             "$:/core/templates/tiddlywiki5.js",
             "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",
-            "text/plain"
-        ],
-        "externalimages": [
-            "--savetiddlers",
-            "[is[image]]",
-            "images",
-            "--setfield",
-            "[is[image]]",
-            "_canonical_uri",
-            "$:/core/templates/canonical-uri-external-image",
-            "text/plain",
-            "--setfield",
-            "[is[image]]",
-            "text",
-            "",
-            "text/plain",
-            "--render",
-            "$:/core/save/all",
-            "externalimages.html",
             "text/plain"
         ]
     }

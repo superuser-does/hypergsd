@@ -9,8 +9,6 @@
     ],
     "build": {
         "library": [
-            "--output",
-            "./output/library",
             "--makelibrary",
             "$:/UpgradeLibrary",
             "--savelibrarytiddlers",

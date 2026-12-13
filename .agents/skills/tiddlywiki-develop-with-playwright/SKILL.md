@@ -129,7 +129,7 @@ Use the full project edition for a preview someone else will try; a reduced scra
 
 Build the single-file export with the edition's normal target. Open the exact export in a fresh browser session without injecting data or appending a navigation fragment. Check that the examples and controls are visible on launch, exercise the feature, and deliver the original export without saving browser changes into it.
 
-A TiddlyWiki node-server folder serves itself, and plugins auto-load: every subfolder of the wiki's `plugins/` directory is included as a plugin (no `tiddlywiki.info` changes needed). A repository that keeps its plugin sources outside the wiki stages them into that folder — the hypergsd repository's workflow is in the hypergsd-maintenance skill.
+A TiddlyWiki node-server folder serves itself, and plugins auto-load: every subfolder of the wiki's `plugins/` directory is included as a plugin (no `tiddlywiki.info` changes needed). For external plugin sources pass `++<plugin-directory>` before the wiki path. In HyperGSD use `npm run serve:site:dev` rather than staging a copy.
 
 ```bash
 # start the local server (from the wiki folder)
@@ -167,7 +167,7 @@ playwright-cli -s=local run-code 'async page => {
 }'
 ```
 
-**Restart rule:** any change made through the filesystem (editing a `.tid`, saving from your editor) requires a server restart before the wiki serves it. This includes any staged plugin copy inside the wiki's `plugins/` folder: re-stage it first, then restart (the hypergsd repository's staging commands are in the hypergsd-maintenance skill). Changes made through TiddlyWiki's own UI are saved into the wiki's `tiddlers/` folder live and need no restart.
+**Restart rule:** any change made through the filesystem (editing a `.tid`, saving from your editor) requires a server restart before the wiki serves it. HyperGSD loads source plugins directly. UI edits on both development and release servers persist in the live wiki.
 
 **Real-data rule:** a local server serves the real wiki content and saves edits back to the wiki's `tiddlers/` folder. Never alter real tiddlers' content or `modified` timestamps while testing — create scratch tiddlers (distinctive titles help) and delete them afterwards:
 

@@ -2,7 +2,7 @@ name: Deploy wiki to GitHub Pages (release)
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   workflow_dispatch:
 
 permissions: {}
@@ -19,6 +19,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -29,16 +31,12 @@ jobs:
 
       - name: Build plugin JSON assets
         run: |
-          mkdir -p /tmp/lib/plugins/yan /tmp/edition /tmp/dist
-          cp -r plugins/hypergsd* /tmp/lib/plugins/yan/
-          printf '{"description":"dist builder"}' > /tmp/edition/tiddlywiki.info
-          TIDDLYWIKI_PLUGIN_PATH=/tmp/lib/plugins npx tiddlywiki /tmp/edition \
-            --output /tmp/dist \
-            --makelibrary '$:/UpgradeLibrary' \
-            --savelibrarytiddlers '$:/UpgradeLibrary' '[prefix[$:/plugins/yan/hypergsd]]' './' ''
+          npm run build:library:release -- --tag "$GITHUB_REF_NAME"
           mkdir -p dist
-          ( cd /tmp/dist && for f in *; do cp "$f" "$GITHUB_WORKSPACE/dist/${f#%24%3A%2Fplugins%2Fyan%2F}"; done )
-          ls -l dist/
+          for file in output/release/library/recipes/library/tiddlers/%24%3A%2Fplugins%2Fyan%2Fhypergsd*.json; do
+            name="${file##*/}"
+            cp "$file" "dist/${name#%24%3A%2Fplugins%2Fyan%2F}"
+          done
 
       - name: Attach plugin JSON to release assets
         env:
@@ -81,12 +79,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ship plugins from the latest tag
-        run: |
-          tag="$(git describe --tags --abbrev=0 --match 'v*')"
-          echo "Pinning plugins/ to $tag"
-          git checkout "$tag" -- plugins/
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -94,29 +86,19 @@ jobs:
 
       - run: npm ci
 
-      - name: Build wiki
+      - name: Build site and library
         run: |
-          rm -rf editions/site/plugins
-          cp -r plugins editions/site/plugins
-          npx tiddlywiki ./editions/site --output ./output --build single-file
-          mv output/single-file.html output/index.html
-
-      - name: Build plugin library
-        run: |
-          mkdir -p /tmp/lib/plugins/yan
-          cp -r plugins/hypergsd* /tmp/lib/plugins/yan/
-          node scripts/stage-plugin-json.js \
-            'editions/site/tiddlers/$__plugins_flibbles_relink.json' \
-            'editions/site/tiddlers/$__plugins_kookma_trashbin.json' \
-            'editions/plugin-library/thirdparty/$__plugins_euth_drawers.json' \
-            --out /tmp/lib/plugins
-          TIDDLYWIKI_PLUGIN_PATH=/tmp/lib/plugins npx tiddlywiki ./editions/plugin-library --build library
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            npm run build:all:release -- --tag "$GITHUB_REF_NAME"
+          else
+            npm run build:all:release
+          fi
 
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: output
+          path: output/release
 
       - uses: actions/deploy-pages@v5
         id: deployment

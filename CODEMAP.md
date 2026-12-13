@@ -5,9 +5,11 @@
 This repository develops and hosts the HyperGSD plugin family. `plugins/` carries the
 family source (any wiki holding these folders loads them automatically), the
 `editions/site/` edition is the showcase/documentation wiki
-(`editions/site/tiddlers/` carries the documentation as wiki content;
-`editions/site/plugins/` is a generated copy of `plugins/`, staged at build
-time), and serving the site edition (`npm run serve`) publishes both. The family is a hard fork of GSD5
+(`editions/site/tiddlers/` carries the documentation as wiki content).
+`npm run serve:site:dev` loads the working plugins directly; `npm run serve:site:release`
+uses the highest reachable `vX.Y.Z` tag unless given `-- --tag vX.Y.Z`. Both servers save edits to the same site tiddlers.
+`scripts/edition.js` selects one snapshot for both editions in `build:all:release`.
+The family is a hard fork of GSD5
 (MIT; GSD5 lineage credited in `contributors.tid`). Requires core >= 5.4.0
 (uses `\widget`/`\procedure`, `<$eventcatcher>`, `<$messagecatcher>`,
 `\whitespace trim`). Everything below is hand-verified against the sources.

@@ -6,8 +6,16 @@
   "scripts": {
     "test": "node tests/run-all.js",
     "bench": "node tests/run-bench.js",
-    "build:site": "rm -rf editions/site/plugins && cp -r plugins editions/site/plugins && tiddlywiki ./editions/site --output ./output --build single-file",
-    "serve": "rm -rf editions/site/plugins && cp -r plugins editions/site/plugins && tiddlywiki ./editions/site --listen"
+    "build:site:dev": "node scripts/edition.js build site dev",
+    "build:site:release": "node scripts/edition.js build site release",
+    "build:library:dev": "node scripts/edition.js build library dev",
+    "build:library:release": "node scripts/edition.js build library release",
+    "build:all:dev": "node scripts/edition.js build all dev",
+    "build:all:release": "node scripts/edition.js build all release",
+    "serve:site:dev": "node scripts/edition.js serve site dev",
+    "serve:site:release": "node scripts/edition.js serve site release",
+    "serve:library:dev": "node scripts/edition.js serve library dev",
+    "serve:library:release": "node scripts/edition.js serve library release"
   },
   "devDependencies": {
     "tiddlywiki": "5.4.1"

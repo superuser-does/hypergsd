@@ -12,6 +12,7 @@ AGENTS.md
 # TiddlyWiki
 tmp/
 output/
+# Older checkouts can leave an entire generated plugin family here.
 editions/site/plugins/
 node_modules/
 $__Import.tid
