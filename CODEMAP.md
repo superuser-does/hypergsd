@@ -1344,7 +1344,9 @@ context tags applied (realm union = effective-realm contribution — name, or
 the typed new-realm name — plus every `$:/GSD/Realm/` tag of the calling
 tiddler, deduped; effective `none`/blank contributes nothing); modal pickers
 scope candidates to realm-less ∪ the same union (`realm-scope="union"`).
-Action/project get status+complete+project+contact; caller action→`waiting` /
+Action/project get status+complete+project+contact; when created complete,
+`gsd_comp_date` is stamped at submit in the same UTC format as the completion checkbox.
+Caller action→`waiting` /
 caller project→`future` when `gsd-update-status=true`; contact created from an
 action is auto-assigned to that action's `gsd_contact`; action created from an
 action gets the caller in `gsd_prerequisites`; navigation per

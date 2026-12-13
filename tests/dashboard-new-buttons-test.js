@@ -61,14 +61,23 @@ for (const [heading, type, status, complete] of [
   const button = findButton(w, buttons[0]);
   button.invokeActions(button, { type: "click" });
   t(heading + " opens the modal with matching defaults", [parameters?.["gsd-type"], parameters?.["gsd-status"], parameters?.["gsd-complete"]], [type, status, complete]);
-  if (complete === "true" && parameters) {
-    const title = `Dashboard quick-add example ${type}`;
+  if (parameters) {
+    const title = `Dashboard quick-add example: ${heading}`;
     wiki.addTiddler({ title: draftTitle, "hgsd-title": title });
     const modal = render(modalTitle, { variables: { ...parameters, currentTiddler: state } });
     const create = findCreate(modal.w);
+    const beforeSubmit = $tw.utils.stringifyDate(new Date());
     create.invokeActionString("<<hgsd-modal-submit>>", create, { type: "click" });
+    const afterSubmit = $tw.utils.stringifyDate(new Date());
     const fields = wiki.getTiddler(title)?.fields;
-    t(heading + " creates an item already completed", [fields?.gsd_complete, fields?.gsd_status], [complete, status]);
+    t(heading + " creates an item with matching defaults", [fields?.gsd_complete, fields?.gsd_status], [complete, status]);
+    const completionDate = fields?.gsd_comp_date;
+    if (complete === "true") {
+      t(heading + " stamps the UTC completion date at submit",
+        /^\d{17}$/.test(completionDate) && beforeSubmit <= completionDate && completionDate <= afterSubmit, true);
+    } else {
+      t(heading + " leaves the completion date unset", completionDate, undefined);
+    }
   }
 }
 wiki.addTiddler({ title: "$:/config/hypergsd/Lists/Action/visibility/$:/plugins/yan/hypergsd/ui/lists/future-action-list", text: "show" });
