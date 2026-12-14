@@ -175,7 +175,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
         <$action-deletetiddler $tiddler=<<manual-order-title>> />
         {{$:/plugins/yan/hypergsd/images/sort-variant-off}}
       </$button>
-
     <%endif%>
   </div>
   <hr />
