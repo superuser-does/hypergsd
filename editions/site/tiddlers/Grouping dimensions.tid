@@ -11,15 +11,21 @@ hgsd-group-key: stakeholder
 hgsd-group-filter: [all[current]get[gsd_stakeholder]]
 ```
 
-* `hgsd-types` (optional) — space-separated item types (type-tag-list short names) the dimension suits; absent means universal.
-* `caption` — display name; a lingo transclusion. Third parties may instead rely on the engine's fallback (lingo at `Lists/GroupBy/<hgsd-group-key>`, then the raw key) by omitting it. The strip derives a list's item types from its own items and offers only matching dimensions. Declare one type per member: a member matching several of the list's types renders its radio per match.
+* `hgsd-types` (optional) — space-separated short names from the [[Type tag list]]. For example, `action project` offers the dimension once on a list of actions, projects or both. Omit the field to offer it on every list.
+* `caption` — the label in the strip and in Settings. It can be a language tiddler transclusion.
 * `hgsd-group-key` — the dimension's short name. The strip resolves its label via `$:/language/hypergsd/Lists/GroupBy/<hgsd-group-key>`, falling back to the raw key, so third-party members work without language tiddlers while shipped ones are localised.
 * `hgsd-group-filter` — a per-item filter emitting the item's group key(s) as tiddler titles, evaluated with `currentTiddler` = each item. Tag-based members emit several keys; such items render under every group.
 * `hgsd-label-filter` (optional) — heading display text, evaluated with `currentTiddler` = the group title; defaults to the title. (The shipped realm member strips its `$:/GSD/Realm/` tag prefix.)
 
-Ordering: the tag tiddler's `list` field (core members), member `list-before`/`list-after` pins, then alphabetical. The strip is a radio group — one dimension at a time, with a leading None (the flat default, also selected while no choice exists) — plus an "include ungrouped" checkbox (default on) that hides keyless items entirely when off. When no dimension is offered — everything unticked, or nothing type-relevant — the entire Group by block withdraws (a None-only strip carries no choice); the row survives only for a Sort by select. Each list's default dimension is also selectable from its Settings page row (see [[dashboard lists|Dashboard tag lists]] for the `heading` field and the precedence). Unticking a member on Settings → Dashboards withdraws it from every strip and picker (a `hide` value under `$:/config/hypergsd/GroupBy/hidden/<member>`); view states and defaults naming a withdrawn member fall back to the next candidate, and a list's explicit `group-members` set is exempt.
+!! Which dimensions appear?
 
-A list may take full control of its offered set with `$hgsd.list`'s `group-members` parameter — a filter whose output is the offered set, evaluated where the strip renders. Type relevance is deliberately skipped when it is set, so an explicit list can add a dimension the rules would hide. The full tag list in render order (the tag-index enumeration, space-joined) is bound as `hgsd-group-default` for composition:
+''Group by'' and [[Sort by|Sorting dimensions]] use the same rules. Each control offers the dimensions that are visible in Settings → Dashboards and match the [[list's item types|hgsd.list widget]]. If none qualify for grouping, the whole ''Group by'' control disappears, including ''None''. Sorting and other list controls remain available.
+
+The tag's `list` field sets the order, followed by `list-before` and `list-after` pins and then alphabetical order. Choose ''None'' for a flat list. Untick ''include ungrouped'' to hide items without a group key.
+
+You can choose a default dimension in the [[list's Settings row|Dashboard tag lists]]. Unticking a dimension in Settings → Dashboards writes `hide` under `$:/config/hypergsd/GroupBy/hidden/<member>`. Saved choices and defaults naming a hidden dimension fall back to the next candidate.
+
+An explicit `group-members` filter replaces the offered set, bypassing both visibility and type checks. An empty result hides the control. Use `hgsd-group-default` to start with the full tag list in render order:
 
 ```
 <!-- overwrite: exactly these two -->
@@ -28,6 +34,8 @@ group-members="[[…ui/group-by/project]] [[…ui/group-by/realm]]"
 group-members="[subfilter<hgsd-group-default>] [[…MyStuff/group-by/stakeholder]] +[unique[]]"
 <!-- subtract: the default minus one -->
 group-members="[subfilter<hgsd-group-default>] -[[…ui/group-by/realm]]"
-``` State lives per list instance at `$:/config/hypergsd/list-view/<host tiddler>/<list heading>` (persistent), shared with the `sort` field of [[the SortBy tag list|Sorting dimensions]].
+```
+
+The list saves `hgsd-group` and `hgsd-sort` together at `$:/config/hypergsd/list-view/<host tiddler>/<list heading>`.
 
 Shipped members: Projects (`hgsd-types: action project reference`) and Realms (core, universal), Contacts (~HyperGSD-Contacts, actions), Contexts (~HyperGSD-Contexts, actions).

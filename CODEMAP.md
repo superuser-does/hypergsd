@@ -173,16 +173,13 @@ plugins/hypergsd/
 │       │                        optgroups; hgsd-sort-filter holds optional suffix
 │       │                        runs. Default order adds no runs and its native
 │       │                        tooltip includes the raw list-filter), then
-│       │                        grouping radios — offered via ONE
-│       │                        derivation (offered-group-members, titlelist
-│       │                        string: explicit group-members or tag list minus
-│       │                        hidden minus type-irrelevant, relevance as a
-│       │                        per-member regex test on hgsd-types — the
-│       │                        types-regex's · alternative passes universal
-│       │                        members — radios iterate the string, and an EMPTY
-│       │                        set withdraws the whole Group by block incl. the
-│       │                        None radio, the row surviving only for a Sort by
-│       │                        select). Labels are CAPTION-DRIVEN —
+│       │                        grouping radios. hgsd-offered-members derives
+│       │                        offered-sort-members and offered-group-members
+│       │                        from each family's tag list, visibility settings
+│       │                        and exact hgsd-types intersection. Categories
+│       │                        come from offered sorts only, including singletons.
+│       │                        An empty grouping set hides the whole Group by
+│       │                        block, including None. Labels are CAPTION-DRIVEN —
 │       │                        hgsd-view-label renders the member's caption FIELD
 │       │                        via <$tiddler>+field transclusion (get[caption]
 │       │                        returns raw {{…}} text; the $tiddler-attr form
@@ -225,12 +222,9 @@ same resolved key; a
 │       │                        members; the project member is typed
 │       │                        action+project+reference). Helpers:
 │       │                        hgsd-view-label (lingo+fallback labels for BOTH
-│       │                        tag lists) and $hgsd.view-relevant (slot-bearing
-│       │                        relevance guard for every member loop;
-│       │                        list-types hoisted above both controls so
-│       │                        sort-only lists filter too and bare
-│       │                        uncategorised sort options are
-│       │                        relevance-checked). Config home:
+│       │                        tag lists) and hgsd-view-relevant (one predicate
+│       │                        per visible member, including bare options).
+│       │                        Config home:
 │       │                        $:/config/hypergsd/list-view/<host>/<heading>
 │       │                        with hgsd-group/hgsd-ungrouped/hgsd-sort fields —
 │       │                        the config prefix run alone gates every level.
@@ -255,7 +249,7 @@ same resolved key; a
 │       │                        when scoped rows are empty. Unrecognised filter
 │       │                        shapes fall back to the visible rows' types.
 │       │                        group-members="<filter>" overwrites the
-│       │                        offered set outright (type relevance skipped),
+│       │                        offered set outright (visibility and type checks skipped),
 │       │                        composing from hgsd-group-default = the
 │       │                        GroupBy tag-index enumeration in render order
 │       │                        (data-only:
@@ -1291,7 +1285,7 @@ chrome, instant-commit dispatch — all list evaluation lives inside the popup r
 so a closed picker evaluates no candidate filters), `hgsd-item()`
 (the shared row composer: ListItem Prefix/Suffix loops around the title link),
 plus, in hgsd-list.tid, `hgsd-row-whitelist` (the outside-the-engine row whitelist),
-`hgsd-strip-radio`/`hgsd-view-label`/`$hgsd.view-relevant`/`hgsd-render-grouped`/
+`hgsd-strip-radio`/`hgsd-view-label`/`hgsd-offered-members`/`hgsd-view-relevant`/`hgsd-render-grouped`/
 `hgsd-render-flat` (the view strip and its two renderers); shared chassis and
 components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (modules/section-portions), `hgsd-visibility-list`/`hgsd-panel-items`

@@ -11,9 +11,9 @@ The `$hgsd.list` widget is the single list engine behind every dashboard and reu
 |list-filter |— |''Required.'' Any filter over tiddler titles; the widget applies realm scoping to its output. Drafts never list — the widget excludes them from the filter output (they inherit the base tiddler's fields and would otherwise appear mid-edit). |
 |group-by |(blank) |Field to group rows by (e.g. `gsd_project`). Blank renders a flat list. |
 |group-state |`false` |`false` renders flat; any other value renders grouped (legacy fixed grouping — the contexts view's lists use it). |
-|group-select |`no` |`yes` renders the grouping strip under the heading: a radio per `$:/tags/hypergsd/GroupBy` dimension (leading None = flat) plus an include-ungrouped checkbox. While no dimension is offered (all withdrawn, or nothing type-relevant) the whole Group by block — None included — withdraws, and without `sort-select` the strip row itself goes. |
-|group-members |(blank) |Filter whose output replaces the offered dimension set outright (type relevance deliberately skipped). |
-|sort-select |`no` |`yes` renders the Sort by select ahead of the grouping strip, driven by the `$:/tags/hypergsd/SortBy` tag list. |
+|group-select |`no` |`yes` offers [[Grouping dimensions]] as radio buttons, with ''None'' for a flat list. If no dimensions qualify, the whole grouping control disappears. |
+|group-members |(blank) |A filter that replaces the grouping choices, bypassing both type and visibility checks. An empty result hides the control. |
+|sort-select |`no` |`yes` offers [[Sorting dimensions]] before the grouping controls. Only categories with at least one offered option appear. |
 |group-default |_(empty)_ |A GroupBy tiddler title applied while no strip choice exists. |
 |sort-default |`$:/plugins/yan/hypergsd/ui/sort-by/default` |The title of a SortBy member, not a filter expression. ''Default order'' keeps the order returned by `list-filter`. |
 |add-button |— |Wikitext rendered in the heading, even when the list is empty. For a standard + button, pass a quoted call such as `add-button="<<hgsd-new-button-action>>"`. See [[list creation buttons|Procedures and Globals]]. Omit it for a heading with no creation button. |
@@ -21,6 +21,24 @@ The `$hgsd.list` widget is the single list engine behind every dashboard and reu
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |''Always evaluated'' — same contract as [[$hgsd.pick|hgsd.pick widget]]: output = allowed realm tags + optional `no-realm` sentinel; omitted = the review sidebar's selection; `""` falls back to `hgsd-realm-all` (everything); any other value evaluated as given |
 
 Default precedence, group and sort alike: the per-instance view state (`$:/config/hypergsd/list-view/<host>/<heading>`) wins, then the per-list default (`$:/config/hypergsd/list-default/<heading>` — written by the Group by / Sort by pickers on the list's Settings page, keyed by the heading so one default serves every host the list renders on), then these parameters. Lists sharing a heading share a default.
+
+!! How the list determines item types
+
+''Group by'' and ''Sort by'' both check each option's `hgsd-types` against the types the list can return. To keep the same choices when the list is empty, start each row-producing run with a literal tag from the [[Type tag list]]. For example, `[tag[$:/GSD/Action]gsd_status[next]]` still offers action options when there are no next actions. A type mentioned only in a subtraction or a `:filter` condition doesn't add choices.
+
+If HyperGSD can't infer the types from the filter, it checks the eligible rows instead. With no rows and no inferred types, only options without a type restriction qualify.
+
+!! Hiding an option on one list
+
+To hide ''Priority'' from ''Group by'' on just this list, start with all grouping options and subtract the Priority tiddler:
+
+```
+<$hgsd.list list-heading="Actions" list-filter="[tag[$:/GSD/Action]]"
+  group-select="yes" sort-select="yes"
+  group-members="[subfilter<hgsd-group-default>] -[[$:/plugins/yan/hypergsd-priorities/ui/group-by/priority]]" />
+```
+
+This replaces the grouping choices, so it can also show options normally hidden by Settings or item type. It doesn't hide ''Priority'' from ''Sort by''. There is no per-list override for individual sorting options. To hide an option on ''all'' lists that use the standard choices, untick it in Settings → Dashboards under the relevant control.
 
 !! Realm scoping
 

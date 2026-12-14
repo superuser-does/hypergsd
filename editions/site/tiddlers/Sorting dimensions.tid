@@ -28,7 +28,9 @@ hgsd-sort-category: Custom
 * `hgsd-sort-filter` — one or more filter runs appended to the row filter. Omit it to preserve the incoming order, as ''Default order'' does.
 * `hgsd-sort-key` — if there is no caption, the dropdown looks up `$:/language/hypergsd/Lists/SortBy/<key>` and falls back to the key.
 * `hgsd-sort-category` (optional) — groups the option under a heading (label via `SortBy/Category/<value>`, falling back to the value). Options without a category appear before the groups.
-* `hgsd-types` (optional) — the [[GroupBy|Grouping dimensions]] relevance contract verbatim; absent = universal.
+* `hgsd-types` (optional) — the same space-separated type names as for [[Grouping dimensions]]. For example, `action project` offers the option once on a list of actions, projects or both. Omit the field to offer it on every list.
+
+You don't need to register a category separately. Options from different plugins can share a category. Its heading appears if at least one option is visible in Settings and matches the [[list's item types|hgsd.list widget]]. A single option keeps its heading even when both labels are identical, as with ''Priority''.
 
 !! Choosing the initial sort
 

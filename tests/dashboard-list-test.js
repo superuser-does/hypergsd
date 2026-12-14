@@ -648,25 +648,41 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
 // sort members filter by type exactly like categorised ones
 {
   wiki.addTiddler({title: "R2", tags: ["$:/GSD/Reference"]});
-  const sortOptionsOf = (attrs) => {
-    const body = G + "\n\n<$hgsd.list " + attrs + " />\n\n</$importvariables>";
-    const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
-    const c = doc.createElement("div"); w.render(c);
-    const out = [];
-    (function f(n, inStrip) {
-      if (!n || typeof n !== "object") return;
-      if (!n.isTiddlyWikiFakeDom) return;
-      const attributes = n.attributes || {};
-      const isInStrip = inStrip || attributes.class === "hgsd-group-strip";
-      if (isInStrip && n.tag === "option") out.push(String(attributes.value || ""));
-      (n.children || []).forEach(child => f(child, isInStrip));
-    })(c);
-    return out;
+  const {makeRender, findByClass, findByTag, textOf} = require("./lib/harness");
+  const renderList = makeRender(wiki, doc, $tw);
+  const sortStrip = (attrs) => {
+    const {w, c} = renderList(undefined, {text: "<$hgsd.list " + attrs + " />"});
+    const select = () => findByTag(findByClass(c, "hgsd-group-strip")[0], "select")[0];
+    const categories = () => select().children.filter(child => child.tag === "optgroup");
+    return {
+      w,
+      options: findByTag(select(), "option").map(option => option.attributes.value),
+      labels: () => categories().map(category => category.attributes.label),
+      members: label => categories().filter(category => category.attributes.label === label)
+        .flatMap(category => category.children.filter(child => child.tag === "option").map(textOf))
+    };
   };
-  wiki.addTiddler({title: "ZZ typed cat sort", tags: ["$:/tags/hypergsd/SortBy"], "sort-key": "zzc", "sort-filter": "+[sort[title]]", "sort-category": "ZZ Cat", "hgsd-types": "action"});
-  wiki.addTiddler({title: "ZZ typed bare sort", tags: ["$:/tags/hypergsd/SortBy"], "sort-key": "zzb", "sort-filter": "+[sort[title]]", "hgsd-types": "action"});
+  const sortOptionsOf = attrs => sortStrip(attrs).options;
+  wiki.addTiddler({title: "ZZ typed cat sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "ZZ Cat", "hgsd-sort-category": "ZZ Cat", "hgsd-types": "action"});
+  wiki.addTiddler({title: "ZZ typed bare sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "ZZ bare", "hgsd-types": "action project"});
+  const references = sortStrip('list-heading="TR" list-filter="[tag[$:/GSD/Reference]]" sort-select="yes"');
+  check("sort categories exclude irrelevant members", references.labels(), ["Created", "Modified", "Title"]);
+  const unknown = sortStrip('list-heading="Unknown" list-filter="[tag[ZZ absent tag]]" sort-select="yes"');
+  check("unknown empty list keeps universal sorts only", unknown.options, references.options);
+  wiki.addTiddler({title: "ZZ other sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "Other", "hgsd-sort-category": "ZZ Cat", "hgsd-types": "reference"});
+  const mixed = sortStrip('list-heading="Mixed" list-filter="[tag[$:/GSD/Action]] [tag[$:/GSD/Project]]" sort-select="yes"');
+  check("multiple matching types keep one Priority option under Priority", mixed.members("Priority"), ["Priority"]);
+  check("multiple matching types keep one bare option", mixed.options.filter(value => value === "ZZ typed bare sort").length, 1);
+  check("single custom option retains its category", mixed.members("ZZ Cat"), ["ZZ Cat"]);
+  const hidden = "$:/config/hypergsd/SortBy/hidden/ZZ typed cat sort";
+  wiki.addTiddler({title: hidden, text: "hide"});
+  mixed.w.refresh({[hidden]: {modified: true}});
+  check("hiding the last offered sort removes its category on refresh", mixed.labels().includes("ZZ Cat"), false);
+  wiki.deleteTiddler(hidden);
+  mixed.w.refresh({[hidden]: {deleted: true}});
+  check("restoring visibility restores the category", mixed.members("ZZ Cat"), ["ZZ Cat"]);
   check("sort-only list: typed members hidden on a reference list (categorised AND bare)",
-    sortOptionsOf('list-heading="TR" list-filter="[tag[$:/GSD/Reference]]" sort-select="yes"')
+    references.options
       .filter(v => v.indexOf("ZZ typed") === 0), []);
   wiki.addTiddler({title: "ZZ act2", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
   const actionOpts = sortOptionsOf('list-heading="TA" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" sort-select="yes"');
@@ -675,7 +691,7 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
   check("empty sort-only action list offers the same options",
     sortOptionsOf('list-heading="TA empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" sort-select="yes"'),
     actionOpts);
-  wiki.deleteTiddler("ZZ typed cat sort"); wiki.deleteTiddler("ZZ typed bare sort"); wiki.deleteTiddler("ZZ act2"); wiki.deleteTiddler("R2");
+  wiki.deleteTiddler("ZZ other sort"); wiki.deleteTiddler("ZZ typed cat sort"); wiki.deleteTiddler("ZZ typed bare sort"); wiki.deleteTiddler("ZZ act2"); wiki.deleteTiddler("R2");
 }
 
 // 12g-ter. Settings ordering section: both drag lists render captions, and
