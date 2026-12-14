@@ -169,9 +169,11 @@ plugins/hypergsd/
 │       │                        row gate and chassis gates; shipped member: the
 │       │                        Contacts page's filter picker), then the Sort by
 │       │                        select ($:/tags/hypergsd/SortBy members:
-│       │                        hgsd-sort-filter = COMPLETE suffix-run expression,
-│       │                        multi-field = more runs; hgsd-sort-category
-│       │                        optgroups), then grouping radios — offered via ONE
+│       │                        ungrouped options before hgsd-sort-category
+│       │                        optgroups; hgsd-sort-filter holds optional suffix
+│       │                        runs. Default order adds no runs and its native
+│       │                        tooltip includes the raw list-filter), then
+│       │                        grouping radios — offered via ONE
 │       │                        derivation (offered-group-members, titlelist
 │       │                        string: explicit group-members or tag list minus
 │       │                        hidden minus type-irrelevant, relevance as a
@@ -841,8 +843,8 @@ same resolved key; a
     │                            status): data-only tag-list members —
     │                            hgsd-group-key + hgsd-group-filter (+ hgsd-types
     │                            relevance)
-    ├── sort-by/                 the shipped SortBy members (title, created,
-    │                            modified, completed — each asc+desc):
+    ├── sort-by/                 Default order (no suffix runs) and the shipped
+    │                            title, created, modified and completed pairs:
     │                            hgsd-sort-filter suffix-run expression +
     │                            hgsd-sort-category optgroup
     ├── attributes/              DUAL-CONTEXT sections: one tiddler per section,
@@ -986,8 +988,8 @@ see hgsd-transclude-member; both this gate and the slot gate admit
 `$:/tags/hypergsd/ProjectView` tag list rendered through
 hgsd-dashboard-portions — the five ui/project-view members
 (next/waiting/future/subprojects/completed) are thin `$hgsd.list` calls
-(same widget as the dashboard lists; view controls off by default so
-no group-by/sort-by strip here, `realm-scope=""` keeps the project's own page
+(same widget as the dashboard lists; Sort by enabled without Group by,
+`realm-scope=""` keeps the project's own page
 unscoped, quick-add buttons travel through the add-button slot; the completed
 member keeps its $hgsd.toggle disclosure; `section-target` carries the project
 past the chassis's block-mode transclusion) +
@@ -1273,7 +1275,7 @@ Widgets (`$:/tags/Global` unless noted):
 
 | Widget | Params | Role |
 |---|---|---|
-| `$hgsd.list` | list-heading, list-filter, group-by, group-state, group-select:"no", group-members:"", sort-select:"no", sort-default (the modified-desc member), group-default:"", add-button, future-items-sweep:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | realm-filtered, frozen, delegated list (core engine); list-heading is the heading DECLARATION — a $:/-prefixed language title resolved via its tiddler's text, anything else literal, the declaration itself the fallthrough (a missing language tiddler renders its raw title instead of emptying; a pre-resolved {{...}} transclusion from an older caller passes through unchanged) — and every state key (view state, fold, list-default) plus the strip binding reads the RESOLVED text; future-items-sweep="yes" hides items whose parent project is not active when the config says hide (parentless items always pass). all-titles is the draft gate (inline `!is[draft]`); list-filters start with `tag[]` to ride the tag index |
+| `$hgsd.list` | list-heading, list-filter, group-by, group-state, group-select:"no", group-members:"", sort-select:"no", sort-default (the Default order member), group-default:"", add-button, future-items-sweep:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | realm-filtered, frozen, delegated list (core engine); list-heading is the heading DECLARATION — a $:/-prefixed language title resolved via its tiddler's text, anything else literal, the declaration itself the fallthrough (a missing language tiddler renders its raw title instead of emptying; a pre-resolved {{...}} transclusion from an older caller passes through unchanged) — and every state key (view state, fold, list-default) plus the strip binding reads the RESOLVED text; future-items-sweep="yes" hides items whose parent project is not active when the config says hide (parentless items always pass). all-titles is the draft gate (inline `!is[draft]`); list-filters start with `tag[]` to ride the tag index |
 | `$hgsd.new-button` | gsd-type, gsd-status, gsd-complete, gsd-project, gsd-contact, gsd-realm, gsd-update-status, gsd-calling-tiddler, class/style/aria-label/role/tooltip/disabled | seeds temp tiddler + opens creation modal |
 | `$hgsd.pick` | tiddler, field:"pick", list-filter, placeholder, none-label:"-- none --", none-value, group-by (any field), none-group-label:"(none)", initial, id, search-mode:"title"\|"extended", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | searchable popup select w/ generic optgroups; realm-scope = always-evaluated filter (scope list: realm tags + no-realm sentinel; "" = everything via hgsd-realm-all). Display-neutral (no root wrapper): native inline handle; flex hosts stretch it via hgsd-sizer-select on the input |
 | `$hgsd.pick-field` | field, tiddler:"" (write target, blank=currentTiddler — the modal's drafting editor), new-button:"show" ("hide" overrides to suppress the plain new-button fallback; modal hosts are suppressed automatically by hgsd-new-fallback's ambient section-mode gate), list-filter, id, label, group-by, none-label, none-group-label, new-type (blank=omit), new-status:"next", new-update-status:"no", search-mode, placeholder, realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show" ("hide" — no Panel adornments in the set state) | 3-state field editor (empty/set/editing) wrapping `$hgsd.pick` |
