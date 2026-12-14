@@ -480,14 +480,15 @@ const renderRefs = () => {
   })(c);
   return out;
 };
-check("strip sort select: six member options, categories alphabetical",
+check("strip sort select: Default order first, then alphabetical categories",
   renderRefs().options,
-  ["$:/plugins/yan/hypergsd/ui/sort-by/created-desc", "$:/plugins/yan/hypergsd/ui/sort-by/created-asc",
+  ["$:/plugins/yan/hypergsd/ui/sort-by/default",
+   "$:/plugins/yan/hypergsd/ui/sort-by/created-desc", "$:/plugins/yan/hypergsd/ui/sort-by/created-asc",
    "$:/plugins/yan/hypergsd/ui/sort-by/modified-desc", "$:/plugins/yan/hypergsd/ui/sort-by/modified-asc",
    "$:/plugins/yan/hypergsd/ui/sort-by/title-asc", "$:/plugins/yan/hypergsd/ui/sort-by/title-desc"]);
 check("strip sort select: option LABELS render (not just values)",
   renderRefs().optionLabels,
-  ["Recently created", "Oldest created", "Recently modified", "Oldest modified", "Title A–Z", "Title Z–A"]);
+  ["Default order", "Recently created", "Oldest created", "Recently modified", "Oldest modified", "Title A–Z", "Title Z–A"]);
 {
   const r = renderRefs();
   check("strip: project filter first, then flat sort and grouping controls",
@@ -831,8 +832,10 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     return rows.filter(r => r.indexOf("ZZ s") === 0);
   };
   const AT = 'list-heading="TS" list-filter="[tag[$:/GSD/Reference]] -[is[draft]]" sort-select="yes"';
-  check("default sort: newest modified first",
-    rowsOf(AT), ["ZZ sc", "ZZ sb", "ZZ sa"]);
+  check("default sort uses the list filter's title order",
+    rowsOf(AT), ["ZZ sa", "ZZ sb", "ZZ sc"]);
+  check("explicit modified-desc default keeps newest modified first",
+    rowsOf(AT + ' sort-default="$:/plugins/yan/hypergsd/ui/sort-by/modified-desc"'), ["ZZ sc", "ZZ sb", "ZZ sa"]);
   check("title-asc state sorts A-Z",
     rowsOf(AT, {title: ATS, "hgsd-sort": "$:/plugins/yan/hypergsd/ui/sort-by/title-asc"}), ["ZZ sa", "ZZ sb", "ZZ sc"]);
   check("sort applies within groups (title-asc under project headings)",
@@ -1403,15 +1406,17 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   check("withdrawal: dashboards page still lists the withdrawn member",
     !!checkboxesFor(dp2.w, REALM), true);
 
-  // sort: hide modified-desc (the references list's built-in default) -> option gone, select unpreselected
+  // A withdrawn per-list default stays out of the strip.
   wiki.addTiddler({title: "$:/config/hypergsd/SortBy/hidden/" + MOD_DESC, text: "hide"});
+  const referenceDefault = "$:/config/hypergsd/list-default/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/References");
+  wiki.addTiddler({title: referenceDefault, "hgsd-sort": MOD_DESC});
   const refs = renderPage("GSD/References");
   let sortSelect = null;
   (function f(n) { if (sortSelect || !n || typeof n !== "object" || Array.isArray(n)) return;
     if (n.domNodes && n.domNodes[0] && n.domNodes[0].tag === "select") sortSelect = n; else (n.children || []).forEach(f); })(refs.w);
   check("withdrawal: strip sort omits a withdrawn member and its default falls through",
-    [(sortSelect.domNodes[0].children || []).filter(ch => ch.tag === "option").map(ch => ch.attributes.value).indexOf(MOD_DESC), sortSelect.domNodes[0].value === MOD_DESC],
-    [-1, false]);
+    [findByTag(sortSelect.domNodes[0], "option").some(ch => ch.attributes.value === MOD_DESC), sortSelect.domNodes[0].value === MOD_DESC],
+    [false, false]);
 
   // explicit group-members is exempt: the author's set is final
   const exempt = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki",
@@ -1423,6 +1428,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   wiki.deleteTiddler(HIDDEN_REALM);
   wiki.deleteTiddler("$:/config/hypergsd/SortBy/hidden/" + MOD_DESC);
+  wiki.deleteTiddler(referenceDefault);
 }
 
 // Offered-set withdrawal (None-only strip auto-hide): when no dimension is

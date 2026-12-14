@@ -10,6 +10,5 @@ title: $:/plugins/yan/hypergsd/ui/lists/next-action-list
   group-select="yes"
   group-default="$:/plugins/yan/hypergsd/ui/group-by/project"
   sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"
   future-items-sweep="yes"
   add-button="<<hgsd-new-button-action>>" />

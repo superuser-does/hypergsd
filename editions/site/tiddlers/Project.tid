@@ -22,5 +22,17 @@ The project view shows next, waiting and future actions, subprojects, references
 
 Panel sections come from [[PanelTemplate|PanelTemplate]]; the panel position defaults to ''bottom''.
 
+!! Sorting a project's lists
+
+Use ''Sort by'' under a list heading to change the order of its items. For example, you can show the most recently modified next actions first in one project without changing the order in another. Open the completed actions section to see its own selector.
+
+Choose ''Default order'' to use the order defined by the list filter. Hover over the selector while this option is selected to see the filter.
+
+* Next, waiting and future actions normally appear in alphabetical order by title.
+* Completed actions show the most recently completed first.
+* Subprojects show incomplete projects first, with active before future within each completion state.
+
+If you've dragged items into a manual order, choose ''reset to automatic sort'' beside the heading to apply the selected sort to the whole list. See [[Sorting dimensions]] for the other options.
+
 ! Best Practice
 Mark projects `future` to park them: with `$:/config/hypergsd/dashboard-future-project-items` at `hide` (default), their actions leave the dashboards without deleting anything.

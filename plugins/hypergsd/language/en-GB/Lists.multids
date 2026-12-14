@@ -38,6 +38,9 @@ GroupBy/Ungrouped: include ungrouped
 GroupBy/None: None
 GroupBy: Group by:
 SortBy: Sort by:
+SortBy/default: Default order
+SortBy/Default/Hint: Use the order defined by the list filter. Usually alphabetical by title, unless the list specifies a different order.
+SortBy/Default/FilterLabel: The filter for this list is:
 SortBy/modified: Recently modified
 SortBy/modified-asc: Oldest modified
 SortBy/title-asc: Title A--Z

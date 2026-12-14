@@ -9,5 +9,4 @@ title: $:/plugins/yan/hypergsd/ui/lists/completed-project-action-list
   list-filter="[tag[$:/GSD/Action]gsd_complete[false]] :filter[get[gsd_project]tag[$:/GSD/Project]gsd_complete[true]]"
   group-select="yes"
   group-default="$:/plugins/yan/hypergsd/ui/group-by/project"
-  sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"/>
+  sort-select="yes"/>

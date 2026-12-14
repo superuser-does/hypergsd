@@ -2,21 +2,36 @@ caption: Sorting dimensions
 tags: Documentation [[HyperGSD API]]
 title: Sorting dimensions
 
-The `$:/tags/hypergsd/SortBy` tag list drives `$hgsd.list`'s "Sort by" select (`sort-select="yes"`, see [[Dashboard lists|Dashboard tag lists]]). A member is pure data plus a `caption` field (a lingo transclusion — the display name in both the strip's select and the Settings → Dashboards drag list, whose drag order is the option order):
+Use ''Sort by'' to order a flat list or the items within each group. Sorting doesn't move the group headings. HyperGSD remembers your choice separately for each list on each page, including each [[project|Project]].
+
+!! Default order or Title A–Z?
+
+''Default order'' keeps the order returned by the list filter without adding a sort. Hover over the dropdown with ''Default order'' selected to see the filter. For example, a project's completed actions appear in completion date order, newest first.
+
+A filter starting with `tag[]` normally returns titles in alphabetical order, but TiddlyWiki also honours the tag's `list` field and the items' `list-before` and `list-after` fields. Choose ''Title A–Z'' to sort alphabetically regardless of those instructions or a sort in the filter.
+
+Both choices respect items you've arranged by dragging. Use ''reset to automatic sort'' to remove the manual order without changing your selection.
+
+!! Adding a sorting option
+
+To let readers change the order, set `sort-select="yes"` on the [[list widget|hgsd.list widget]]. You can put an initial sort directly in `list-filter`. To make it available as a separate choice on other lists, create a tiddler tagged `$:/tags/hypergsd/SortBy`. For example:
 
 ```
-title: $:/plugins/MyStuff/ui/sort-by/stakeholder
+title: $:/plugins/MyStuff/ui/sort-by/publication-date
 tags: $:/tags/hypergsd/SortBy
-hgsd-sort-key: stakeholder
-hgsd-sort-filter: +[nsort[gsd_stakeholder]] +[sort[title]]
+caption: Publication date, newest first
+hgsd-sort-filter: +[!nsort[publication_date]]
 hgsd-sort-category: Custom
 ```
 
-* `hgsd-sort-filter` — a COMPLETE sort expression in standard suffix-run form, appended to the list's rows. Any operator combination is valid; the example above sorts by stakeholder, then title.
-* `hgsd-sort-key` — label id, resolved at `$:/language/hypergsd/Lists/SortBy/<key>` with fallback to the key.
-* `hgsd-sort-category` (optional) — groups the option under an `<optgroup>` (label via `SortBy/Category/<value>` fallback to the value; absent = bare option).
+* `caption` — the label in the dropdown and in Settings. It can be a language tiddler transclusion.
+* `hgsd-sort-filter` — one or more filter runs appended to the row filter. Omit it to preserve the incoming order, as ''Default order'' does.
+* `hgsd-sort-key` — if there is no caption, the dropdown looks up `$:/language/hypergsd/Lists/SortBy/<key>` and falls back to the key.
+* `hgsd-sort-category` (optional) — groups the option under a heading (label via `SortBy/Category/<value>`, falling back to the value). Options without a category appear before the groups.
 * `hgsd-types` (optional) — the [[GroupBy|Grouping dimensions]] relevance contract verbatim; absent = universal.
 
-The choice lives as a `sort` field on the list's view-state tiddler (`$:/config/hypergsd/list-view/<host>/<heading>` — persistent), shared with the grouping fields. Scope: rows within groups and flat order; group headings stay title-ordered. `$hgsd.list`'s `sort-default` parameter (a sort expression, default `+[!sort[modified]]`) applies while no choice exists — the tag's first member should match it so the select's display agrees.
+!! Choosing the initial sort
 
-Shipped: Modified, Title and Created (each both directions, universal) and Recently/Oldest completed (`hgsd-types: action project`). `$hgsd.list`'s `sort-default` is one of these TITLES (default: the modified-desc member) — the select displays and applies the same default; a missing `hgsd-sort-filter` on that tiddler sorts nothing. Each list's default is also selectable from its Settings page row (see [[dashboard lists|Dashboard tag lists]] for the `heading` field and the precedence). Unticking a member on Settings → Dashboards withdraws it from every strip and picker (`hide` under `$:/config/hypergsd/SortBy/hidden/<member>`); view states and defaults naming a withdrawn member fall back, else the list filter's own order.
+The dropdown saves the selected member's title in `hgsd-sort` on `$:/config/hypergsd/list-view/<host>/<heading>`. Without a saved choice, the [[list's Settings row|Dashboard tag lists]] takes precedence over the widget's `sort-default` attribute. This attribute takes a member title and defaults to `$:/plugins/yan/hypergsd/ui/sort-by/default`.
+
+The built-in options include ''Default order'', title, creation date and modification date. Actions and projects also offer completion date. Untick a sorting option in Settings → Dashboards to hide it from lists and settings pickers (`hide` under `$:/config/hypergsd/SortBy/hidden/<member>`). If neither the saved choice nor the configured default is available, the list keeps its filter order.

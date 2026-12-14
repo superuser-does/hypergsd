@@ -11,5 +11,4 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/waiting-action-list-by-contact
   group-select="yes"
   group-default="$:/plugins/yan/hypergsd-contacts/ui/group-by/contact"
   sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"
   add-button="<<hgsd-new-button-action waiting>>" />

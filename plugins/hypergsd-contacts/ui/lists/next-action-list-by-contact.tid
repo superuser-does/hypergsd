@@ -10,5 +10,4 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/next-action-list-by-contact
   list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]has[gsd_contact]]"
   group-select="yes"
   group-default="$:/plugins/yan/hypergsd-contacts/ui/group-by/contact"
-  sort-select="yes"
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/title-asc"/>
+  sort-select="yes"/>
