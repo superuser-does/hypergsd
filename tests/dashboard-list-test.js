@@ -1307,6 +1307,9 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   let rows = rowSelects(renderPage());
   check("list-defaults: every Dashboard row carries three selects (portion, sort, group)",
     rows[NEXT].length, 3);
+  check("Dashboard portion tooltip describes the placement and names the tag for the default",
+    rows[NEXT][0].domNodes[0].parentNode.attributes.title,
+    "Choose a numbered group or a full-width position at the top or bottom. Groups appear in numerical order. Sets tag $:/tags/hypergsd/Lists/Dashboard/Portion/1");
   check("list-defaults: sort options are List default + the full SortBy tag list (no relevance filter in Settings)",
     [optionsOf(rows[NEXT][1])[0], optionsOf(rows[NEXT][1]).length],
     ["", 1 + wiki.filterTiddlers("[[$:/tags/hypergsd/SortBy]] :and[tagging[]]").length]);

@@ -43,7 +43,8 @@ PanelModal/FoldedVisibility/Shown: Shown when folded
 PanelModal/FoldedVisibility/Hidden: Hidden when folded
 PanelModal/PortionTop: Top, full-width
 PanelModal/PortionFull: Bottom, full-width
-PanelModal/Portion/Hint: Portions are the layout slots an entry renders in. Portions are the layout slots an entry renders in. Each portion is a tag named by adding a suffix -- such as `Portion/1` or `Portion/Top`, to this tag
+PanelModal/Portion/Hint: Choose a numbered group or a full-width position at the top or bottom. Groups appear in numerical order. Sets tag
+PanelModal/Portion/Hint/Numbered: Choose a numbered group. Groups appear in numerical order. Sets tag
 
 # Lists settings tab ($:/plugins/yan/hypergsd/ui/control-panel/lists)
 Lists/Caption: Lists
