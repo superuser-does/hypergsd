@@ -2,31 +2,38 @@ title: $:/plugins/yan/hypergsd/ui/components/list-item-template
 
 \whitespace trim
 
-<!-- Item template for the per-list Settings pages: the core row, the Portion picker (ui/components/portion-picker), and a Group by + Sort by pair writing the list's DEFAULT directly — the selects bind the config tiddler natively (the same write the view strip uses), so no state tiddler or actions. The key is the heading: each list tiddler's heading field declares a $:/ language title or a literal, resolved with the same rule as the widget's derivation (get[text] with the declaration as fallthrough), so Settings and the widget land on the same $:/config/hypergsd/list-default/<heading> tiddler — the resolved text, identical on both sides. Rows without a heading field (third-party lists) hide the pair — their picks would be silent no-ops. Members unticked in Settings are excluded (the hidden/ config lookup, same contract as the strip). -->
 <$transclude $tiddler="$:/core/ui/ControlPanel/Toolbars/ItemTemplate" />
-<%if [<currentTiddler>get[hgsd-heading]] %>
-<$let heading-declaration={{{ [<currentTiddler>get[hgsd-heading]] }}}>
-<$let heading-text={{{ [<heading-declaration>prefix[$:/]get[text]else<heading-declaration>] }}}>
-<$let list-default-heading={{{ [[$:/config/hypergsd/list-default/]addsuffix<heading-text>] }}}>
 <span class="hgsd-list-pickers">
   <$transclude $tiddler="$:/plugins/yan/hypergsd/ui/components/portion-picker" />
-  <span class="gsd-muted">{{$:/language/hypergsd/Lists/SortBy}}</span>
-  <$select tiddler=<<list-default-heading>> field="hgsd-sort" default={{{ [<list-default-heading>get[hgsd-sort]else[]] }}}>
-    <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
-    <$list filter="[[$:/tags/hypergsd/SortBy]] :and[tagging[]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/SortBy/hidden/]get[text]else[show]match[show]]" variable="sort-member">
-      <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
-    </$list>
-  </$select>
-  <span class="gsd-muted">{{$:/language/hypergsd/Lists/GroupBy}}</span>
-  <$select tiddler=<<list-default-heading>> field="hgsd-group" default={{{ [<list-default-heading>get[hgsd-group]else[]] }}}>
-    <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
-    <option value="none">{{$:/language/hypergsd/Lists/GroupBy/None}}</option>
-    <$list filter="[[$:/tags/hypergsd/GroupBy]] :and[tagging[]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/GroupBy/hidden/]get[text]else[show]match[show]]" variable="group-member">
-      <option value=<<group-member>>><$transclude $variable="hgsd-view-label" view-member=<<group-member>> family="GroupBy"/></option>
-    </$list>
-  </$select>
+  <$let caption-text={{{ [function[hgsd-list-caption],<currentTiddler>] }}}
+    list-type={{{ [all[current]get[hgsd-type]] }}}
+    organisation-options={{{ [all[current]get[hgsd-organisation-options]] }}}>
+    <%if [function[hgsd-type-tag],<list-type>] :filter[<caption-text>!match[]] %>
+      <$let list-default-heading={{{ [<caption-text>addprefix[$:/config/hypergsd/list-default/]] }}}
+        offered-sort-members={{{ [function[hgsd-offered-members],[SortBy],<list-type>,<organisation-options>format:titlelist[]join[ ]] }}}
+        offered-group-members={{{ [function[hgsd-offered-members],[GroupBy],<list-type>,<organisation-options>format:titlelist[]join[ ]] }}}>
+        <%if [<offered-sort-members>!match[]] %>
+          <span class="gsd-muted">{{$:/language/hypergsd/Lists/SortBy}}</span>
+          <$hgsd-sort-select tiddler=<<list-default-heading>> field="hgsd-sort"
+            default={{{ [<list-default-heading>get[hgsd-sort]] :intersection[enlist<offered-sort-members>] }}}>
+            <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
+            <$list filter="[enlist<offered-sort-members>]" variable="sort-member">
+              <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
+            </$list>
+          </$hgsd-sort-select>
+        <%endif%>
+        <%if [<offered-group-members>!match[]] %>
+          <span class="gsd-muted">{{$:/language/hypergsd/Lists/GroupBy}}</span>
+          <$hgsd-sort-select tiddler=<<list-default-heading>> field="hgsd-group"
+            default={{{ [<list-default-heading>get[hgsd-group]] :intersection[<offered-group-members>addprefix[none ]enlist-input[]] }}}>
+            <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
+            <option value="none">{{$:/language/hypergsd/Lists/GroupBy/None}}</option>
+            <$list filter="[enlist<offered-group-members>]" variable="group-member">
+              <option value=<<group-member>>><$transclude $variable="hgsd-view-label" view-member=<<group-member>> family="GroupBy"/></option>
+            </$list>
+          </$hgsd-sort-select>
+        <%endif%>
+      </$let>
+    <%endif%>
+  </$let>
 </span>
-</$let>
-</$let>
-</$let>
-<%endif%>

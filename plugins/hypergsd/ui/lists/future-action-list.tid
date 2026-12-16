@@ -1,14 +1,11 @@
-caption: {{$:/language/hypergsd/Settings/Lists/FutureActions/Caption}}
+caption: {{$:/language/hypergsd/Lists/FutureActions}}
 description: {{$:/language/hypergsd/Settings/Lists/FutureActions/Hint}}
-hgsd-heading: $:/language/hypergsd/Lists/FutureActions
+hgsd-type: action
+hgsd-filter: [gsd_status[future]gsd_complete[false]]
+hgsd-group: project
 tags: $:/tags/hypergsd/Lists/Dashboard $:/tags/hypergsd/Lists/Action
 title: $:/plugins/yan/hypergsd/ui/lists/future-action-list
 
-<$hgsd.list
-  list-heading="$:/language/hypergsd/Lists/FutureActions"
-  list-filter="[tag[$:/GSD/Action]gsd_status[future]gsd_complete[false]]"
-  group-select="yes"
-  group-default="$:/plugins/yan/hypergsd/ui/group-by/project"
-  sort-select="yes"
+<$hgsd.list definition=<<thisTiddler>>
   future-items-sweep="yes"
   add-button="<<hgsd-new-button-action future>>" />

@@ -9,7 +9,7 @@ module-type: widget
 const Select = require("$:/core/modules/widgets/select.js").select;
 const Radio = require("$:/core/modules/widgets/radio.js").radio;
 
-// Core writes the user's choices, but its reads would restore an unavailable saved value over the list's effective choice.
+// Core writes the user's choices, but its reads would restore an unavailable saved value over the resolved choice.
 function SortSelect(parseTreeNode, options) {
 	this.initialise(parseTreeNode, options);
 }

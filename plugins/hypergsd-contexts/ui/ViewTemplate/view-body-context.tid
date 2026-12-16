@@ -16,7 +16,7 @@ title: $:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context
 \end
 
 <!-- Refresh gate (outside the type test: without it the is[current]tag condition re-evaluated on every global cycle, per open page — same fix as view-body and the placement slot). Admission: the type test's own input ([tag[GSD/Contexts]], input-driven), the machinery below (type-gate, config/state prefixes — the group-by checkbox writes $:/state/hypergsd/context-group — gsd-list temps, pick popups, ListItem runs), member-list edits (ContextAction tag/prefix runs: a new member matches tag[], drag-reorder and untag write the tag tiddler itself, which prefix[] catches), feature-owned runs derived from hgsd-refresh-whitelist declarations, deletions. -->
-<$let tag-list="$:/tags/hypergsd/Lists/ContextAction" strip-hosts-regex={{{ [[$:/tags/hypergsd/Lists/ContextAction]] :and[tagging[]] :and[get[hgsd-heading]get[text]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}
+<$let tag-list="$:/tags/hypergsd/Lists/ContextAction" strip-hosts-regex={{{ [[$:/tags/hypergsd/Lists/ContextAction]] :and[tagging[]] :map[function[hgsd-list-caption],<currentTiddler>!match[]escaperegexp[]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}
   this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
 <$refresh subfilter={{{ [function[hgsd-view-body-context-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Lists/ContextAction $:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
 <%if [all[current]tag[GSD/Contexts]] %>

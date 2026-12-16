@@ -1,11 +1,4 @@
-// Heading resolution: the list-heading parameter carries the declaration — a
-// $:/ language title resolved through its tiddler's text, anything else taken
-// literally, with the declaration itself as the fallthrough (a missing
-// language tiddler renders its raw title instead of emptying). The member's
-// hgsd-heading field feeds the Settings pickers and the strip-host
-// derivations and must carry the identical declaration. Covers the
-// dashboards, the project view, a literal declaration, direct invocation and
-// the broken-reference skew.
+// List captions supply the public identity without exposing definition titles.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -27,7 +20,8 @@ wiki.addTiddler({title: "TK due", tags: "$:/GSD/Action", gsd_status: "next", gsd
 wiki.addTiddler({title: "P one", tags: "$:/GSD/Project", gsd_complete: "false", gsd_status: "active"});
 wiki.addTiddler({title: "A next", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "$:/plugins/yan/hypergsd-ticklers/ui/lists/probe-literal", tags: "$:/tags/hypergsd/Lists/Ticklers",
-  text: '<$hgsd.list list-heading="My hardcoded list" list-filter="[tag[$:/GSD/Action]has[gsd_tickler_date]]" group-select="yes"/>'});
+  caption: "My hardcoded list", "hgsd-type": "action", "hgsd-filter": "[has[gsd_tickler_date]]",
+  text: "<$hgsd.list definition=<<thisTiddler>> />"});
 
 // Dashboards: every member resolves its declaration to the shipped heading
 // text (the resolved text equals what the old {{...}} transclusions rendered,
@@ -47,14 +41,13 @@ const direct = render("probe", {text:
   '<$hgsd.list list-heading="My direct literal" list-filter="[tag[$:/GSD/Action]has[gsd_tickler_date]]" group-select="yes"/>'}).c;
 t("direct invocation literal declaration", headings(direct), ["My direct literal"]);
 
-// The skew: an emptied language shadow (the deployed-mismatch shape) must
-// render the raw declaration — visible, greppable — with rows intact.
+// An invalid caption must not expose the internal language title or produce rows.
 resetFixtures(wiki);
 wiki.addTiddler({title: "TK due", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_tickler_date: past});
 wiki.addTiddler({title: "$:/language/hypergsd/Lists/Ticklers/Requiring", text: ""});
 const skewed = render("GSD/Dashboard").c;
-t("broken lingo renders the raw title", headings(skewed).indexOf("$:/language/hypergsd/Lists/Ticklers/Requiring") !== -1, true);
-t("broken lingo keeps the row", textOf(skewed).indexOf("TK due") !== -1, true);
+t("Empty caption text suppresses the list", headings(skewed).length, 5);
+t("Empty caption text does not expose the language title", textOf(skewed).includes("$:/language/hypergsd/Lists/Ticklers/Requiring"), false);
 
 // Guard: no filter-error literal anywhere in the renders above (a broken
 // derivation would surface as text, not a failure).
@@ -62,27 +55,62 @@ resetFixtures(wiki);
 t("no filter errors in any render",
   ["GSD/Dashboard", "GSD/Ticklers"].reduce((acc, page) => acc + (textOf(render(page).c).match(/Filter error/g) || []).length, 0), 0);
 
-// Consistency sweep: every shipped $hgsd.list invocation's list-heading
-// declaration equals its file's hgsd-heading field (the two surfaces share
-// one identity — divergence silently unhooks Settings pickers and strips).
-{
-  const root = path.join(__dirname, "..", "plugins");
-  const mismatches = [];
-  (function walk(dir) {
-    for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) { walk(full); continue; }
-      if (!entry.name.endsWith(".tid")) continue;
-      const src = fs.readFileSync(full, "utf8");
-      const field = (src.match(/^hgsd-heading: (.+)$/m) || [])[1];
-      const param = ((src.match(/list-heading="?([^\s"]+)/) || [])[1] || "").trim();
-      if (param !== "" && field !== undefined && param !== field.trim())
-        mismatches.push(path.relative(root, full) + " param=" + param + " field=" + field);
-      if (param !== "" && field === undefined)
-        mismatches.push(path.relative(root, full) + " has list-heading but no hgsd-heading field");
-    }
-  })(root);
-  t("shipped members: param declaration equals field", mismatches, []);
-}
+wiki.deleteTiddler("$:/language/hypergsd/Lists/Ticklers/Requiring");
 
+// Each shipped definition keeps its existing public identity.
+const expected = new Map(Object.entries({
+  "hypergsd-contacts/ui/lists/contact-completed-action-list": "Completed actions",
+  "hypergsd-contacts/ui/lists/contact-filtered-action-list": "Actions by contact",
+  "hypergsd-contacts/ui/lists/contact-future-action-list": "Future actions",
+  "hypergsd-contacts/ui/lists/contact-list": "Contact list",
+  "hypergsd-contacts/ui/lists/contact-next-action-list": "Next actions",
+  "hypergsd-contacts/ui/lists/contact-waiting-action-list": "Waiting actions",
+  "hypergsd-contacts/ui/lists/future-action-list-by-contact": "Future actions by contact",
+  "hypergsd-contacts/ui/lists/next-action-list-by-contact": "Next actions by contact",
+  "hypergsd-contacts/ui/lists/waiting-action-list-by-contact": "Waiting actions by contact",
+  "hypergsd-contexts/ui/lists/context-future-action-list": "Future actions",
+  "hypergsd-contexts/ui/lists/context-next-action-list": "Next actions",
+  "hypergsd-contexts/ui/lists/context-project-list": "Projects",
+  "hypergsd-contexts/ui/lists/context-waiting-action-list": "Waiting actions",
+  "hypergsd-references/ui/lists/references-list": "References",
+  "hypergsd-ticklers/ui/lists/old-ticklers-list": "Old ticklers",
+  "hypergsd-ticklers/ui/lists/requiring-action-list": "Ticklers requiring action",
+  "hypergsd-ticklers/ui/lists/upcoming-list": "Upcoming ticklers",
+  "hypergsd/ui/lists/active-project-list": "Active projects",
+  "hypergsd/ui/lists/cleanup-actions": "Completed actions",
+  "hypergsd/ui/lists/cleanup-projects": "Completed projects",
+  "hypergsd/ui/lists/completed-action-list": "Completed actions",
+  "hypergsd/ui/lists/completed-project-action-list": "Incomplete actions under completed projects",
+  "hypergsd/ui/lists/completed-project-list": "Completed projects",
+  "hypergsd/ui/lists/future-action-list": "Future actions",
+  "hypergsd/ui/lists/future-project-list": "Future projects",
+  "hypergsd/ui/lists/next-action-list": "Next actions",
+  "hypergsd/ui/lists/no-next-action": "Projects without next actions",
+  "hypergsd/ui/lists/waiting-action-list": "Waiting actions",
+  "hypergsd/ui/project-view/completed-actions": "Completed actions",
+  "hypergsd/ui/project-view/future-actions": "Future actions",
+  "hypergsd/ui/project-view/next-actions": "Next actions",
+  "hypergsd/ui/project-view/subprojects": "Sub-projects",
+  "hypergsd/ui/project-view/waiting-actions": "Waiting actions"
+}));
+const actual = new Map();
+const root = path.join(__dirname, "..", "plugins");
+(function walk(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { walk(full); continue; }
+    if (!entry.name.endsWith(".tid")) continue;
+    const source = fs.readFileSync(full, "utf8");
+    if (!/<\$hgsd\.list[\s/>]/.test(source)) continue;
+    const title = source.match(/^title: (.+)$/m)[1];
+    const probe = render(null, {text: '<$text text={{{ [function[hgsd-list-caption],[' + title + ']] }}} />'});
+    actual.set(path.relative(root, full).replace(/\.tid$/, ""), textOf(probe.c).trim());
+  }
+})(root);
+t("All shipped members retain their caption identities", Array.from(actual).sort(), Array.from(expected).sort());
+const counts = {};
+for (const caption of actual.values()) counts[caption] = (counts[caption] || 0) + 1;
+t("Distinct public identities", Object.keys(counts).length, 20);
+t("Shared caption identities", Object.entries(counts).filter(([, count]) => count > 1).sort(),
+  [["Completed actions", 4], ["Completed projects", 2], ["Future actions", 4], ["Next actions", 4], ["Waiting actions", 4]]);
 finish("HEADING-RESOLUTION");

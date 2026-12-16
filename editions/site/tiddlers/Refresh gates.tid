@@ -23,7 +23,7 @@ A quick guide to the hgsd-refresh-whitelist considerations for anything a sub-pl
 
 ! The one thing you may need: a `hgsd-refresh-whitelist` field
 
-If anything you ship renders state tiddlers ''of its own'' (a reveal, a picker, a feature toggle), declare them in an `hgsd-refresh-whitelist` field on the member tiddler — the same contract whatever you are adding: a row fragment (`$:/tags/hypergsd/Fragment/Row/Prefix` or `/Suffix`), a Strip member, a dashboard Lists member, or a ViewPlacement body. Every gate that renders the member composes your field: the row freeze, the list engine's outer and per-list gates, the dashboard chassis, the view gates and the placement slot. A Lists member hosting a strip control carries `hgsd-heading` (the chassis resolves it to find the strip). Scoped `:and` pairs (per-host temps like the modal's `add-` pair) stay hand-written in the host gates.
+If anything you ship renders state tiddlers ''of its own'' (a reveal, a picker, a feature toggle), declare them in an `hgsd-refresh-whitelist` field on the member tiddler — the same contract whatever you are adding: a row fragment (`$:/tags/hypergsd/Fragment/Row/Prefix` or `/Suffix`), a Strip member, a dashboard Lists member, or a ViewPlacement body. Every gate that renders the member composes your field: the row freeze, the list engine's outer and per-list gates, the dashboard chassis, the view gates and the placement slot. The chassis resolves a list member’s `caption` to find matching strip controls. Scoped `:and` pairs (per-host temps like the modal's `add-` pair) stay hand-written in the host gates.
 
 ```
 title: $:/plugins/MyPlugin/ui/list-items/due-date

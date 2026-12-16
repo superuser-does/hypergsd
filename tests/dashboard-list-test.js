@@ -248,9 +248,8 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
 {
   const CL = "$:/plugins/yan/hypergsd-contacts/ui/lists/contact-list";
   const FA = "$:/plugins/yan/hypergsd-contacts/ui/lists/contact-filtered-action-list";
-  // claim portions on USER overrides carrying the shadow bodies (a tag-only override
-  // would mask the plugin list with an empty text); restore by deleting the override
-  const claim = (title, extra) => wiki.addTiddler({title, text: wiki.getTiddler(title).fields.text, tags: ["$:/tags/hypergsd/Lists/Contact"].concat(extra)});
+  // Match a Portion write: replace the tags without discarding the member declaration.
+  const claim = (title, extra) => wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler(title), {tags: ["$:/tags/hypergsd/Lists/Contact"].concat(extra)}));
   const columns = () => {
     const body = G + '\n\n<$transclude $tiddler="GSD/Contacts" />\n\n</$importvariables>';
     const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
@@ -327,7 +326,7 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
   };
   const mainRows = text("$:/plugins/yan/hypergsd/ui/control-panel/dashboards/main-dashboard-list");
   check("settings: main Dashboard rows include the by-contact captions",
-    [mainRows.indexOf("Next actions list by contact") !== -1, mainRows.indexOf("Waiting actions list by contact") !== -1, mainRows.indexOf("Future actions list by contact") !== -1],
+    [mainRows.indexOf("Next actions by contact") !== -1, mainRows.indexOf("Waiting actions by contact") !== -1, mainRows.indexOf("Future actions by contact") !== -1],
     [true, true, true]);
   const contactRows = text("$:/plugins/yan/hypergsd-contacts/ui/control-panel/dashboards/contacts-dashboard-list");
   check("settings: Contacts sub-tab lists the roster and the combined list",
@@ -1291,7 +1290,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 // the Settings pickers write $:/config/hypergsd/list-default/<heading> directly
 // (heading field -> lingo text == the widget's list-heading); the widget reads
 // view state first, then that config, then its hardcoded parameters. Rows
-// without a heading field show no pickers.
+// without a heading field show no organisation pickers.
 {
   const NEXT = "$:/plugins/yan/hypergsd/ui/lists/next-action-list";
   const GROUP_BY_REALM = "$:/plugins/yan/hypergsd/ui/group-by/realm";
@@ -1326,14 +1325,18 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
       (n.children || []).forEach(f); })(w); return hit; };
 
   let rows = rowSelects(renderPage());
-  check("list-defaults: every Dashboard row carries three selects (portion, sort, group)",
-    rows[NEXT].length, 3);
+  const control = widget => widget.getAttribute("field") || widget.getAttribute("tiddler");
+  check("Next actions offers Portion, Sort by and Group by in that order",
+    rows[NEXT].map(control), ["$:/state/hypergsd/portion/" + NEXT, "hgsd-sort", "hgsd-group"]);
+  const ticklers = "$:/plugins/yan/hypergsd-ticklers/ui/lists/requiring-action-list";
+  check("Ticklers requiring action offers both defaults in Settings",
+    rows[ticklers].map(control), ["$:/state/hypergsd/portion/" + ticklers, "hgsd-sort", "hgsd-group"]);
   check("Dashboard portion tooltip describes the placement and names the tag for the default",
     rows[NEXT][0].domNodes[0].parentNode.attributes.title,
     "Choose a numbered group or a full-width position at the top or bottom. Groups appear in numerical order. Sets tag $:/tags/hypergsd/Lists/Dashboard/Portion/1");
-  check("list-defaults: sort options are List default + the full SortBy tag list (no relevance filter in Settings)",
-    [optionsOf(rows[NEXT][1])[0], optionsOf(rows[NEXT][1]).length],
-    ["", 1 + wiki.filterTiddlers("[[$:/tags/hypergsd/SortBy]] :and[tagging[]]").length]);
+  check("Next actions includes List default, Date completed and Priority as sort choices",
+    [optionsOf(rows[NEXT][1])[0], optionsOf(rows[NEXT][1]).includes("$:/plugins/yan/hypergsd/ui/sort-by/completed-desc"),
+      optionsOf(rows[NEXT][1]).includes("$:/plugins/yan/hypergsd-priorities/ui/sort-by/priority")], ["", true, true]);
   check("list-defaults: group options are List default + None + the GroupBy tag list",
     optionsOf(rows[NEXT][2]).slice(0, 2), ["", "none"]);
 

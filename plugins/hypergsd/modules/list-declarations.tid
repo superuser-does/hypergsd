@@ -1,0 +1,26 @@
+tags: $:/tags/Global
+title: $:/plugins/yan/hypergsd/modules/list-declarations
+
+\whitespace trim
+\function hgsd-list-caption(definition, language-reference:"^\{\{\$:/[^{}]+\}\}$")
+[<definition>get[caption]trim[]] :let[title[caption-text]]
+[<caption-text>regexp<language-reference>removeprefix[{{]removesuffix[}}]get[text]trim[]]
+~[<caption-text>!prefix[{{]]
+\end
+\function hgsd-list-refine(refinement)
+[all[]format:titlelist[]join[ ]] :let[[refinement-source]]
+[subfilter<refinement>] :intersection[enlist<refinement-source>]
+\end
+\function hgsd-list-default-member(family, offered-members, option-key)
+[enlist<offered-members>] :filter[hgsd-organisation-key<family>match<option-key>] +[first[]]
+\end
+\function hgsd-view-relevant(list-types)
+[get[hgsd-types]enlist-input[]] :intersection[enlist<list-types>] ~[!has[hgsd-types]]
+\end
+\function hgsd-offered-members(family, list-types, organisation-options)
+[<family>addprefix[$:/config/hypergsd/]addsuffix[/hidden/]] :let[[visibility-base]]
+[<family>addprefix[$:/tags/hypergsd/]tagging[]]
+:filter[addprefix<visibility-base>get[text]else[show]match[show]]
+:filter[function[hgsd-view-relevant],<list-types>]
+:and[hgsd-organisation-options<organisation-options>,<family>]
+\end

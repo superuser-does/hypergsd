@@ -12,7 +12,7 @@ title: $:/plugins/yan/hypergsd-contacts/ui/ViewTemplate/view-body-contact
 <!-- Freezes the view against the global refresh cycle. Scoped by SUBTRACTION runs (a second :and chain would wipe the first's output): the additive runs let item/config changes and ALL temps through, then the subtraction runs drop OTHER hosts' temps, so a toggle or collapse in one view refreshes only that view. A host name that is a prefix/suffix of another host's over-refreshes — never under-refreshes. Feature-owned runs (row fragments, ContactAction members, strips hosted on their lists) are derived from hgsd-refresh-whitelist declarations. -->
 <$let this-list-prefix={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>] }}}
   this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
-<$let tag-list="$:/tags/hypergsd/Lists/ContactAction" strip-hosts-regex={{{ [[$:/tags/hypergsd/Lists/ContactAction]] :and[tagging[]] :and[get[hgsd-heading]get[text]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}>
+<$let tag-list="$:/tags/hypergsd/Lists/ContactAction" strip-hosts-regex={{{ [[$:/tags/hypergsd/Lists/ContactAction]] :and[tagging[]] :map[function[hgsd-list-caption],<currentTiddler>!match[]escaperegexp[]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}>
 <$refresh subfilter={{{ [function[hgsd-view-body-contact-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Lists/ContactAction $:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
 <!-- Centralised O(1) event listener for all checkboxes and buttons in this view. -->
 <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >

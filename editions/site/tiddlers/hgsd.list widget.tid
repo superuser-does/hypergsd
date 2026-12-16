@@ -2,15 +2,19 @@ caption: $hgsd.list
 tags: Documentation [[HyperGSD API]]
 title: hgsd.list widget
 
-The `$hgsd.list` widget is the single list engine behind every dashboard and reusable list block. It takes an arbitrary filter, applies the realm system's four-case set arithmetic, freezes itself against the global refresh cycle, and renders rows composed from the [[Row placements|Fragments]] tags. Start filters with `tag[]` rather than an explicit `all[tiddlers]` — the default source carries the tag index, so a leading `tag[]` reads it directly, while an explicit prefix forces a full-wiki scan per evaluation.
+The `$hgsd.list` widget renders a list definition or an inline filter, applies the realm system's four-case set arithmetic, freezes itself against the global refresh cycle, and renders rows composed from the [[Row placements|Fragments]] tags. Start row-producing runs with `tag[]` to use the tag index. The default source already excludes shadow-only entries, so `all[tiddlers]` is unnecessary here.
 
 ! Content and Attributes
 
 |Attribute |Default |Description |h
-|list-heading |— |Heading ''declaration'': a `$:/`-prefixed language title (resolved to that tiddler's text) or any other string, taken literally as the heading — a hardcoded heading needs no language tiddler. A missing language tiddler renders the raw title instead of an empty heading, and an older caller's pre-resolved `{{...}}` transclusion passes through the same rule unchanged. The resolved text is the list's identity: it keys the view state, the fold state and the list default, and binds strip members. |
-|list-filter |— |''Required.'' Any filter over tiddler titles; the widget applies realm scoping to its output. Drafts never list — the widget excludes them from the filter output (they inherit the base tiddler's fields and would otherwise appear mid-edit). |
+|definition |(blank) |Title of the list definition. In the member's own body, use `definition=<<thisTiddler>>`. |
+|filter |(blank) |Optional source-relative filter applied after the definition's filter. It can narrow or reorder, not add rows. |
+|show-sort |`yes` |Set to `no` to hide the live sort picker without disabling sorting or its Settings default. |
+|show-group |`yes` |Set to `no` to hide the live grouping picker without disabling grouping or its Settings default. |
+|list-heading |— |Inline heading ''declaration'': a `$:/`-prefixed language title (resolved to that tiddler's text) or any other string, taken literally as the heading — a hardcoded heading needs no language tiddler. A missing language tiddler renders the raw title instead of an empty heading, and an older caller's pre-resolved `{{...}}` transclusion passes through the same rule unchanged. The resolved text is the list's identity: it keys the view state, the fold state and the list default, and binds strip members. |
+|list-filter |— |For inline lists. Any filter over tiddler titles; the widget applies realm scoping to its output. Drafts never list — the widget excludes them from the filter output (they inherit the base tiddler's fields and would otherwise appear mid-edit). |
 |group-by |(blank) |Field to group rows by (e.g. `gsd_project`). Blank renders a flat list. |
-|group-state |`false` |`false` renders flat; any other value renders grouped (legacy fixed grouping — the contexts view's lists use it). |
+|group-state |`false` |`false` renders flat; any other value renders grouped (fixed grouping for inline lists). |
 |group-select |`no` |`yes` offers [[Grouping dimensions]] as radio buttons, with ''None'' for a flat list. If no dimensions qualify, the whole grouping control disappears. |
 |organisation-options |(blank) |Choose which options appear under ''Sort by'' and ''Group by'' on this list. For example, `-[priority]` hides Priority from both. |
 |group-members |(blank) |''Deprecated.'' Use `organisation-options` for new lists. Existing filters still override grouping choices, bypassing Settings, type checks and `organisation-options` for grouping only. |
@@ -21,17 +25,33 @@ The `$hgsd.list` widget is the single list engine behind every dashboard and reu
 |future-items-sweep |`no` |`yes` hides items whose parent project (the tiddler named by `gsd_project`) is not active, when `$:/config/hypergsd/dashboard-future-project-items` is `hide`. Items without a parent always pass. |
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |''Always evaluated'' — same contract as [[$hgsd.pick|hgsd.pick widget]]: output = allowed realm tags + optional `no-realm` sentinel; omitted = the review sidebar's selection; `""` falls back to `hgsd-realm-all` (everything); any other value evaluated as given |
 
-Default precedence, group and sort alike: the per-instance view state (`$:/config/hypergsd/list-view/<host>/<heading>`) wins, then the per-list default (`$:/config/hypergsd/list-default/<heading>` — written by the Group by / Sort by pickers on the list's Settings page, keyed by the heading so one default serves every host the list renders on), then these parameters. Lists sharing a heading share a default.
+Default precedence, group and sort alike: the per-instance view state (`$:/config/hypergsd/list-view/<host>/<heading>`) wins, then the per-list default (`$:/config/hypergsd/list-default/<heading>` — written by the Group by / Sort by pickers on the list's Settings page, keyed by the heading so one default serves every host the list renders on), then the author default and finally natural order or no grouping. Lists sharing a heading share a saved default, but each offers its own choices. If Settings cannot offer a saved choice, it shows ''List default'' without clearing the saved value. Choosing ''List default'' clears the setting; choosing ''None'' explicitly disables grouping.
+
+!! Declaring a dashboard member
+
+Declare the item type and public caption on the list tiddler. An optional `hgsd-filter` refines the type's rows. For example:
+
+```
+caption: Next actions
+hgsd-type: action
+hgsd-filter: [gsd_status[next]gsd_complete[false]]
+hgsd-group: project
+
+<$hgsd.list definition=<<thisTiddler>>
+  add-button="<<hgsd-new-button-action>>" />
+```
+
+A caption can be plain text or a single transclusion of a `$:/` language tiddler. Lists sharing a resolved caption share Settings defaults. The optional `hgsd-sort` and `hgsd-group` use option keys, for example `title-desc` or `project`. Omit them for natural order and no grouping. For host-specific predicates pass `filter=` to the widget. It receives the rows that already matched the type and declared refinement. `currentTiddler` stays in the caller's context; capture `thisTiddler` before a nested widget changes it if needed.
+
+Users can transclude the list normally. Use `{{||My list}}` when the transclusion should retain the calling tiddler's context. Settings reads the member fields without rendering its body or evaluating its row filter.
 
 !! How the list determines item types
 
-''Group by'' and ''Sort by'' both check each option's `hgsd-types` against the types the list can return. To keep the same choices when the list is empty, start each row-producing run with a literal tag from the [[Type tag list]]. For example, `[tag[$:/GSD/Action]gsd_status[next]]` still offers action options when there are no next actions. A type mentioned only in a subtraction or a `:filter` condition doesn't add choices.
-
-If HyperGSD can't infer the types from the filter, it checks the eligible rows instead. With no rows and no inferred types, only options without a type restriction qualify.
+Both picker families check each option's `hgsd-types` against the list's declared type. An option with no type restriction applies to every type. Choices do not depend on how many rows match. Inline filters still use filter type inference and the eligible rows.
 
 !! Hiding an option on one list
 
-To hide ''Priority'' from both ''Sort by'' and ''Group by'', add `organisation-options="-[priority]"` to the list. Items with a priority still appear. Their priority and the choices on other lists don't change.
+To hide ''Priority'' from both ''Sort by'' and ''Group by'', add the field `hgsd-organisation-options: -[priority]` to the definition, or pass `organisation-options="-[priority]"` on an inline list. Items with a priority still appear. Their priority and the choices on other lists don't change.
 
 ```
 <$hgsd.list list-heading="Actions" list-filter="[tag[$:/GSD/Action]]"
@@ -47,7 +67,7 @@ Use the option key, not the caption or category heading. The built-in grouping k
 
 The single brackets around a key are shorthand for this attribute. Alternatively, supply a TiddlyWiki filter over the available keys. A leading `-` or `+` starts with all available keys. The list checks sorting and grouping separately and keeps the existing order. It can't add an option hidden in Settings or unsuitable for the list's item types.
 
-An empty control disappears. The list skips unavailable saved choices and defaults without deleting them. If you restrict the choices and no sort preference applies, the first remaining sort takes effect. Include `default` to keep ''Default order'' available. With no sort options the list keeps its filter order; with no grouping options it stays flat.
+An empty control disappears. The list skips unavailable saved choices and defaults without deleting them. If no declared sort preference applies, the rows retain their natural order. Include `default` to offer ''Default order'' explicitly. With no sort options the list keeps its filter order; with no grouping options it stays flat.
 
 !! Realm scoping
 

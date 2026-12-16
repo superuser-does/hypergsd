@@ -173,7 +173,8 @@ plugins/hypergsd/
 │       │                        optgroups; hgsd-sort-filter holds optional suffix
 │       │                        runs. Default order adds no runs and its native
 │       │                        tooltip includes the raw list-filter), then
-│       │                        grouping radios. hgsd-offered-members derives
+│       │                        grouping radios. modules/list-declarations.tid
+│       │                        shares hgsd-offered-members with Settings; it derives
 │       │                        offered-sort-members and offered-group-members
 │       │                        from each family's tag list, visibility settings
 │       │                        and exact hgsd-types intersection. The optional
@@ -203,21 +204,21 @@ plugins/hypergsd/
 │       │                        explicit group-members is exempt). The
 │       │                        PER-LIST settings pages swap the draggable's item
 │       │                        template to ui/components/list-item-template: core
-│       │                        row + portion-picker + a Group by / Sort by pair
-│       │                        whose selects bind $:/config/hypergsd/list-default/
-│       │                        <heading> NATIVELY (the strip's own write
-│       │                        mechanism — no state/actions plumbing), each list
-│       │                        tiddler carrying a heading FIELD declaring its
-│       │                        heading — the same declaration as the widget's
-│       │                        list-heading parameter (a $:/ language title or a literal,
-resolved with the raw title as fallthrough; the surfaces must
-agree, asserted by heading-resolution-test) so both derive the
-same resolved key; a
-│       │                        leading "List default" option (value "") clears
-│       │                        the field; the widget's default chain is view
-│       │                        state → list-default config → invocation
-│       │                        parameters, and heading-sharing lists (completed
-│       │                        + cleanup pairs) share one default. Every
+│       │                        row + Portion picker + applicable organisation
+│       │                        controls. Each member declares caption and hgsd-type
+│       │                        and passes definition=<<thisTiddler>> to the widget.
+│       │                        Settings reads the definition but never evaluates
+│       │                        its row filters or renders its body.
+│       │                        hgsd-list-heading resolves the same key on both
+│       │                        surfaces. Settings picks write directly to
+│       │                        $:/config/hypergsd/list-default/<heading>.
+│       │                        "List default" (value "") clears the field;
+│       │                        "None" is a separate grouping choice. A saved
+│       │                        unavailable choice displays the fallback without
+│       │                        a write. The live chain is instance view state →
+│       │                        heading default → invocation default. Lists
+│       │                        sharing a heading (completed + cleanup pairs)
+│       │                        share storage, not eligibility. Every
 │       │                        review-sidebar dashboard list carries
 │       │                        group-default/sort-default as tag list TITLES
 │       │                        preserving each list's behaviour (action lists
@@ -1274,7 +1275,7 @@ Widgets (`$:/tags/Global` unless noted):
 
 | Widget | Params | Role |
 |---|---|---|
-| `$hgsd.list` | list-heading, list-filter, group-by, group-state, group-select:"no", organisation-options:"", group-members:"" (deprecated), sort-select:"no", sort-default (the Default order member), group-default:"", add-button, future-items-sweep:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | realm-filtered, frozen, delegated list (core engine); list-heading is the heading DECLARATION — a $:/-prefixed language title resolved via its tiddler's text, anything else literal, the declaration itself the fallthrough (a missing language tiddler renders its raw title instead of emptying; a pre-resolved {{...}} transclusion from an older caller passes through unchanged) — and every state key (view state, fold, list-default) plus the strip binding reads the RESOLVED text; future-items-sweep="yes" hides items whose parent project is not active when the config says hide (parentless items always pass). all-titles is the draft gate (inline `!is[draft]`); list-filters start with `tag[]` to ride the tag index |
+| `$hgsd.list` | `definition`, `filter`, `show-sort`, `show-group`, `add-button`, `future-items-sweep`, `realm-scope`; inline `list-heading` and `list-filter` | A declared list uses the registered `hgsd-type` as its indexed source. `hgsd-filter` and `filter` narrow that source. `caption` supplies the public identity and shared default key; `hgsd-sort` and `hgsd-group` name author defaults by option key. Picker visibility does not affect organisation or Settings. Inline filters need no definition. |
 | `$hgsd.new-button` | gsd-type, gsd-status, gsd-complete, gsd-project, gsd-contact, gsd-realm, gsd-update-status, gsd-calling-tiddler, class/style/aria-label/role/tooltip/disabled | seeds temp tiddler + opens creation modal |
 | `$hgsd.pick` | tiddler, field:"pick", list-filter, placeholder, none-label:"-- none --", none-value, group-by (any field), none-group-label:"(none)", initial, id, search-mode:"title"\|"extended", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | searchable popup select w/ generic optgroups; realm-scope = always-evaluated filter (scope list: realm tags + no-realm sentinel; "" = everything via hgsd-realm-all). Display-neutral (no root wrapper): native inline handle; flex hosts stretch it via hgsd-sizer-select on the input |
 | `$hgsd.pick-field` | field, tiddler:"" (write target, blank=currentTiddler — the modal's drafting editor), new-button:"show" ("hide" overrides to suppress the plain new-button fallback; modal hosts are suppressed automatically by hgsd-new-fallback's ambient section-mode gate), list-filter, id, label, group-by, none-label, none-group-label, new-type (blank=omit), new-status:"next", new-update-status:"no", search-mode, placeholder, realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show" ("hide" — no Panel adornments in the set state) | 3-state field editor (empty/set/editing) wrapping `$hgsd.pick` |
@@ -1290,8 +1291,14 @@ chrome, instant-commit dispatch — all list evaluation lives inside the popup r
 so a closed picker evaluates no candidate filters), `hgsd-item()`
 (the shared row composer: ListItem Prefix/Suffix loops around the title link),
 plus, in hgsd-list.tid, `hgsd-row-whitelist` (the outside-the-engine row whitelist),
-`hgsd-strip-radio`/`hgsd-offered-members`/`hgsd-view-relevant`/`hgsd-render-grouped`/
-`hgsd-render-flat` (the view strip and its two renderers); shared chassis and
+`hgsd-strip-radio`/`hgsd-render-grouped`/`hgsd-render-flat` (the view strip and
+its two renderers); `modules/list-declarations.tid` shares the heading, type and
+offered-member resolvers with Settings. For static Next actions, the widget reads
+the member's filter directly. For References, the widget appends the project
+selection predicate at runtime to `[tag[$:/GSD/Reference]!is[system]]`; Settings
+uses only that base. An optional `hgsd-types` supplies type evidence that syntax
+cannot; legacy heading-only Settings members retain globally enabled options.
+Shared chassis and
 components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (modules/section-portions), `hgsd-visibility-list`/`hgsd-panel-items`
 (ui/components), `hgsd-create-and-add` (modules/create-and-add),

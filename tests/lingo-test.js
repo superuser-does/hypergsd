@@ -58,13 +58,13 @@ check("dashboards: own tab with lists prompt", [dash.includes("Show items under 
 
 // 3. List page renders item captions/hints via field transclusions (ItemTemplate wikifies)
 const page = render("$:/plugins/yan/hypergsd/ui/control-panel/dashboards/main-dashboard-list");
-check("lists page items", [page.includes("Next action list"), page.includes("Incomplete actions with status next"), page.includes("Active project list")], [true, true, true]);
+check("lists page items", [page.includes("Next actions"), page.includes("Incomplete actions with status next"), page.includes("Active projects")], [true, true, true]);
 
 // 3b. A sub-plugin list tab resolves the shared hgsd-visibility-list procedure
 // (main plugin, $:/tags/Global) — cross-plugin call proof through the one-liner body
 const contactPage = render("$:/plugins/yan/hypergsd-contacts/ui/control-panel/contact-list");
 check("contact list page items (sub-plugin tab, shared procedure)",
-  [contactPage.includes("Next action list"), contactPage.includes("Waiting action list"), contactPage.includes("Future action list")], [true, true, true]);
+  [contactPage.includes("Next actions"), contactPage.includes("Waiting actions"), contactPage.includes("Future actions")], [true, true, true]);
 
 // 4. User tiddler overrides a shadow without touching plugins
 wiki.addTiddler({title: B + "ViewPlacement/Top", text: "OVERRIDE-TOP"});

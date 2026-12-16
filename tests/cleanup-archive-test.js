@@ -182,7 +182,6 @@ wiki.addTiddler({title: "Archived done", tags: ["$:/GSD/Action"], gsd_status: "n
   gsd_project: "Live project", gsd_contact: "Ann Contact"});
 wiki.renameTiddler("Archived done", "$:/GSD/Archived done"); // the archive button's output shape
 
-// completed-action-list (state: actions@<host>)
 wiki.addTiddler({title: "$:/state/hypergsd/show-completed/actions@GSD/Test", text: "show"});
 let lr = render("$:/plugins/yan/hypergsd/ui/lists/completed-action-list", {mode: "block"});
 t("completed-action-list: plain done listed, archived done excluded",
@@ -190,7 +189,6 @@ t("completed-action-list: plain done listed, archived done excluded",
 let cp = findAll(lr.c, n => n.tag === "button" && (n.attributes || {})["data-hgsd-action"] === "delete");
 t("completed-action-list rows keep delete buttons", cp.length >= 1, true);
 
-// completed-project-list (state: projects@<host>)
 wiki.addTiddler({title: "Plain project done", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "true", gsd_comp_date: OLD});
 wiki.addTiddler({title: "$:/GSD/Archived project done", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "true", gsd_comp_date: OLD});
 wiki.addTiddler({title: "$:/state/hypergsd/show-completed/projects@GSD/Test", text: "show"});

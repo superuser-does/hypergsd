@@ -1,17 +1,18 @@
-caption: {{$:/language/hypergsd/Settings/Lists/CompletedActions/Caption}}
+caption: {{$:/language/hypergsd/Lists/CompletedActions}}
 description: {{$:/language/hypergsd/Settings/Lists/CompletedActions/Hint}}
-hgsd-heading: $:/language/hypergsd/Lists/CompletedActions
+hgsd-type: action
+hgsd-filter: [gsd_complete[true]!is[system]] +[!nsort[gsd_comp_date]]
 tags: $:/tags/hypergsd/Lists/ContactAction $:/tags/hypergsd/Lists/ContactAction/Portion/Full
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-completed-action-list
 
 \whitespace trim
 
 <!-- Portion/Full member: renders in the contact view's trailing band behind its own disclosure ($hgsd.toggle; the state namespace is the one the view's refresh gate admits). -->
+<$let list-definition=<<thisTiddler>>>
 <$hgsd.toggle
   text={{$:/language/hypergsd/Lists/ShowCompletedActions}}
   hide-text={{$:/language/hypergsd/Lists/HideCompletedActions}}
   class="hgsd-completed-toggle">
-<$hgsd.list
-  list-heading="$:/language/hypergsd/Lists/CompletedActions"
-  list-filter="[tag[$:/GSD/Action]gsd_contact<currentTiddler>gsd_complete[true]!is[system]] +[!nsort[gsd_comp_date]]"/> <!-- !is[system] keeps archived rows out (renamed items keep tags, contact link and completion); undated legacy items sink; equal timestamps fall back to the default title order. No add-button: completed items are finished, not captured. -->
+<$hgsd.list definition=<<list-definition>> filter="[gsd_contact<currentTiddler>]" show-sort="no" show-group="no"/> <!-- !is[system] keeps archived rows out (renamed items keep tags, contact link and completion); undated legacy items sink; equal timestamps fall back to the default title order. No add-button: completed items are finished, not captured. -->
 </$hgsd.toggle>
+</$let>

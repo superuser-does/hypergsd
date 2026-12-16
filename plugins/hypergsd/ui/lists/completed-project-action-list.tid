@@ -1,12 +1,9 @@
-caption: {{$:/language/hypergsd/Settings/Lists/IncompleteActionsUnderCompletedProjects/Caption}}
-hgsd-heading: $:/language/hypergsd/Lists/IncompleteActionsUnderCompletedProjects
+caption: {{$:/language/hypergsd/Lists/IncompleteActionsUnderCompletedProjects}}
+hgsd-type: action
+hgsd-filter: [gsd_complete[false]] :filter[get[gsd_project]tag[$:/GSD/Project]gsd_complete[true]]
+hgsd-group: project
 tags: $:/tags/hypergsd/Lists/CompletedProjectAction
 title: $:/plugins/yan/hypergsd/ui/lists/completed-project-action-list
 
 <!-- No future-items-sweep: members' projects are complete by construction, so the active-parent sweep would empty the list. -->
-<$hgsd.list
-  list-heading="$:/language/hypergsd/Lists/IncompleteActionsUnderCompletedProjects"
-  list-filter="[tag[$:/GSD/Action]gsd_complete[false]] :filter[get[gsd_project]tag[$:/GSD/Project]gsd_complete[true]]"
-  group-select="yes"
-  group-default="$:/plugins/yan/hypergsd/ui/group-by/project"
-  sort-select="yes"/>
+<$hgsd.list definition=<<thisTiddler>> />
