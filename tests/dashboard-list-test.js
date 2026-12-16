@@ -443,8 +443,8 @@ check("references page", render("GSD/References"), ["References"]);
 wiki.addTiddler({title: "R two", tags: ["$:/GSD/Reference"], gsd_project: "P two"});
 wiki.addTiddler({title: "R three", tags: ["$:/GSD/Reference"], gsd_project: "P one"});
 wiki.addTiddler({title: "$:/state/hypergsd/references-sort", text: "+[sort[title]]"});
-const renderRefs = () => {
-  const body = G + '\n\n<$transclude $tiddler="GSD/References" />\n\n</$importvariables>';
+const renderRefs = (content = '<$transclude $tiddler="GSD/References" />') => {
+  const body = G + '\n\n' + content + '\n\n</$importvariables>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const c = doc.createElement("div"); w.render(c);
   const out = {options: [], optionLabels: [], groups: [], rows: [], strip: [], stripPrompt: null, emptyContainers: 0, stripGapCount: 0, stripChildren: [], stripMutedTexts: [], stripSelectClass: undefined};
@@ -597,8 +597,10 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
 wiki.addTiddler({title: "CtxA", tags: ["GSD/Contexts"]});
 wiki.addTiddler({title: "CtxB", tags: ["GSD/Contexts"]});
 wiki.addTiddler({title: "R multi", tags: ["$:/GSD/Reference", "CtxA", "CtxB"]});
-wiki.addTiddler({title: GST, "hgsd-group": "$:/plugins/yan/hypergsd-contexts/ui/group-by/context"});
-refs = renderRefs();
+const contextDimension = "$:/plugins/yan/hypergsd-contexts/ui/group-by/context";
+wiki.addTiddler({title: GST, "hgsd-group": contextDimension});
+check("a saved action-only dimension cannot silently group references", renderRefs().groups, []);
+refs = renderRefs('<$hgsd.list list-heading="References" list-filter="[tag[$:/GSD/Reference]]" group-select="yes" group-members="[[' + contextDimension + ']]" />');
 check("context grouping: item under both groups",
   [refs.groups, refs.rows.filter(r => r === "R multi").length],
   [["CtxA|link", "CtxB|link", "No group|plain"], 2]);
@@ -1411,7 +1413,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     groupOptions.some(opts => opts.indexOf(REALM) !== -1), false);
 
   // a view state naming the withdrawn member falls back to the default grouping
-  wiki.addTiddler({title: VIEW_T, group: REALM});
+  wiki.addTiddler({title: VIEW_T, "hgsd-group": REALM});
   const dash2 = renderPage("GSD/Dashboard");
   check("withdrawal: view state naming a withdrawn member falls back to the default",
     [stripRadios(dash2.c).some(r => r.indexOf("[x]Projects") !== -1), stripRadios(dash2.c).some(r => r.indexOf("Realms") !== -1)], [true, false]);

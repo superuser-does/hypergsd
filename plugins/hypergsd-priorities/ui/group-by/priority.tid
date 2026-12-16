@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Lists/GroupBy/priority}}
 hgsd-group-filter: [all[current]get[gsd_priority]]
-hgsd-group-key: priority
+hgsd-organisation-key: priority
 hgsd-label-filter: [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<currentTiddler>get[text]else[]trim[]minlength[1]] [<currentTiddler>] +[limit[1]]
 hgsd-synthetic-keys: yes
 hgsd-types: action project

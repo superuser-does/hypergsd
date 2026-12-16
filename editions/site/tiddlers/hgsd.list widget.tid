@@ -12,7 +12,8 @@ The `$hgsd.list` widget is the single list engine behind every dashboard and reu
 |group-by |(blank) |Field to group rows by (e.g. `gsd_project`). Blank renders a flat list. |
 |group-state |`false` |`false` renders flat; any other value renders grouped (legacy fixed grouping — the contexts view's lists use it). |
 |group-select |`no` |`yes` offers [[Grouping dimensions]] as radio buttons, with ''None'' for a flat list. If no dimensions qualify, the whole grouping control disappears. |
-|group-members |(blank) |A filter that replaces the grouping choices, bypassing both type and visibility checks. An empty result hides the control. |
+|organisation-options |(blank) |Choose which options appear under ''Sort by'' and ''Group by'' on this list. For example, `-[priority]` hides Priority from both. |
+|group-members |(blank) |''Deprecated.'' Use `organisation-options` for new lists. Existing filters still override grouping choices, bypassing Settings, type checks and `organisation-options` for grouping only. |
 |sort-select |`no` |`yes` offers [[Sorting dimensions]] before the grouping controls. Only categories with at least one offered option appear. |
 |group-default |_(empty)_ |A GroupBy tiddler title applied while no strip choice exists. |
 |sort-default |`$:/plugins/yan/hypergsd/ui/sort-by/default` |The title of a SortBy member, not a filter expression. ''Default order'' keeps the order returned by `list-filter`. |
@@ -30,15 +31,23 @@ If HyperGSD can't infer the types from the filter, it checks the eligible rows i
 
 !! Hiding an option on one list
 
-To hide ''Priority'' from ''Group by'' on just this list, start with all grouping options and subtract the Priority tiddler:
+To hide ''Priority'' from both ''Sort by'' and ''Group by'', add `organisation-options="-[priority]"` to the list. Items with a priority still appear. Their priority and the choices on other lists don't change.
 
 ```
 <$hgsd.list list-heading="Actions" list-filter="[tag[$:/GSD/Action]]"
   group-select="yes" sort-select="yes"
-  group-members="[subfilter<hgsd-group-default>] -[[$:/plugins/yan/hypergsd-priorities/ui/group-by/priority]]" />
+  organisation-options="-[priority]" />
 ```
 
-This replaces the grouping choices, so it can also show options normally hidden by Settings or item type. It doesn't hide ''Priority'' from ''Sort by''. There is no per-list override for individual sorting options. To hide an option on ''all'' lists that use the standard choices, untick it in Settings → Dashboards under the relevant control.
+* `-[priority] -[status]` hides Priority and Status, leaving the other choices alone.
+* `[default] [project] [priority]` offers only Default order, Projects and Priority where available.
+* `[prefix[title-]]` uses a TiddlyWiki filter to keep only the title sorts. With no grouping options left, ''Group by'' disappears.
+
+Use the option key, not the caption or category heading. The built-in grouping keys are `project`, `realm`, `status`, `contact`, `context` and `priority`. The sorting keys are `default`, `title-asc`, `title-desc`, `created-asc`, `created-desc`, `modified-asc`, `modified-desc`, `completed-asc`, `completed-desc` and `priority`. Some options require a plugin.
+
+The single brackets around a key are shorthand for this attribute. Alternatively, supply a TiddlyWiki filter over the available keys. A leading `-` or `+` starts with all available keys. The list checks sorting and grouping separately and keeps the existing order. It can't add an option hidden in Settings or unsuitable for the list's item types.
+
+An empty control disappears. The list skips unavailable saved choices and defaults without deleting them. If you restrict the choices and no sort preference applies, the first remaining sort takes effect. Include `default` to keep ''Default order'' available. With no sort options the list keeps its filter order; with no grouping options it stays flat.
 
 !! Realm scoping
 

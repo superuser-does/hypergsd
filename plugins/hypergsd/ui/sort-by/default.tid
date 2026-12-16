@@ -1,4 +1,4 @@
 caption: {{$:/language/hypergsd/Lists/SortBy/default}}
-hgsd-sort-key: default
+hgsd-organisation-key: default
 tags: $:/tags/hypergsd/SortBy
 title: $:/plugins/yan/hypergsd/ui/sort-by/default

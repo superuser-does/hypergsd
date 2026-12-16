@@ -1,6 +1,6 @@
-caption: {{$:/language/hypergsd/Lists/SortBy/modified}}
+caption: {{$:/language/hypergsd/Lists/SortBy/modified-desc}}
 hgsd-sort-category: Modified
 hgsd-sort-filter: +[!sort[modified]]
-hgsd-sort-key: modified
+hgsd-organisation-key: modified-desc
 tags: $:/tags/hypergsd/SortBy
 title: $:/plugins/yan/hypergsd/ui/sort-by/modified-desc

@@ -7,13 +7,13 @@ The `$:/tags/hypergsd/GroupBy` tag list drives `$hgsd.list`'s grouping strip (`g
 ```
 title: $:/plugins/MyStuff/ui/group-by/stakeholder
 tags: $:/tags/hypergsd/GroupBy
-hgsd-group-key: stakeholder
+hgsd-organisation-key: stakeholder
 hgsd-group-filter: [all[current]get[gsd_stakeholder]]
 ```
 
 * `hgsd-types` (optional) — space-separated short names from the [[Type tag list]]. For example, `action project` offers the dimension once on a list of actions, projects or both. Omit the field to offer it on every list.
 * `caption` — the label in the strip and in Settings. It can be a language tiddler transclusion.
-* `hgsd-group-key` — the dimension's short name. The strip resolves its label via `$:/language/hypergsd/Lists/GroupBy/<hgsd-group-key>`, falling back to the raw key, so third-party members work without language tiddlers while shipped ones are localised.
+* `hgsd-organisation-key` — a short name for use in `organisation-options` on the [[list widget|hgsd.list widget]]. Give a sorting option the same key to let authors hide both together. Without a caption, the label comes from `$:/language/hypergsd/Lists/GroupBy/<key>` or the key itself. Older members can still use `hgsd-group-key`.
 * `hgsd-group-filter` — a per-item filter emitting the item's group key(s) as tiddler titles, evaluated with `currentTiddler` = each item. Tag-based members emit several keys; such items render under every group.
 * `hgsd-label-filter` (optional) — heading display text, evaluated with `currentTiddler` = the group title; defaults to the title. (The shipped realm member strips its `$:/GSD/Realm/` tag prefix.)
 
@@ -25,16 +25,9 @@ The tag's `list` field sets the order, followed by `list-before` and `list-after
 
 You can choose a default dimension in the [[list's Settings row|Dashboard tag lists]]. Unticking a dimension in Settings → Dashboards writes `hide` under `$:/config/hypergsd/GroupBy/hidden/<member>`. Saved choices and defaults naming a hidden dimension fall back to the next candidate.
 
-An explicit `group-members` filter replaces the offered set, bypassing both visibility and type checks. An empty result hides the control. Use `hgsd-group-default` to start with the full tag list in render order:
+To hide ''Projects'' on one list, set `organisation-options="-[project]"` on the [[list widget|hgsd.list widget]]. This keeps the normal visibility and type checks.
 
-```
-<!-- overwrite: exactly these two -->
-group-members="[[…ui/group-by/project]] [[…ui/group-by/realm]]"
-<!-- add: the default plus a third-party dimension -->
-group-members="[subfilter<hgsd-group-default>] [[…MyStuff/group-by/stakeholder]] +[unique[]]"
-<!-- subtract: the default minus one -->
-group-members="[subfilter<hgsd-group-default>] -[[…ui/group-by/realm]]"
-```
+''Deprecated:'' `group-members` accepts a filter over grouping member titles. For example, replace `group-members="[[$:/plugins/yan/hypergsd/ui/group-by/project]]"` with `organisation-options="[project]"` on a grouping-only list. If sorting is also enabled, include the sort keys you want to keep. The old override still takes precedence for grouping and bypasses Settings and type checks. `organisation-options` respects both.
 
 The list saves `hgsd-group` and `hgsd-sort` together at `$:/config/hypergsd/list-view/<host tiddler>/<list heading>`.
 

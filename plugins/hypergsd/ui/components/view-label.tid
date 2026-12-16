@@ -1,0 +1,11 @@
+tags: $:/tags/Global
+title: $:/plugins/yan/hypergsd/ui/components/view-label
+
+\whitespace trim
+\procedure hgsd-view-label(view-member, family)
+<$tiddler tiddler=<<view-member>>><$transclude field="caption">
+  <$let view-key={{{ [<view-member>hgsd-organisation-key<family>] }}}>
+    <$text text={{{ [[$:/language/hypergsd/Lists/]addsuffix<family>addsuffix[/]addsuffix<view-key>get[text]else<view-key>] }}} />
+  </$let>
+</$transclude></$tiddler>
+\end

@@ -20,20 +20,21 @@ To let readers change the order, set `sort-select="yes"` on the [[list widget|hg
 title: $:/plugins/MyStuff/ui/sort-by/publication-date
 tags: $:/tags/hypergsd/SortBy
 caption: Publication date, newest first
+hgsd-organisation-key: publication-date
 hgsd-sort-filter: +[!nsort[publication_date]]
 hgsd-sort-category: Custom
 ```
 
 * `caption` — the label in the dropdown and in Settings. It can be a language tiddler transclusion.
 * `hgsd-sort-filter` — one or more filter runs appended to the row filter. Omit it to preserve the incoming order, as ''Default order'' does.
-* `hgsd-sort-key` — if there is no caption, the dropdown looks up `$:/language/hypergsd/Lists/SortBy/<key>` and falls back to the key.
+* `hgsd-organisation-key` — a short name for use in `organisation-options` on the [[list widget|hgsd.list widget]]. For example, `-[publication-date]` hides this option on one list. Without a caption, the dropdown looks up `$:/language/hypergsd/Lists/SortBy/<key>` and falls back to the key. Older members can still use `hgsd-sort-key`.
 * `hgsd-sort-category` (optional) — groups the option under a heading (label via `SortBy/Category/<value>`, falling back to the value). Options without a category appear before the groups.
 * `hgsd-types` (optional) — the same space-separated type names as for [[Grouping dimensions]]. For example, `action project` offers the option once on a list of actions, projects or both. Omit the field to offer it on every list.
 
-You don't need to register a category separately. Options from different plugins can share a category. Its heading appears if at least one option is visible in Settings and matches the [[list's item types|hgsd.list widget]]. A single option keeps its heading even when both labels are identical, as with ''Priority''.
+You don't need to register a category separately. Options from different plugins can share a category. Its heading appears if at least one option is offered on the list. A single option keeps its heading even when both labels are identical, as with ''Priority''.
 
 !! Choosing the initial sort
 
 The dropdown saves the selected member's title in `hgsd-sort` on `$:/config/hypergsd/list-view/<host>/<heading>`. Without a saved choice, the [[list's Settings row|Dashboard tag lists]] takes precedence over the widget's `sort-default` attribute. This attribute takes a member title and defaults to `$:/plugins/yan/hypergsd/ui/sort-by/default`.
 
-The built-in options include ''Default order'', title, creation date and modification date. Actions and projects also offer completion date. Untick a sorting option in Settings → Dashboards to hide it from lists and settings pickers (`hide` under `$:/config/hypergsd/SortBy/hidden/<member>`). If neither the saved choice nor the configured default is available, the list keeps its filter order.
+The built-in options include ''Default order'', title, creation date and modification date. Actions and projects also offer completion date. Untick a sorting option in Settings → Dashboards to hide it from lists and settings pickers (`hide` under `$:/config/hypergsd/SortBy/hidden/<member>`). The list skips unavailable choices. If `organisation-options` excludes all the defaults, the first remaining sort applies. With no options left, the dropdown disappears and the list keeps its filter order.

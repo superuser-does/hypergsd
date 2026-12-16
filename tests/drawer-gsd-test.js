@@ -64,8 +64,7 @@ wiki.addTiddler({title: VIEW_STATE, "hgsd-group": PRIORITY_MEMBER, "hgsd-ungroup
 wiki.addTiddler({title: HIDDEN, text: "hide", type: "text/vnd.tiddlywiki"});
 r = renderDrawer();
 t("hidden Priority: one radio left", r.radios.map(x => x.label), ["Projects"]);
-// the stored value names a non-offered member: no radio checks (field beats default; the engine strip behaves identically) until the next click heals the state
- t("hidden Priority with stale choice: no radio checked (engine parity)", r.radios.filter(x => x.selected).length, 0);
+t("hidden Priority with stale choice: Projects selected", r.radios.filter(x => x.selected).map(x => x.label), ["Projects"]);
 t("hidden Priority with stale priority choice: project grouping", r.headings, ["ZZ P one", "ZZ P two"]);
 t("hidden Priority: no Filter error", r.text.indexOf("Filter error") === -1, true);
 

@@ -176,10 +176,16 @@ plugins/hypergsd/
 │       │                        grouping radios. hgsd-offered-members derives
 │       │                        offered-sort-members and offered-group-members
 │       │                        from each family's tag list, visibility settings
-│       │                        and exact hgsd-types intersection. Categories
-│       │                        come from offered sorts only, including singletons.
-│       │                        An empty grouping set hides the whole Group by
-│       │                        block, including None. Labels are CAPTION-DRIVEN —
+│       │                        and exact hgsd-types intersection. The optional
+│       │                        organisation-options filter narrows these by
+│       │                        hgsd-organisation-key (modules/organisation-options.js,
+│       │                        with legacy family key and member title fallbacks).
+│       │                        Only offered members can be selected; the core
+│       │                        subclasses in widgets/organisation-controls.js
+│       │                        display the effective choice without overwriting
+│       │                        stale preferences. Empty controls disappear;
+│       │                        one-member sort categories retain their headings.
+│       │                        Labels are CAPTION-DRIVEN —
 │       │                        hgsd-view-label renders the member's caption FIELD
 │       │                        via <$tiddler>+field transclusion (get[caption]
 │       │                        returns raw {{…}} text; the $tiddler-attr form
@@ -194,9 +200,7 @@ plugins/hypergsd/
 │       │                        list>/hidden/<member>, withdrawing the member from
 │       │                        every strip and picker; view states/defaults
 │       │                        naming it fall back via the choice chains,
-│       │                        explicit group-members is exempt, and the hidden/
-│       │                        BASE tiddlers ship reading hide so empty
-│       │                        candidates are withdrawn by construction). The
+│       │                        explicit group-members is exempt). The
 │       │                        PER-LIST settings pages swap the draggable's item
 │       │                        template to ui/components/list-item-template: core
 │       │                        row + portion-picker + a Group by / Sort by pair
@@ -248,12 +252,12 @@ same resolved key; a
 │       │                        type tags via modules/list-filter-types.js, even
 │       │                        when scoped rows are empty. Unrecognised filter
 │       │                        shapes fall back to the visible rows' types.
-│       │                        group-members="<filter>" overwrites the
-│       │                        offered set outright (visibility and type checks skipped),
+│       │                        deprecated group-members="<filter>" replaces the
+│       │                        grouping set, bypassing all three checks,
 │       │                        composing from hgsd-group-default = the
 │       │                        GroupBy tag-index enumeration in render order
 │       │                        (data-only:
-│       │                        hgsd-group-key/hgsd-group-filter/optional
+│       │                        hgsd-organisation-key/hgsd-group-filter/optional
 │       │                        hgsd-label-filter; label via lingo fallback to
 │       │                        the key) + include-ungrouped toggle; per-list
 │       │                        state $:/state/hypergsd/list-group/<host>/<heading>.
@@ -806,7 +810,8 @@ same resolved key; a
     │                            + portion-picker — every other draggable's
     │                            row), portion-picker (the Portion select that
     │                            retags the member) and view-option-item-template
-    │                            (the GroupBy/SortBy Settings rows)
+    │                            (the GroupBy/SortBy Settings rows), view-label
+    │                            (shared caption and key fallback in both scopes)
     ├── config/                  28 files: 7 .multids list-visibility shadows + scalars
     │                            (new-action-navigate, new-project-navigate,
     │                            cleanup-age-in-days,
@@ -835,7 +840,7 @@ same resolved key; a
     │                            their sub-plugins)
     ├── group-by/                the shipped GroupBy members (project, realm,
     │                            status): data-only tag-list members —
-    │                            hgsd-group-key + hgsd-group-filter (+ hgsd-types
+    │                            hgsd-organisation-key + hgsd-group-filter (+ hgsd-types
     │                            relevance)
     ├── sort-by/                 Default order (no suffix runs) and the shipped
     │                            title, created, modified and completed pairs:
@@ -1269,7 +1274,7 @@ Widgets (`$:/tags/Global` unless noted):
 
 | Widget | Params | Role |
 |---|---|---|
-| `$hgsd.list` | list-heading, list-filter, group-by, group-state, group-select:"no", group-members:"", sort-select:"no", sort-default (the Default order member), group-default:"", add-button, future-items-sweep:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | realm-filtered, frozen, delegated list (core engine); list-heading is the heading DECLARATION — a $:/-prefixed language title resolved via its tiddler's text, anything else literal, the declaration itself the fallthrough (a missing language tiddler renders its raw title instead of emptying; a pre-resolved {{...}} transclusion from an older caller passes through unchanged) — and every state key (view state, fold, list-default) plus the strip binding reads the RESOLVED text; future-items-sweep="yes" hides items whose parent project is not active when the config says hide (parentless items always pass). all-titles is the draft gate (inline `!is[draft]`); list-filters start with `tag[]` to ride the tag index |
+| `$hgsd.list` | list-heading, list-filter, group-by, group-state, group-select:"no", organisation-options:"", group-members:"" (deprecated), sort-select:"no", sort-default (the Default order member), group-default:"", add-button, future-items-sweep:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | realm-filtered, frozen, delegated list (core engine); list-heading is the heading DECLARATION — a $:/-prefixed language title resolved via its tiddler's text, anything else literal, the declaration itself the fallthrough (a missing language tiddler renders its raw title instead of emptying; a pre-resolved {{...}} transclusion from an older caller passes through unchanged) — and every state key (view state, fold, list-default) plus the strip binding reads the RESOLVED text; future-items-sweep="yes" hides items whose parent project is not active when the config says hide (parentless items always pass). all-titles is the draft gate (inline `!is[draft]`); list-filters start with `tag[]` to ride the tag index |
 | `$hgsd.new-button` | gsd-type, gsd-status, gsd-complete, gsd-project, gsd-contact, gsd-realm, gsd-update-status, gsd-calling-tiddler, class/style/aria-label/role/tooltip/disabled | seeds temp tiddler + opens creation modal |
 | `$hgsd.pick` | tiddler, field:"pick", list-filter, placeholder, none-label:"-- none --", none-value, group-by (any field), none-group-label:"(none)", initial, id, search-mode:"title"\|"extended", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | searchable popup select w/ generic optgroups; realm-scope = always-evaluated filter (scope list: realm tags + no-realm sentinel; "" = everything via hgsd-realm-all). Display-neutral (no root wrapper): native inline handle; flex hosts stretch it via hgsd-sizer-select on the input |
 | `$hgsd.pick-field` | field, tiddler:"" (write target, blank=currentTiddler — the modal's drafting editor), new-button:"show" ("hide" overrides to suppress the plain new-button fallback; modal hosts are suppressed automatically by hgsd-new-fallback's ambient section-mode gate), list-filter, id, label, group-by, none-label, none-group-label, new-type (blank=omit), new-status:"next", new-update-status:"no", search-mode, placeholder, realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show" ("hide" — no Panel adornments in the set state) | 3-state field editor (empty/set/editing) wrapping `$hgsd.pick` |
@@ -1285,7 +1290,7 @@ chrome, instant-commit dispatch — all list evaluation lives inside the popup r
 so a closed picker evaluates no candidate filters), `hgsd-item()`
 (the shared row composer: ListItem Prefix/Suffix loops around the title link),
 plus, in hgsd-list.tid, `hgsd-row-whitelist` (the outside-the-engine row whitelist),
-`hgsd-strip-radio`/`hgsd-view-label`/`hgsd-offered-members`/`hgsd-view-relevant`/`hgsd-render-grouped`/
+`hgsd-strip-radio`/`hgsd-offered-members`/`hgsd-view-relevant`/`hgsd-render-grouped`/
 `hgsd-render-flat` (the view strip and its two renderers); shared chassis and
 components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (modules/section-portions), `hgsd-visibility-list`/`hgsd-panel-items`

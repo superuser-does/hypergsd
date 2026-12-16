@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Lists/GroupBy/status}}
 hgsd-group-filter: [all[current]get[gsd_status]match[next]then[1|next]] [all[current]get[gsd_status]match[waiting]then[2|waiting]] [all[current]get[gsd_status]match[future]then[3|future]] [all[current]get[gsd_status]match[active]then[1|active]]
-hgsd-group-key: status
+hgsd-organisation-key: status
 hgsd-label-filter: [all[current]split[|]last[]addprefix[$:/language/hypergsd/Sections/Status/]get[text]] :else[all[current]split[|]last[]]
 hgsd-synthetic-keys: yes
 hgsd-types: action project

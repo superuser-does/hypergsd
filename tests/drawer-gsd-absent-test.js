@@ -39,8 +39,7 @@ let r = renderDrawer();
 t("no Filter error in render", r.text.indexOf("Filter error") === -1, true);
 t("no stray > text nodes", r.strays, 0);
 t("one radio: Projects only", r.radios.map(x => x.label), ["Projects"]);
-// the stale stored value matches no radio: field beats default (engine strip parity); the next click heals the state
- t("stale choice: no radio checked (engine parity)", r.radios.filter(x => x.selected).length, 0);
+t("stale choice: Projects selected", r.radios.filter(x => x.selected).map(x => x.label), ["Projects"]);
 t("stale priority choice falls to project grouping", r.headings, ["ZZ P one"]);
 t("rows ignore stale gsd_priority (title order, waiting last)", r.rowsIn(r.groupBlocks[0]), ["ZZ P1-a", "ZZ P1-b", "ZZ P1-w"]);
 
