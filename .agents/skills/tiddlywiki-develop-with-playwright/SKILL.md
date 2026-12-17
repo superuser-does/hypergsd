@@ -27,70 +27,11 @@ grep -rn "firstnonempty" <TiddlyWiki5-checkout>/editions/tw5.com/tiddlers/
 
 ## Step 2: headless verification (node harness)
 
-Boot the real TiddlyWiki core in node against the local source — no server, no browser. The harness pattern:
+Use `tests/lib/harness.js`: `boot()` uses the family fixture, `boot("fixture-absent")` uses the core-only fixture, and `makeRender(wiki, doc, $tw)` renders with the standard global imports. Use `resetFixtures(wiki)`, `t(name, got, want)` and `finish(label)` rather than building another harness.
 
-```javascript
-// tests/<area>-test.js — reuse the shared harness lib when the project has one
-// (boot, makeRender, textOf, resetFixtures, array-safe t/finish) rather than
-// copying the boot block afresh.
-const $tw = require("<TiddlyWiki5-checkout>/boot/boot.js").TiddlyWiki();
-$tw.boot.suppressBoot = true; $tw.boot.argv = []; $tw.boot.startup();
-const fd = require("<TiddlyWiki5-checkout>/core/modules/utils/fakedom.js");
-const wiki = $tw.wiki, doc = fd.fakeDocument;
-const fs = require("fs");
-
-// load widget definitions (everything after the "\whitespace trim" line)
-function body(p) {
-  const raw = fs.readFileSync("<plugin-repo>/plugins/<plugin>/" + p, "utf8");
-  return raw.substring(raw.indexOf("\n", raw.indexOf("\\whitespace")) + 1);
-}
-const defs = body("modules/widgets/example-widget.tid");
-
-// fixture tiddlers
-wiki.addTiddler({title: "Example", text: "x", tags: ["someTag"]});
-
-// render wikitext (harness or file body) and inspect the fake DOM
-function render(wikitext) {
-  const parser = wiki.parseText("text/vnd.tiddlywiki", defs + "\n\n" + wikitext);
-  const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget});
-  const c = doc.createElement("div");
-  w.render(c);
-  return {w, c};
-}
-```
-
-Use it for three classes of check:
-
-**Parse-clean audit** — walk the parse tree for text nodes containing `</$` (unterminated tags) and any text starting with a stray `>`:
-
-```javascript
-(function walk(n){ if(!n) return; if(Array.isArray(n)) return n.forEach(walk);
-  if(n.type==="text" && /<\/?\$|^>/.test(String(n.text))) console.log("STRAY:", JSON.stringify(n.text.slice(0,40)));
-  if(n.children) walk(n.children); })(parser.tree);
-```
-
-The walk only sees top-level wikitext: a `\procedure`/`\widget` block parses to a
-single `set` pragma node with its body stored unparsed (it is parsed only when
-called). To audit procedure bodies, extract the text between the signature and
-`\end` and parseText it separately.
-
-**DOM assertions** — fakeDOM elements have `.tag` (not `.tagName`), `.attributes` and `.children`; text nodes have `.textContent` but avoid reading it on elements (its getter needs the `$tw` global). Collect options/buttons/etc.:
-
-```javascript
-const opts = [];
-(function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
-  if(n.isTiddlyWikiFakeDom) { if(n.tag==="option") opts.push(n.attributes.value); if(n.children) f(n.children); } })(c.children);
-```
-
-**Action invocation** — find widgets by `parseTreeNode.tag`, then fire their action strings (`invokeActionString`, since action widgets never fire on render):
-
-```javascript
-let cb = null;
-(function f(n){ if(!n||typeof n!=="object"||cb) return; if(Array.isArray(n)) return n.forEach(f);
-  if("checkboxCheckActions" in n) cb = n; if(n.children) f(n.children); })(w.children);
-cb.invokeActionString(cb.checkboxCheckActions, cb, {type: "click"});
-// then assert on wiki.getTiddler(...)
-```
+- **Parse audit:** use `tests/stray-markup-test.js` for literal widget tags and stray `>` text. A pragma's `set` node holds its body unparsed; parse the body separately or render an actual call.
+- **DOM assertions:** use `findByTag`, `findByClass` and `textOf`. fakeDOM elements have `.tag`, `.attributes` and `.children`, not `.tagName` or aggregate `.textContent`.
+- **Actions:** find the actual widget and invoke its actions in scope, e.g. `checkbox.invokeActionString(checkbox.checkboxCheckActions, checkbox, {type: "click"})`. Assert the saved fields and, after refreshing, the rendered result; rendering alone does not run actions.
 
 Caveats from real test runs:
 
@@ -125,11 +66,11 @@ Caveats from real test runs:
 
 ### Hand off a runnable test edition
 
-Use the full project edition for a preview someone else will try; a reduced scratch wiki is for internal comparison. If the standard build does not already exercise the feature, copy the edition and stage the current source plugins in a disposable directory. Import synthetic examples only into that copy: a CLI `--load` against a filesystem edition can persist writes. Seed a representative case and, where relevant, an unaffected comparison. Set `$:/DefaultTiddlers` in the disposable edition so the relevant views open without manual navigation; never reset `$:/StoryList` in a shared wiki.
+Deliver a full project edition; reduced scratch wikis are for internal comparison. If the standard build lacks useful examples, copy the edition into a disposable directory without a `plugins/` folder. As in `scripts/edition.js`, pass each source plugin as `++<plugin-directory>` before the wiki path; do not stage copies. Use `--load` only on that disposable copy because the filesystem syncer can save writes. Seed a representative case and, if useful, an unaffected comparison. Set `$:/DefaultTiddlers` in the copy so the relevant views open on launch.
 
 Build the single-file export with the edition's normal target. Open the exact export in a fresh browser session without injecting data or appending a navigation fragment. Check that the examples and controls are visible on launch, exercise the feature, and deliver the original export without saving browser changes into it.
 
-A TiddlyWiki node-server folder serves itself, and plugins auto-load: every subfolder of the wiki's `plugins/` directory is included as a plugin (no `tiddlywiki.info` changes needed). For external plugin sources pass `++<plugin-directory>` before the wiki path. In HyperGSD use `npm run serve:site:dev` rather than staging a copy.
+In HyperGSD use `npm run serve:site:dev` for the working edition. TiddlyWiki auto-loads folders under the wiki's `plugins/` even if `tiddlywiki.info` does not list them, so stale staged copies can interfere with the source plugins.
 
 ```bash
 # start the local server (from the wiki folder)
@@ -139,35 +80,7 @@ tiddlywiki . --listen
 playwright-cli -s=local open http://localhost:8080/ --headed
 ```
 
-**Background server + shutdown (standing rule):** a server started for a visual
-review is session-scoped — run it detached with a log, and KILL IT when the
-review is over. A forgotten `--listen` process holds port 8080 into the next
-session, and every later "restart" dies quietly on EADDRINUSE while checks run
-against the stale wiki (the nohup log is the only witness):
-
-```bash
-# start detached for a review session
-(nohup tiddlywiki . --listen > /tmp/tw-serve.log 2>&1 &)
-sleep 6 && curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/   # expect 200
-
-# kill it at the end of the session — match the node binary path, never a
-# pattern that also appears in your own wrapper's command line (see the pkill caveat above)
-pgrep -af "bin/tiddlywiki"    # see what will die first
-pkill -f "bin/tiddlywiki"
-curl -s --max-time 2 -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/ || echo "server down"
-```
-
-
-# reload after editing source files: RESTART the server (edits outside
-# TiddlyWiki itself are not indexed until restart), then refresh in-place
-# (~2s) instead of reopening:
-playwright-cli -s=local run-code 'async page => {
-  await page.evaluate(() => $tw.rootWidget.dispatchEvent({type: "tm-browser-refresh"}));
-  await page.waitForTimeout(2000);
-}'
-```
-
-**Restart rule:** any change made through the filesystem (editing a `.tid`, saving from your editor) requires a server restart before the wiki serves it. HyperGSD loads source plugins directly. UI edits on both development and release servers persist in the live wiki.
+**Server lifecycle:** track the process started for the review, keep its log, and stop that exact process afterwards. Verify the port is released; `EADDRINUSE` can leave an older wiki serving. After filesystem edits, restart the server, open a fresh page and verify a changed shadow's text before testing. UI edits on both development and release servers persist in the live wiki.
 
 **Real-data rule:** a local server serves the real wiki content and saves edits back to the wiki's `tiddlers/` folder. Never alter real tiddlers' content or `modified` timestamps while testing — create scratch tiddlers (distinctive titles help) and delete them afterwards:
 
@@ -251,13 +164,12 @@ Session-state persistence trap: one playwright session is ONE page — temp/stat
 Browser-side fixture traps (all bitten in practice):
 
 - `$tw.wiki.addTiddler()` in `page.evaluate` autosaves through the server: every fixture lands as a `.tid` in the SERVED wiki's `tiddlers/` folder — `git status` the wiki folder after any visual session and delete the fixtures.
-- `$tw.wiki.addToStory()` from `page.evaluate` crashed a page ("Linked List only accepts string values") — set the story via `addTiddler({title: "$:/StoryList", list: [...titles], text: ""})`.
 - `--listen credentials=` takes a FILE path (one `user:password` per line), not inline credentials; anonymous PUT stays 403.
 - A crashed page (TiddlyWiki's internal-error modal) plus a `page.goto` can leave the CLI in "does not handle the modal state" — `close` + `open` a fresh session rather than fighting it.
 - `page.reload()` on a TiddlyWiki page fires a `beforeunload` dialog (the syncer's change guard) and wedges the CLI in the same "does not handle the modal state" state — `dialog-dismiss` recovers, but prefer a fresh session over reloads; for a hard reload after a server restart, `close` + `open`.
 - Scope injected `<style>` tags by `id` and remove only by `id`: cleanup by content match (`querySelectorAll("style")` plus a regex on `textContent`) deleted the PLUGIN's own stylesheet element — shipped rules contain the same class names as trial overrides — and the page then measured a broken cascade (the portion columns computed `display: block`), misdirecting the diagnosis. `page.addStyleTag({id: …})`, and remove exactly that id.
 - CSS nesting defeats `Element.matches()`-based rule attribution: a stylesheet walker that recurses into `r.cssRules` skips parent rules carrying their own declarations, and Chromium returns nested selectors unresolved, so `el.matches(r.selectorText)` throws or misses for nested rules. When the question is "which rule sets this property", scan every rule's `cssText` for the declaration and filter candidates by hand instead of matching selectors against the element.
-- Navigate, wait, measure and screenshot in ONE `run-code`: story navigation races `setViewportSize` (geometry read at 375px after the 1000px call had returned; a dashboard screenshot taken with the drawer still open over it), and a delegate reviewing such captures reports framing artefacts as defects. Build each capture state as one atomic evaluate: set viewport, navigate via the StoryList write, wait, assert the expected element is present, measure, screenshot — then move to the next state in a fresh atomic block.
+- Capture one state per `run-code`: set the viewport, navigate via the navigator widget, wait for the expected visible element, then measure and screenshot. Do not write `$:/StoryList` to navigate a live wiki.
 
 ## Step 4: deployed wikis
 
