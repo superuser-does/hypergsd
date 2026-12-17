@@ -86,6 +86,18 @@ openAlertDay();
 runCheck();
 t("recurring: no second overdue banner after the roll", !wiki.getTiddler("$:/temp/alert/TK recurring"));
 
+for (const [age, interval, daysUntilNext] of [[2000, 1, 1], [14000, 7, 7], [14001, 7, 6], [0, 7, 7]]) {
+  const title = "TK catch-up " + age;
+  const due = midnight(-age);
+  wiki.addTiddler({title, tags: "$:/GSD/Action", gsd_complete: "true", gsd_tickler_date: due,
+    gsd_tickler_repeat_days: String(interval), gsd_tickler_date_history: due});
+  runCheck();
+  const next = midnight(daysUntilNext);
+  t("catch-up preserves phase and completion at age " + age,
+    [fields(title).gsd_tickler_date, fields(title).gsd_complete, historyOf(title)], [next, "true", [due, next]]);
+  wiki.deleteTiddler(title);
+}
+
 // ── Check: completed repeating ticklers — no revival; the due-day banner is the nag ───────────────────────────
 wiki.addTiddler({title: "TK revive", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "true", gsd_tickler_date: midnight(1), gsd_tickler_repeat_days: "3"});
 wiki.addTiddler({title: "TK stays-done", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "true", gsd_tickler_date: midnight(1)});
