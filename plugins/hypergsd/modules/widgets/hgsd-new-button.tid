@@ -18,8 +18,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
   class,
   style,
   role,
-  tooltip,
-  disabled
+  tooltip
 )
 <$messagecatcher $gsd-select-entry=<<gsd-select-action>> >
   <$button

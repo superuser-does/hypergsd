@@ -22,7 +22,7 @@ Content becomes the button label.
 |gsd-realm |Realm name without `$:/GSD/Realm/`; seeds the effective realm only when it is unset |
 |gsd-update-status |`true` sets a calling action to `waiting` or a calling project to `future` on modal creation. Default: `no`. |
 |gsd-calling-tiddler |Title of the invoking tiddler; blank = the tiddler the button renders in. Resolves the Inheritance rules' caller harvest (realms, informal tags) and the AfterCreation rules |
-|class, style, role, tooltip |Forwarded to the button. `disabled` is declared but not forwarded. |
+|class, style, role, tooltip |Forwarded to the button. |
 
 ! Panel-link stamp
 
