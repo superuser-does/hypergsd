@@ -55,6 +55,8 @@ description: TiddlyWiki engine mechanics learned the hard way — filter-run sem
 
 # Performance
 
+- **Filter order:** `has[field]` can be logically redundant but much cheaper than running `:filter[get[field]…]` on every title. Narrow the input first. A field lookup can also use an index: for project completion warnings, project-first beat tag-first. Benchmark sparse and dense data, including absent fields and explicit zeroes. Compare ordered titles, not just counts, then rotate warmed variants and compare median times.
+
 - **Widget-level caching**: Within widgets, use `<$let>` or `:filter` runs to avoid re-scanning the entire wiki multiple times.
 - **Asset caching**: Cache prefix/suffix lookups outside of loops in dashboard lists.
 - **Literal filters for cacheability**: Keep filters passed to frequently rendered widgets free of dynamic variables where possible, so TiddlyWiki can cache the parse tree.
@@ -97,6 +99,8 @@ Neither `<%if%>` nor `<$list>` conditionals execute inside an `actions`/`inputAc
 `Widget.invokeActions` refreshes (`refreshSelf`) only the ACTION children it walks — a `$let` between a button and its actions is propagated through (actions nested inside it do fire), but the `$let`'s OWN attributes evaluated when the panel rendered and are NOT re-evaluated at invoke. Two consequences: a `$let` before actions adds its filter evaluations to every panel render (the portion bench caught this as a measurable chassis cost — fork the buttons and use direct action attributes, whose filtered transclusions wait for invoke), and its values can be stale if the underlying state changed without a re-render. A `$let` INSIDE an `actions=""` string is the good half: the string renders at invoke, so the lets evaluate then — fresh, and free at render time.
 
 ## Missing vs empty fields, and materialised defaults
+
+`get[field]compare:integer:gt[0]` needs no `else[0]` for missing values. Arithmetic differs: `negate[]` turns an empty string into zero. Guard a timestamp variable with `!match[]` before arithmetic or an unparseable date can yield a plausible result. `minlength[17]` alone admits overlong dates and `NaN` output.
 - `get[field]` on a missing field yields an empty pipeline (unlike `field[field]`, which yields `""`); on a field set to `""` it yields `[""]` (one item: the empty string) — so `else` fires for a missing field but never for an empty one, `match[]` matches both, `!match[]` matches neither.
 - `has[field]` is false when the field is missing OR holds an empty value (so `!has[list]` cannot separate a pristine state tiddler from a deliberately emptied one); `has:field[x]` (the suffix form, has.js) matches field EXISTENCE regardless of emptiness — the exact separator. `!is[tiddler]` selects a state tiddler that does not exist at all; `is[tiddler]` matches any existing non-shadow tiddler regardless of field values (shadows need `has[title]`).
 - Negated tests drop absent values: `!field:X[Y]` matches only tiddlers where X EXISTS and differs from Y (field.js requires `text !== null`), and `get[text]!match[x]` over a MISSING tiddler emits nothing — no title survives to mean "not x" (the pointer gate over the often-absent `$:/info/browser/pointer-coarse`). Materialise a value with an else operand: `get[text]else[no]!match[yes]`, or open-item checks treating a missing `gsd_complete` as open via `get[gsd_complete]else[false]!match[true]`.
@@ -125,6 +129,8 @@ When you need to add tags to a tiddler (especially after creation), use `tm-add-
 Avoid constructing tag strings with `join[ ]` in filter pipelines — TW's tag storage splits on spaces, so multi-word tags break unless wrapped in `[[...]]`, and the `format:titlelist` + `join` chain is fragile across TW versions. `tm-add-tag` sidesteps all of this.
 
 ## Widget definitions and helper procedures
+
+Before retiring an apparently unused parameter, trace transcluded helpers, item templates and `<<lingo>>` calls. They can read it from the caller's scope without explicit forwarding. For example, `$hgsd.pick-append` supplies creation options to helpers in `hgsd-pick-field.tid`.
 
 Define helper `\procedure` blocks before the `\widget` block, not inside its body. The parser closes the widget at the first `\end`, so a nested procedure can leave the widget registered with no rendered body. Check the widget definition's parsed `value` when the call renders nothing without an undefined-widget error.
 

@@ -23,7 +23,8 @@ title: $:/plugins/yan/hypergsd-ticklers/modules/tickler-check
 <$action-setfield $tiddler="$:/temp/hypergsd/Ticklers/AlertDay" text=<<localToday>>/>
 <%endif%>
 <!-- The local-day gate limits banners, not rollover. UTC midnights keep each interval independent of daylight saving. -->
-<$list filter="[tag[$:/GSD/Action]!is[draft]has[gsd_tickler_date]] :filter[get[gsd_tickler_date]compare:string:lteq<today>] :filter[get[gsd_tickler_repeat_days]compare:integer:gt[0]]">
+<!-- The two has[] checks spare undated actions and most one-shots the per-item :filter runs. A stored zero still needs the positive interval check. -->
+<$list filter="[tag[$:/GSD/Action]has[gsd_tickler_repeat_days]has[gsd_tickler_date]!is[draft]] :filter[get[gsd_tickler_date]compare:string:lteq<today>] :filter[get[gsd_tickler_repeat_days]compare:integer:gt[0]]">
 <!-- Count complete intervals since the stored date, then advance one more even when an occurrence falls exactly on today. -->
 <$let fired-milliseconds={{{ [<currentTiddler>get[gsd_tickler_date]format:date[TIMESTAMP]] }}}
   interval-milliseconds={{{ [<currentTiddler>get[gsd_tickler_repeat_days]multiply[86400000]] }}}
