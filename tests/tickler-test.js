@@ -98,6 +98,17 @@ for (const [age, interval, daysUntilNext] of [[2000, 1, 1], [14000, 7, 7], [1400
   wiki.deleteTiddler(title);
 }
 
+for (const interval of ["9999999", "9999999999"]) {
+  const title = "TK extreme repeat " + interval;
+  const due = midnight(-5);
+  wiki.addTiddler({title, tags: "$:/GSD/Action", gsd_complete: "true", gsd_tickler_date: due,
+    gsd_tickler_repeat_days: interval, gsd_tickler_date_history: due});
+  runCheck();
+  t("extreme repeat " + interval + " leaves date and history untouched",
+    [fields(title).gsd_tickler_date, historyOf(title)], [due, [due]]);
+  wiki.deleteTiddler(title);
+}
+
 // ── Check: completed repeating ticklers — no revival; the due-day banner is the nag ───────────────────────────
 wiki.addTiddler({title: "TK revive", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "true", gsd_tickler_date: midnight(1), gsd_tickler_repeat_days: "3"});
 wiki.addTiddler({title: "TK stays-done", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "true", gsd_tickler_date: midnight(1)});
@@ -113,9 +124,9 @@ t("completed repeating tickler due today raises its banner (the nag)", (() => { 
 t("...and stays complete after raising", fields("TK done-due").gsd_complete === "true");
 t("completed zero-repeat tickler due today raises nothing", !wiki.getTiddler("$:/temp/alert/TK zero-done"));
 
-// ── Roll guard: source carries the length guard (no write without a full date) ─
+// ── Roll guard: only a full numeric date can reach either write ───────────────
 const checkSource = wiki.getTiddlerText("$:/plugins/yan/hypergsd-ticklers/modules/tickler-check") || "";
-t("roll guard present in the check source", checkSource.indexOf("<%if [<rolled>minlength[17]] %>") !== -1);
+t("roll guard present in the check source", checkSource.indexOf("<%if [<rolled>regexp[^(?:0|1|2|3|4|5|6|7|8|9){17}$]] %>") !== -1);
 t("check source is tag-driven wikitext (no JS policy)", checkSource.indexOf("$action-createtiddler") !== -1);
 
 // ── Date-input procedure ──────────────────────────────────────────────────────
