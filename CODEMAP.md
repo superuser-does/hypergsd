@@ -1,6 +1,6 @@
 # HyperGSD plugin code map
 
-⚠️ This codemap is entirely AI-written and AI-maintained. No part of it has been hand-verified.
+This map is AI-maintained. Check the source and tests for the current contract.
 
 This repository develops and hosts the HyperGSD plugin family. `plugins/` carries the
 family source (any wiki holding these folders loads them automatically), the
@@ -9,31 +9,21 @@ family source (any wiki holding these folders loads them automatically), the
 `npm run serve:site:dev` loads the working plugins directly; `npm run serve:site:release`
 uses the highest reachable `vX.Y.Z` tag unless given `-- --tag vX.Y.Z`. Both servers save edits to the same site tiddlers.
 `scripts/edition.js` selects one snapshot for both editions in `build:all:release`.
-The family is a hard fork of GSD5
-(MIT; GSD5 lineage credited in `contributors.tid`). Requires core >= 5.4.0
-(uses `\widget`/`\procedure`, `<$eventcatcher>`, `<$messagecatcher>`,
-`\whitespace trim`). Everything below is hand-verified against the sources.
+HyperGSD derives from GSD5. See `contributors.tid` for attribution and `licence.tid` for the Apache-2.0 licence and inherited MIT notice.
 
-Architecture thesis: identity lives in **tags** (`$:/GSD/Action|Project|Contact|Reference`,
-`$:/GSD/Realm/<name>`, `GSD/Contexts`), all lists render through a
-frozen-refresh (double-gated in the list engine) + delegated-events pipeline, and
-every dashboard/list surface is a tag-driven transclusion stack. The main
-plugin's only JavaScript is the third-party `refresh.js` widget (111 lines);
-the family's only other JS is the tickler check's browser trigger. All other
-logic is wikitext.
+Item types and realms are tags. Dashboard membership, layout and extension points are tag-driven. Most UI is wikitext. JavaScript handles refresh admission, list options and ordering, separate windows and the tickler schedule (§2).
 
 ## 1. Identity
 
 | | |
 |---|---|
-| Main plugin | `$:/plugins/yan/hypergsd` v0.12.0 (`plugin.info`) — "Get Stuff Done in hypermedia" |
-| Sub-plugins | hypergsd-contacts v0.2.2, hypergsd-contexts v0.2.2, hypergsd-priorities v0.1.1, hypergsd-references v0.2.2, hypergsd-ticklers v0.3.1, hypergsd-trashbin v0.2.2 |
-| Vendored third-party plugins | kookma/trashbin v1.3.6 and flibbles/relink v2.6.1 as JSON tiddlers in `editions/site/tiddlers/` (loaded by the site wiki; trashbin is a soft dependency of hypergsd-trashbin), euth/drawers v0.1.1 in `editions/plugin-library/thirdparty/` (library-only, never loaded by any wiki) — all three ship through the plugin library, staged into plugin folders by `scripts/stage-plugin-json.js` |
+| Main plugin | `$:/plugins/yan/hypergsd` — Get Stuff Done in Hypermedia |
+| Sub-plugins | `hypergsd-contacts`, `hypergsd-contexts`, `hypergsd-priorities`, `hypergsd-references`, `hypergsd-ticklers`, `hypergsd-trashbin`. Each `plugin.info` declares its own version. |
+| Third-party plugins | `editions/site/tiddlers/` supplies kookma/trashbin and flibbles/relink. `editions/plugin-library/thirdparty/` supplies euth/drawers for the library only. `scripts/stage-plugin-json.js` stages the JSON plugins. |
 | Author | Yannis Anthymidis (fork); upstream GSD5 by Roma Quintin Hicks et al. |
-| License | MIT (`license.tid`, (c) 2023 roma.hicks) |
+| Licence | Apache-2.0; inherited GSD5 portions retain the MIT notice. |
 | Core requirement | >= 5.4.0 |
-| Main-plugin content | 235 files + `plugin.info` (217 tid + 17 multids + 1 js) |
-| Sub-plugin content | contacts 42 files (33/9/0), contexts 28 (21/6/0), priorities 19 (14/4/0), references 16 (11/4/0), ticklers 34 (29/4/1), trashbin 7 (5/1/0) — tid/multids/js |
+| Source inventory | `git ls-files plugins` lists tracked members by plugin. |
 | Docs | `readme.tid` is the stub entry point; the API documentation set lives as flat-titled content tiddlers in the site edition's `editions/site/tiddlers/` (tagged `Documentation`/`HyperGSD API`, indexed from `HyperGSD API`) |
 | Language | English (en-GB) |
 
@@ -41,15 +31,16 @@ logic is wikitext.
 
 ```
 plugins/hypergsd/
-├── plugin.info                  plugin manifest (list: readme)
-├── readme.tid, license.tid, contributors.tid
+├── plugin.info                  manifest and plugin tab order
+├── readme.tid, settings.tid, contributors.tid, licence.tid, licence-apache-2.0.tid
 ├── modules/
-│   ├── event-handler.tid        hgsd-handle-click — THE click/change dispatcher
-│   │                            (the catchers bind it to $click AND $change:
-│   │                            clicks ride the label-forwarded click, whose
-│   │                            preventDefault suppresses the change cascade,
-│   │                            while arrow-key pill selection fires change
-│   │                            without a click) ($:/tags/Global);
+│   ├── list-filter-types.js     hgsd-list-filter-types: infer inline row types from filter syntax
+│   ├── organisation-options.js  resolve organisation keys and option filters
+│   ├── manual-list-order.js     applyOrder and move: preserve hidden rows and other groups
+│   ├── startup/window.js        supply ui/window-template for tm-open-window unless a template was given
+│   ├── event-handler.tid        hgsd-handle-click ($:/tags/Global): completion,
+│   │                            delete and legacy status events. Current status
+│   │                            buttons run their own actions.
 │   │                            hgsd-handle-complete-event(item-title) = the
 │   │                            completion cluster (warning gate + confirm modal +
 │   │                            hgsd-do-complete + the optional story close);
@@ -151,7 +142,11 @@ plugins/hypergsd/
 │   │                            field IS the membership — [list[]], not
 │   │                            tagging[]; ambient host-title; output = modal
 │   │                            links)
-│   └── widgets/                 all hgsd-* (refresh.js is the only JS file)
+│   └── widgets/
+│       ├── ordered-list.js      $hgsd-ordered-list: apply saved order to the core list result
+│       ├── list-order-drag.js   $hgsd-order-rows: delegated title-link dragging
+│       ├── organisation-controls.js  $hgsd-sort-select and $hgsd-group-radio
+│       ├── hgsd-pick-filter.tid $hgsd.pick-filter: edit a selection list (Global/View)
 │       ├── refresh.js           <$refresh> widget (refresh inhibitor; evaluates
 │       │                        the subfilter with ITSELF as widget context, so
 │       │                        scoped runs — suffix<currentTiddler>, subtraction
@@ -209,7 +204,7 @@ plugins/hypergsd/
 │       │                        and passes definition=<<thisTiddler>> to the widget.
 │       │                        Settings reads the definition but never evaluates
 │       │                        its row filters or renders its body.
-│       │                        hgsd-list-heading resolves the same key on both
+│       │                        hgsd-list-caption resolves the same key on both
 │       │                        surfaces. Settings picks write directly to
 │       │                        $:/config/hypergsd/list-default/<heading>.
 │       │                        "List default" (value "") clears the field;
@@ -278,7 +273,7 @@ plugins/hypergsd/
 │       │                        gates (chassis, outer derivation, inner freeze)
 │       │                        — miss one and the strip freezes shut live.
 │       │                        OUTER DERIVATION GATE: the $let tree computing
-│       │                        all-titles + realm scope sits inside its own
+│       │                        scope-base + realm scope sits inside its own
 │       │                        <$refresh> — without it, every global refresh
 │       │                        descent re-evaluated the filters (~0.3ms × items
 │       │                        × visible lists per unrelated edit; 285ms→3ms at
@@ -427,25 +422,16 @@ plugins/hypergsd/
 │   action list (grouped by contact; a $:/tags/hypergsd/Lists/Waiting member
 │   — visible in Portion/2 on the Actions waiting page — plus a hidden
 │   Dashboard membership), and the Contacts page's multi-contact search:
-│   contact-select (ui/components) is a member of the engine's Strip tag
-│   list ($:/tags/hypergsd/Strip, bound to the "Actions by contact" heading
-│   via hgsd-strip-host) and renders inside that list's view strip ahead of
-│   Sort by — its picker's popup/temp prefixes ride the chassis, list
-│   derivation and row gates (pick-contact-filter runs); the dropdown click
-│   instant-commits through the picker's append kind (the pointer-class
-│   picker-instant-commit gates) and, with the applicable setting off, only
-│   fills the input — the persistently-visible Add button (the plugin's
-│   Lists/ContactFilter/Add string) plus the ((input-accept)) named
-│   shortcut commit the append either way to the persistent
-│   $:/config/hypergsd/contact-filter/selection tiddler, and the one
-│   combined member (contact-filtered-action-list, a Portion/1 claimant:
-│   incomplete next/waiting/future with a contact, ALWAYS grouped by
-│   contact via the legacy group-by path — no Group-by controls) joins a
-│   derived intersect gate into its list-filter — an empty selection
-│   drops the gate and shows every contacted action; the roster
+│   contact-select (ui/components) mounts $hgsd.pick-filter in the strip.
+│   Click (with instant commit), Add and ((input-accept)) append to the
+│   list on $:/config/hypergsd/contact-filter/selection. The Portion/1
+│   member contact-filtered-action-list defaults to hgsd-group: contact
+│   with show-group="no". Its runtime filter uses listed[list] to restrict
+│   incomplete next/waiting/future actions to selected contacts. An empty
+│   selection shows all qualifying actions with a contact. The roster
 │   (contact-list) claims Portion/Full on that page (heading "Contact
 │   list"), keeps its own strip controls and carries the shared
-│   new-contact-button (ui/components) in its add-button slot — the roster
+│   hgsd-new-button-contact procedure in its add-button slot — the roster
 │   heading's plus opens the new-GSD modal with the contact type, no
 │   project/realm pre-fill; the by-contact trio stays in
 │   the plugin untagged from the Contact tag list (available-but-hidden on
@@ -530,9 +516,7 @@ plugins/hypergsd/
 │   trailing zeros) compared lteq the LOCAL calendar date, incomplete
 │   always + completed with a positive repeat interval, once per local
 │   day via the $:/temp/hypergsd/Ticklers/AlertDay temp gate; the
-│   date field is NEVER
-│   deleted (an overdue tickler stays dashboard-visible until handled —
-│   no unseen device login can silently consume it); the alert body
+│   raise does not clear the date. The alert body
 │   carries the title link + core-contract Complete checkbox + the
 │   Alert-tag list shift members (ui/shift tag list: data-only member
 │   tiddlers — days/label/tooltip(+optional class) — rendered by the
@@ -540,16 +524,13 @@ plugins/hypergsd/
 │   date, alert binds now + binds the widget's after-shift-actions so
 │   shifts dismiss), dismissing itself on completion or shift (a
 │   toolbar-closed banner re-raises at the next day's first check while
-│   its raise condition still holds); then phase-preserving rollover via
-│   range/multiply/TIMESTAMP/add/compare chains at any overdue age (no
-│   revival pass — completion sticks, the banner is the due-again
-│   signal); ALL date arithmetic is core filters (format:date[TIMESTAMP]
-│   reads epoch milliseconds, add shifts, format:timestamp canonicalises
-│   back to the midnight form — no custom operator); the only JS is a
-│   ~15-line browser trigger running the procedure at startup, hourly on
-│   the hour, and at local midnight (renders a detached Global-import
-│   tree and invokeActions it — trees built by invokeActionString do not
-│   execute actions inside a $variable transclude). Date input = the
+│   its raise condition still holds). Rollover runs on every check,
+│   independently of the day marker. From UTC midnight timestamps,
+│   advance by floor((today − stored date) / interval) + 1 intervals.
+│   Only the next date enters history; completion is unchanged. The
+│   startup/tickler.js trigger runs at startup, hourly and at local
+│   midnight. It renders and invokes the check against one snapshot,
+│   so the alert shows the pre-roll date. Date input = the
 │   hgsd-date-input procedure (edit-text on a temp, default-reseeded from
 │   the canonical field, inputActions canonicalises with the guard in the
 │   value filter and appends to the history list — inputActions runs bare
@@ -585,13 +566,10 @@ plugins/hypergsd/
 │   GSD/References page, the references-list block (the sole
 │   $:/tags/hypergsd/Lists/Reference member + its visibility multids and
 │   Settings Lists tab), the capture button, the shared
-│   hgsd-new-button-reference ($:/tags/Global/View) and the project view's
-│   References section — the section lives in ui/ViewTemplate/
-│   project-references, transcluded in place by core's view-body-project
-│   behind a has[title] gate on the type tiddler (core keeps only the gate
-│   + the path; no core hook names a sub-plugin body — the ViewPlacement
-│   tag list supplies every placement); rows render through the host
-│   project page's ProjectView member list (shared hgsd-item). Also the
+│   hgsd-new-button-reference and the project view’s References section.
+│   ui/ViewTemplate/project-references is a Lists/ProjectView member.
+│   The dashboard uses $hgsd.pick-filter to narrow references by the list
+│   at $:/config/hypergsd/reference-project-filter/selection. Also the
 │   reference image and lingo in the shared namespaces (its docs type page
 │   is repo wiki content, tagged `Documentation`/`HyperGSD API`; no own
 │   Settings tab — the view-placement tag list absorbed it into core's
@@ -806,14 +784,14 @@ plugins/hypergsd/
     │                            creation), list-item-template (the per-list
     │                            Settings row: core row + portion-picker + a
     │                            Group by / Sort by pair binding list-default
-    │                            config natively; the member's heading field
+    │                            config natively; the member's resolved caption
     │                            names the key), portion-item-template (core row
     │                            + portion-picker — every other draggable's
     │                            row), portion-picker (the Portion select that
     │                            retags the member) and view-option-item-template
     │                            (the GroupBy/SortBy Settings rows), view-label
     │                            (shared caption and key fallback in both scopes)
-    ├── config/                  28 files: 7 .multids list-visibility shadows + scalars
+    ├── config/                  visibility defaults and scalar settings
     │                            (new-action-navigate, new-project-navigate,
     │                            cleanup-age-in-days,
     │                            cleanup-archived-items,
@@ -938,7 +916,7 @@ plugins/hypergsd/
                                  $:/tags/hypergsd/ (AfterCreation,
                                  Capture, Complete/Warning, GroupBy,
                                  Inheritance, the Fragment placements,
-                                 ListItemSuffix, Lists/{Action,Dashboard,Project},
+                                 Lists/{Action,Dashboard,Project},
                                  ModalTemplate, PanelTemplate, ProjectView,
                                  Review, SortBy, Strip, Type, ViewPlacement
                                  — the control tag lists). Paths are
@@ -1013,7 +991,7 @@ toggle, so folding hides the whole context block).
 
 Creation path: `$hgsd.new-button` → seeds `$:/temp/gsd-new-temp`
 (gsd_project, gsd_contact) + `$:/temp/gsd-new-state`
-(hgsd-type, per-type status memory) + `$:/state/hypergsd/effective-realm`,
+(hgsd-type, gsd_context and link details) + `$:/state/hypergsd/effective-realm`,
 and forwards the RESOLVED caller (explicit parameter else currentTiddler) into
 tm-modal so the Inheritance rules' caller harvests cover panel and list
 quick-adds
@@ -1042,27 +1020,20 @@ nothing — and realm; HyperGSD-Contexts ships context-tags; the contract is
 Inheritance; plain tag scan, removable by untagging; runs only in the submit
 action — no render path).
 
-Picker path — two layers. **`$hgsd.pick`** (raw): prereq/dependants section
-add-rows (per-tiddler temp `$:/temp/hypergsd/add-prereq-<title>`, grouped by
-project, extended search). **`$hgsd.pick-field`** (3-state field editor
-wrapping the picker): the unified project/contact sections (ui/attributes,
-both panel and modal contexts — the `tiddler` parameter points the modal's
-instance at the data temp) are each a single invocation — the widget owns
-the empty/set/editing machine, enter/escape, save/blank-clears, the embedded
-new-button (below in empty state, adjacent in the editing field; the
-fallback itself never renders in a modal host — hgsd-new-fallback's ambient
-section-mode gate, so no section passes anything), and
-`realm-scope="tiddler"` candidate scoping; its state lives at
-`$:/state/hypergsd/edit-<field>-<title>` and `$:/temp/hypergsd/add-<id>-<title>`
-(deterministic titles, not `$qualify`, so simultaneous tiddlers stay isolated).
+Picker path: `$hgsd.pick` handles search, popup state and optional instant commits.
+`$hgsd.pick-field` edits one value, using the modal data temp or the viewed item.
+Its editor state is `$:/state/hypergsd/edit-<field>-<target>`. `$hgsd.pick-append`
+adds a title to a list on the host or the picked item. Both use
+`$:/temp/hypergsd/add-<id>-<target>` and share keyboard and creation actions.
+`$hgsd.pick-filter` edits a separate selection list for Contacts and References.
 
 Refresh guards (whitelists passed as `subfilter` to `<$refresh>`):
-all four GSD gates (view-body, view-body-project, view-body-contact, list
-engine) open on listed types via the GENERIC run (draft-immune: [!is[draft]tags[]] heads the chain — drafts inherit the base tiddler's tags, so without the head every editor keystroke opened every gate carrying the subfilter)
-`[subfilter<hgsd-type-gate>]` (a `$:/tags/Global/View` \procedure shared by panels and dashboards, imported by both story and HyperGSD window templates)
-`[tags[]] :and[tag[$:/tags/hypergsd/Type]]` — input-driven: emits the
-known-type tags carried by the changed tiddlers; extension types work
-with zero core edits). It MUST stay a plain additive subfilter run — inlining
+the panel, placement, dashboard and list gates
+recognise registered types via the draft-immune run
+`[subfilter<hgsd-type-gate>]` (a `$:/tags/Global/View` procedure imported by story and HyperGSD window templates):
+`[!is[draft]tags[]] :and[tag[$:/tags/hypergsd/Type]] [prefix[$:/plugins/yan/hypergsd/modules/status-sets]]` — admits vocabulary changes and emits the
+known-type tags carried by non-draft changes. New types work
+with zero core edits. It MUST stay a plain additive subfilter run — inlining
 its text where another `:and` chain exists would wipe that chain, and a
 `:and` chain placed mid-whitelist wipes every run before it (a
 `[tags[]] :and[prefix[...]]` realm-membership run placed after
@@ -1099,11 +1070,11 @@ each row's content sits behind its own `<$refresh>` gate in `hgsd-item`,
 so a RELEVANT item edit (one row's own item changed) descends only that
 row — unrelated-but-GSD edits, which the inner gate admits, cost one
 filter evaluation per unchanged row instead of that row's whole fragment
-tree (status pills, tag lists, label lookups). The row whitelist is
-COMPOSED per list in hgsd-render-inner: the engine base
+tree (status controls, tag lists, label lookups). Each row evaluates
+`hgsd-row-whitelist-expression`: the engine base
 (`[match<currentTiddler>]` — input-driven, a changed title passes only if
 it IS the row's item; fragment tag lists + visibility config; drafts)
-plus every ListItem member's `hgsd-refresh-whitelist` field (split on spaces;
+plus every Row fragment member's `hgsd-refresh-whitelist` field (split on spaces;
 runs must be single bracketed tokens) — a stateful fragment DECLARES its
 own state deps there instead of the main plugin hardcoding them
 (hypergsd-contexts/context: the three contextualise runs;
@@ -1223,13 +1194,13 @@ Coupling notes:
 - `hgsd-render-inner` receives pre-computed titles as a **string attribute**
   (`hgsd-titles`), so realm math happens exactly once per list.
 - Rows compose through ONE shared `\procedure hgsd-item()` in hgsd-list.tid
-  (ListItem Prefix/Suffix tag loops around the title link). No view-body
+  (Fragment/Row Prefix/Suffix tag loops around the title link). No view-body
   keeps its own `hgsd-row` wrapper — view-body-contact renders through the
   chassis members and view-body-project through the ProjectView members,
   which call `hgsd-item` directly outside the engine's
   per-list whitelist (hence the `hgsd-row-whitelist-expression` function's param default).
 - Extension surface: Type tag list, AfterCreation, PanelTemplate/ModalTemplate
-  (+ Group tags), ListItem Prefix/Suffix, Strip, dashboard list tags (incl.
+  (+ portion tags), Fragment/Row Prefix/Suffix, Strip, dashboard list tags (incl.
   ContactAction), per-list visibility, KeyboardShortcut triggers (see
   HyperGSD API). No pre-fork relic hook tags remain.
 - Colour editor: `ui/stylesheet/colour-manager.tid` does
@@ -1246,58 +1217,57 @@ Identity tags (one per tiddler, except realms):
 | `$:/GSD/Project` | project (may nest via gsd_project) |
 | `$:/GSD/Contact` | person/context of delegation |
 | `$:/GSD/Reference` | reference material |
-| `$:/GSD/Realm/<name>` | realm membership (any GSD item may carry one; `prefix[]`+`tagging[]` used for catch-all set math) |
+| `$:/GSD/Realm/<name>` | Zero or more realm tags per item. `no-realm` selects items without any. |
 | `GSD/Contexts` (the dashboard tiddler) | opts ANY tiddler in as a GTD context |
 
 Persisted fields (set by modal/panel fragments/handler):
 
 | Field | Values | Set by |
 |---|---|---|
-| `gsd_status` | `next`/`waiting`/`future` (actions), `active`/`future` (projects) — the vocabulary is hardcoded in modules/status-sets; replacement = shadow the whole status-sets tiddler; the shipped lists/sections stay the shipped five | status buttons, convert, modal |
-| `gsd_complete` | `true`/`false` | complete fragments/handler. Incomplete is always checked as the positive `gsd_complete[false]` — every creation path seeds the field, so a missing value is not "incomplete"; the one negative check is list-items/body-text (not type-gated, must pass field-less types such as contacts) |
+| `gsd_status` | `next`/`waiting`/`future` for actions; `active`/`future` for projects (`modules/status-sets`) | status buttons, conversion, creation |
+| `gsd_complete` | `true` or `false` on actions and projects | Creation seeds it. Open lists usually require explicit `false`; completion warnings also treat missing as incomplete. |
 | `gsd_comp_date` | UTC timestamp `YYYY0MM0DD0hh0mm0ssXXX` | completion actions (cleared on uncomplete) |
 | `gsd_project` | parent project title | project picker, modal |
 | `gsd_contact` | **single** contact title (design decision) | contact picker, delegation |
 | `gsd_prerequisites` | title **list** of actions this one depends on | prereq picker `listops`, panel-link stamp |
-| `gsd_action_status` / `gsd_project_status` | per-type draft memory (modal UI persistence across type switches) | status buttons in draft mode |
+| `gsd_priority` | `A`, `B`, `C` or unset | Priorities panel, row and AfterCreation rule |
+| `gsd_tickler_date`, `gsd_tickler_repeat_days`, `gsd_tickler_date_history` | UTC midnight, repeat interval in days, date list | Ticklers input, shift buttons and rollover |
 
-Working-only fields (never persisted on real tiddlers): `hgsd-type`,
-`gsd_status` pick + per-type memory, `gsd_context`
-— these live on `$:/temp/gsd-new-state` during
-modal editing; the data fields (`gsd_project`, `gsd_contact`, `gsd-title`)
-live on `$:/temp/gsd-new-temp` (Grade-2 temp split, §5). Removed vs GSD5:
-`gsd_realm`, `gsd_tickdate`, `gsd_action` (migrated to `gsd_prerequisites`),
-`gsd_type` (renamed `hgsd-type`).
+Modal state lives on `$:/temp/gsd-new-state`: `hgsd-type`, `gsd_status`,
+`gsd_action_status`, `gsd_project_status`, `gsd_context` and panel-link fields.
+`$:/temp/gsd-new-temp` holds item data, including `gsd_project` and `gsd_contact`.
+`$:/temp/gsd-new-title` holds `hgsd-title`. Type, context and realm membership
+on created items use tags, not the modal fields.
 
 ## 5. API surface (code-verified)
 
-Widgets (`$:/tags/Global` unless noted):
+Wikitext widgets are Global unless marked View (`$:/tags/Global/View`). The JavaScript widgets are listed in §2.
 
 | Widget | Params | Role |
 |---|---|---|
-| `$hgsd.list` | `definition`, `filter`, `show-sort`, `show-group`, `add-button`, `future-items-sweep`, `realm-scope`; inline `list-heading` and `list-filter` | A declared list uses the registered `hgsd-type` as its indexed source. `hgsd-filter` and `filter` narrow that source. `caption` supplies the public identity and shared default key; `hgsd-sort` and `hgsd-group` name author defaults by option key. Picker visibility does not affect organisation or Settings. Inline filters need no definition. |
-| `$hgsd.new-button` | gsd-type, gsd-status, gsd-complete, gsd-project, gsd-contact, gsd-realm, gsd-update-status, gsd-calling-tiddler, class/style/aria-label/role/tooltip/disabled | seeds temp tiddler + opens creation modal |
-| `$hgsd.pick` | tiddler, field:"pick", list-filter, placeholder, none-label:"-- none --", none-value, group-by (any field), none-group-label:"(none)", initial, id, search-mode:"title"\|"extended", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]" | searchable popup select w/ generic optgroups; realm-scope = always-evaluated filter (scope list: realm tags + no-realm sentinel; "" = everything via hgsd-realm-all). Display-neutral (no root wrapper): native inline handle; flex hosts stretch it via hgsd-sizer-select on the input |
-| `$hgsd.pick-field` | field, tiddler:"" (write target, blank=currentTiddler — the modal's drafting editor), new-button:"show" ("hide" overrides to suppress the plain new-button fallback; modal hosts are suppressed automatically by hgsd-new-fallback's ambient section-mode gate), list-filter, id, label, group-by, none-label, none-group-label, new-type (blank=omit), new-status:"next", new-update-status:"no", search-mode, placeholder, realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show" ("hide" — no Panel adornments in the set state) | 3-state field editor (empty/set/editing) wrapping `$hgsd.pick` |
-| create-gsd-tiddler | gsd-type,gsd-status,gsd-complete,gsd-update-status,gsd-calling-tiddler,new-title,gsd-realm-tags,gsd-context-tags | modal create procedure. Grade-2 temp SPLIT: $:/temp/gsd-new-temp = DATA fields only (pass-through loop copies every field onto the created tiddler, blanks skipped via hgsd-set-field-if-present — structural exclusions as negated title runs; -enlist[...] negated runs DO NOT parse); $:/temp/gsd-new-state = internal (hgsd-type, gsd_status pick, per-type memory, gsd_context, inherited contexts). gsd_status/gsd_complete written explicitly (resolution-owned); gsd_project/gsd_contact validated in submit then written back to the data temp for the loop. Both temps deleted on submit only (cancel keeps entries by design). A sub-plugin modal section writes gsd_whatever to the data temp — zero main-plugin changes |
-| `$hgsd.realm-picker` | state-tiddler:"$:/state/hypergsd/effective-realm" | plain realm `<$select>` bound to a state tiddler; public sub-plugin surface (single internal caller: capture default-realm) |
-| `$hgsd.convert` | current-status, class/style/aria-label/role/tooltip | action→project (next→active else future, clears prereqs, retags) |
-| `$refresh` (JS) | subfilter | inhibits child refresh unless changed tiddlers match filter |
+| `$hgsd.list` (View) | `definition`, `filter`, `default-group`, `show-sort`, `show-group`, `organisation-options`, `add-button`, `future-items-sweep`, `realm-scope` | Start with the registered `hgsd-type` tag. Apply `hgsd-filter` then `filter`. Resolved `caption` keys shared defaults. `default-group` overrides the author’s `hgsd-group` key, not saved preferences. Hiding controls leaves organisation active. |
+| `$hgsd.list` inline (View) | `list-heading`, `list-filter`, `group-by`, `group-state`, `group-select`, `group-default`, `group-members`, `sort-select`, `sort-default` | Selectors default off inline and on for definitions. Inline defaults use member titles; definitions use option keys. |
+| `$hgsd.toggle` (View) | `text`, `hide-text`, `state`, `state-prefix`, `class`, `unwrap-tag-lists` | Lazy disclosure; defaults to `$:/state/hypergsd/show-completed/<host>`. |
+| `$hgsd.new-button` | `gsd-type`, `gsd-status`, `gsd-complete`, `gsd-project`, `gsd-contact`, `gsd-context`, `gsd-realm`, `gsd-update-status`, `gsd-calling-tiddler`, `class`, `style`, `role`, `tooltip` | Seed and open the modal. `disabled` is declared but not forwarded. |
+| `$hgsd.pick` | `tiddler`, `field` (default `hgsd-pick`), `list-filter`, `placeholder`, `none-label`, `none-value`, `group-by`, `none-group-label`, `initial`, `id`, `search-mode`, `focus`, `realm-scope`, `commit-kind`, `commit-tiddler`, `commit-field`, `commit-value`, `commit-clear` | Search by title by default. Instant commits support `field`, `append` and `append-to-picked`. |
+| `$hgsd.pick-field` | `field`, `tiddler`, `new-button`, `clear-button`, `list-filter`, `id`, `label`, `group-by`, `none-label`, `none-group-label`, `new-type`, `new-status`, `new-update-status`, `search-mode`, `placeholder`, `edit-placeholder`, `realm-scope`, `panel-items` | Empty, set and editing states. Blank target means current tiddler. Clear deletes the field. |
+| `$hgsd.pick-append` | `field`, `tiddler`, `id`, `list-filter`, `direction`, `group-by`, `none-label`, `search-mode`, `new-type`, `new-status`, `new-update-status`, `new-project`, `new-complete`, `tooltip`, `caption` | Extended search by default. `own` writes the target list; `item` writes the picked item’s list. |
+| `$hgsd.pick-filter` (View) | `id`, `list-filter`, `selection-title`, `pick-tiddler`, `language-base` | Maintains the selection’s `list` field. The host applies it. |
+| `$hgsd.realm-picker` | `state-tiddler` (default `$:/state/hypergsd/effective-realm`) | Select one creation default. |
+| `$hgsd.convert` (View) | `current-status`, `class`, `style`, `role`, `tooltip` | Confirm, clear prerequisites, retag action as project. `next` becomes `active`, otherwise `future`. |
+| `$hgsd.tickler-shift` (Ticklers) | `target-tiddler`, `base-date`, `days`, `label`, `tooltip`, `class`, `after-shift-actions`, `lingo-base` | Shift from the panel date or from today on an alert. |
+| `$refresh` (JS) | `subfilter`, buster attributes | A match passes the entire change set to children. Changed attributes rebuild the region. |
 
 Procedures: `hgsd-handle-click` (the dispatcher), `hgsd-render-inner(hgsd-titles)`,
-`hgsd-pick-list`/`hgsd-pick-select`/`hgsd-pick-scoped`/`hgsd-pick-ui`/`hgsd-pick-commit`
-(picker internals: option rendering, the 8-row listbox select, realm scoping, popup
-chrome, instant-commit dispatch — all list evaluation lives inside the popup reveal
-so a closed picker evaluates no candidate filters), `hgsd-item()`
-(the shared row composer: ListItem Prefix/Suffix loops around the title link),
-plus, in hgsd-list.tid, `hgsd-row-whitelist` (the outside-the-engine row whitelist),
-`hgsd-strip-radio`/`hgsd-render-grouped`/`hgsd-render-flat` (the view strip and
-its two renderers); `modules/list-declarations.tid` shares the heading, type and
-offered-member resolvers with Settings. For static Next actions, the widget reads
-the member's filter directly. For References, the widget appends the project
-selection predicate at runtime to `[tag[$:/GSD/Reference]!is[system]]`; Settings
-uses only that base. An optional `hgsd-types` supplies type evidence that syntax
-cannot; legacy heading-only Settings members retain globally enabled options.
+`hgsd-pick-list`/`hgsd-pick-select`/`hgsd-pick-scoped`/`hgsd-pick-ui`/`hgsd-pick-commit`/`hgsd-pick-keyboard-commit`
+(popup list, scope and commits), `hgsd-item()` (row composer),
+`hgsd-row-whitelist-expression` (row admission), `hgsd-strip-radio`,
+`hgsd-render-grouped` and `hgsd-render-flat`. `modules/list-declarations.tid`
+shares caption and option resolution with Settings. Settings uses `hgsd-type`
+without running row filters. Inline lists infer types from filter syntax,
+then fall back to row tags. For example, the References dashboard applies
+its project selection at runtime without changing the options in Settings.
+
 Shared chassis and
 components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (modules/section-portions), `hgsd-visibility-list`/`hgsd-panel-items`
@@ -1306,10 +1276,8 @@ components elsewhere: `hgsd-section-portions`/`hgsd-dashboard-portions`
 (the completion toggle inside the click dispatcher),
 `hgsd-status-buttons(target-tiddler,current-type,presentation,draft,inherited-status)`
 (shared by rows, panels and the new-item modal),
-`hgsd-modal-submit()`, `create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,
-gsd-project,gsd-contact,gsd-update-status,gsd-calling-tiddler,new-title,
-gsd-realm-tags,gsd-context-tags)`, `gsd-select-action`,
-`add-context-actions`, `new-*-button` ×8 (project/contact/views). Pill colours:
+`hgsd-modal-submit()`, `create-gsd-tiddler(gsd-type, gsd-status, gsd-complete, gsd-update-status, gsd-calling-tiddler, new-title)`,
+`gsd-select-action`, `add-context-actions` and the `hgsd-new-button-<type>` procedures (§8). Pill colours:
 the stylesheet's generated rules read the colours dictionary via `getindex`
 directly. All status pickers use `$button` widgets with `aria-pressed` for
 saved or draft status and `focusgroup="toolbar wrap"` for one Tab stop and
@@ -1347,21 +1315,17 @@ own-page / always — own-page closes only own-page completions, always closes
 from any origin) — a direct list write, never tm-close-tiddler (the modal's
 body swallows that message).
 
-Creation side-effects (`create-gsd-tiddler`): type + **all union realms** +
-context tags applied (realm union = effective-realm contribution — name, or
-the typed new-realm name — plus every `$:/GSD/Realm/` tag of the calling
-tiddler, deduped; effective `none`/blank contributes nothing); modal pickers
-scope candidates to realm-less ∪ the same union (`realm-scope="union"`).
-Action/project get status+complete+project+contact; when created complete,
-`gsd_comp_date` is stamped at submit in the same UTC format as the completion checkbox.
-Caller action→`waiting` /
-caller project→`future` when `gsd-update-status=true`; contact created from an
-action is auto-assigned to that action's `gsd_contact`; action created from an
-action gets the caller in `gsd_prerequisites`; navigation per
-new-action-navigate/new-project-navigate; temp deleted **only on submit** (cancel
-preserves entries).
+`create-gsd-tiddler` applies the type tag and runs Inheritance (caller tags,
+realm union and optional contexts). It copies non-blank item fields from the
+data temp, excluding structural fields. Actions and projects get status,
+completion and a completion timestamp if created complete. `gsd-update-status="true"`
+sets a calling action to `waiting` or a calling project to `future`.
+Relationships are not inferred from the caller’s type. The `panel-link`
+AfterCreation rule uses the picker’s field, direction and type stamp for
+modal creations. Create-and-add links directly. Submit clears modal temps;
+cancel keeps them. Navigation follows AfterCreation.
 
-`realm-scope` (on both picker widgets AND `$hgsd.list`): ALWAYS evaluated as
+`realm-scope` on `$hgsd.pick`, `$hgsd.pick-field` and `$hgsd.list` is evaluated as
 a filter; output is the scope list — allowed realm tags plus the literal
 `no-realm` sentinel when realm-less items are included. Default
 `[subfilter<hgsd-realm-selection>]` (the review sidebar's selection; pristine
@@ -1455,7 +1419,7 @@ typed name; outside every OTHER refresh-gate prefix — the modal's own gate
 carries a `[prefix[$:/temp/gsd-new-realm-name]]` run so the pill's title-warning
 box live-updates per keystroke at the same chassis re-render the unscoped add-
 run already costs on picker typing), `$:/temp/hypergsd/add-<id>-<title>` (per-tiddler
-picker state; ids: contact/project/prereq), `$:/temp/hypergsd/NewContextName`, `$:/temp/gsd-list/<tiddler>-<title>`
+picker state), `$:/temp/hypergsd/NewContextName`, `$:/temp/gsd-list/<host>-<heading>`
 (`$qualify`d collapse state).
 
 **Global definitions**: the widget/procedure families above (§5).
@@ -1527,8 +1491,7 @@ them), `new-data-title`/`new-state` (modal's two temps),
 `project-item`, `list-item`, `realmTag`.
 
 **CSS/DOM contract**: classes `hgsd-interactive` (delegation scope),
-`hgsd-list-collapse`, `hgsd-radio-group` (the attribute section's radio
-list), `view-status`, `item-status`,
+`hgsd-list-collapse`, `hgsd-status-button-group` (status controls),
 `hgsd-capture` + its bare `> div` groups (tag-driven section containers;
   `:empty` flip; orientation = `$:/config/hypergsd/panel-layout` via ONE
   transcluded display value — vertical stacks each group as a box,
@@ -1579,14 +1542,14 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   the advisory 150 budget. An engine list rendered from INSIDE a row fragment
   (~155–180) would breach it — unreachable through the data model today; mount
   such a list at a page slot instead.
-  Safety rules live in Refresh gates: no \define in gate plumbing
-  (its variable-substitution path is unguarded mutual recursion — a direct
-  stack overflow); a whitelist admits only what the subtree READS, never a
+  Avoid recursive definitions in gates
+  and render-time writes to watched titles. A whitelist admits what the subtree
+  reads, never a
   render-time write (write → change → gate opens → re-render is the loop);
   a self-referential whitelist does not error but silently OPENS the gate
   (the filter-recursion guard returns a marker string, which counts as a
   whitelist hit).
-- **Future-items sweep** (`$hgsd.list` + config): the five dashboard lists pass
+- **Future-items sweep** (`$hgsd.list` + config): opt in with
   future-items-sweep="yes"; when the config ($:/config/hypergsd/dashboard-future-project-items,
   show/hide) says hide, each realm branch
   appends :filter[get[gsd_project]get[gsd_status]else[active]match[active]] to
@@ -1594,63 +1557,35 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   dashboards, parentless items always pass, and the guard reads gsd_status
   only (a completed-but-active parent still passes; its own gsd_complete
   filter governs completed items).
-- **Realm set arithmetic** (`$hgsd.list`): global view = filter as-is;
-  +exclude = `:intersection[all[tags]prefix[$:/GSD/Realm/]tagging[]]`;
-  specific realm = `filter -[all realm-tagged] + [filter tag<realmTag>]`;
-  no-realm-only = `-[all[tags]prefix[$:/GSD/Realm/]tagging[]]`
-  (exact-tag negation `!tag[$:/GSD/Realm/]` is the wrong shape — realm-tagged
-  items leak through and "no realm only" shows everything; same trap as
-  `search:title` host scoping). The union branches evaluate the base
-  `list-filter` ONCE into `all-titles` and enlist from the string in both
-  legs. Results flattened to a
-  bracketed titlelist string once, then rendered.
-- **Event delegation**: one `<$eventcatcher>` per list/panel/modal region;
-  all controls are raw `<input />`/`<button>` carrying `data-*` attributes.
-  Plain inputs (not `<$radio>`) are required so `input:checked + span` CSS
-  sibling selectors work; the `checked` attribute is emitted conditionally to
-  dodge browser caching bugs.
-- **Per-type status memory**: modal status buttons persist to `gsd_action_status` /
-  `gsd_project_status`, restored when the user switches type back and forth;
-  validated against `[enlist[next waiting future]match<status>]` /
-  `[enlist[active future]…]` with defaults next/active.
+- **Realm filtering**: `hgsd-list-eligible` evaluates the draft-free base once.
+  `hgsd-scope-include` admits realm-less items as well as matches on any selected
+  realm. Without `no-realm`, `hgsd-scope-exclude` admits only the matches.
+- **Event delegation**: completion and deletion use `hgsd-handle-click` (§5).
+  Status buttons write directly. In the modal, per-type memory takes precedence
+  over a valid inherited status and then `hgsd-status-default`.
 - **Prerequisites**: add via picker (enter or ⊕), remove via `listops -subfilter`;
   completing a prerequisite promotes future→next dependants; the dependants
   section lists reverse dependencies with exact membership matching.
 - **Contexts**: any tiddler tagged `GSD/Contexts` becomes a
   context (created from the Contexts dashboard or the modal type dropdown);
-  context tiddlers show an inline next/waiting/future dashboard
-  (view-body-context); contexts are excluded for contact/reference types;
-  the Collect sidebar pins an "effective context" for new items; the context
-  Inheritance rule harvests the caller's context tags directly — the same
-  state-default + pick + caller-harvest shape as the realm rule.
-- **Realms for new items**: Collect sidebar sets effective-realm; project/contact
-  buttons inherit the parent's first realm tag; the modal offers "new realm"
-  free-text creation. New items are tagged with the
-  **union** of effective realm and the calling tiddler's realms; modal picker
-  candidates follow the same union (§5).
-- **Picker caching tradeoffs**: dropdown filters are variable-free for cache
-  friendliness; missing contact/project targets render blank (`--`) instead of
-  a fallback search. Drafts never appear as duplicates: both
-  widget funnels (`$hgsd.list` all-titles, `$hgsd.pick` base-list-titles)
-  exclude them with an inline `!is[draft]` on the candidates — never a per-list
-  `-[is[draft]]` run, which sweeps the whole wiki per evaluation. Item filters
-  carry no `all[tiddlers]` prefix: the default filter
-  source carries the tag index (`wiki.each.byTag`), so a leading `tag[]` reads
-  it directly while an explicit prefix forces a full-wiki scan plus
-  `sortByList` (bypass filters — view-body-project, tickler-check,
-  event-handler's dependant promotion — keep an inline `!is[draft]` of
-  their own). Exception: the warning `hgsd-conditions` fields keep their
-  `all[tiddlers]` — they are evaluated through `subfilter`, which passes
-  its incoming source through (the tag-list member), so a leading
-  selection operator is the source reset; a leading `tag[]` would filter
-  the member and always return nothing.
+  context pages show next, waiting and future actions plus projects.
+  The context rule combines the Capture default, modal selections and caller
+  contexts for eligible types.
+- **Creation realms**: the effective realm or a typed realm name combines with
+  the caller’s realm tags. This does not set the picker scope. Modal pickers
+  use the Review selection by default, independently of creation defaults.
+- **Filter sources**: a leading `tag[]` uses the default tag index. In core
+  5.4.1 `all[tiddlers]tag[...]` also uses that index. Warning conditions run
+  on the warning member, so reset with `all[tiddlers]` when searching the wiki.
+  The shipped completion checks start with `gsd_project<host-title>` after
+  that reset, allowing a field-index lookup before testing draft and type.
 
-## 7. Fine print (hand-verified; maintainer-reviewed)
+## 7. Fine print
 
 - Dashboard list visibility/drag-order is LIVE: every dashboard
   renders `[[<tag>]] :and[tagging[]]` loops, ordered by the tag tiddler's
   `list` field (pinned for DashboardLists/ActionList/ProjectList) and gated
-  per block by `$:/config/<ns>/visibility/<list-heading>` (else[show] default).
+  per block by `$:/config/<ns>/visibility/<full member title>` (else[show] default).
   The .multids seeds are real defaults — each block's `title:` line plus its
   `index: value` lines reassemble into the exact state-tiddler paths (a
   .multids loader property worth knowing: no trailing newline in values, but
@@ -1787,13 +1722,12 @@ tiddlers plus both codebases.
 | Status controls | GSD5 `<$radio>` widgets | shared `$button` group with `aria-pressed` and native `focusgroup` |
 | Completed items | always rendered | lazy "show completed" toggles (Dashboard, project/contact view templates) |
 | Comments | terse What-one-liners | fully rewritten; Why-only convention (engine gotchas and design decisions survive, narration and change-log residue are gone — history lives in this map) |
-| Item-row hooks | `$:/tags/GSD5ListItemPrefix/Suffix` (11+ tag system) | `$:/tags/hypergsd/ListItem/Prefix`+`/Suffix` via `\procedure hgsd-item()`; fragments are ordinary tagged tiddlers (complete/status → Prefix; comp-date/note/realm/delete → Suffix — realm is the outside-selection globe fragment); ordering = tag-tiddler `list` field first (Suffix ships one pinning comp-date→note→realm→project-link→delete), per-placement visibility $:/config/hypergsd/Fragment/Row/<placement>/visibility/<title> plus ENGINE type suppression — $:/config/hypergsd/Fragment/type-hide/<full member title>/<type> reading hide skips the fragment on that type's rows (hgsd-item's loops gate on both; the Settings → Fragments block is data-driven over the root, with a placement select and one native tick box per type), unlisted append alphabetically; the four row-rendering refresh gates carry `[prefix[$:/tags/hypergsd/ListItem]] [tags[]prefix[$:/tags/hypergsd/ListItem]]` so fragment/tag-tiddler ADDITIONS and edits re-render frozen views live (removals ghost until next refresh — a deleted tiddler matches no whitelist run, same as item deletion, §7); row alignment is container-owned (`.gsd-list-item` and `.hgsd-sizer-droplist` both `align-items: center`, so combined rows — prereq/dependants, panel value lines — never stretch; fragments carry no alignment CSS) |
-| `$:/tags/hypergsd/Fragment/` placements + members | **the fragment root** — three placements, each a tag list under it: Row/Prefix and Row/Suffix (hgsd-item's loops around the title link) and Panel (`hgsd-panel-items(linked-tiddler)` placed after the value link by every host: pick-field's set state between value link and change button, the prereq/dependants rows, the sub-project pick — panel-tag overrides the family for an exotic host); the Panel placement ships no members (the cross-realm globe is host-rendered via hgsd-realm-warning); members get their placement scope intact (rows: currentTiddler = the item; links: linked-tiddler = the target); membership = the switch, order via each tag list's list field, per-member visibility $:/config/hypergsd/Fragment/<family>/<placement>/visibility/<title> (derived from the tag); every gate carries `[prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]]`, so family tag-list edits live-refresh everywhere rows already did; ships the realm globe as TWO members (ui/link-items/realm-action + realm-project, gating in hgsd-realm-warning — one placement tag per member) |
+| Item-row hooks | `$:/tags/GSD5ListItemPrefix/Suffix` | `$:/tags/hypergsd/Fragment/Row/Prefix` and `/Suffix` surround the title. `Fragment/Panel` follows a linked value. Visibility is per placement; type suppression uses the row or link target. The realm globe is called directly, not a fragment. |
 | Panel | two columns (GSD5PanelCore + GSD5PanelPlugin hook) | Portion/N + Top/Full bands, one shared chassis (modules/section-portions) across panel/modal/dashboards; placement toggle above/below per type; orientation toggle stacked/flowing via stylesheet-transcluded `$:/config/hypergsd/panel-layout`; Settings Portion picker; prereq/dependants sections |
 | New-item flow | modal with type+title (status side-effects) | modal + type/status/project/contact/context/realm pickers, per-type status memory, keyboard submit/cancel, cancel-preserves-temp; inheritance = `$:/tags/hypergsd/Inheritance` rules at creation (informal-tags default, realm, contexts' context-tags; field values are the sections' — the temp pass-through copies render-time fields, mid-submit mutation never reaches it) |
-| Pickers | flat `<$select>` dropdowns w/ dynamic filters | `$hgsd.pick` searchable popup (optgroups, current-project-first, extended search); cacheable static filters; blank-on-broken-link tradeoff |
-| Deletion | core delete + refresh | no delete listener → ghost rows until refresh/next edit (deliberate) |
-| Ticklers | subplugin (`gsd_tickdate`) | re-shipped as plugins/hypergsd-ticklers: `gsd_tickler_date` + `gsd_tickler_repeat_days`, wikitext check policy, browser trigger at startup/hourly/midnight; GSD5's rollover bug fixed; firing is non-destructive (date never removed, due-day-or-overdue alerts, once-per-local-day re-raise); date arithmetic is core filters (`format:date[TIMESTAMP]`→`add`→`format:timestamp`), the quick buttons are advance buttons on the date section (+d/+w/+m, +y withdrawn), the `gsd_tickler_date_history` ledger appends on every date write; the alert day is a local-date string compare (stored date part vs `<<now YYYY0MM0DD>>`) so alerts fire from local midnight in every timezone, with a dedicated self-rescheduling midnight run in the trigger |
+| Pickers | flat `<$select>` dropdowns | `$hgsd.pick` supports optgroups, extended search and instant commits. The current grouping value sorts first. |
+| Deletion | core delete + refresh | List gates admit deleted titles via `[!is[tiddler]]`; the row disappears on refresh. |
+| Ticklers | sub-plugin (`gsd_tickdate`) | Ticklers checks once per local day or session for alerts, advances repeating dates on every check and records the next date in `gsd_tickler_date_history` (§2). |
 | Namespace | `$:/config/gsd5/*`, `$:/tags/GSD5*` | `$:/config/hypergsd/*`, `$:/tags/hypergsd*`, `$:/state/hypergsd/*`; stragglers: CamelCase state titles (see §7) |
 | Dashboards | plain titles (Dashboard, Contacts…) + Table Dashboard via plugin | `GSD/` title prefix; no table dashboard variant ships; Contexts dashboard added |
 | Colours | per-status CSS tiddlers | `hgsd-status-colours` dictionary + generated per-status stylesheet rules (the colour-manager/PaletteManager editor still edits the dictionary) |
@@ -1817,17 +1751,12 @@ lingo KEYS in their warning field. Translations wait on upstream bundled sub-plu
 (TiddlyWiki5 PR #8957, targeted v5.5.0).
 
 ### List grouping
-$hgsd.list's grouped branch (used by 8 call sites — seven group-by="gsd_project",
-one group-by="gsd_contact"):
-group headings are LINKS to the project (the group value is a project title;
-the no-field fallback group, "No group" ($:/language/hypergsd/Lists/NoGroup),
-stays unlinked plain text, always last); the trailing fallback container is
-gated as a whole (no empty div renders). The engine sets `hgsd-grouped`
-(true/false) around both branch
-families; flat rows carry only the project-link suffix icon
-(tooltip = project title); hgsd-grouped
-stays set by the engine as a documented fragment contract. Its gate reads
-"false" — absent (pick fields and other non-engine callers) means suppressed.
+`hgsd-render-grouped` uses the selected GroupBy member or an inline `group-by`
+field. Multi-key items appear in each matching group. Headings link to the
+key unless the member declares `hgsd-synthetic-keys: yes`. Ungrouped rows
+come last when enabled. `hgsd-grouped` distinguishes grouped and flat rows;
+project and contact links suppress the current group and the story tiddler.
+
 List headings reuse `hgsd-new-button-<type>` procedures through the existing
 `add-button` slot. Quote the call (e.g. `add-button="<<hgsd-new-button-action waiting>>"`)
 so the heading invokes the procedure with its arguments and defaults intact.

@@ -3,6 +3,7 @@ title: hgsd.pick widget
 tags: Documentation [[HyperGSD API]]
 
 ! Introduction
+
 A searchable popup picker for a single-value field: an edit-text handle that opens an 8-row listbox of candidates. Selecting writes the field and closes the popup; typing filters the candidates live (titles only, or titles + body + `gsd_project` in extended mode). The listbox is built as spec-valid HTML (option/optgroup children only).
 
 The widget prescribes no display of its own (2026-09-01: no root wrapper — the handle input is a native inline element). It drops into any flow: inline inside a label, or as a flex item where the `hgsd-sizer-select` class (carried on the input) makes it stretch to fill the host row.
@@ -21,7 +22,7 @@ The widget prescribes no display of its own (2026-09-01: no root wrapper — the
 |initial |(blank) |Handle's initial value when the field is empty |
 |id |— |''Required for multi-instance correctness.'' Deterministic popup-state key; two pickers on one tiddler must differ |
 |search-mode |`title` |`title` or `extended` (adds body text and `gsd_project` to the search) |
-|focus |`no` |Focus the handle when the popup opens |
+|focus |`no` |Focus the input when it renders |
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |''An evaluated filter expression.'' See below |
 |commit-kind |(blank) |Opt into instant commits — see below: `field` sets a single-value field, `append` appends the pick to a list field, `append-to-picked` appends `commit-value` to the ''picked'' tiddler's list field |
 |commit-tiddler / commit-field |— |Commit target (tiddler title and field name) |
@@ -51,11 +52,12 @@ Because the value is just a filter, scopes compose:
 <$hgsd.pick … realm-scope="[subfilter<a>] [subfilter<b>] +[unique[]]"/>   <- composed
 ```
 
-An unknown variable or broken filter yields an empty scope list — an empty picker (visible, self-explaining). Pristine sidebar state (no `$:/config/hypergsd/realm-selection` tiddler) scopes to everything, so the default filters nothing until a selection exists.
+Pristine sidebar state (no `$:/config/hypergsd/realm-selection` tiddler) scopes to everything, so the default filters nothing until a selection exists.
 
 ! Example
+
 ```
 <$hgsd.pick tiddler=<<currentTiddler>> field="gsd_project" id="proj"
-  list-filter="[tag[$:/GSD/Project]gsd_complete[false]sort[title]]"
+  list-filter="[tag[$:/GSD/Project]gsd_complete[false]]"
   group-by="gsd_project" none-group-label="No group"/>
 ```

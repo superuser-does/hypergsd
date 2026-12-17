@@ -9,6 +9,7 @@ Use this widget when you need a custom button or are adding a new item type. For
 The widget opens the new-item modal with the given defaults. Unless you pass `gsd-calling-tiddler`, it uses the tiddler the button renders in as the caller. The caller is used by [[Inheritance]] and [[AfterCreation]]; it does not automatically set the project or contact picker.
 
 ! Content and Attributes
+
 Content becomes the button label.
 
 |!Attribute |!Description |
@@ -19,9 +20,9 @@ Content becomes the button label.
 |gsd-contact |Contact title to preselect |
 |gsd-context |One context tiddler title to add to the modal's selected contexts |
 |gsd-realm |Realm name without `$:/GSD/Realm/`; seeds the effective realm only when it is unset |
-|gsd-update-status |`yes` lets creation also update the calling tiddler's status (used by the convert-to-project flow) |
+|gsd-update-status |`true` sets a calling action to `waiting` or a calling project to `future` on modal creation. Default: `no`. |
 |gsd-calling-tiddler |Title of the invoking tiddler; blank = the tiddler the button renders in. Resolves the Inheritance rules' caller harvest (realms, informal tags) and the AfterCreation rules |
-|class, style, aria-label, role, tooltip, disabled |Standard button attributes |
+|class, style, role, tooltip |Forwarded to the button. `disabled` is declared but not forwarded. |
 
 ! Panel-link stamp
 
@@ -30,6 +31,7 @@ When this button is rendered by a pick row (the plain "new" fallback of [[$hgsd.
 ''For plugin authors'': you are unlikely to need any of this. Buttons you place yourself behave like the shipped sidebar and quick-add buttons (no link), and any pick-field/pick-append section you write links automatically, for any item type or field, with no extra wiring. The one escape hatch: a hand-rolled picker built from raw `$hgsd.pick` plus its own buttons can opt into the same linking by binding `new-kind` (`field`, `own` or `item`) and `new-link-field` in the scope around its `$hgsd.new-button`. Without them the button links nothing, exactly as before.
 
 ! Example
+
 ```
 <$hgsd.new-button gsd-type="action" gsd-status="next" gsd-project=<<currentTiddler>> >
   new next action

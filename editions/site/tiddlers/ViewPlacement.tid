@@ -1,15 +1,18 @@
 caption: $:/tags/hypergsd/ViewPlacement
+tags: Documentation [[HyperGSD API]]
 title: ViewPlacement
 
 ! Summary
+
 Register a view placement entry for a tiddler type — the entry joins the ''View placement'' settings tab, and the two core ViewTemplate hooks start rendering your panel for that type.
 
 ! Detail
+
 Tag a tiddler with `$:/tags/hypergsd/ViewPlacement`:
 
 ```
 title: $:/plugins/your-plugin/ui/view-placement/note
-tags: Documentation [[HyperGSD API]]
+tags: $:/tags/hypergsd/ViewPlacement
 caption: {{$:/language/YourPlugin/Settings/Position/Note}}
 hgsd-config: Note
 hgsd-default: bottom
@@ -28,4 +31,5 @@ The hooks (`$:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-top` / `view-body-
 Each body self-gates on its own applicability when needed: the shipped `view-body`, for instance, renders for actions, projects and references but not contacts, so the contact member's `list` carries only the contacts body.
 
 ! Best Practice
+
 Keep `hgsd-config` leaf names unique — two members sharing a leaf would write the same config tiddler from two radio pairs.

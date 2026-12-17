@@ -23,18 +23,18 @@ A side-by-side of the two plugins' extension surfaces, for content migrating fro
 |`<$convert>` |`<$hgsd.convert>` (tag swap; clears `gsd_prerequisites`) |
 |— |`<$hgsd.realm-picker>` (bound realm select for sub-plugins) |
 |`<$gsdtiddler>` new-item button |`<$hgsd.new-button>` (adds `gsd-context`, `gsd-realm`) |
-|`<$prereq>` JS select |`<$hgsd.pick>` / `<$hgsd.pick-field>` popup pickers on the `gsd_prerequisites` list field |
+|`<$prereq>` JS select |`<$hgsd.pick-append>` popup pickers on the `gsd_prerequisites` list field |
 |— |`<$refresh>` freeze gate (performance architecture absent in GSD5) |
 
-The compat widgets (`<$hgsd.complete>`, `<$hgsd.toggle>`, legacy `$gsd5.*` aliases) were removed 2026-09-01 — completion flows through the delegated checkbox contract.
+`$hgsd.toggle` shows or hides content. Completion uses delegated checkboxes.
 
 ! Extension tags
 
 |GSD5 |~HyperGSD |h
 |`$:/tags/GSD5ListItemPrefix` / `Suffix` |`$:/tags/hypergsd/Fragment/Row/Prefix` / `/Suffix` (restored; ordering opt-in via tag-tiddler `list`) |
 |`$:/tags/GSD5DashboardLists` + per-dashboard tags |`$:/tags/hypergsd/Lists/Dashboard` + family |
-|`GSD5PanelCore` + hardcoded panel doodads |`$:/tags/hypergsd/PanelTemplate` + `Group/*` (tag-driven, ordered) |
-|— |`$:/tags/hypergsd/ModalTemplate` + `Group/*` |
+|`GSD5PanelCore` + hardcoded panel doodads |`$:/tags/hypergsd/PanelTemplate` + `Portion/*` (tag-driven, ordered) |
+|— |`$:/tags/hypergsd/ModalTemplate` + `Portion/*` |
 |— |`$:/tags/hypergsd/Type` tag list and `$:/tags/hypergsd/AfterCreation` |
 |`$:/config/GSD5*/visibility/*` |`$:/config/hypergsd*/visibility/*` (multids defaults) |
 
@@ -45,7 +45,7 @@ The compat widgets (`<$hgsd.complete>`, `<$hgsd.toggle>`, legacy `$gsd5.*` alias
 |`gsd_status`, `gsd_complete`, `gsd_comp_date`, `gsd_project`, `gsd_contact` |unchanged |
 |`gsd_action` (single prerequisite) |`gsd_prerequisites` (titlelist) |
 |`gsd_tickdate` / `gsd_tickdays` |`gsd_tickler_date` / `gsd_tickler_repeat_days` (in the [[HyperGSD-Ticklers|$:/plugins/yan/hypergsd-ticklers/readme]] sub-plugin) |
-|— |`gsd_action_status` / `gsd_project_status` (per-type status memory) |
+|— |`gsd_action_status` / `gsd_project_status` (modal status memory only) |
 
 ! Not ported
 

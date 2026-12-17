@@ -3,12 +3,14 @@ title: Context
 tags: Documentation [[HyperGSD API]]
 
 ! Summary
+
 A context describes where or how an action happens. Unlike the other types, contexts are ordinary tags whose tiddlers are tagged ''GSD/Contexts'' — the tag list ''is'' the dashboard tiddler, so an action can carry several contexts at once, using core tagging mechanics.
 
 ! Detail
 
 !! Using contexts
-* Tag any action with a listed context tag (via the modal's context picker, the contextualise button on the action's row, or the tag box).
+
+* Tag actions and projects with one or more contexts. The contextualise button appears on incomplete rows of either type.
 * The contextualise button also creates contexts: a typed name matching no tiddler is created tagged `GSD/Contexts` and applied to the action in one step.
 * The + on a context page preselects that context in the modal. The capture sidebar's context selector is a separate default. See [[Inheritance]] for when the caller's tags are applied.
 * Contexts are excluded for contacts and references.
@@ -19,7 +21,9 @@ A context describes where or how an action happens. Unlike the other types, cont
 |gsd_context |''Title list of context tiddlers'' |The modal's selected contexts, stored on `$:/temp/gsd-new-state`. Created items carry the context titles as tags, not as a `gsd_context` field. |
 
 !! UI Controls
+
 The context view shows next, waiting and future actions, plus projects. Each list's + opens the new-item modal with the current context selected and the matching status (active for projects). The [[GSD/Contexts]] dashboard lists the contexts themselves.
 
 ! Best Practice
+
 List a context by tagging its tiddler with `GSD/Contexts` (or typing its name on the [[GSD/Contexts]] dashboard) — an unlisted tag still works as a plain ~TiddlyWiki tag but stays invisible to the pickers and dashboards.

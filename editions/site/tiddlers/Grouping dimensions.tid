@@ -2,7 +2,7 @@ caption: Grouping dimensions
 tags: Documentation [[HyperGSD API]]
 title: Grouping dimensions
 
-The `$:/tags/hypergsd/GroupBy` tag list drives `$hgsd.list`'s grouping strip (`group-select="yes"`, see [[Dashboard lists|Dashboard tag lists]]). A member is pure data plus a `caption` field — the core PageControls convention; its value is a lingo transclusion and it names the dimension in BOTH the strip and the Settings → Dashboards drag list (where dragging reorders the tag's `list` field, i.e. the strip order):
+Tag a grouping option `$:/tags/hypergsd/GroupBy`. Its caption labels the option in Settings and on the list. For example:
 
 ```
 title: $:/plugins/MyStuff/ui/group-by/stakeholder
@@ -31,4 +31,4 @@ To hide ''Projects'' on one list, set `organisation-options="-[project]"` on the
 
 The list saves `hgsd-group` and `hgsd-sort` together at `$:/config/hypergsd/list-view/<host tiddler>/<list heading>`.
 
-Shipped members: Projects (`hgsd-types: action project reference`) and Realms (core, universal), Contacts (~HyperGSD-Contacts, actions), Contexts (~HyperGSD-Contexts, actions).
+Realm applies to all types. Project applies to actions, projects and references. Status and Priority apply to actions and projects. Contact and Context apply to actions. Optional plugins supply Priority, Contact and Context.

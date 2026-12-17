@@ -3,6 +3,7 @@ title: Reference
 tags: Documentation [[HyperGSD API]]
 
 ! Summary
+
 A reference is supporting material attached to a project: any tiddler tagged `$:/GSD/Reference`.
 
 ! Detail
@@ -12,7 +13,8 @@ A reference is supporting material attached to a project: any tiddler tagged `$:
 | !Field | !Values | !Note |
 |gsd_project |''user-defined'' |Project the reference belongs to |
 
-References appear in the project view's References section and on the References dashboard (groupable by any [[GroupBy|Grouping dimensions]] dimension and sortable by any [[SortBy|Sorting dimensions]] expression via the list's strip). Grouped headings link to the project; ungrouped rows carry the jump-to-project icon instead (tooltip = project title). Both surfaces use `<<hgsd-new-button-reference>>` (see [[list creation buttons|Procedures and Globals]]). The project page supplies the current project and a realm default; the References dashboard supplies neither.
+The References dashboard offers [[grouping|Grouping dimensions]] and [[sorting|Sorting dimensions]] options that apply to references. The + button uses `hgsd-new-button-reference` here and on project pages. Only the project page supplies a project and realm default.
 
 ! Best Practice
+
 Use the + in a project's References section to preselect that project.

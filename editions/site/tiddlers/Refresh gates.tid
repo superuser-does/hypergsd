@@ -2,62 +2,24 @@ caption: Refresh gates
 tags: Documentation [[HyperGSD API]]
 title: Refresh gates
 
-! Summary
+A [[$refresh|refresh widget]] gate checks changed titles before refreshing its children. Every enclosing gate must admit a change. If a control writes the right value but only updates after an unrelated edit, check its parent gates too.
 
-A quick guide to the hgsd-refresh-whitelist considerations for anything a sub-plugin adds — row/link fragments, panel or modal sections, dashboard lists, pickers. Get these wrong and your UI silently goes stale until the next unrelated edit. Get them right and, most of the time, there is nothing to do at all.
+! Declaring state
 
-! How the freeze works
-
-~HyperGSD renders behind `<$refresh>` gates: a gated region only re-renders when one of the ''changed'' tiddlers matches the gate's whitelist filter (an input-driven filter evaluated over the change set). Gates nest — the list engine has a derivation gate, a per-list gate and a ''row freeze''; the panel and modal have their own. Refresh is about VISUALS only: clicks reach the delegated event handler regardless of gates.
-
-! What is already covered
-
-| !Surface you add | !Wakes on (no action needed for these) |
-|Panel or modal section (`$:/tags/hypergsd/PanelTemplate` / `ModalTemplate`) |your section tiddler's edits, the item's edits (type gate), the type tag list, `$:/state/hypergsd/*`, `$:/state/popup/pick-*`, `$:/state/folded/*` (the core fold state — panel sections render fold reveals keyed on it), `$:/config/hypergsd/*`, the picker temps `$:/temp/hypergsd/add-<id>-<target>` (scoped per host), the modal's own temp/state tiddlers, Fragment tag-list edits |
-|Dashboard or view list (an `$hgsd.list` instance via the list tag lists) |item edits and deletions, realm tag-tiddler edits, `$:/config/hypergsd/*`, per-list collapse states, Fragment tag-list edits, every fragment and strip declaration (your own included) |
-|Dashboard page chassis (`hgsd-dashboard-portions`) |tag list/membership edits, per-list visibility config, and the page's own `$hgsd.toggle` state writes (scoped `show-completed` prefix runs with a subtraction that drops other pages' toggles) — a member using a custom `state-prefix` on the toggle must declare the matching prefixes in its `hgsd-refresh-whitelist` field |
-|Row fragment (`$:/tags/hypergsd/Fragment/Row/Prefix` or `/Suffix`) |''the row's own item'' changing, Fragment tag-list edits, per-fragment visibility config — plus anything you declare yourself (below) |
-|Panel fragment (`$:/tags/hypergsd/Fragment/Panel`) |the link target changing and, since the root prefix rides every gate, placement tag-list edits (renders inside the host's gates); the realm globe is host-rendered, not a fragment |
-|Portion placement |portions are ordinary tag-list members — no refresh implications beyond the row's own item |
-|Status vocabulary |replacing [[$:/plugins/yan/hypergsd/modules/status-sets]] (a same-title shadow — the only override surface) re-renders pills, rows, colours and modal validation live, via the type gate's `status-sets` prefix run |
-
-! The one thing you may need: a `hgsd-refresh-whitelist` field
-
-If anything you ship renders state tiddlers ''of its own'' (a reveal, a picker, a feature toggle), declare them in an `hgsd-refresh-whitelist` field on the member tiddler — the same contract whatever you are adding: a row fragment (`$:/tags/hypergsd/Fragment/Row/Prefix` or `/Suffix`), a Strip member, a dashboard Lists member, or a ViewPlacement body. Every gate that renders the member composes your field: the row freeze, the list engine's outer and per-list gates, the dashboard chassis, the view gates and the placement slot. The chassis resolves a list member’s `caption` to find matching strip controls. Scoped `:and` pairs (per-host temps like the modal's `add-` pair) stay hand-written in the host gates.
+List the prefixes your control reads in `hgsd-refresh-whitelist`. Separate filter runs with spaces. For example:
 
 ```
-title: $:/plugins/MyPlugin/ui/list-items/due-date
+title: My due-date control
 tags: $:/tags/hypergsd/Fragment/Row/Suffix
 hgsd-refresh-whitelist: [prefix[$:/state/MyPlugin/due]] [prefix[$:/temp/MyPlugin/due]]
 ```
 
-Rules: each entry is a single bracketed filter run, entries separated by spaces (no bare spaces inside a run). The row's own item, the tag lists and visibility config are already in the engine's base — do not repeat them. Each gate composes the field when it derives its whitelist, and member fields are fingerprinted, so editing it takes effect immediately. The same applies to feature configs: any tiddler titled under `$:/config/hypergsd/…` (the contextualise pills' `$:/config/hypergsd/Contexts/show-contexts`, for example) is admitted by every gate's base prefix run, so a fragment gated on such a config needs no whitelist entry at all.
+* [[Row fragments|Fragments]], dashboard list members, Strip members and [[ViewPlacement]] bodies contribute their declarations to the gates that host them. For a Strip member, `hgsd-strip-host` must match the resolved list caption.
+* Panel and modal sections have individual gates. Their declaration replaces the default temporary and popup prefixes for that section. Include every such prefix it needs. The modal’s two working tiddlers remain covered. The outer panel or modal must also admit the change.
+* Panel fragments share their host’s gates. Keep them read-only or use state the host already admits.
 
-! Worked examples from the shipped sub-plugins
+! List state
 
-* ''Contacts'' — the free case: its contact sections use `$hgsd.pick-field`, whose temps (`$:/temp/hypergsd/add-…`) and popups (`$:/state/popup/pick-…`) are chassis-whitelisted, and its per-contact lists are `$hgsd.list` instances. Nothing refresh-related was needed.
-* ''Ticklers'' — the in-row date input opens a picker popup under `$:/state/popup/pick-…`; its fragment (`ui/list-items/tickler`) declares `[prefix[$:/state/popup/pick-]]` in a `hgsd-refresh-whitelist` field. Before the field existed, this required a main-plugin whitelist edit.
-* ''Contexts'' — the contextualise fragment keeps feature state under `$:/state/hypergsd/contextualise` (per-copy titles: row + group + list scope) plus popup/temp prefixes; its `hgsd-refresh-whitelist` field declares all three, and every gate above the rows (the list engine's outer and per-list gates, the dashboard chassis, the view gates) derives them from that field, because the popups live ''inside'' the frozen list derivation.
+The list engine handles item edits, deletions, realm selection, configuration, folding and manual order. Fold and order changes are scoped by host, then by list. Do not add a global prefix for them.
 
-! Outside rows and links
-
-* A panel/modal ''section'' with custom state: put it under a covered namespace (`$:/state/hypergsd/*`, `$:/state/popup/pick-*`, `$:/config/hypergsd/*`) and nothing is needed. Anything else currently requires a main-plugin gate edit — file it upstream; the panel gate lives in `ui/ViewTemplate/view-body`.
-* State that must reach ''inside'' frozen lists beyond row content (the derivation itself): declare it on the member that renders it — the outer gates and the chassis derive their feature runs from `hgsd-refresh-whitelist` fields, the same contract as rows.
-* New-item modal sections: the chassis provides `new-data-title`/`new-state`; section edits and the type tag list already wake the modal.
-
-! Recursion safety
-
-The engine's own recursion guard counts widgets (a depth of 1000) while the browser's stack counts JS frames, and a ~HyperGSD level is expensive in frames: gate attribute evaluation, refreshSelf cascades and per-row executes mean the raw "maximum call stack size exceeded" surfaces at a widget depth of roughly 150–400 — before the engine's friendly recursion error can trip. The depth budget is tracked by the telemetry section of the headless benchmark (`node scripts/hypergsd-bench.js` in the wiki checkout); the shipped surfaces sit at ≤67% of it (worst: the dashboard chassis at 100), and an engine list rendered from inside a row fragment — the one nesting shape that would breach the budget — is unreachable through the data model: mount such a list at a page slot, as the context page does.
-
-* ''No `\define` in gate plumbing.'' `\function` and `\procedure` only: a `\define` whose body references another `\define` cycles through variable substitution with no engine guard, which is a direct stack overflow.
-* ''A whitelist admits only what the gated subtree reads.'' Never match a tiddler that any part of the subtree writes at render time — that is a refresh loop (write → change → gate opens → re-render → write). Action-time writes are what gates exist for; a render-time write inside a gated region is the bug.
-* ''Break reference cycles in whitelist derivations.'' A self-referential whitelist does not crash: the engine returns a marker string as a filter result, the marker counts as a whitelist hit, and the gate silently ''opens'' (a gate that never freezes, with no error anywhere).
-
-! Symptoms
-
-| !Symptom | !Cause |
-|UI stale until the next unrelated edit |your state tiddler matches no whitelist — add a `hgsd-refresh-whitelist` field (fragments) or move the state under a covered namespace (sections) |
-|Popup opens but the surrounding row does not react |popup state is covered; your fragment's ''other'' reads are not — declare them |
-|Works in the panel, stale on dashboard rows |the panel gate covers your state, the row gate does not — `hgsd-refresh-whitelist` |
-|"Maximum call stack size exceeded" on render or refresh |a render loop through nested construction — a gate admitting a tiddler its own subtree writes at render time, or a fragment rendering the engine recursively — or a tree over the depth budget (run the benchmark's depth telemetry) |
-|Page flickers or loops, then hangs |dispatcher livelock: change → refresh → render-time write → change, one cycle per stack — same root cause as the stack error, slower to die |
+A `:and` run replaces earlier results. Put a reusable chain in a separate procedure and call it with `subfilter`, as in [[Procedures and Globals]]. Avoid writing to watched tiddlers during rendering.

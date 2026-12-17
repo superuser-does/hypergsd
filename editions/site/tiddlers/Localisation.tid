@@ -11,7 +11,7 @@ All user-visible strings live in language tiddlers under the `$:/language/hyperg
 |`Sections.multids` |section tag list (view panel + modal): captions, descriptions, labels, status radio labels |
 |`Convert.multids` |convert base message, default button label, `Warnings/*` sentences |
 |`Lists.multids` |rendered list headings, list toggles, row glyphs, quick-add tooltips |
-|`Dashboards.multids` |per-dashboard prose, References sort controls, table headers |
+|`Dashboards.multids` |dashboard text and table headings |
 |`Toolbar.multids` |page-toolbar buttons |
 |`Sidebar.multids` |Capture and Review tabs |
 |`NewItem.multids` |new-item modal frame |
@@ -26,7 +26,9 @@ All user-visible strings live in language tiddlers under the `$:/language/hyperg
 #* **Field values** (caption/description/subtitle): `caption: {{$:/language/...}}` — templates and the modal header wikify them.
 #* **Composed strings** (a literal joined with a value): resolve the piece inside a filter via `[[$:/language/.../Key]] :map[get[text]]` then `+[addsuffix[ ]] +[addsuffix<value>]`; `{title}` indirect operands work in `else[...]` and `addsuffix{...}` for fallbacks and suffixes.
 
-The convert-warning contract is the one special case: a fragment's `warning` field holds the *key* of a sentence under `$:/language/hypergsd/Convert/Warnings/`, and the widget resolves it while composing the message (see [[Convert warnings|Convert warnings]]).
+Use `Hint` for tooltip keys, e.g. `Add/Hint`, and `Caption` or `Label` for visible text.
+
+[[Convert warnings]] and [[Completion warnings]] use `hgsd-warning` to select a message key.
 
 ! Translations
 

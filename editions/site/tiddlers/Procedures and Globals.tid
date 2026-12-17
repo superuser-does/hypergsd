@@ -44,13 +44,13 @@ The older button procedure names still work. For custom button content, sidebar 
 :Rendering half of `$hgsd.list` (collapsible block, refresh freeze, eventcatcher, flat/grouped branches). `hgsd-titles` must be a pre-formatted titlelist string.
 
 ;`hgsd-handle-click()`
-:Centralised click handler invoked by each region's `<$eventcatcher>`. Dispatches on the `data-hgsd-action` attribute (`complete`, `status`, `delete`) with `data-tiddler`, `data-status` and `data-hgsd-status-field` parameters. The two completion actions route through `hgsd-handle-complete-event(item-title)` (warning gate → confirm modal → `hgsd-do-complete`), which also applies the optional story close. Extending it requires editing `$:/plugins/yan/hypergsd/modules/event-handler`.
+:Centralised click handler invoked by each region's `<$eventcatcher>`. Dispatches on the `data-hgsd-action` attribute (`complete`, `complete-confirmed`, `status`, `delete`) with `data-tiddler`, `data-status` and `data-hgsd-status-field` parameters. The two completion actions route through `hgsd-handle-complete-event(item-title)` (warning gate → confirm modal → `hgsd-do-complete`), which also applies the optional story close. Extending it requires editing `$:/plugins/yan/hypergsd/modules/event-handler`.
 
 ;`hgsd-handle-complete-event(item-title)` / `hgsd-close-completed(item-title)`
 :The completion cluster and its optional epilogue, both in `$:/plugins/yan/hypergsd/modules/event-handler`. `$:/config/hypergsd/close-on-complete` selects the story close mode: `never` (default) leaves the river alone; `own-page` removes the item only when the completing click was its own panel (the warning modal receives `hgsd-from-item` to carry that origin through its confirm button); `always` removes it from any completion surface — lists and alerts included. The removal is a direct `$:/StoryList` list write, not `tm-close-tiddler`.
 
 ;`hgsd-type-gate`
-:A ``\procedure`` (Global/View scope) holding the generic refresh-gate run `[tags[]] :and[tag[$:/tags/hypergsd/Type]]` — every item of a listed type's edits open all frozen views. Reference it in custom `$refresh` whitelists as `[subfilter<hgsd-type-gate>]` (procedures work exactly like defines as `subfilter<>` operands).
+:Use `[subfilter<hgsd-type-gate>]` in a view’s `$refresh` filter. It admits non-draft changes to items carrying a registered type tag, and changes under `$:/plugins/yan/hypergsd/modules/status-sets`.
 
 ;`hgsd-status-radios(target-tiddler, current-type, current-status)`
 :The ONE status-pill renderer, used by the unified ui/attributes/status section in both panel and modal contexts: each chassis carries the eventcatcher, and hgsd-handle-click writes `gsd_status` to whatever `data-tiddler` names, plus the per-type memory field guarded to `$:/temp/gsd-new-state`. The section computes the display status per context — the panel reads the live field; the modal runs the memory cascade (per-type field → validated inherited `gsd-status` → type default).

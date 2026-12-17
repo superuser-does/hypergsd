@@ -1,28 +1,32 @@
 caption: Dashboard tag lists
+tags: Documentation [[HyperGSD API]]
 title: Dashboard tag lists
 
 ! Summary
+
 Add a list block to a dashboard.
 
 ! Detail
+
 Tag a tiddler with one of the list-family tags; the block then appears in that dashboard's control-panel tab, where the user toggles its visibility (stored under `$:/config/hypergsd/Lists/<family>/visibility/<list tiddler>`) and drag-reorders it (the order is written to the tag tiddler's `list` field, which the dashboard loop honours — extensions not named there append alphabetically).
 
 | !Tag | !Surface |
-|$:/tags/hypergsd/Lists/Dashboard |Main Dashboard |
-|$:/tags/hypergsd/Lists/Action |Action Dashboard |
-|$:/tags/hypergsd/Lists/Project |Project Dashboard |
-|$:/tags/hypergsd/Lists/CompletedAction |Completed Actions page |
-|$:/tags/hypergsd/Lists/CompletedProject |Completed Projects page |
-|$:/tags/hypergsd/Lists/Waiting |Actions waiting page |
-|$:/tags/hypergsd/Lists/NoNextAction |No Next Action page |
-|$:/tags/hypergsd/Lists/Contact |Contacts page |
-|$:/tags/hypergsd/Lists/Reference |References page |
-|$:/tags/hypergsd/Lists/Cleanup |Cleanup: completed items page |
-|$:/tags/hypergsd/Lists/CompletedProjectAction |Cleanup: open actions under completed projects page |
-|$:/tags/hypergsd/Lists/ContactAction |Ships from the Contacts sub-plugin — the contact page's own next/waiting/future/completed lists for that contact (live since 2026-09-01) |
-|$:/tags/hypergsd/Lists/ContextAction |Ships from the Contexts sub-plugin — the per-context view's next, waiting and future actions, plus projects |
+|`$:/tags/hypergsd/Lists/Dashboard` |Main Dashboard |
+|`$:/tags/hypergsd/Lists/Action` |Action Dashboard |
+|`$:/tags/hypergsd/Lists/Project` |Project Dashboard |
+|`$:/tags/hypergsd/Lists/CompletedAction` |Completed Actions page |
+|`$:/tags/hypergsd/Lists/CompletedProject` |Completed Projects page |
+|`$:/tags/hypergsd/Lists/Waiting` |Actions waiting page |
+|`$:/tags/hypergsd/Lists/NoNextAction` |No Next Action page |
+|`$:/tags/hypergsd/Lists/Contact` |Contacts page |
+|`$:/tags/hypergsd/Lists/Reference` |References page |
+|`$:/tags/hypergsd/Lists/Ticklers` |[[Ticklers]] page |
+|`$:/tags/hypergsd/Lists/Cleanup` |Cleanup: completed items page |
+|`$:/tags/hypergsd/Lists/CompletedProjectAction` |Cleanup: open actions under completed projects page |
+|`$:/tags/hypergsd/Lists/ContactAction` |Ships from the Contacts sub-plugin — the contact page's own next/waiting/future/completed lists for that contact |
+|`$:/tags/hypergsd/Lists/ContextAction` |Ships from the Contexts sub-plugin — the per-context view's next, waiting and future actions, plus projects |
 
-On the Main Dashboard the two completed lists are Portion/Full members carrying their own //show completed actions…// / //show completed projects…// disclosure, each passing an explicit show-completed state (`…/actions@<page>`, `…/projects@<page>` — they open independently); the waiting list is the sole Portion/2 member, so it renders after Portion/1's members regardless of its list-field position. Their visibility checkboxes gate the same lists everywhere they render.
+The plain membership tag adds the list. A `/Portion/Top`, `/Portion/Full` or numbered portion tag only positions it. Each dashboard has its own placement and visibility settings, even for the same member.
 
 The tagged tiddler's body is usually a single `$hgsd.list` invocation:
 
@@ -44,4 +48,5 @@ To add a + to the caption, pass `add-button="<<hgsd-new-button-action waiting>>"
 Both organisation pickers offer options appropriate to the declared item type. `show-sort="no"` and `show-group="no"` hide the corresponding live controls, but users can still choose defaults in Settings. Lists with the same caption share a saved default; a choice on a particular host takes precedence. See [[$hgsd.list|hgsd.list widget]] for the field and attribute reference.
 
 ! Best Practice
+
 Pass `future-items-sweep="yes"` on project-parented lists so future projects park consistently across dashboards.

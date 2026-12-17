@@ -12,15 +12,15 @@ modified: 20261113191135000
 |~|waiting |Actions only |
 |~|future |Actions and Projects |
 |~|active |Projects only |
-|~|''replacement-defined'' |The shipped set is hardcoded in [[$:/plugins/yan/hypergsd/modules/status-sets]]; replace that tiddler wholesale (same title, Global tag, both function names) to swap the vocabulary — pills, rows, colours and modal validation follow automatically |
+|~|Custom |See [[Action]] for status vocabulary overrides. |
 |gsd_complete |false | |
 |~|true | |
 |gsd_comp_date |''TW date string'' |Stamped on completion, cleared on un-check |
 |gsd_project |''user-defined'' |Value is an existing project title |
 |gsd_contact |''user-defined'' |Value is an existing contact title |
 |gsd_prerequisites |''titlelist'' |Multiple prerequisite action titles |
-|gsd_action_status |next\|waiting\|future |Per-type status memory — ''temp tiddler only'' ($:/temp/gsd-new-state): remembers each type's pick while flipping action/project in the new-item modal. Copies on real tiddlers are pre-2026-08-30 write residue (never read) |
-|gsd_project_status |active\|future |~ |
+|gsd_priority |A, B or C |Actions and projects with the Priorities plugin |
+|gsd_tickler_date |UTC midnight |See [[Ticklers]] for repeat and history fields |
 
 Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD/Contact`, `$:/GSD/Reference`, or an extension type's own tag. Realms are `$:/GSD/Realm/<name>` tags. Contexts are tags whose tiddlers carry the `GSD/Contexts` tag.
 
@@ -33,7 +33,9 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 |`$:/state/hypergsd/edit-<field>-<tiddler>` |Pick-field editor open state |
 |`$:/state/folded/<tiddler>` |''Core's'' per-tiddler fold state — written by the fold bar / fold toolbar button (not by ~HyperGSD). Panel sections set to ''Hidden when folded'' render inside reveals keyed on it, and the lists chassis (`hgsd-dashboard-portions`) folds whole views on it — project/contact views and dashboard pages fold with the tiddler. Session-only; absent means unfolded |
 |`$:/state/popup/pick-<id>-<tiddler>` |Picker popup state (whitelisted in view refresh gates) |
-|`$:/temp/gsd-new-temp` |Modal working tiddler (`hgsd-type`, `gsd-*` values) |
+|`$:/temp/gsd-new-temp` |Modal data: non-blank item fields copied on creation |
+|`$:/temp/gsd-new-state` |Modal state: `hgsd-type`, `gsd_action_status`, `gsd_project_status`, `gsd_context` and picker link details |
+|`$:/keepstate/hypergsd/list-order/<host>/<member>` |Manual row order (`list` field). The member is the full portion member title, or a qualified `inline/<list-heading>` for inline lists. |
 |`$:/temp/gsd-new-title` |Modal title input, kept outside refresh gates |
 |`$:/temp/gsd-new-realm-name` |Modal "new realm" typed name, kept outside refresh gates |
 |`$:/temp/gsd-list/<host>…` |Per-list collapse states |
@@ -49,11 +51,11 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 |`$:/config/hypergsd/picker-instant-commit/fine` |true |Pickers commit selections instantly on fine pointers (mouse click) |
 |`$:/config/hypergsd/picker-instant-commit/coarse` |false |Pickers commit selections instantly on coarse pointers (touch); off keeps the Add step |
 |`$:/config/hypergsd/cleanup-age-in-days` |14 |Minimum age in days before completed items appear on the Cleanup dashboard (the `!days:gsd_comp_date` threshold); edited on the Cleanup dashboard |
-|`$:/config/hypergsd/cleanup-archived-items` |hide |Show (`show`) or hide (`hide`) archived items ($:/GSD/-prefixed renames from the Cleanup dashboard's archive button) in the cleanup lists, so they can be reviewed or deleted; edited on the Cleanup dashboard |
+|`$:/config/hypergsd/cleanup-archived-items` |hide |Show (`show`) or hide (`hide`) archived items (`$:/GSD/`-prefixed renames from the Cleanup dashboard's archive button) in the cleanup lists, so they can be reviewed or deleted; edited on the Cleanup dashboard |
 |`$:/config/hypergsd/realm-warning` |show |The cross-realm globe beside links and rows (Settings → General) |
 |`$:/config/hypergsd/panel-layout` |vertical |`horizontal` flattens panel/modal section groups into one wrapping flow |
 |`$:/config/hypergsd/list-default/<heading>` |— |Per-list default Group by / Sort by (the list's Settings page pickers; one default serves every host sharing the heading) |
-|`$:/config/hypergsd/list-view/<host>/<heading>` |— |Per-instance view state (group / ungrouped / sort fields) — the strip's writes |
+|`$:/config/hypergsd/list-view/<host>/<heading>` |— |Per-instance view state (`hgsd-group`, `hgsd-ungrouped`, `hgsd-sort`) — the strip's writes |
 |`$:/config/hypergsd/<Tag list>/hidden/<member>` |— |Withdraws a GroupBy/SortBy member from every strip and picker (Settings → Dashboards) |
 |`$:/config/hypergsdPanel/visibility/<section>` / `$:/config/hypergsdModal/visibility/<section>` |show |Per-section show/hide (Settings → Panel and modal) |
 |`$:/config/hypergsdPanel/folded/<section>` |hide |Per-section visibility while the tiddler is folded: `show` keeps the section beside Status and Complete, `hide` (the default) folds it away with the body (Settings → Panel and modal → Panel sections; the modal never folds) |

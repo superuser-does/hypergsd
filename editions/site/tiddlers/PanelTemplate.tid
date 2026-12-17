@@ -1,19 +1,21 @@
 caption: $:/tags/hypergsd/PanelTemplate
+tags: Documentation [[HyperGSD API]]
 title: PanelTemplate
 
 ! Summary
 
-Dual-context sections (rendering in BOTH the panel and the new-item modal) live in `ui/attributes/` and carry BOTH tags plus BOTH group tags — the chassis of each context provides `section-target`/`section-type`/`section-mode`, and a single body serves both (write-once, tagged twice). Single-context sections keep `ui/panel/` or `ui/modal/`. Naming revisit-trigger: if a future dual section is not an item attribute, reconsider the `ui/attributes` name.
+To share a section, tag it for both [[ModalTemplate]] and PanelTemplate. Give it a separate portion tag for each surface if needed. Read `section-target`, `section-type` and `section-mode` rather than assuming `currentTiddler` is the item.
 Add a section to the attributes panel shown on item tiddlers.
 
 ! Detail
-Tag a tiddler with `$:/tags/hypergsd/PanelTemplate` to make it a panel section. Give it a `caption` field for the section legend. Additionally tag it with a portion tag to place it (untagged members land in Portion/1):
+
+Tag a tiddler with `$:/tags/hypergsd/PanelTemplate` to make it a panel section. Use `caption` for the Settings label. Render any visible legend in the section body. Additionally tag it with a portion tag to place it (untagged members land in Portion/1):
 
 | !Portion tag | !Position |
-|$:/tags/hypergsd/PanelTemplate/Portion/Top |Full width above the portions (picker label: "Top, full-width") |
-|$:/tags/hypergsd/PanelTemplate/Portion/1 |First (only) portion |
-|$:/tags/hypergsd/PanelTemplate/Portion/N |Nth portion — portions sit side by side; a portion exists the moment a section claims it |
-|$:/tags/hypergsd/PanelTemplate/Portion/Full |Full width below the portions (picker label: "Bottom, full-width") |
+|`$:/tags/hypergsd/PanelTemplate/Portion/Top` |Full width above the portions (picker label: "Top, full-width") |
+|`$:/tags/hypergsd/PanelTemplate/Portion/1` |First portion (default) |
+|`$:/tags/hypergsd/PanelTemplate/Portion/N` |Nth portion — portions sit side by side; a portion exists the moment a section claims it |
+|`$:/tags/hypergsd/PanelTemplate/Portion/Full` |Full width below the portions (picker label: "Bottom, full-width") |
 
 Set portions from the Settings → Panel and modal Portion picker beside each row, or by tag — the picker always offers one number beyond the highest in use, so a new portion is one pick away. The same vocabulary applies to modal sections and dashboard lists.
 
@@ -22,9 +24,9 @@ Sections render inside a `<fieldset>`; gate content with `is[current]` type tags
 ```
 title: $:/plugins/MyPlugin/ui/panel/due-date
 caption: Due
-tags: Documentation [[HyperGSD API]]
+tags: $:/tags/hypergsd/PanelTemplate
 
-<%if [is[current]tag[$:/GSD/Action]] %>
+<%if [all[current]tag[$:/GSD/Action]] %>
   …section content…
 <%endif%>
 ```
@@ -47,7 +49,8 @@ A shipped panel section needs ''no work'' to participate: it folds away with the
 
 * ''Stay-visible sections'' ship a config shadow titled `$:/config/hypergsdPanel/folded/<section title>` with text `show` (body without a trailing newline — the config-shadow rule; see [[Fields and State]]). That is exactly how Status and Complete ship theirs (`ui/config/panel-fold/defaults.multids`). A sub-plugin ships its own file the same way, so the default travels with the plugin — hypergsd-priorities ships its Priority section as `show` (`hypergsd-priorities/ui/config/panel-fold/defaults.multids`).
 * ''One extra wrapper div.'' In the panel, a foldable section's content sits inside `div.hgsd-fold-slot` (the reveal). Styles keyed on your section's own classes are unaffected; a selector reaching ''down'' from the portion container (`.hgsd-capture > div > …`) gains one level in panels. Modal and dashboard renderings have no wrapper.
-* ''No refresh declaration.'' The reveal reads core's `$:/state/folded/` prefix, which the panel and placement-slot gates already admit — nothing to add to `hgsd-refresh-whitelist`. A sub-plugin hosting its ''own'' panel chassis (its own `hgsd-section-portions` call with `fold-state`) must admit `[prefix[$:/state/folded/]]` in its own gate; without `fold-state` a chassis simply never folds (the modal and every dashboard).
+* ''No refresh declaration.'' The reveal reads core's `$:/state/folded/` prefix, which the panel and placement-slot gates already admit — nothing to add to `hgsd-refresh-whitelist`. A sub-plugin hosting its ''own'' panel chassis (its own `hgsd-section-portions` call with `fold-state`) must admit `[prefix[$:/state/folded/]]` in its own gate; without `fold-state` a chassis simply never folds (dashboards fold at the outer level instead).
 
 ! Best Practice
+
 Interactive controls: standard widgets carry their own handling; raw `<input />`/`<button>` elements only work for the plugin's `data-hgsd-*` actions via the event delegation — new actions require extending the event handler module.

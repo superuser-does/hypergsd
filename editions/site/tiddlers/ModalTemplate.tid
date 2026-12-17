@@ -1,11 +1,14 @@
 caption: $:/tags/hypergsd/ModalTemplate
+tags: Documentation [[HyperGSD API]]
 title: ModalTemplate
 
 ! Summary
+
 Add a section to the new-item modal.
 
 ! Detail
-Tag a tiddler with `$:/tags/hypergsd/ModalTemplate` (plus exactly one `$:/tags/hypergsd/ModalTemplate/Portion/N`, `/Portion/Top` or `/Portion/Full` tag) to make it a modal attribute section. Variables in scope:
+
+Tag a section with `$:/tags/hypergsd/ModalTemplate`. It defaults to `Portion/1`. For another position, add a tag such as `$:/tags/hypergsd/ModalTemplate/Portion/2`. See [[PanelTemplate]] for the shared placement rules.
 
 | !Variable | !Meaning |
 |new-data-title |The working temp tiddler (`$:/temp/gsd-new-temp`) — read/write values here |
@@ -14,11 +17,11 @@ Tag a tiddler with `$:/tags/hypergsd/ModalTemplate` (plus exactly one `$:/tags/h
 |section-target / section-type / section-mode / section-status-target |The chassis contract the panel sets too — dual-context sections (ui/attributes) read these instead of assuming `currentTiddler`; here `section-target` is the data temp and `section-mode` is `modal` |
 |gsd-* |The invoking button's parameters |
 
-Write user selections to fields on `new-data-title` (the submit step maps them onto the created tiddler); the Type selector lives on its `hgsd-type` field.
+Write item fields to `new-data-title`. Submit copies non-blank values. The Type selector writes `hgsd-type` to `new-state`.
 
 ```
 title: $:/plugins/MyPlugin/ui/modal/due-date
-tags: Documentation [[HyperGSD API]]
+tags: $:/tags/hypergsd/ModalTemplate
 
 <label>Due date:
 <$edit-text tiddler=<<new-data-title>> field="myplugin-due" placeholder="YYYY-MM-DD"/>
@@ -28,4 +31,5 @@ tags: Documentation [[HyperGSD API]]
 Sections are visibility-gated per `$:/config/hypergsdModal/visibility/<section>` (default show).
 
 ! Best Practice
+
 Respect the selected type — gate on `<current-type>` rather than assuming an action.

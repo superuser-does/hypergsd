@@ -3,10 +3,12 @@ title: Keyboard shortcuts
 tags: Documentation [[HyperGSD API]]
 
 ! Summary
+
 Bind keyboard shortcuts to modal actions using the core `$:/tags/KeyboardShortcut` tag.
 
 ! Detail
-~HyperGSD ships four shortcut triggers, each a tiddler tagged `$:/tags/KeyboardShortcut` with a `key` field naming a shortcut definition in `$:/config/ShortcutInfo/`:
+
+Two global triggers use `$:/tags/KeyboardShortcut`. Two local `$keyboard` widgets handle the modal.
 
 | !Trigger | !Shortcut tiddler | !Action |
 |`ui/shortcuts/new-action-trigger` |`((hgsd-new-action))` |Open the new-item modal for an action (clears inherited project, focuses the title field) |
@@ -14,7 +16,8 @@ Bind keyboard shortcuts to modal actions using the core `$:/tags/KeyboardShortcu
 |modal submit |`((hgsd-modal-submit))` |Create from the modal |
 |modal close |`((hgsd-modal-close))` |Cancel the modal |
 
-Add your own by copying the pattern: tag the trigger with `$:/tags/KeyboardShortcut`, set `key: ((my-shortcut))`, and create the `$:/config/ShortcutInfo/my-shortcut` tiddler users edit to choose the actual key.
+For a global shortcut, tag the trigger `$:/tags/KeyboardShortcut` and set `key: ((my-shortcut))`. Put the key combination in `$:/config/shortcuts/my-shortcut` and its description in `$:/config/ShortcutInfo/my-shortcut`.
 
 ! Best Practice
-Shortcuts that open the modal should clear the fields they do not want inherited (see the shipped triggers' `<$action-deletefield>` calls).
+
+When opening a modal outside the story navigator, pass `tv-story-list="$:/StoryList"` and `tv-history-list="$:/HistoryList"` as the shipped triggers do.

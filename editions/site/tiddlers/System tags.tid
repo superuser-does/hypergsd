@@ -8,8 +8,18 @@ System tags are the integration surface: tag your tiddler and the framework pick
 
 ;[[$:/tags/hypergsd/Type|Type tag list]]
 :Register a new item type.
+;[[$:/tags/hypergsd/Inheritance|Inheritance]]
+:Add tags when the modal creates an item.
+;[[$:/tags/hypergsd/ViewPlacement|ViewPlacement]]
+:Place a type’s templates above or below the body.
+;[[$:/tags/hypergsd/Review|Review sidebar hooks]]
+:Add a review sidebar entry.
+;`$:/tags/hypergsd/Strip`
+:Add controls to lists whose resolved caption matches `hgsd-strip-host`.
+;`$:/tags/hypergsd/Cleanup/ArchiveButtons`
+:Add an archive operation to Cleanup.
 ;[[$:/tags/hypergsd/Capture|Capture sidebar hooks]]
-:Add a "new (thing)" entry button, or a defaults control, to the capture sidebar — the review sidebar takes entries the same way over `$:/tags/hypergsd/Review`.
+:Add a creation button or defaults control.
 ;[[$:/tags/hypergsd/AfterCreation|AfterCreation]]
 :Run a rule after every item creation.
 ;[[$:/tags/hypergsd/PanelTemplate|PanelTemplate]]
@@ -35,6 +45,6 @@ System tags are the integration surface: tag your tiddler and the framework pick
 ;[[$:/tags/hypergsd/Complete/Warning|Completion warnings]]
 :Add a confirmation warning when an item is marked complete (conditions filter; the tag tiddler's `list` field is the active set, so removal is a list edit).
 ;[[$:/tags/KeyboardShortcut|Keyboard shortcuts]]
-:Bind a keyboard shortcut (core tag; ~HyperGSD ships four triggers).
+:Bind a global shortcut. The two modal shortcuts use local `$keyboard` widgets.
 
-Ordering within a hook is alphabetical by default; create or edit the tag tiddler and set its `list` field to control it (the tag list and the Row/Suffix placement tags ship with `list` fields).
+Use the tag tiddler’s `list` field to order members, or `list-before` and `list-after` to position individual members. [[Completion warnings]] use `list` for membership too.

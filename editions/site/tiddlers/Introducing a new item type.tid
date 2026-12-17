@@ -12,15 +12,15 @@ type anywhere. Nothing below assumes any other sub-plugin is present.
 
 Before joining anything, decide:
 
-* The **type tag** — `$:/GSD/Event`. It goes on every user tiddler of the type and is the value other tag lists point at (`hgsd-type-tag` fields).
-* The **fields** your type owns — user-item fields take the `gsd_` prefix (`gsd_venue`). Never an unprefixed field; plugin-owned tiddlers use `hgsd-` instead.
-* The **tags your type carries beyond its type tag** — a caller's other tags (`chess`, `work`) flow onto new items created from its panel automatically (see [[Inheritance|Inheritance]]); anything structural you add yourself (a realm tag, a context tag) must come through its own mechanism, never by asking users to tag by hand.
-* Whether the type **takes a status** — only action and project do today. Status machinery (status sets, the per-type memory field) is join-point one below; skip it all if not.
+* The ''type tag'' — `$:/GSD/Event`. It goes on every user tiddler of the type and is the value other tag lists point at (`hgsd-type-tag` fields).
+* The ''fields'' your type owns — user-item fields take the `gsd_` prefix (`gsd_venue`). Never an unprefixed field; plugin-owned tiddlers use `hgsd-` instead.
+* The ''tags your type carries beyond its type tag'' — a caller's other tags (`chess`, `work`) flow onto new items created from its panel automatically (see [[Inheritance|Inheritance]]); anything structural you add yourself (a realm tag, a context tag) must come through its own mechanism, never by asking users to tag by hand.
+* Whether the type ''takes a status'' — only action and project do today. Status machinery (status sets, the per-type memory field) is join-point one below; skip it all if not.
 
 !! Join points, in build order
 
-# ''The Type tag list'' — a member tiddler tagged `$:/tags/hypergsd/Type` with `hgsd-type: event`. This single join makes creation, conversion and every type-gated surface recognise the type. If the type takes a status, also join the relevant status-set tag lists and set a default status. A type whose items ARE tags — their name is the tag, contexts being the shipped example — also sets `hgsd-tag-pill: yes` on the member, and the new-item modal's title input renders inside a tag pill for that type (core's pill chrome; no colour machinery, the field is the whole contract). Read live from the tag index, so installing or editing the member applies without registration.
-# ''ViewPlacement'' — a member of `$:/tags/hypergsd/ViewPlacement` with `hgsd-type-tag: $:/GSD/Event` and a config/default side, so the type's view panels render above and below the body. Without it the type renders bare.
+# ''[[Type tag list]]'' — tag `$:/GSD/Event` with `$:/tags/hypergsd/Type` and set `hgsd-type: event`. Add `hgsd-tag-pill: yes` if items are tags. For statuses, adapt `hgsd-status-set` and `hgsd-status-default` as described in [[Action]]. Conversion remains action to project only.
+# ''[[ViewPlacement]]'' — register a member with `hgsd-type-tag: $:/GSD/Event` and list the templates to render above or below the body.
 # ''Panel sections'' — members of `$:/tags/hypergsd/PanelTemplate` (with a Portion/''n'' claim) render in the view panel; the same tiddlers tagged `$:/tags/hypergsd/ModalTemplate` (with its own Portion claim) render as the new-item modal's attribute rows. Dual-context sections read `section-target`/`section-type`/`section-mode` instead of hard-coding `currentTiddler`.
 # ''List blocks'' — for each dashboard you want the type listed on, ship a member of that dashboard's tag list with `caption`, `hgsd-type` and a Portion claim. Visibility rides the dashboard's visibility base; order rides the tag list (the core-owned `list` field plus member `list-before`/`list-after` pins — users reorder via Settings, whose drag writes the list field).
 # ''Optional list button'' — if the heading should create items of your new type, pass a button to `add-button`. Use [[$hgsd.new-button|hgsd.new-button widget]] with `gsd-type="event"`; if several lists need it, wrap it in a `hgsd-new-button-event` procedure in your own plugin. For actions and projects on your new page, reuse the [[standard list buttons|Procedures and Globals]] instead. The list filter and Type registration do not add a button automatically.

@@ -7,6 +7,10 @@ description: Maintenance and development of the HyperGSD plugin in TiddlyWiki. U
 
 CODEMAP.md maps the family surface by surface; when a change alters behaviour an entry documents, update that entry in the same change.
 
+For an API audit, follow links from `HyperGSD API` as well as tag membership. Read headers only before the first blank line: fenced examples have their own headers. Check example tags against the consuming code.
+
+After `npm run build:site:dev`, compare the actual titles returned by `$tw.wiki.getTiddlersWithTag('HyperGSD API')` in `output/dev/index.html` with that inventory. Render each page with its own `currentTiddler` and the imports from `tests/lib/harness.js`. Check missing links, ignore literal code when scanning for leaked markup, and count table widths with `rowSpan` and `colSpan`. Exercise runnable examples separately with in-memory data.
+
 ## Serving the site edition locally
 
 Use `npm run build:site:dev` for the full working edition (`output/dev/index.html`); for seeded handoff, see the [Playwright skill](../tiddlywiki-develop-with-playwright/SKILL.md#hand-off-a-runnable-test-edition). `npm run serve:site:dev` and `npm run serve:site:release` both save to `editions/site/tiddlers/`; test writes in a disposable checkout. Release commands select the highest reachable `vX.Y.Z` unless given `-- --tag vX.Y.Z`. `npm run build:all:release` builds both outputs from one snapshot under `output/release/`. Test `serve:library:dev` or `serve:library:release` on port 8081 through the library iframe protocol, not just the landing page.
@@ -18,7 +22,7 @@ The site's two download buttons (in "Download a full wiki with HyperGSD") send `
 - **A tiddler under `editions/site/tiddlers/` never ships in the downloads** unless its title joins an edition's list (the precedent for a config tiddler that must ship: the delete-fragment visibility override on `download-complete`'s list). Site-only chrome therefore needs no filter edits to stay out: `$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/home` (show) ships on the site only, and downloaded wikis keep core's shadow default (hide).
 - **Plugin members ship whole**: the template's `saveTiddlerAndShadowsFilter` runs `plugintiddlers[]` over every listed plugin, so anything moved into a listed plugin rides along everywhere that plugin is listed. The per-title list is the only gate for non-plugin tiddlers.
 - **The site build ships everything**: `build:site` renders `$:/plugins/tiddlywiki/tiddlyweb/save/offline`, whose filter is `[is[tiddler]]` minus exclusions, so every real tiddler in the wiki ships, all of `editions/site/tiddlers/` included.
-- The edition tiddlers themselves are wiki content (`editions/site/tiddlers/$__editions_hypergsd_download-*.tid`); the ask-first rule for that folder applies to edits.
+- The edition tiddlers (`editions/site/tiddlers/$__editions_hypergsd_download-*.tid`) follow the [repository editing rules](../my-tiddlywiki-preferences/SKILL.md#workflow).
 - Verify the download recipes by clicking both buttons in the offline `output/dev/index.html` build and booting each downloaded file. With the home-visibility tiddler present, the editions carry core's shadow (hide) only, while the site render carries the show override.
 
 ## Core architecture
@@ -60,10 +64,10 @@ Which fragment renders on an item's page is tag-dispatched: the view-body slot p
 Realms use a tag prefix system: `$:/GSD/Realm/Work`, `$:/GSD/Realm/Home`, etc. Because they start with `$:/`, they are system tags and don't clutter the tag pills.
 
 - **Multi-realm**: A tiddler can carry multiple realm tags.
-- **Catch-all**: Items with zero realm tags are "catch-all" — they appear in every realm view unless filtered out.
+- **Realm-less items** match only when the scope includes `no-realm`.
 - **Auto-discovery**: Available realms are discovered via `[all[tags]prefix[$:/GSD/Realm/]removeprefix[$:/GSD/Realm/]]`.
-- **State**: The current realm is stored in `$:/state/hypergsd/CurrentRealm` (defaults to `All`).
-- **Dashboard filtering**: A shared `hgsd-realm-filter` macro applies set-arithmetic to efficiently combine catch-all items with realm-specific items.
+- **State**: `hgsd-realm-selection` reads the `list` field of `$:/config/hypergsd/realm-selection`. A missing tiddler selects all realms and `no-realm`; an empty list selects nothing.
+- **Filtering**: Lists and pickers use `hgsd-scope-include` or `hgsd-scope-exclude` from `modules/realm-scopes.tid` according to the sentinel. An item matches any selected realm.
 - **Creation**: `$hgsd.new-button` seeds `$:/state/hypergsd/effective-realm` from its `gsd-realm` parameter only when unset; the realm Inheritance rule applies the state value plus every caller realm tag at creation (the button forwards the resolved caller — parameter else currentTiddler — into the modal; multi-item caller harvests must ride the list filter, never a triple-brace `$let` attribute, which truncates to the first item).
 
 ### Contexts (opt-in)
