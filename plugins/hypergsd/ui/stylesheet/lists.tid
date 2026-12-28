@@ -47,7 +47,6 @@ type: text/css
 }
 
 .gsd-list-item.tc-dragover:has(> .hgsd-order-placeholder) {
-  flex-wrap: wrap;
   row-gap: 0;
 }
 
@@ -63,6 +62,22 @@ type: text/css
   align-items: center;
   gap: 0.3em;
   padding-bottom: 0.3em;
+}
+
+.gsd-list-item:has(> .gsd-list-item-title) {
+  container-type: inline-size;
+  flex-wrap: wrap;
+}
+
+@container (inline-size <= 28em) {
+  .gsd-list-item > .gsd-list-item-title {
+    min-inline-size: 100%;
+  }
+}
+
+.gsd-list-item > .gsd-list-item-title {
+  flex: 1 1 12ch;
+  max-inline-size: max-content;
 }
 
 /* Row children other than the title link refuse to shrink; the title flexes. */

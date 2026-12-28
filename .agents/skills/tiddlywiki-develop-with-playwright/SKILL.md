@@ -64,6 +64,13 @@ Caveats from real test runs:
 
 ## Step 3: local browser testing
 
+### Check responsive HyperGSD lists
+
+- Reproduce the supplied data unchanged in a disposable edition. Test a phone width, both sides of the dashboard's one-to-two-column transition with the sidebar open and closed, and a wide desktop. Measure the actual row width; do not hard-code a viewport breakpoint from one theme. Share separate screenshots at the same scale, labelled with browser, viewport and column width.
+- In a separate fixture compare short and long titles, a compound word, no contexts, two wide tags, a single multi-word tag, an unbroken identifier, an open picker and a tickler date without contexts. Check that wide rows still fit controls beside the title where space permits.
+- Measure all visible direct children together in one browser evaluation so scrolling cannot invalidate comparisons. On narrow rows check that no control shares the title's vertical span. Count distinct text line positions with `Range.getClientRects()` as well as checking `scrollWidth` against `clientWidth`: a title squeezed to one letter per line can have zero overflow.
+- After `npm run build:site:dev`, run `node tests/list-row-layout-browser.js firefox` and `node tests/list-row-layout-browser.js chromium` separately from `npm test`. Set `HGS_PLAYWRIGHT` to the Playwright module path if needed.
+
 ### Hand off a runnable test edition
 
 Deliver a full project edition; reduced scratch wikis are for internal comparison. If the standard build lacks useful examples, copy the edition into a disposable directory without a `plugins/` folder. As in `scripts/edition.js`, pass each source plugin as `++<plugin-directory>` before the wiki path; do not stage copies. Use `--load` only on that disposable copy because the filesystem syncer can save writes. Seed a representative case and, if useful, an unaffected comparison. Set `$:/DefaultTiddlers` in the copy so the relevant views open on launch.

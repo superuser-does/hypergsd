@@ -1514,6 +1514,13 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
 
 ## 6. Behaviour notes
 
+- **List row wrapping**: `.gsd-list-item` rows with a direct
+  `.gsd-list-item-title` link query their own width, not the viewport. At
+  `28em` or less the title takes a full line between prefix and suffix
+  controls. In wider rows its `12ch` flex basis guides wrapping and
+  `max-content` keeps fragments close to short titles. The contexts plugin
+  caps `.hgsd-contextualise` at the row width, wraps between pills and lets
+  oversized pills shrink so the theme can wrap their text.
 - **Frozen refresh**: every list/panel wraps content in `<$refresh subfilter=…>`
   listing exactly the tiddler sets that may wake it (type tags, its own state
   prefix, config prefix, the listState tiddler). Typing/search edits never
