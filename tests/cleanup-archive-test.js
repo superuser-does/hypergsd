@@ -111,6 +111,13 @@ t("show-archived: fresh task still age-gated out", archivedRows.indexOf("Fresh t
 const deleteButtons = findAll(r.c, n => n.tag === "button" && (n.attributes || {})["data-hgsd-action"] === "delete");
 t("archived rows keep their delete button", deleteButtons.length >= 2, true);
 
+const archiveVisibility = "$:/config/hypergsd/cleanup-archived-items";
+for (const text of ["hide", "show", ""]) {
+  wiki.addTiddler({title: archiveVisibility, text});
+  r.w.refresh({[archiveVisibility]: {modified: true}});
+  t("archive visibility refresh: " + (text || "blank"), rows(r.c), text === "show" ? archivedRows : []);
+}
+
 // ── Numbered destinations are allocated in batch order ────────────────────
 resetFixtures(wiki);
 wiki.addTiddler({title: "$:/GSD/Weekly review", text: "earlier archive"});
