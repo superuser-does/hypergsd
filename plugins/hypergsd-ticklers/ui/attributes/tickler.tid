@@ -10,7 +10,7 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hgsd-date/]] [prefix[$:/state/popup/pick
 <!-- due to browser limitations, the native date input offers no way to clear the date when it is used without confirmation, so there is an explicit action-deletefield to clear it easily. The button's hgsd-clear-button is print-ONLY: the main plugin's print stylesheet hides the value-clear × of every picker surface on paper, nothing styles it on screen — inside a button, core's button svg.tc-image-button rule already pins the × to 1em -->
 <%if [<section-type>match[action]] %>
 <!-- hgsd-print-hide-blank-input is the print stylesheet's unset-date hook (a set date renders the clear ✕ inside, which the rule keys on), carried only while Behaviour is set to hide; the label names the date input through its sr-only caption alone — shift buttons and the clear ✕ stay outside it so their captions never trail the accessible name -->
-<span class={{{ [[$:/config/hypergsd/print-blank-fields]get[text]else[show]match[hide]then[hgsd-print-hide-blank-input]] }}}>
+<span class={{{ [[$:/config/hypergsd/print-blank-fields]get[text]match[hide]then[hgsd-print-hide-blank-input]] }}}>
 <<lingo Tickler/Label>>
 <br />
 <label><span class="hgsd-screen-reader-only"><<lingo Tickler/Label>></span>

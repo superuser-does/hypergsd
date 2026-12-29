@@ -9,8 +9,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-toggle
 <$slot $name="ts-raw" />
 <%else%>
 <$let derived-state={{{ [<state-prefix>addsuffix<currentTiddler>] }}} >
-<$let toggle-state={{{ [<state>!match[]then<state>else<derived-state>] }}}
-  open-label={{{ [<hide-text>!match[]then<hide-text>else<text>] }}} >
+<$let toggle-state={{{ [<state>!match[]else<derived-state>] }}}
+  open-label={{{ [<hide-text>!match[]else<text>] }}} >
 <$reveal state=<<toggle-state>> type="nomatch" text="show">
   <$button set=<<toggle-state>> setTo="show" class={{{ [<class>addsuffix[ hgsd-toggle hgsd-toggle-closed]trim[]] }}}>
     <<text>>

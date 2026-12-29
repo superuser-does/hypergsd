@@ -33,8 +33,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \procedure hgsd-pick-commit()
 <!-- Instant-commit dispatcher, run from the select's actions AFTER the pick is written, so the value rides the pick temp exactly as it does for the call site's own Add/Save buttons. Gates evaluate at pick time only (never at render): the call site must pass a commit-kind, and the picker-instant-commit setting for the active pointer class must be on — fine (mouse) defaults on, coarse (touch) defaults off, each ticked independently in Settings; the let pair derives the applicable title and default from the media-query state (the get[else] operands materialise a value because a negated match over an absent tiddler's empty output stays empty). Every dynamic attribute is a filtered transclusion over the parameters: inside this procedure a macro-style <<param>> attribute never fires the action widget, while filter expressions resolve the parameters reliably. A blank pick commits through for the field kind (pick-field deliberately clears the field on blank) but is a no-op for the list kinds, matching their buttons. -->
 <%if [<commit-kind>!match[]] %>
-<$let commit-setting-title={{{ [[$:/info/browser/pointer-coarse]get[text]else[no]match[yes]then[$:/config/hypergsd/picker-instant-commit/coarse]else[$:/config/hypergsd/picker-instant-commit/fine]] }}}
-  commit-setting-default={{{ [[$:/info/browser/pointer-coarse]get[text]else[no]match[yes]then[false]else[true]] }}}>
+<$let commit-setting-title={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[$:/config/hypergsd/picker-instant-commit/coarse]else[$:/config/hypergsd/picker-instant-commit/fine]] }}}
+  commit-setting-default={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[false]else[true]] }}}>
 <%if [<commit-setting-title>get[text]else<commit-setting-default>match[true]] %>
 <%if [<commit-kind>match[field]] %>
 <$action-setfield $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $value={{{ [<tiddler>get<field>] }}}/>
@@ -158,7 +158,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", none-label:"", none-value:"", group-by:"", none-group-label:"", initial:"", id:"", search-mode:"title", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]", commit-kind:"", commit-tiddler:"", commit-field:"", commit-value:"", commit-clear:"")
 <!-- qualify() hashes the transduction variable chain — identical for every picker within one tiddler — so multiple pickers would share a popup state and all open together. The state title is therefore built deterministically from id + current tiddler, keeping the $:/state/popup/pick- prefix the view-body refresh guard whitelists. none-group-label defaults at runtime because a ) inside a pragma parameter default terminates the parameter list. realm-scope is an EVALUATED FILTER EXPRESSION outputting the scope list (contract in modules/realm-scopes.tid); "" falls back to everything, an unknown variable or broken filter yields an empty picker. The commit-* params opt a call site into instant commits (hgsd-pick-commit): kind "field" sets a single-value field, "append" appends the pick to a list field, "append-to-picked" appends commit-value to the PICKED tiddler's list field; commit-clear additionally blanks a state tiddler's text on commit. -->
 <$let none-group-label={{{ [<none-group-label>!match[]else{$:/language/hypergsd/Widgets/PickNoGroup}] }}}>
-<$let none-label={{{ [<none-label>!match[]then<none-label>else{$:/language/hypergsd/Widgets/NoneOption}] }}}>
+<$let none-label={{{ [<none-label>!match[]else{$:/language/hypergsd/Widgets/NoneOption}] }}}>
 <$let pop={{{ [[$:/state/popup/pick-]addsuffix<id>addsuffix[-]addsuffix<currentTiddler>] }}}>
 <<hgsd-pick-ui>>
 </$let>

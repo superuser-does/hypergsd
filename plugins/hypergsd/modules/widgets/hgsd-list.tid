@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 <div class="gsd-list-item">
   <$list filter="[[$:/tags/hypergsd/Fragment/Row/Prefix]] :and[tagging[]]" variable="list-item">
     <%if [[$:/config/hypergsd/Fragment/Row/Prefix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
-      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]else[show]match[hide]] %>
+      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
         <!-- suppressed for this row type -->
       <%else%>
         <$transclude $tiddler=<<list-item>> />
@@ -23,7 +23,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   <$link class="gsd-list-item-title" to=<<currentTiddler>> data-hgsd-order-title=<<currentTiddler>>><$view field="title" /></$link>
   <$list filter="[[$:/tags/hypergsd/Fragment/Row/Suffix]] :and[tagging[]]" variable="list-item">
     <%if [[$:/config/hypergsd/Fragment/Row/Suffix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
-      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]else[show]match[hide]] %>
+      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
         <!-- suppressed for this row type -->
       <%else%>
         <$transclude $tiddler=<<list-item>> />
@@ -93,7 +93,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     <div class="tc-menu-list-item hgsd-project-list" data-hgsd-order-group="named" data-hgsd-order-group-title=<<current-group>>>
       <div class="hgsd-group-title">
         <!-- Members with synthetic keys (not tiddler titles) declare hgsd-synthetic-keys — plain headings; everyone else links (missing-title keys are intentional: realm/project links navigate-create) -->
-        <$let plain-heading={{{ [<effective-group>get[hgsd-synthetic-keys]else[no]match[yes]] }}}>
+        <$let plain-heading={{{ [<effective-group>get[hgsd-synthetic-keys]match[yes]] }}}>
         <%if [<plain-heading>match[yes]] %>
           <$text text={{{ [<current-group>] :map[subfilter<member-label-filter>first[]else<current-group>] }}} />
         <%else%>

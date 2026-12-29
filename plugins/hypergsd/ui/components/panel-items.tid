@@ -10,7 +10,7 @@ title: $:/plugins/yan/hypergsd/ui/components/panel-items
 <span class="hgsd-panel-items">
 <$list filter="[<panel-tag>] :and[tagging[]]" variable="link-item">
   <%if [[$:/config/hypergsd/Fragment/Panel/visibility/]addsuffix<link-item>get[text]else[show]match[show]] %>
-    <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<link-item>addsuffix[/]addsuffix<linked-type>get[text]else[show]match[hide]] %>
+    <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<link-item>addsuffix[/]addsuffix<linked-type>get[text]match[hide]] %>
       <!-- suppressed for this link-target type -->
     <%else%>
       <$transclude $tiddler=<<link-item>> $mode="inline"/>

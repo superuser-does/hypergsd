@@ -89,7 +89,7 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
     </$let>
   </$let>
   <!-- Create another: the modal's whole context (type, status memory, project, contact, contexts) lives on the two temps below, so keeping them and re-sending tm-modal reopens with every attribute retained and only the title wiped. create-gsd-tiddler has already closed the modal by here. The title temp is CLEARED, not deleted: a deletion forces the modal's change listener to rebuild the edit-text and drop focus; a blank field syncs the input value in place. -->
-  <%if [[$:/state/hypergsd/create-another]get[text]else[no]match[yes]] %>
+  <%if [[$:/state/hypergsd/create-another]get[text]match[yes]] %>
     <$action-setfield $tiddler="$:/temp/gsd-new-title" hgsd-title="" />
     <$action-sendmessage $message="tm-modal" $param="$:/plugins/yan/hypergsd/ui/new-gsd-modal" gsd-type=<<gsd-type>> gsd-status=<<gsd-status>> gsd-complete=<<gsd-complete>> gsd-project=<<gsd-project>> gsd-contact=<<gsd-contact>> gsd-update-status=<<gsd-update-status>> gsd-calling-tiddler=<<gsd-calling-tiddler>> />
     <!-- Focus: the edit-text's focus=true fires while the wrapper is still detached (modal.js appends after render), so it never takes. The selector is scoped to the LAST wrapper because the modal being replaced lingers ~400ms for its close animation, and a bare .gsd-new-modal resolves to that dying wrapper's input first. -->

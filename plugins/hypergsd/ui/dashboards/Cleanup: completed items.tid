@@ -71,8 +71,8 @@ title: GSD/Cleanup: completed items
 
 <!-- age-in-days feeds the lists' !days:gsd_comp_date<age-in-days> minimum-age threshold (negative offset: items appear once older than N days). show-uncompleted-parent-items is derived once here so the buttons' loops and the actions list share one source. archived-exclude-prefix is the lists' conditional exclusion: $:/GSD/ hides archived rows (the default), a never-matching sentinel shows them — the sentinel run form because a static filter attribute cannot carry conditional runs. -->
 <$let age-in-days={{{ [[-]addsuffix{$:/config/hypergsd/cleanup-age-in-days}] }}}
-  show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup-uncompleted-project-actions]get[text]else[hide]match[show]then[true]else[false]] }}}
-  archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup-archived-items]get[text]else[hide]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
+  show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup-uncompleted-project-actions]get[text]match[show]then[true]else[false]] }}}
+  archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup-archived-items]get[text]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
 
 <$list filter="[[$:/tags/hypergsd/Cleanup/ArchiveButtons]tagging[]!is[draft]]" variable="archive-button">
   <$transclude $tiddler=<<archive-button>>/>

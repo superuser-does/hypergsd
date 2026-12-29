@@ -12,8 +12,8 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
 .hgsd-capture {
   display: flex;
   flex-wrap: wrap;
-  align-items: {{{ [[$:/config/hypergsd/panel-layout]get[text]else[vertical]match[horizontal]then[center]else[flex-start]] }}};
-  gap: {{{ [[$:/config/hypergsd/panel-layout]get[text]else[vertical]match[horizontal]then[0.6rem 2em]else[2em]] }}};
+  align-items: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[center]else[flex-start]] }}};
+  gap: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[0.6rem 2em]else[2em]] }}};
   width: fit-content;
   max-width: 100%;
 }
@@ -31,7 +31,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
    the right edge. Panel and modal share the chassis, so both follow the
    setting. */
 .hgsd-capture > div {
-  display: {{{ [[$:/config/hypergsd/panel-layout]get[text]else[vertical]match[horizontal]then[contents]else[flex]] }}};
+  display: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[contents]else[flex]] }}};
   flex-direction: column;
   row-gap: 0.6rem;
   &:empty {

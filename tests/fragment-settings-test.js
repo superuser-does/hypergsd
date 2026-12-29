@@ -110,6 +110,8 @@ const rowIcons = host => {
 t("actions show the fragment by default", rowIcons("B typed action"), 1);
 wiki.addTiddler({ title: typeHideTitle(BODY_TEXT, "action"), text: "hide" });
 t("type-hide suppresses the fragment on that row type", rowIcons("B typed action"), 0);
+wiki.addTiddler({ title: typeHideTitle(BODY_TEXT, "action"), text: "" });
+t("an empty type-hide setting leaves the fragment visible", rowIcons("B typed action"), 1);
 resetFixtures(wiki);
 
 // ── 4b. the shipped default matrix: a seed exists exactly where the matrix hides ──
