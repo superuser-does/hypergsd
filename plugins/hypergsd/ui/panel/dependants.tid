@@ -16,7 +16,7 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-dependant-]] [prefix[$:/sta
     <br />
     <!-- Rows freeze: the reverse-relationship scan (every action's gsd_prerequisites tested against the viewing title) re-runs only for real data changes, never for the add-row's typing — the pick temp refreshes the add-row alone. Item edits and deletions ride the type-gate run; the viewing action's own edits are the host title, also a type-gate hit. -->
     <$refresh subfilter="[subfilter<hgsd-type-gate>] [!is[tiddler]]">
-    <$list filter="[tag[$:/GSD/Action]] :filter[get[gsd_prerequisites]enlist-input[]match<viewing-title>] +[sort[gsd_complete]]" variable="dependant-item">
+    <$list filter="[tag[$:/GSD/Action]contains:gsd_prerequisites<viewing-title>] +[sort[gsd_complete]]" variable="dependant-item">
       <$transclude $variable="hgsd-prereq-row" item=<<dependant-item>> direction="item"/>
     </$list>
     </$refresh>

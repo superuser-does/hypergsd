@@ -25,6 +25,12 @@ const originalPanel = panel();
 t("the panel reflects the viewed action's incomplete state", panelCompletion(), "false");
 complete(dependant, "true");
 t("the dependent checkbox is checked", checked(dependant), true);
+for (const prerequisites of ["", undefined, "   ", "[[Host action extended]]", "[[Other action]] [[Host action]]"]) {
+  wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler(dependant), { gsd_prerequisites: prerequisites }));
+  w.refresh({ [dependant]: { modified: true } });
+  const visible = findByTag(panel(), "input").some(node => node.attributes["data-tiddler"] === dependant);
+  t("dependant refresh for " + JSON.stringify(prerequisites), visible, prerequisites === "[[Other action]] [[Host action]]");
+}
 t("completing a dependent action does not mark this panel complete", panelCompletion(), "false");
 complete(host, "true");
 t("completing the viewed action updates the panel's completion attribute", panelCompletion(), "true");

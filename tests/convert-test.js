@@ -60,6 +60,13 @@ t("both warnings present", r.found
   JSON.stringify(r.message));
 t("converted keeps contact field", wiki.getTiddler("Dependable action").fields.gsd_contact === "Alice");
 
+mkHost("Dependable", {});
+mkHost("Blank prerequisite", {gsd_prerequisites: ""});
+mkHost("Draft dependant", {"draft.of": "Other action", gsd_prerequisites: "Dependable"});
+r = runConvert("Dependable", false);
+t("a partial title, blank field and draft do not trigger the prerequisite warning",
+  r.found && r.message === "Convert this action into a project?");
+
 // c) contact only: prereq warning absent
 mkHost("Chatty action", {gsd_contact: "Bob"});
 r = runConvert("Chatty action", true);
