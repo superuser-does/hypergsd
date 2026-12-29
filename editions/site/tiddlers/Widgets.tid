@@ -34,7 +34,7 @@ title: Widgets
 :Add or remove titles in the `list` field of `selection-title`. Supply `id`, `list-filter`, `pick-tiddler` and `language-base`. The host list applies the selection.
 
 ;[[$hgsd.tickler-shift|Ticklers]]
-:Move a tickler date by a number of days. Requires the Ticklers plugin.
+:Move a reminder date by a number of days. Requires the Ticklers plugin.
 
 ;[[$refresh|refresh widget]]
 :Pass changes to child widgets only when the filter matches. A changed buster attribute rebuilds the region.

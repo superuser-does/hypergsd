@@ -22,13 +22,13 @@ async function run(browser) {
       {...action, title: "Description of Sample Action B", tags: [...action.tags, ...contexts]},
       {...action, title: "Buy some milk", tags: [...action.tags, ...errands]},
       {...action, title: "Check inventory", tags: [...action.tags, identifier]},
-      {...action, title: "Check the tickler date", gsd_tickler_date: "20991231000000000"}
+      {...action, title: "Check the reminder date", gsd_tickler_date: "20991231000000000"}
     ]);
   });
   const columns = page.locator('[data-tiddler-title="GSD/Dashboard"] .hgsd-portion-columns');
   const row = title => columns.locator(".gsd-list-item").filter({has: page.getByRole("link", {name: title, exact: true})});
   const tagged = row("Description of Sample Action B");
-  const dated = row("Check the tickler date");
+  const dated = row("Check the reminder date");
   await tagged.locator(".hgsd-contextualise > .tc-tag-label").nth(1).waitFor();
   await dated.locator('input[type="date"]').waitFor();
 

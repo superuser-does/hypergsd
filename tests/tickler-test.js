@@ -202,7 +202,7 @@ const findClearButton = r => { let btn = null; (function f(n){ if(!n||btn||typeo
   if(n.parseTreeNode && n.parseTreeNode.tag === "$button" && (n.domNodes||[])[0] && (n.domNodes[0].attributes || {}).title === clearTip) { btn = n; return; }
   (n.children||[]).forEach(f); })(r.w.children); return btn; };
 const modalBody = render(modalSrc("action"));
-t("modal date section shows for actions", /Tickler date/.test(txt(modalBody.c)));
+t("modal date section shows for actions", /Reminder date:/.test(txt(modalBody.c)));
 wiki.deleteTiddler("$:/temp/gsd-new-test");
 t("modal repeat section hidden until a date is picked", !/Repeat after days/.test(txt(render(modalRepeatSrc("action")).c)));
 t("modal section hidden for projects", txt(render(modalSrc("project")).c) === "");
@@ -226,7 +226,7 @@ t("data temp carries the tickler fields", fields("$:/temp/gsd-new-test").gsd_tic
 
 // ── Panel + suffix gating ─────────────────────────────────────────────────────
 const panelSrc = x => `<$tiddler tiddler="${x}"><$let section-target="${x}" section-mode="panel" section-type={{{ [is[current]tag[$:/GSD/Action]then[action]else[project]] }}}><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler" $mode="block" /></$let></$tiddler>`;
-t("panel date section shows on an action", /Tickler date/.test(txt(render(panelSrc("TK valid")).c)));
+t("panel date section shows on an action", /Reminder date:/.test(txt(render(panelSrc("TK valid")).c)));
 t("panel: clear button present while a date exists", !!findClearButton(render(panelSrc("TK valid"))));
 const panelRepeatSrc = x => `<$tiddler tiddler="${x}"><$let section-target="${x}" section-mode="panel" section-type={{{ [is[current]tag[$:/GSD/Action]then[action]else[project]] }}}><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat" $mode="block" /></$let></$tiddler>`;
 t("panel repeat section shows when a date exists", /Repeat after days/.test(txt(render(panelRepeatSrc("TK valid")).c)));
@@ -313,7 +313,7 @@ const suffixRender = render(suffixSrc("TK valid"));
 const suffixInputs = suffixEditTexts(suffixRender);
 t("row suffix renders the in-place date input", suffixInputs.length === 1);
 t("row suffix input targets the row's tickler field", suffixInputs[0] && suffixInputs[0].getAttribute("tiddler") === "$:/temp/hgsd-date/TK valid/gsd_tickler_date");
-t("row suffix hidden without a tickler date", txt(render(suffixSrc("TK undated-input")).c) === "");
+t("row suffix hidden without a reminder date", txt(render(suffixSrc("TK undated-input")).c) === "");
 let suffixStrayGt = 0;
 (function f(n){ if(!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
   if(n.isTiddlyWikiFakeDom){ (n.children||[]).forEach(f);

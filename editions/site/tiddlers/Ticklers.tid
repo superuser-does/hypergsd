@@ -5,16 +5,16 @@ tags: Documentation [[HyperGSD API]]
 title: Ticklers
 type: text/vnd.tiddlywiki
 
-A tickler is an [[Action]] with a due date.
+A tickler is an [[Action]] with a reminder date.
 
 |!Field |!Meaning |
-|`gsd_tickler_date` |Due date as a ~TiddlyWiki date string at midnight UTC. |
+|`gsd_tickler_date` |Reminder date as a ~TiddlyWiki date string at midnight UTC. |
 |`gsd_tickler_repeat_days` |Positive repeat interval in days. Missing, empty, zero or non-numeric means one-shot. |
 |`gsd_tickler_date_history` |Date list updated by picks, shifts and rollover. Reusing a date moves it to the end. Clearing the date leaves the history intact. |
 
 ! Alerts and rollover
 
-The browser checks at startup, hourly and at local midnight. The first check each local day or session raises one banner per due or overdue action. `$:/temp/hypergsd/Ticklers/AlertDay` prevents further alert passes that day. A newly assigned due date does not trigger an immediate banner.
+The browser checks at startup, hourly and at local midnight. The first check each local day or session raises one banner per due or overdue action. `$:/temp/hypergsd/Ticklers/AlertDay` prevents further alert passes that day. A newly assigned reminder date does not trigger an immediate banner.
 
 * One-shot: only incomplete actions qualify. Dismissing the banner leaves the date in place.
 * Repeating: completed actions also qualify and stay complete. The banner shows the stored date before rollover, not one banner per missed interval. Each check advances the date by whole intervals to the first occurrence after today in UTC.

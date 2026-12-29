@@ -3,10 +3,10 @@ title: $:/language/hypergsd/Sections/
 # Ticklers additions to the shared Sections namespace (modal + panel sections).
 Tickler/AlertDue: Tickler due
 Tickler/AlertOverdue: Tickler overdue
-Tickler/Caption: Tickler date
-Tickler/Description: Set a tickler date on the action
-Tickler/Label: Tickler date:
-Tickler/Clear/Hint: Clear the tickler date
+Tickler/Caption: Reminder date
+Tickler/Description: Set a reminder date on the action
+Tickler/Label: Reminder date:
+Tickler/Clear/Hint: Clear the reminder date
 Tickler/Repeat/Label: Repeat after days:
 Tickler/Repeat/Caption: Tickler repeat interval
 Tickler/Repeat/Description: Set the tickler repeat interval in days

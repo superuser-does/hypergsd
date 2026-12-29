@@ -89,7 +89,7 @@ check("sub Sections keys", wiki.getTiddlerText("$:/language/hypergsd/Sections/Co
 check("sub Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/WaitingByContact"), "Waiting actions by contact");
 check("sub Convert key", wiki.getTiddlerText("$:/language/hypergsd/Convert/Warnings/Contact"), "The contact field will be kept, but it no longer applies to a project.");
 check("sub Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/NewContact/Hint"), "Add a new contact");
-check("ticklers Sections keys", wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Label"), "Tickler date:");
+check("ticklers Sections keys", wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Label"), "Reminder date:");
 check("ticklers Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/Ticklers/Upcoming"), "Upcoming ticklers");
 check("ticklers shift lingo pairs", [wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Shift/Week/Short"), wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Shift/Week/Hint")], ["+w", "Add 7 days"]);
 check("sub Context Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/DefaultContext/Label"), "Default context:&#x2004;");

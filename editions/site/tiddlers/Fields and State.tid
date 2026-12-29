@@ -20,7 +20,7 @@ modified: 20261113191135000
 |gsd_contact |''user-defined'' |Value is an existing contact title |
 |gsd_prerequisites |''titlelist'' |Multiple prerequisite action titles |
 |gsd_priority |A, B or C |Actions and projects with the Priorities plugin |
-|gsd_tickler_date |UTC midnight |See [[Ticklers]] for repeat and history fields |
+|gsd_tickler_date |UTC midnight |Reminder date. See [[Ticklers]] for repeat and history fields |
 
 Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD/Contact`, `$:/GSD/Reference`, or an extension type's own tag. Realms are `$:/GSD/Realm/<name>` tags. Contexts are tags whose tiddlers carry the `GSD/Contexts` tag.
 
