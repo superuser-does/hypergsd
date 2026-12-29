@@ -101,7 +101,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
         <%endif%>
         </$let>
       </div>
-      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>match<current-group>limit[1]]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
+      <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>match<current-group>]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
       <$hgsd-ordered-list filter=<<rows-filter>>>
         <<hgsd-item>>
       </$hgsd-ordered-list>
@@ -110,7 +110,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     </div>
   </$list>
   <%if [<show-ungrouped>!match[no]] %>
-    <%if [enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]limit[1]] %>
+    <%if [enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]] %>
     <div class="tc-menu-list-item hgsd-project-list" data-hgsd-order-group="ungrouped">
       <div class="hgsd-group-title">{{$:/language/hypergsd/Lists/NoGroup}}</div>
       <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>else[hgsd-keyless]match[hgsd-keyless]]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
@@ -208,7 +208,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
           <$list filter="[enlist<offered-sort-members>!has[hgsd-sort-category]]" variable="sort-member">
             <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
           </$list>
-          <$list filter="[enlist<offered-sort-members>get[hgsd-sort-category]unique[]sort[title]!match[]]" variable="sort-cat">
+          <$list filter="[enlist<offered-sort-members>get[hgsd-sort-category]unique[]sort[title]]" variable="sort-cat">
             <optgroup label={{{ [[$:/language/hypergsd/Lists/SortBy/Category/]addsuffix<sort-cat>get[text]else<sort-cat>] }}}>
               <$list filter="[enlist<offered-sort-members>field:hgsd-sort-category<sort-cat>]" variable="sort-member">
                 <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
@@ -300,7 +300,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 <!-- OUTER DERIVATION GATE: without it the $let tree (list-filter evaluation + realm scope arithmetic) re-executed its filter-valued attributes on every global refresh descent (~0.3ms per item per list, paid on unrelated edits). The gate admits exactly what the derivation reads: item edits (type gate), realm tag-tiddlers, $:/config/hypergsd/*, and deletions — a deleted title has no tags, so only [!is[tiddler]] catches it. No realm-membership run: :and REPLACES the accumulated output (one :and chain per filter), and on GSD items the type gate already catches membership changes. Fragment and strip state prefixes arrive as DERIVED runs (hgsd-list-outer-whitelist, file top): this gate sits ABOVE the row freeze, so without them the members' state changes never reach it. The view strip's config tiddler rides the config prefix run the same way. The scoped gsd-list temp pair (prefix plus subtraction) passes THIS list's collapse write through — the fold reveal and checkbox label sit below this gate and would freeze on it otherwise. -->
 <!-- The resolved heading keys view state, per-list defaults and Strip membership. Keep a literal heading when no language tiddler exists. -->
 <$qualify name="inline-list-identity" title={{{ [[inline/]addsuffix<list-heading>] }}}>
-<$let effective-heading={{{ [<definition>!match[]then<declared-caption>] ~[<list-heading>prefix[$:/]get[text]!match[]else<list-heading>] }}}
+<$let effective-heading={{{ [<definition>!match[]then<declared-caption>] ~[<list-heading>prefix[$:/]get[text]else<list-heading>] }}}
   order-member={{{ [<portion-member>!match[]else<inline-list-identity>] }}}
   manual-order-title={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]addsuffix<order-member>] }}}
   view-state-title={{{ [[$:/config/hypergsd/list-view/]addsuffix<currentTiddler>addsuffix[/]addsuffix<effective-heading>] }}}

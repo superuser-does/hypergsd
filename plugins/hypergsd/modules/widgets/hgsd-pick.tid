@@ -6,7 +6,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \procedure hgsd-pick-list()
 <%if [<group-by>!match[]] %>
   <$let current-group-value={{{ [all[current]get<group-by>] }}}>
-  <$list filter="[enlist<candidates>has<group-by>get<group-by>unique[]sort[title]] :sort:number[<current-group-value>match<currentTiddler>then[0]else[1]]" variable="group-item">
+  <$list filter="[enlist<candidates>get<group-by>unique[]sort[title]] :sort:number[<current-group-value>match<currentTiddler>then[0]else[1]]" variable="group-item">
     <optgroup label=<<group-item>>>
       <$let current-group=<<group-item>>>
       <$list filter="[enlist<candidates>] :filter[get<group-by>match<current-group>] +[sort[title]]" variable="list-item">
@@ -123,7 +123,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
     <<hgsd-pick-select>>
   </$let>
 <%else%>
-<%if [enlist<scope-list>match[no-realm]limit[1]] %>
+<%if [enlist<scope-list>match[no-realm]] %>
   <$let scoped-titles={{{ [subfilter<hgsd-scope-include>] +[format:titlelist[]join[ ]] }}}>
     <<hgsd-pick-select>>
   </$let>

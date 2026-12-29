@@ -87,4 +87,17 @@ wiki.deleteTiddler("Z pick host");
   wiki.deleteTiddler("Z pick draft host");
   wiki.deleteTiddler("$:/state/popup/pick-draftgate-GSD/Test");
 }
+{
+  const {makeRender, findByTag} = require("./lib/harness");
+  for (const [title, project] of [["First", "P one"], ["Second", "P one"], ["Missing", undefined], ["Blank", ""]]) {
+    wiki.addTiddler({title, gsd_project: project});
+  }
+  const {c} = makeRender(wiki, doc, $tw)(null, {
+    text: '<$let candidates="Second Missing First Blank" group-by="gsd_project" none-group-label="Unassigned"><select><<hgsd-pick-list>></select></$let>'
+  });
+  t("one group per project, with empty and missing fields together",
+    findByTag(c, "optgroup").map(group => [group.attributes.label, findByTag(group, "option").map(option => option.attributes.value)]),
+    [["P one", ["First", "Second"]], ["Unassigned", ["Blank", "Missing"]]]);
+}
 console.log(fails === 0 ? "ALL PICK-SELECT CASES PASS" : fails + " FAILURE(S)");
+process.exitCode = fails ? 1 : 0;

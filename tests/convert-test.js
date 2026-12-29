@@ -47,6 +47,10 @@ t("plain: decline leaves the action untouched",
   wiki.getTiddler("Plain two").fields.tags.indexOf("$:/GSD/Action") !== -1
   && wiki.getTiddler("Plain two").fields.tags.indexOf("$:/GSD/Project") === -1);
 
+mkHost("Empty links", {gsd_contact: "", gsd_prerequisites: ""});
+r = runConvert("Empty links", false);
+t("empty contact and prerequisite fields need no warnings", r.found && r.message === "Convert this action into a project?");
+
 // b) prereq-of-another + contact: message carries both warnings; contact survives
 mkHost("Wanted dep", {});
 mkHost("Dependable action", {gsd_contact: "Alice", gsd_prerequisites: []});
