@@ -6,6 +6,6 @@ title: $:/plugins/yan/hypergsd/modules/realm-scopes
 
 \procedure hgsd-realm-selection() [title[$:/config/hypergsd/realm-selection]!is[tiddler]limit[1]] :then[subfilter<hgsd-realm-all>] [title[$:/config/hypergsd/realm-selection]get[list]enlist-input[]]
 
-\procedure hgsd-scope-include() [enlist<scope-base>] -[all[tags]prefix[$:/GSD/Realm/]tagging[]] [enlist<scope-tags>tagging[]] :filter[enlist<scope-base>match<currentTiddler>]
+\procedure hgsd-scope-include() [enlist<scope-base>] -[all[tags]prefix[$:/GSD/Realm/]tagging[]] [enlist<scope-tags>tagging[]] :intersection[enlist<scope-base>]
 
-\procedure hgsd-scope-exclude() [enlist<scope-tags>tagging[]] :filter[enlist<scope-base>match<currentTiddler>]
+\procedure hgsd-scope-exclude() [enlist<scope-tags>tagging[]] :intersection[enlist<scope-base>]
