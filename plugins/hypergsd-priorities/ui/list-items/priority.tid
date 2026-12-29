@@ -20,7 +20,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/list-items/priority
   actions="""<$transclude $variable="hgsd-priority-set" item-title=<<item-title>> priority-value={{{ [<item-title>get[gsd_priority]else[]trim[]] }}} />""">
   <option value=""><$text text={{{ [[$:/language/hypergsd/Lists/Priorities/Unset]get[text]else[–]] }}} /></option>
   <$list filter="[enlist[A B C]]" variable="priority-stop">
-    <$let stop-label={{{ [[$:/language/hypergsd/Lists/Priorities/Short/]addsuffix<priority-stop>get[text]else[]trim[]minlength[1]] [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<priority-stop>get[text]else[]trim[]minlength[1]] [<priority-stop>] +[limit[1]] }}}>
+    <$let stop-label={{{ [[$:/language/hypergsd/Lists/Priorities/Short/]addsuffix<priority-stop>get[text]trim[]minlength[1]] [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<priority-stop>get[text]trim[]minlength[1]] [<priority-stop>] +[limit[1]] }}}>
     <option value=<<priority-stop>> ><$text text=<<stop-label>>/></option>
     </$let>
   </$list>

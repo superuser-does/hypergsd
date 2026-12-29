@@ -12,9 +12,9 @@ title: $:/plugins/yan/hypergsd-priorities/ui/panel/priority
 <$let priority-letter={{{ [all[current]get[gsd_priority]] }}}
   radio-name={{{ [<currentTiddler>addsuffix[-priority]] }}}
   priority-fold-state={{{ [[$:/state/folded/]addsuffix<currentTiddler>] }}}
-  stop-label-a={{{ [[$:/language/hypergsd/Lists/Priorities/Name/A]get[text]else[]trim[]minlength[1]] [[A]] +[limit[1]] }}}
-  stop-label-b={{{ [[$:/language/hypergsd/Lists/Priorities/Name/B]get[text]else[]trim[]minlength[1]] [[B]] +[limit[1]] }}}
-  stop-label-c={{{ [[$:/language/hypergsd/Lists/Priorities/Name/C]get[text]else[]trim[]minlength[1]] [[C]] +[limit[1]] }}}>
+  stop-label-a={{{ [[$:/language/hypergsd/Lists/Priorities/Name/A]get[text]trim[]minlength[1]] [[A]] +[limit[1]] }}}
+  stop-label-b={{{ [[$:/language/hypergsd/Lists/Priorities/Name/B]get[text]trim[]minlength[1]] [[B]] +[limit[1]] }}}
+  stop-label-c={{{ [[$:/language/hypergsd/Lists/Priorities/Name/C]get[text]trim[]minlength[1]] [[C]] +[limit[1]] }}}>
 
 <!-- Panel folding, decided in-member: the section ships Shown-when-folded and reads the host's core fold state itself ($:/state/folded/<title> — the same state the body and the section slots key on; the view-body gate admits the prefix, so the frozen panel re-renders on the toggle). A folded tiddler keeps only the selected block, checked and read-only (the ✕ is an open-panel control — clearing needs the tiddler unfolded); a tiddler with no priority folds the whole section away, the outer gate rendering nothing so the chassis collapse guard drops the empty column. The modal needs no case of its own: its hosts never carry a fold state, the else[show] default holds the panel open. -->
 <%if [<priority-letter>!match[]] [<priority-fold-state>get[text]else[show]match[show]] :and[limit[1]] %>

@@ -213,6 +213,11 @@ t("hook seeds the default on a new project", createViaHook("ZZ new project", "pr
 t("hook leaves contacts alone", createViaHook("ZZ new contact", "contact") === undefined);
 wiki.addTiddler({title: cfg, text: "urgent"});
 t("invalid config value writes nothing", createViaHook("ZZ new two", "action") === undefined);
+for (const text of ["", "   "]) {
+  wiki.addTiddler({title: cfg, text});
+  t("blank default writes no priority: " + JSON.stringify(text), createViaHook("ZZ blank default", "action") === undefined);
+  wiki.deleteTiddler("ZZ blank default");
+}
 wiki.deleteTiddler(cfg);
 t("absent config writes nothing", createViaHook("ZZ new three", "action") === undefined);
 
@@ -225,6 +230,13 @@ t("action under a prioritised project inherits it (over the default)", createVia
 t("action under an unprioritised project takes the default", createViaHook("ZZ under two", "action", "ZZ plain project") === "C");
 t("garbage project priority falls through to the default", createViaHook("ZZ under three", "action", "ZZ odd project") === "C");
 t("unparented action still takes the default", createViaHook("ZZ under four", "action") === "C");
+for (const [priority, expected] of [["", "C"], ["   ", "C"], [" A ", "A"]]) {
+  wiki.addTiddler({title: "ZZ padded project", tags: ["$:/GSD/Project"], gsd_priority: priority});
+  t("trim parent priority before choosing the default: " + JSON.stringify(priority),
+    createViaHook("ZZ padded child", "action", "ZZ padded project") === expected);
+  wiki.deleteTiddler("ZZ padded child");
+}
+wiki.deleteTiddler("ZZ padded project");
 t("a pre-set priority is never overwritten", (() => {
 	const title = "ZZ under five";
 	const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$button class="zz">x<$action-createtiddler $basetitle="' + title + '" tags=""><$action-setfield $tiddler=<<createTiddler-title>> gsd_project="ZZ parent project" gsd_priority="A"/><$transclude $variable="hgsd-run-after-create" new-title=<<createTiddler-title>> new-type="action" calling-tiddler="" new-source="modal"/></$action-createtiddler></$button>\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget});
