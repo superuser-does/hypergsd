@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Inheritance
+title: Inheritance
 type: text/vnd.tiddlywiki
 
-Taking values from a source item according to a rule. For example, a new [[action|Vocabulary/Action]] can inherit realm tags from its [[caller|Vocabulary/Caller]].
+Taking values from a source item according to a rule. For example, a new [[action|Action]] can inherit realm tags from its [[caller|Caller]]. [[API details|Inheritance (API)]]

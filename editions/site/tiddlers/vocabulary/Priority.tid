@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Priority
+title: Priority
 type: text/vnd.tiddlywiki
 
-The relative importance of an [[action|Vocabulary/Action]] or [[project|Vocabulary/Project]]. A priority has a key such as `A`, a name, a short name and a position in the priority order.
+The relative importance of an [[action|Action]] or [[project|Project]]. A priority has a key such as `A`, a name, a short name and a position in the priority order.

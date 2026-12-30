@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Visibility
+title: Visibility
 type: text/vnd.tiddlywiki
 
-Whether a [[member|Vocabulary/Member]] or control is shown. Hiding a grouping control can leave the saved grouping in use.
+Whether a [[member|Member]] or control is shown. Hiding a grouping control can leave the saved grouping in use.

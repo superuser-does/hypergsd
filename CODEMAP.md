@@ -27,7 +27,7 @@ Item types and realms are tags. Dashboard membership, layout and extension point
 | Core requirement | >= 5.4.0 |
 | Source inventory | `git ls-files plugins` lists tracked members by plugin. |
 | Docs | `readme.tid` is the stub entry point; the API documentation set lives as flat-titled content tiddlers in the site edition's `editions/site/tiddlers/` (tagged `Documentation`/`HyperGSD API`, indexed from `HyperGSD API`) |
-| Vocabulary | `editions/site/tiddlers/Vocabulary.tid` pairs each term with its definition from the `Vocabulary` tag. The `vocabulary/` folder contains one `Vocabulary/<term>` tiddler per file, separate from the API pages. |
+| Vocabulary | `editions/site/tiddlers/Vocabulary.tid` lists the definitions tagged `Vocabulary`. Each file in `vocabulary/` uses the term as its title. Where a term also has API documentation, the API page has the suffix ` (API)`. |
 | Versions | `editions/site/tiddlers/versions/` holds the release notes tagged `Version history` and the standalone migration from 0.15.0. |
 | Language | English (en-GB) |
 

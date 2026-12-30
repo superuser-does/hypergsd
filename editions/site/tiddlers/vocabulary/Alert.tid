@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Alert
+title: Alert
 type: text/vnd.tiddlywiki
 
-A notification that a [[reminder date|Vocabulary/Reminder date]] has arrived or passed.
+A notification that a [[reminder date|Reminder date]] has arrived or passed.

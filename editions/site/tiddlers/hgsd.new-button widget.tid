@@ -6,7 +6,7 @@ tags: Documentation [[HyperGSD API]]
 
 Use this widget when you need a custom button or are adding a new item type. For the standard + in a list heading, use the [[list creation buttons|Procedures and Globals]] instead.
 
-The widget opens the new-item modal with the given defaults. Unless you pass `gsd-calling-tiddler`, it uses the tiddler the button renders in as the caller. The caller is used by [[Inheritance]] and [[AfterCreation]]; it does not automatically set the project or contact picker.
+The widget opens the new-item modal with the given defaults. Unless you pass `gsd-calling-tiddler`, it uses the tiddler the button renders in as the caller. The caller is used by [[Inheritance|Inheritance (API)]] and [[AfterCreation]]; it does not automatically set the project or contact picker.
 
 ! Content and Attributes
 

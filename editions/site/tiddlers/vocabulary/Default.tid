@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Default
+title: Default
 type: text/vnd.tiddlywiki
 
-A value to use when no more specific choice applies. A creation default and a [[shared default|Vocabulary/Shared default]] for a list serve different purposes.
+A value to use when no more specific choice applies. A creation default and a [[shared default|Shared default]] for a list serve different purposes.

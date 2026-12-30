@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Status glyph
+title: Status glyph
 type: text/vnd.tiddlywiki
 
-The compact mark for a [[status|Vocabulary/Status]] on a row, for example `n` for Next. `hgsd-row-glyph` reads `Lists/Row/next` and falls back to the first letter of the status.
+The compact mark for a [[status|Status]] on a row, for example `n` for Next. `hgsd-row-glyph` reads `Lists/Row/next` and falls back to the first letter of the status.

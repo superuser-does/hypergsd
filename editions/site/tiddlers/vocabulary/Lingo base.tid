@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Lingo base
+title: Lingo base
 type: text/vnd.tiddlywiki
 
-The common prefix for a group of [[Lingo keys|Vocabulary/Lingo key]]. A local `lingo-base` can supply `$:/language/hypergsd/Sections/`. The `$hgsd.pick-filter` widget takes a `language-base` parameter.
+The common prefix for a group of [[Lingo keys|Lingo key]]. A local `lingo-base` can supply `$:/language/hypergsd/Sections/`. The `$hgsd.pick-filter` widget takes a `language-base` parameter.

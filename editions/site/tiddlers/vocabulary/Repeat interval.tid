@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Repeat interval
+title: Repeat interval
 type: text/vnd.tiddlywiki
 
-The number of days between [[occurrences|Vocabulary/Occurrence]] of a repeating reminder.
+The number of days between [[occurrences|Occurrence]] of a repeating reminder.

@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Target
+title: Target
 type: text/vnd.tiddlywiki
 
 The item or field an operation changes. When you add a prerequisite, the target is the action whose `gsd_prerequisites` list changes.

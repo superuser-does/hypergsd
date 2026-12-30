@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Project
+title: Project
 type: text/vnd.tiddlywiki
 
-A collection of [[actions|Vocabulary/Action]] and optional [[sub-projects|Vocabulary/Sub-project]] aimed at one outcome. “Organise the workshop” can include “Book the hall” and “Invite speakers”.
+A collection of [[actions|Action]] and optional [[sub-projects|Sub-project]] aimed at one outcome. “Organise the workshop” can include “Book the hall” and “Invite speakers”. [[API details|Project (API)]]

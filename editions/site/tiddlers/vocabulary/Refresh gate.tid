@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Refresh gate
+title: Refresh gate
 type: text/vnd.tiddlywiki
 
-A check that lets relevant changes reach a [[list|Vocabulary/List]], [[panel|Vocabulary/Panel]] or other part of the display without refreshing it for every edit.
+A check that lets relevant changes reach a [[list|List]], [[panel|Panel]] or other part of the display without refreshing it for every edit.

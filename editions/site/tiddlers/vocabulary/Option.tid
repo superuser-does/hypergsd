@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Option
+title: Option
 type: text/vnd.tiddlywiki
 
-One way of grouping or sorting a [[list|Vocabulary/List]]. An option can be registered without being offered on every list.
+One way of grouping or sorting a [[list|List]]. An option can be registered without being offered on every list.

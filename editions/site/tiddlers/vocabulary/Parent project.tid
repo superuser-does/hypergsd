@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Parent project
+title: Parent project
 type: text/vnd.tiddlywiki
 
-The [[project|Vocabulary/Project]] that contains a [[sub-project|Vocabulary/Sub-project]]. The child records its parent’s title in `gsd_project`.
+The [[project|Project]] that contains a [[sub-project|Sub-project]]. The child records its parent’s title in `gsd_project`.

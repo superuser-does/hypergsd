@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Member title
+title: Member title
 type: text/vnd.tiddlywiki
 
-The full title of a [[member|Vocabulary/Member]] tiddler. Saved organisation preferences use member titles. List authors specify defaults with short [[option keys|Vocabulary/Option key]].
+The full title of a [[member|Member]] tiddler. Saved organisation preferences use member titles. List authors specify defaults with short [[option keys|Option key]].

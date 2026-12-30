@@ -8,7 +8,7 @@ System tags are the integration surface: tag your tiddler and the framework pick
 
 ;[[$:/tags/hypergsd/Types|Type tag list]]
 :Register a new item type.
-;[[$:/tags/hypergsd/Inheritance|Inheritance]]
+;[[$:/tags/hypergsd/Inheritance|Inheritance (API)]]
 :Add tags when the modal creates an item.
 ;[[$:/tags/hypergsd/ViewPlacement|ViewPlacement]]
 :Place a type’s templates above or below the body.

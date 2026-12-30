@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Ungrouped rows
+title: Ungrouped rows
 type: text/vnd.tiddlywiki
 
 Rows with no value for the current grouping. “Include ungrouped” can show them in a “No group” section. Selecting “None” turns grouping off instead.

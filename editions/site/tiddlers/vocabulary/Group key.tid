@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Group key
+title: Group key
 type: text/vnd.tiddlywiki
 
-The value identifying one [[group|Vocabulary/Group]], such as a project title or a status value.
+The value identifying one [[group|Group]], such as a project title or a status value.

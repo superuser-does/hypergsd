@@ -2,7 +2,7 @@ caption: Sorting dimensions
 tags: Documentation [[HyperGSD API]]
 title: Sorting dimensions
 
-Use ''Sort by'' to order a flat list or the items within each group. Sorting doesn't move the group headings. HyperGSD remembers your choice separately for each list on each page, including each [[project|Project]].
+Use ''Sort by'' to order a flat list or the items within each group. Sorting doesn't move the group headings. HyperGSD remembers your choice separately for each list on each page, including each [[project|Project (API)]].
 
 !! Default order or Title A–Z?
 

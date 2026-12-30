@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Dashboard
+title: Dashboard
 type: text/vnd.tiddlywiki
 
-A page bringing together [[lists|Vocabulary/List]] for review. In Settings, look under Lists → Dashboards. `Lists/Dashboard` names the main dashboard’s tag-list.
+A page bringing together [[lists|List]] for review. In Settings, look under Lists → Dashboards. `Lists/Dashboard` names the main dashboard’s tag-list.

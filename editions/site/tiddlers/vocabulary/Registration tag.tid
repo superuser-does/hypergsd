@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Registration tag
+title: Registration tag
 type: text/vnd.tiddlywiki
 
-The tag a tiddler carries to join a [[tag-list|Vocabulary/Tag-list]]. For example, `$:/tags/hypergsd/ProjectView` puts a member in [[Project view|Vocabulary/Project view]].
+The tag a tiddler carries to join a [[tag-list|Tag-list]]. For example, `$:/tags/hypergsd/ProjectView` puts a member in [[Project view]].

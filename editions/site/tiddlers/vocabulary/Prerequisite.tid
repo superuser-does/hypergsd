@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Prerequisite
+title: Prerequisite
 type: text/vnd.tiddlywiki
 
-The [[action|Vocabulary/Action]] named under “Depends on:”. On that action, “Pre-requisite of:” shows the same [[dependency|Vocabulary/Dependency]] in reverse.
+The [[action|Action]] named under “Depends on:”. On that action, “Pre-requisite of:” shows the same [[dependency|Dependency]] in reverse.

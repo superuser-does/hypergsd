@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Tag-list
+title: Tag-list
 type: text/vnd.tiddlywiki
 
-A tag together with the ordered [[members|Vocabulary/Member]] that carry it. In `hgsd-portions-core`, `tag-list` holds the tag title, for example `$:/tags/hypergsd/ProjectView`. The tag tiddler’s `list` field can specify order without naming every member.
+A tag together with the ordered [[members|Member]] that carry it. In `hgsd-portions-core`, `tag-list` holds the tag title, for example `$:/tags/hypergsd/ProjectView`. The tag tiddler’s `list` field can specify order without naming every member.

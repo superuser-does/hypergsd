@@ -2,22 +2,10 @@ tags: Documentation
 title: Vocabulary
 type: text/vnd.tiddlywiki
 
+We use these terms when developing ~HyperGSD and designing its data model. You can also follow the links to see how things fit together. For example, start with [[Project]] to see how it relates to an [[Action]] or a [[Sub-project]].
+
 <dl>
-
 <$list filter="[tag[Vocabulary]!is[draft]]">
-
-<dt>
-
-<$link><$text text={{{ [<currentTiddler>removeprefix[Vocabulary/]] ~[<currentTiddler>] }}}/></$link>
-
-</dt>
-
-<dd>
-
-<$transclude/>
-
-</dd>
-
-</$list>
-
+<dt><$link><$text text={{{ [<currentTiddler>removeprefix[Vocabulary/]] ~[<currentTiddler>] }}}/></$link></dt>
+<dd><$transclude/></dd></$list>
 </dl>

@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Type tag
+title: Type tag
 type: text/vnd.tiddlywiki
 
-The tag that identifies an [[item|Vocabulary/Item]] of a given [[type|Vocabulary/Type]]. `GSD/Contexts` doubles as the context type tag and the title of the Contexts page.
+The tag that identifies an [[item|Item]] of a given [[type|Type]]. `GSD/Contexts` doubles as the context type tag and the title of the Contexts page.

@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Membership
+title: Membership
 type: text/vnd.tiddlywiki
 
-One [[member|Vocabulary/Member]]’s association with one [[tag-list|Vocabulary/Tag-list]]. The same member can have different [[portions|Vocabulary/Portion]] and visibility in two lists.
+One [[member|Member]]’s association with one [[tag-list|Tag-list]]. The same member can have different [[portions|Portion]] and visibility in two lists.

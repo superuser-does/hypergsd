@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Seed
+title: Seed
 type: text/vnd.tiddlywiki
 
-A starting value supplied for one [[creation|Vocabulary/Creation]], such as `gsd-project` on `$hgsd.new-button`.
+A starting value supplied for one [[creation|Creation]], such as `gsd-project` on `$hgsd.new-button`.

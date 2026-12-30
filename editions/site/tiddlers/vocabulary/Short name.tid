@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Short name
+title: Short name
 type: text/vnd.tiddlywiki
 
 A compact form of a name. For example, `Lists/Priorities/Short/A` gives the short name of priority `A`.

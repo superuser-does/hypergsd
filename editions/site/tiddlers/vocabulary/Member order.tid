@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Member order
+title: Member order
 type: text/vnd.tiddlywiki
 
-The sequence of [[members|Vocabulary/Member]] in a [[tag-list|Vocabulary/Tag-list]]. Dragging a list in Project view changes its position among lists, not the order of actions inside it.
+The sequence of [[members|Member]] in a [[tag-list|Tag-list]]. Dragging a list in Project view changes its position among lists, not the order of actions inside it.

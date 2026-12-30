@@ -133,7 +133,8 @@ type: text/vnd.tiddlywiki
 </$action-confirm>
 \end
 
-Back up your wiki, update the ~HyperGSD plugins you use, then save and reload. Drag [[Migrating from HyperGSD 0.15.0]] into your wiki and open it there.
+Back up your wiki, update the ~HyperGSD plugins you use, then save and reload.
+Drag [[Migrating from HyperGSD 0.15.0]] into your wiki to import it, and then press this button:
 
 <$button actions=<<migration.actions>>>Migrate HyperGSD settings</$button>
 
@@ -144,6 +145,7 @@ Back up your wiki, update the ~HyperGSD plugins you use, then save and reload. D
 
 </details>
 
-The button copies settings and translations to their new titles and updates registration tags and fields. It skips existing settings and open drafts. You can run it again. There is no need to turn off timestamps.
+The button will copy settings and language keys to their new titles, as well as updating [[registration tags|Registration tag]] and fields. It skips existing settings and open drafts.
+There is no need to turn off timestamps.
 
-Save and reload afterwards. If you use Drawers, check your drawer against the updated `Drawers/GSD` example. The button does not rewrite local copies of plugin code or other wikitext.
+Save and reload afterwards. If you use Drawers, check your drawer against the updated [[Drawers/GSD]] example. The button does not rewrite local copies of plugin code or other wikitext.

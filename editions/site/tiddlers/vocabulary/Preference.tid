@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Preference
+title: Preference
 type: text/vnd.tiddlywiki
 
-A saved choice for a [[list|Vocabulary/List]]. A [[host choice|Vocabulary/Host choice]] can override the [[shared default|Vocabulary/Shared default]] without changing it.
+A saved choice for a [[list|List]]. A [[host choice|Host choice]] can override the [[shared default|Shared default]] without changing it.

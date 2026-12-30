@@ -5,7 +5,7 @@ tags: Documentation [[HyperGSD API]]
 title: Ticklers
 type: text/vnd.tiddlywiki
 
-A tickler is an [[Action]] with a reminder date.
+A tickler is an [[Action|Action (API)]] with a reminder date.
 
 |!Field |!Meaning |
 |`gsd_tickler_date` |Reminder date as a ~TiddlyWiki date string at midnight UTC. |

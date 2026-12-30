@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Dependency
+title: Dependency
 type: text/vnd.tiddlywiki
 
 If “Send invitations” depends on “Set the date”, the date action is the prerequisite and the invitation action is its dependant. Only “Send invitations” stores the link in `gsd_prerequisites`.

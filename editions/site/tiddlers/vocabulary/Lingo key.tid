@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Lingo key
+title: Lingo key
 type: text/vnd.tiddlywiki
 
 The lookup name for translatable text. With the Sections base, `Status/next` looks up `$:/language/hypergsd/Sections/Status/next`.

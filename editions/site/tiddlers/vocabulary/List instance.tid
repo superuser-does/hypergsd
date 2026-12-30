@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/List instance
+title: List instance
 type: text/vnd.tiddlywiki
 
-One appearance of a [[list|Vocabulary/List]] on a [[host|Vocabulary/Host]]. The main dashboard and the Action dashboard can use the same [[list definition|Vocabulary/List definition]].
+One appearance of a [[list|List]] on a [[host|Host]]. The main dashboard and the Action dashboard can use the same [[list definition|List definition]].

@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Numbered portion
+title: Numbered portion
 type: text/vnd.tiddlywiki
 
 A slot in the sequence `1`, `2`, `3`, … . On hosts that use portions, members with no explicit position occupy `Portion/1`.

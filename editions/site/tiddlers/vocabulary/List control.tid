@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/List control
+title: List control
 type: text/vnd.tiddlywiki
 
-An individual control in the [[strip|Vocabulary/Strip]], such as the contact filter in “Actions by contact”. Extra controls register under `ListControls`. The `hgsd-host-list-heading` field matches the resolved heading of the list that displays the control.
+An individual control in the [[strip|Strip]], such as the contact filter in “Actions by contact”. Extra controls register under `ListControls`. The `hgsd-host-list-heading` field matches the resolved heading of the list that displays the control.

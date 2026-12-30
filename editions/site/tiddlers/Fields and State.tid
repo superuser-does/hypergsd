@@ -12,7 +12,7 @@ modified: 20261113191135000
 |~|waiting |Actions only |
 |~|future |Actions and Projects |
 |~|active |Projects only |
-|~|Custom |See [[Action]] for status vocabulary overrides. |
+|~|Custom |See [[Action|Action (API)]] for status vocabulary overrides. |
 |gsd_complete |false | |
 |~|true | |
 |gsd_comp_date |''TW date string'' |Stamped on completion, cleared on un-check |

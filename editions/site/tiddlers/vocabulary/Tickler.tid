@@ -1,5 +1,5 @@
 tags: Vocabulary
-title: Vocabulary/Tickler
+title: Tickler
 type: text/vnd.tiddlywiki
 
-A reminder that brings an [[action|Vocabulary/Action]] back to attention. The Ticklers dashboard collects actions by [[reminder date|Vocabulary/Reminder date]].
+A reminder that brings an [[action|Action]] back to attention. The Ticklers dashboard collects actions by [[reminder date|Reminder date]].

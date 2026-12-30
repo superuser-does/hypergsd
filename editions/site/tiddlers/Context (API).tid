@@ -1,5 +1,5 @@
 caption: Context
-title: Context
+title: Context (API)
 tags: Documentation [[HyperGSD API]]
 
 ! Summary
@@ -12,7 +12,7 @@ A context describes where or how an action happens. Unlike the other types, cont
 
 * Tag actions and projects with one or more contexts. The contextualise button appears on incomplete rows of either type.
 * The contextualise button also creates contexts: a typed name matching no tiddler is created tagged `GSD/Contexts` and applied to the action in one step.
-* The + on a context page preselects that context in the modal. The capture sidebar's context selector is a separate default. See [[Inheritance]] for when the caller's tags are applied.
+* The + on a context page preselects that context in the modal. The capture sidebar's context selector is a separate default. See [[Inheritance|Inheritance (API)]] for when the caller's tags are applied.
 * Contexts are excluded for contacts and references.
 
 !! Field Variables
