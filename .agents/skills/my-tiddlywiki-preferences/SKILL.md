@@ -1,6 +1,6 @@
 ---
 name: my-tiddlywiki-preferences
-description: How I want TiddlyWiki work done — British English, names spelled out in full, comment policy, tiddler formatting and stylesheet conventions, plans before builds. Engine mechanics live in the TiddlyWiki-mechanics skill.
+description: Use when writing TiddlyWiki code or documentation.
 ---
 # Language and naming
 
@@ -11,13 +11,13 @@ description: How I want TiddlyWiki work done — British English, names spelled 
 
 # Workflow
 
-- **Plans before builds**: propose the change set, wait for the go-ahead.
+- **Plans before builds**: agree the scope before implementation. Once approved, carry it through and verify it without asking again for routine steps.
 - **Versioning**: releases are `X.Y.0`; the in-flight working version is `X.Y.1`. Never bump or edit version numbers yourself — versioning is entirely the user's move; the scheme here is context for reading versions, not an instruction to change them.
 - **Park, don't delete**: when a shipped plugin member stops being used on a surface, untag it from the page/tag list rather than deleting the tiddler — external references by title (user overrides, visibility configs, lingo keys) keep resolving.
 - **Recommend changes only** for `README.md` anywhere in the repository and for human-written pages. Check the tiddler header: both `creator` and `modifier` must be populated to mark a page as human-written. Never edit these files directly.
 - **Other repository files**, including unsigned site tiddlers and `readme.tid`, follow the agent's current editing permissions. When edits are authorised, do not ask again just because a file is in `tiddlers/`. Ask before changing live wiki content outside the repository.
 - **Never tick items off the user's own task list** — completing a GSD action (stamping `gsd_complete`/`gsd_comp_date`) is the user's move, even after they verify the work.
-- **Never delete shadow tiddlers without asking first** — they may contain intentional overrides.
+- **Preserve local overrides.** A plugin supplies a shadow; a real tiddler at that title overrides it. Ask before removing an override, even if it looks out of date. Its tags or order may be deliberate.
 - **Users don't know CSS**: prefer markup-level/native mechanisms over new stylesheet rules; when the markup can do it, delete the rule.
 - **Prefer wikitext syntax over its HTML equivalent** wherever both exist — `//text//` over `<i>`, `''text''` over `<b>`/`<strong>`, `~~text~~` over `<sub>`-style charades. Reach for HTML elements only when wikitext cannot express the structure (and even then, prefer a core class over custom CSS).
 - Benchmarks are always welcome — run them when a performance question appears.
@@ -34,11 +34,12 @@ description: How I want TiddlyWiki work done — British English, names spelled 
 
 - Always leave a newline after headings (`!`, `!!`, `!!!`). Always leave a newline before the START of a list block (lines starting with `#`, `*`, `;`, or `:`), but NEVER between individual list items. **List items run on ONE line — never hard-wrap an item's text at a column**: a wrapped continuation line splits the item, its tail rendering as stray paragraph text between the list blocks (a shipped doc's eight-item list parsed as two items plus paragraph fragments until every item was unwrapped). For description lists, the term (`;`) and definition (`:`) are part of the same list block — no newlines between pairs.
 - **Whitespace management**: `\whitespace trim` as the first pragma in UI and widget tiddlers; **DO NOT** include it in stylesheets or dictionary tiddlers.
-- **No backticks**: never use backticks for string construction or interpolation — standard double quotes or variable/filter lookups.
+- **Backticks** are for inline code in documentation, including field names, variables and literal paths. Do not use them for string construction or interpolation in wikitext; use double quotes or variable/filter lookups.
 - **Shortcut conditionals**: `<%if ... %>` and `<%endif%>`, never `<$endif%>`.
 - **Explicit ends**: every `\procedure`/`\widget` ends with an explicit `\end` — a single `\` breaks global registration.
 - **Indentation in code blocks is 2 spaces**: one nesting level = +2; attribute continuation lines sit at their governing tag's indent + 2 (never aligned to the first attribute). Only already-indented code — never create indents or linebreaks for style, and never re-indent triple-quoted content where whitespace is literal output. Comment interiors keep their prose alignment.
-- **Filename matching**: filenames for `.tid` files match their `title:` field exactly. Standard tiddlers use the title (`My Tiddler.tid`); system/override tiddlers in a wiki's `tiddlers/` folder replace `/` and `:` with `_` (`$__plugins_Foo_ui_bar.tid`); plugin source files' relative path matches the title suffix (`plugins/Foo/ui/bar.tid`).
+- **Filename matching**: filenames for `.tid` files match their `title:` field exactly. Standard tiddlers use the title (`My Tiddler.tid`); system/override tiddlers in a wiki's `tiddlers/` folder replace `/` and `:` with `_` (`$__plugins_Foo_ui_bar.tid`); plugin source files' relative path matches the title suffix (`plugins/Foo/ui/bar.tid`). Move the source with a renamed plugin title, following the owning tree’s convention for config and registration paths. Check tests and scripts that read files by path as well as links by title.
+- **Site folders are not title prefixes.** Keep definitions under `editions/site/tiddlers/vocabulary/` and release notes and migration guides under `versions/`. Use plain titles, including `Project` and `Migrating from HyperGSD 0.15.0`. Keep the `Vocabulary` and `Version history` indices at the site tiddler root. See [Vocabulary and API pages](../hypergsd-maintenance/references/naming-and-upgrades.md#vocabulary-and-api-pages).
 - **Header separation**: exactly one blank line between the tiddler headers (title, tags) and the first pragma.
 - **Pragma blocks**: all pragmas (`\whitespace trim`, `\procedure`, `\widget`) on consecutive lines — NEVER a blank line within the block (it terminates global registration).
 - **Trailing newlines**: files without a final newline are stripped deliberately — never restore, flag or "clean up" one.

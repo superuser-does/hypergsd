@@ -1,21 +1,18 @@
 ---
 name: tiddlywiki-develop-with-playwright
-description: Develop and test TiddlyWiki tiddlers locally — edit sources, verify headlessly in node, verify in a local browser via Playwright, and only then deploy. Use when building or debugging TiddlyWiki plugins, wikitext or wiki content.
-tools: ['bash']
+description: Use when testing TiddlyWiki locally with Node or Playwright.
 ---
 
-Work locally first; a deployed wiki is only for final verification. Try the steps in order and move to the next only when the current one cannot answer the question:
+# Local TiddlyWiki verification
+
+Start with the smallest check that exercises the behaviour. Use a browser for real interactions, layout, downloads and persistence. Deployment is not a normal test step.
 
 1. **Edit sources locally** — plugin tiddlers in the plugin repository's `plugins/<name>/` folders; wiki content tiddlers in the wiki folder's `tiddlers/` directory.
 2. **Verify headlessly** (fast, no browser) — parse checks and behaviour tests in node.
-3. **Verify in the browser locally** — a local server + Playwright.
-4. **Verify on a deployed server** (rarely) — final confirmation only.
+3. **Verify in a local browser** — prefer a generated offline file. Use a disposable server for sync-specific behaviour.
+4. **Deployed wiki** — only for an explicitly requested check, never as a fixture.
 
-Things you SHOULD AVOID:
-
-1. DO NOT read or edit a saved single-file wiki (`index.html` and friends) directly — it is an export, not a source.
-2. DO NOT use `$tw.wiki.addTiddler()` to modify **plugin** tiddlers on a running wiki — in-memory edits are ephemeral and, if saved, become shadow tiddlers that override the plugin files. Edit the source file under the plugin repository's root `plugins/` instead (never a staged or generated copy inside a wiki's `plugins/` folder), then restart the server (rule below).
-3. DO NOT change the `modified` timestamp, or alter the content, of any real tiddler in the wiki's `tiddlers/` folder while testing. Test with scratch tiddlers and delete them when done.
+Treat exported HTML as a test artefact, not a source file. Do not modify plugin members with `wiki.addTiddler()` in a running user wiki: saving creates a real override. Edit the owning repository plugin and rebuild. Never use a live wiki as the harness target, import user records as test data, rewrite a real `modified` timestamp or manage `$:/StoryList` as test cleanup.
 
 ## How to read TiddlyWiki docs
 
@@ -29,6 +26,8 @@ grep -rn "firstnonempty" <TiddlyWiki5-checkout>/editions/tw5.com/tiddlers/
 
 Use `tests/lib/harness.js`: `boot()` uses the family fixture, `boot("fixture-absent")` uses the core-only fixture, and `makeRender(wiki, doc, $tw)` renders with the standard global imports. Use `resetFixtures(wiki)`, `t(name, got, want)` and `finish(label)` rather than building another harness.
 
+Run `node tests/run-all.js <substring>` for a focused check, `npm test` for all Node suites. The runner sets UTC; use `TZ=UTC` for direct runs. Browser scripts and benchmarks are separate. Keep probes in the configured scratch directory and resolve repository modules from the checkout. Do not point `boot()` at a user wiki.
+
 - **Parse audit:** use `tests/stray-markup-test.js` for literal widget tags and stray `>` text. A pragma's `set` node holds its body unparsed; parse the body separately or render an actual call.
 - **DOM assertions:** use `findByTag`, `findByClass` and `textOf`. fakeDOM elements have `.tag`, `.attributes` and `.children`, not `.tagName` or aggregate `.textContent`.
 - **Actions:** find the actual widget and invoke its actions in scope, e.g. `checkbox.invokeActionString(checkbox.checkboxCheckActions, checkbox, {type: "click"})`. Assert the saved fields and, after refreshing, the rendered result; rendering alone does not run actions.
@@ -37,32 +36,44 @@ Caveats from real test runs:
 
 - **Boot against a disposable wiki, never a real one**: set `$tw.boot.argv = ["<fixture-wiki-folder>"]`. Booting with an empty argv uses the process working directory as the wiki — if that is ever a real wiki root, the filesystem syncer writes every harness fixture tiddler into `tiddlers/`, where empty stubs can silently shadow plugin tiddlers.
 - Widget constructors all report `constructor.name === "Widget"` (TW's prototypal style) — identify widgets by `parseTreeNode.tag`, never by class name.
-- `action-navigate` calls `getBoundingClientRect`, which fakeDOM lacks; patch it out on a rendered throwaway button instance if your action chain navigates.
+- `action-navigate` uses `getBoundingClientRect`, which fakeDOM lacks. First check whether navigation should occur. A renamed setting can make a fixture silently use the default. For HyperGSD check `$:/config/hypergsd/creation/navigate-after/action` or `/project` under the same prefix. Use the browser to test navigation itself.
 - Popup `$reveal type="popup"` needs state text of the form `(x,y,w,h)` — e.g. `wiki.addTiddler({title: "$:/state/popup/example", text: "(0,0,1,1)"})`.
 - A pragma appearing mid-wikitext (after other content) is NOT processed — hoist `\procedure`/`\widget` blocks to the top of the harness text. The same bites runtime-registered clones: `addTiddler`ing a `\widget` body that still carries the file's `title:`/`tags:` header lines leaves the pragma inert — strip headers (everything through the first blank line) first.
-- **Probe-file escaping (the recurring one):** in JS probe files, `$` in strings needs NO escaping — write `$:/tags/Global` raw. A doubled `\\$` in source (a habit from shell heredocs) stays a literal backslash in the value, silently breaking every `$:/` lookup in the string (symptom: "Undefined widget", empty imports, filters matching nothing) while identical-looking code from a working file passes. When a probe misbehaves, `cat -A` the line and compare bytes against a known-good harness before trusting the logic.
+- Write probe wikitext with `String.raw` or JSON-encode it. A lost backslash in `\procedure` can leave a button with no registered actions. Preserve `$` through shell quoting. Use the same Global imports and block/inline mode as the real caller.
 - **`Error.stackTraceLimit` defaults to 10** — stacks captured in instrumentation get truncated mid-chain and look impossible (a widget refresh with no caller). Set `Error.stackTraceLimit = 60` before capturing.
-- **`$refresh` return value ≠ gating:** refresh.js's permit branch is `return this.refreshChildren(...)` — a PERMITTED descent whose children changed nothing still returns false. When debugging refresh-gating widgets, instrument the filter evaluation, never the return value.
+- `$refresh` can skip all children and return `true`, or visit them and return `false`. Observe the child or instrument `refreshChildren`. Test scoped admission of a real write and a deletion, plus rejection of unrelated changes.
 - **Refresh-map entries for never-created titles read as deletions** — `w.refresh({X: {title: X}})` without a prior `addTiddler(X)` makes `[!is[tiddler]]`-style runs match (the iterator resolves `wiki.getTiddler(X)` → null). For an "unrelated edit" benchmark/case, always addTiddler first — otherwise you are measuring the deletion path.
 - **fakeDOM element nodes expose no aggregated textContent** — reading `.textContent` on an element returns undefined/empty; walk children recursively and collect text-node content. Also `JSON.stringify` on fakeDOM nodes throws (parentNode cycles) — never stringify a node subtree.
 - **Run date-sensitive harnesses with `TZ=UTC`** — procedures that compare stored UTC date strings against the LOCAL calendar date disagree with `toISOString()`-built fixtures in any non-UTC zone, and passes can diverge between local and UTC midnight.
 - **Array-valued assertions in test helpers are vacuously true** — a helper shaped `t(name, ok, extra)` with `if (!ok)` passes ANY array (arrays are truthy), so `[a, b]`-form assertions never fail. Guard with an explicit deep compare (`if (Array.isArray(ok)) ok = JSON.stringify(ok) === JSON.stringify(extra)`). When reviving or editing a stale test file, check the helper first — a suite that "passes" after a behaviour change may be silently vacuous.
-- **Fixture-boot warnings about missing plugins are benign** when the fixture's `plugins/` folder symlinks/auto-loads the plugins anyway — folder auto-discovery loads every subfolder regardless of what `tiddlywiki.info` lists.
-- **Battery drift after string/UI edits:** changes to labels, lingo keys and sidebar order surface in a test battery as stale expectations, not code bugs — check the live value before touching the plugin. Worked set: `<q>`-wrapped labels lose their quotation marks in textContent (assert the unquoted text PLUS a structural `q`-element check); renames move lingo keys and render targets; a thin-space `&#8201;` entity in a label breaks exact-equality checks; a config-tiddler rename silently no-ops a test's kill switch; and a sidebar block reorder via entry RETAGGING must also update the block tag-list `list` fields — stale lists make within-block order fall back to alphabetical silently. After moving lingo keys, run an orphan audit: `grep -rhoE '\$:/language/<plugin>/[A-Za-z0-9/]+' <sources> | sort -u` then check each resolves in a booted wiki (trailing-slash lingo bases and runtime-assembled keys are expected "orphans"). When sweeping battery results, grep `"^FAIL |FAILURES|Error:"` — a loose case-insensitive `fail|error|stray` pattern false-positives on passing output.
+- Confirm plugin presence in the booted fixture. Resolve broken links and check for stale auto-loaded folders before ignoring a boot warning. Compare the family and main-plugin-only cases.
+- Trace a failing assertion to its contract. Compare the actual widget attributes, resolved Lingo text and written fields with the intended behaviour. Check structure as well as text, for example `<q>` elements have no quote characters in `textContent`. Do not change tests just to agree with the current implementation.
 - **`wiki.filterTiddlers(filter, w, {variables})` does NOT bind those variables** — the third argument is not a variable-binding options bag; unresolved `<var>` references return `[]` silently while the logic under test is fine. Bind variables where the engine does: `wiki.makeWidget(parser, {variables: {...}})`, or `$let`/`$set` in the probe's wikitext. Symptom signature: a filter that works pasted into the wiki but "fails" headlessly with variables involved.
 - **`enlist<var>` word-splits unquoted prose, and an attribute filtered transclusion keeps only the first word** — `{{{ [<x>!match[]] :else[enlist<fallback>] }}}` with fallback holding "Create tiddler X and add it" yields just "Create" (enlist treats its operand as a space-separated title list, splitting the sentence into words; attribute position then keeps only the first title). Use the variable title run `:else[<fallback>]` (one whole title), or `format:titlelist[]join[ ]` before enlisting. Symptom signature: a prose fallback renders as its first word, only in attribute position, and only for callers that pass no explicit value — shipped callers passing the parameter keep the fallback path unexercised, so the bug hides until a caller relies on it.
 - **fakeDOM renders SVG image transclusions as fallback LETTER text** — glyph-bearing rows acquire stray letters before titles, and substring matching over row text can match link CLASS names as well. Match row identity by exact class on the identifying element, never by row-div substring.
 - **Never print a filter-string variable as wikitext to probe it** — rendering `<<var>>` or `[<var>]` parses the value's brackets/`<refs>` as markup — `[tag[…]]` linkifies, a `<ref>` inside the value swallows following closers (one debug line can render literal `</$let>` text and "break" a healthy file). Probe such variables through `<$text text={{{ [<var>length[]] }}}/>` sinks or evaluate `[subfilter<var>]` and inspect the OUTPUT titles.
-- **`pkill -f` on a server pattern can kill your own wrapper** — a bash command whose text contains both the pkill and the launcher line matches its own cmdline and dies with the fresh server. Kill by PID or run the pkill and the relaunch as separate commands — and after any restart, curl the server and check the SERVED content, not just the exit code. The subtler form hit three times in one session: `pgrep -f "listen port=8199" | head -1` returns YOUR OWN wrapper's PID first; killing it leaves the old server holding the port, the new server dies quietly on EADDRINUSE (its nohup log is the only witness), and every subsequent test runs against STALE content — "the fix doesn't work" that is really "the fix was never served". Reliable pattern: match the node binary path (`pgrep -f "bin/tiddlywiki"` — no wrapper carries it), kill every match, then curl and assert the SERVED content reflects the change before testing anything.
 
 - **`$hgsd.pick`'s popup state title is `pick-<id>-<currentTiddler>`** — currentTiddler at the pick's render position, NOT the pick's write target. To open a picker's dropdown in fakeDOM, derive the title from the ambient currentTiddler; when unsure, walk the rendered tree for `$reveal type="popup"` widgets and read `getAttribute("state")` instead of guessing (the same walk lists every popup title a surface renders, the quick way to audit gate prefixes).
-- **`get[field]` over an ARRAY-valued field joins with plain spaces, unquoted** — so `get[...]enlist-input[]` round-trips only titlelist-QUOTED strings, which is exactly what `$action-listops` writes. A fixture that `addTiddler`s a JS array directly into a list field splits multi-word titles silently (symptom: one pill per word, "ZZ two words" becomes pills "ZZ" and "two words"). Write list fixtures through the real UI paths (click the buttons) or store the titlelist string (`"[[ZZ two words]]"`) — and assert through `get[]enlist-input[]`, never by reading the raw field.
+- Native `list` and `tags` fields serialise multi-word titles with brackets; arbitrary fields may not. Use the real write path or `$tw.utils.stringifyList` for a custom list. Check both stored data and the consumer’s `get[field]enlist-input[]` results.
 - **Core `<<tag>>` pills open `<<qualify "$:/state/popup/tag">>`** (via `$:/core/ui/TagTemplate`) — a popup prefix OUTSIDE `$:/state/popup/pick-`. Any `$refresh` gate whose subtree renders tag pills must admit `[prefix[$:/state/popup/tag]]` or the dropdown freezes shut while the pill itself renders fine.
 - **Finding buttons by label inside the new-item modal:** the title row's create button and a create-and-add button ("create X and add") BOTH contain "create", so a substring search grabs the wrong one first. Match create-and-add by "and add", the pick Add button by exact textContent equality with "add".
 - **The lingo family-count test counts the MERGED namespace across every plugin's language files** — a new lingo key in any SUB-plugin's `.multids` bumps the main lingo-test's count expectation just like a main-plugin key would; check which file the key landed in before "fixing" the count.
-- **Rendering the new-item modal headlessly, as tm-modal would:** `makeWidget` with variables `{currentTiddler: "$:/temp/gsd-new-state", "gsd-type", "gsd-status", "gsd-complete", "gsd-update-status", "gsd-calling-tiddler"}` over a block transclusion of `$:/plugins/yan/hypergsd/ui/new-gsd-modal` (context-inherit-test.js is the worked shape). Modal pick popups derive from that currentTiddler, and state written to the temps (`gsd-new-title`, `gsd-new-state`, the `add-*` pick temps) is seen by the next fresh render — re-render per staged write rather than trying to drive the live widget.
+- For the new-item modal follow `tests/context-inherit-test.js`. Pass the real `tm-modal` parameters to a block transclusion of `$:/plugins/yan/hypergsd/ui/new-gsd-modal`. Check `$:/temp/hypergsd/creation/state`, `data` and `title` under the same prefix. Verify `gsd-status-update` on the caller separately from `gsd-status` on the new item.
 
 ## Step 3: local browser testing
+
+Build the working site with `npm run build:site:dev` and open `output/dev/index.html` in a fresh browser context. Check `git status` before and after: a build can schedule a `$:/StoryList` save. Both `serve:site:dev` and `serve:site:release` can save directly to source. Use a disposable checkout for tests that need a server. Block network requests when checking a self-contained download.
+
+### Verify a draggable migration
+
+1. Run `node tests/run-all.js settings-upgrade`. Invoke the actual button in scope, not a reimplementation of its action string. Check for no writes on opening or previewing, cancellation, independent skips, an unmodified shadow, a real override and a blank destination. Verify timestamps and retained sources.
+2. After building the site, run `node tests/settings-upgrade-browser.js`. If `playwright` is not locally resolvable, set `HGS_PLAYWRIGHT` to an installed Playwright or Playwright Core module with a compatible Chromium. Check the module resolves; avoid paths tied to a particular Node version.
+3. Use the rendered link’s `dragstart` payload (`text/vnd.tiddler`) and dispatch `dragenter`, `dragover` and `drop` in each actual downloaded edition. Click **Import**, then operate the button **before reloading**. Injecting a tiddler object alone misses packaging and import defects.
+4. Change a destination after preview and before confirmation. Check the stored records after cancellation and confirmation. Save the result, open that file in a fresh context, rerun, reset a copied preference and verify the reset survives a further run. Check a separate project window for scope regressions.
+
+### Verify site documentation
+
+Compare tag membership with the built wiki and follow links by destination. For [Vocabulary and API pages](../hypergsd-maintenance/references/naming-and-upgrades.md#vocabulary-and-api-pages), open `#Vocabulary`, scope to its `.tc-tiddler-frame[data-tiddler-title="Vocabulary"] .tc-tiddler-body`, check the direct description-list children and exercise tag changes without reloading. Ignore intentional sample code when scanning for leaked markup.
 
 ### Check responsive HyperGSD lists
 
@@ -77,132 +88,42 @@ Deliver a full project edition; reduced scratch wikis are for internal compariso
 
 Build the single-file export with the edition's normal target. Open the exact export in a fresh browser session without injecting data or appending a navigation fragment. Check that the examples and controls are visible on launch, exercise the feature, and deliver the original export without saving browser changes into it.
 
-In HyperGSD use `npm run serve:site:dev` for the working edition. TiddlyWiki auto-loads folders under the wiki's `plugins/` even if `tiddlywiki.info` does not list them, so stale staged copies can interfere with the source plugins.
-
-```bash
-# start the local server (from the wiki folder)
-tiddlywiki . --listen
-
-# open a headed session (user can watch)
-playwright-cli -s=local open http://localhost:8080/ --headed
-```
+For a local server check `npm run serve:site:dev` in the disposable checkout. Inspect the actual listening address and confirm that the expected source was loaded. A stale `plugins/` folder in the staged wiki may auto-load even when it is not listed in `tiddlywiki.info`.
 
 **Server lifecycle:** track the process started for the review, keep its log, and stop that exact process afterwards. Verify the port is released; `EADDRINUSE` can leave an older wiki serving. After filesystem edits, restart the server, open a fresh page and verify a changed shadow's text before testing. UI edits on both development and release servers persist in the live wiki.
 
-**Real-data rule:** a local server serves the real wiki content and saves edits back to the wiki's `tiddlers/` folder. Never alter real tiddlers' content or `modified` timestamps while testing — create scratch tiddlers (distinctive titles help) and delete them afterwards:
+### Inspect a running page
 
-```bash
-# scratch tiddler for testing
-playwright-cli -s=local run-code 'await page.evaluate(() => {
-  $tw.wiki.addTiddler(new $tw.Tiddler({
-    title: "ZZ-test-scratch",
-    text: "scratch content"
-  }));
-});'
-
-# clean up afterwards
-playwright-cli -s=local run-code "await page.evaluate(() => \$tw.wiki.deleteTiddler('ZZ-test-scratch'));"
-```
-
-**Cleanup policy (standing rule):** delete the scratch tiddlers you created — and touch NOTHING else. `$:/StoryList` is the user's live list of OPEN tiddlers (their browsing session, shared by every browser window on the wiki). Never write, reset, "restore", or clear it; never close tiddlers on the user's behalf, including ones your navigation opened. An empty-looking story at session start is not a baseline — the user's own browser may have tiddlers open. Session teardown = scratch deletion only.
-
-**run-code output:** `run-code` surfaces only the function's return value — `return await page.evaluate(...)` prints under `### Result`; `console.log` output does not appear in the command output, so read `.playwright-cli/console-*.log` for page-side logs instead of wondering whether the code ran.
-
-### Inspecting wiki state
-
-```bash
-playwright-cli -s=local run-code 'const r = await page.evaluate(() => {
-  return $tw.wiki.filterTiddlers("[all[tiddlers]tag[example]limit[5]]");
-});
-console.log(r);'
-```
-
-### Inspecting rendered output of a tiddler
-
-```bash
-playwright-cli -s=local run-code 'const html = await page.evaluate(() => {
-  const title = "ZZ-test-scratch";
-  return $tw.wiki.renderText("text/html", "text/vnd.tiddlywiki",
-    $tw.wiki.getTiddlerText(title),
-    {variables: {currentTiddler: title}});
-});
-console.log(html);'
-```
-
-### Live filter testing
-
-```bash
-playwright-cli -s=local run-code 'async page => {
-  return JSON.stringify(await page.evaluate(() =>
-    $tw.wiki.filterTiddlers("[tag[nonexistent]else[active]]")));
-}'
-```
-
-### DOM locators and real interactions
+In Playwright, use `page.evaluate` for wiki state and return the result. Use locators for what the reader sees and clicks. A standalone `renderText` result is not evidence of correct imports, layout or interaction in the mounted page.
 
 ```js
-// a tiddler's visible frame (newest copy last — the story river can hold several)
-const frames = Array.from(document.querySelectorAll(".tc-tiddler-frame"))
-  .filter(x => x.getAttribute("data-tiddler-title") === title);
-const fr = frames[frames.length - 1];
-
-// rows: pick yours by title text inside the frame
-const rows = Array.from(fr.querySelectorAll(".tc-tiddler-frame *"))
-  .filter(r => (r.textContent || "").indexOf("ZZ-test-scratch") !== -1);
-
-// typing into an edit-text input needs the native setter or TW sees nothing
-const setVal = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-setVal.call(input, "new value");
-input.dispatchEvent(new Event("input", {bubbles: true}));
+const terms = await page.evaluate(() => $tw.wiki.filterTiddlers("[tag[Vocabulary]!is[draft]]"));
+const body = page.locator('.tc-tiddler-frame[data-tiddler-title="Vocabulary"] .tc-tiddler-body');
+await body.locator("dl > dt").first().waitFor();
+const displayed = await body.locator("dl > dt").allTextContents();
 ```
+
+Compare `displayed` with `terms` for the flat-titled glossary. Select the right frame before locating a repeated label. Use `getByRole("tab", …)` for Settings tabs, not `button`. Prefer `fill`, `click`, `press` and actual drag events over writing a value directly. In a disposable context, verify both the visible update and the underlying state. Close the context rather than restoring a shared browsing session.
 
 Navigate by dispatching `tm-navigate` on the NAVIGATOR widget — a rootWidget dispatch never reaches it (the handler lives on NavigatorWidget and services the event on its bubble-up path; walk the widget tree for `parseTreeNode.tag === "$navigator"` and dispatch there). Reveal/picker refreshes are synchronous, but give the page ~500–800 ms after clicks before asserting.
 
-## Print verification (media emulation + vision-model delegation)
+## Print and visual checks
 
-`@media print` rules can be verified without the print dialog: `page.emulateMedia({media: "print"})` applies them in the live viewport (note: backgrounds still render — emulation is not the print pipeline's background-dropping). Take a full-page screenshot, then hand the images to a vision-model delegate with a concrete yes/no checklist per screenshot — cheaper than interpreting DOM dumps, and it catches cascade failures a headless harness cannot (a specificity/ordering bug once shipped green through fakeDOM tests and only the screenshot caught it). Reset with `{media: "screen"}`.
+Use `page.emulateMedia({media: "print"})` to test the cascade. Inspect the screenshot and computed geometry. Browser emulation still paints backgrounds; verify the print output separately when that matters. See [Stylesheets and print layout](../tiddlywiki-mechanics/references/stylesheets.md#print-layout).
 
-### Visual verification when the current model cannot view images
-
-If the model in use reads images, view the screenshots yourself and skip this. When it does not, delegate the review to an image-capable subagent (glm-5.3-flash works): give its task the image paths to `read` plus numbered, literal questions with numeric targets ("measure the pixel gap between X and Y — target 4-6px"). Pixel forensics from a delegate caught what DOM probes missed twice in one session: a chevron whose svg BOX had clearance while its 29px-wide svg overlapped the text, and a mislabelled screenshot pair. Give it the intended design in one sentence so deviations have something to be measured against, and re-verify after each fix — first-round measurements also double as regression baselines.
-
-Session-state persistence trap: one playwright session is ONE page — temp/state tiddlers, fold states and scroll survive every `run-code` invocation, and a hash-only `goto` does NOT reload the page (so boot-time plugin changes need a `close` + fresh `open`, not a `goto`). Before screenshotting a state, read the governing state tiddler and normalise it by clicking — an A/B pair captured against an assumed state comes out swapped and the delegate reports "inverted logic" for a working feature.
+Use a fresh browser context between independent cases. Within a case, preserve the same page when checking live refresh. A hash-only navigation does not restart the wiki or prove persistence.
 
 Browser-side fixture traps (all bitten in practice):
 
-- `$tw.wiki.addTiddler()` in `page.evaluate` autosaves through the server: every fixture lands as a `.tid` in the SERVED wiki's `tiddlers/` folder — `git status` the wiki folder after any visual session and delete the fixtures.
-- `--listen credentials=` takes a FILE path (one `user:password` per line), not inline credentials; anonymous PUT stays 403.
 - A crashed page (TiddlyWiki's internal-error modal) plus a `page.goto` can leave the CLI in "does not handle the modal state" — `close` + `open` a fresh session rather than fighting it.
-- `page.reload()` on a TiddlyWiki page fires a `beforeunload` dialog (the syncer's change guard) and wedges the CLI in the same "does not handle the modal state" state — `dialog-dismiss` recovers, but prefer a fresh session over reloads; for a hard reload after a server restart, `close` + `open`.
-- Scope injected `<style>` tags by `id` and remove only by `id`: cleanup by content match (`querySelectorAll("style")` plus a regex on `textContent`) deleted the PLUGIN's own stylesheet element — shipped rules contain the same class names as trial overrides — and the page then measured a broken cascade (the portion columns computed `display: block`), misdirecting the diagnosis. `page.addStyleTag({id: …})`, and remove exactly that id.
+- A dirty page may prompt on reload. For persistence checks, save an offline copy and open the saved file in a fresh context. Do not dismiss prompts on a user’s wiki.
+- Keep the element handle returned by `page.addStyleTag({content: css})` and remove only that node. A text match can remove the plugin stylesheet as well.
 - CSS nesting defeats `Element.matches()`-based rule attribution: a stylesheet walker that recurses into `r.cssRules` skips parent rules carrying their own declarations, and Chromium returns nested selectors unresolved, so `el.matches(r.selectorText)` throws or misses for nested rules. When the question is "which rule sets this property", scan every rule's `cssText` for the declaration and filter candidates by hand instead of matching selectors against the element.
 - Capture one state per `run-code`: set the viewport, navigate via the navigator widget, wait for the expected visible element, then measure and screenshot. Do not write `$:/StoryList` to navigate a live wiki.
 
 ## Step 4: deployed wikis
 
-Only use a deployed server for final verification:
-
-```bash
-# persistent profile avoids re-authentication across sessions
-playwright-cli -s=deployed open https://<wiki-host>/ --headed --profile=/tmp/playwright-wiki
-```
-
-If the page lands on a login screen, ask the user to authenticate in the visible browser window, then wait and re-check.
-
-If a plugin tiddler has been corrupted and single-file HTML snapshots of the wiki exist, the original can be extracted from a snapshot's tiddler store:
-
-```bash
-python3 -c "
-import re, json
-with open('snapshot.html') as f:
-    html = f.read()
-m = re.search(r'<script class=\"tiddlywiki-tiddler-store\"[^>]*>(.*?)</script>', html, re.DOTALL)
-data = json.loads(m.group(1))
-for td in data:
-    if td.get('title') == '\$:/plugins/Foo/ui/some-tiddler':
-        print(td['text'])
-"
-```
+Only use a deployed server if specifically authorised. Verify the target and keep the session read-only unless the user asked for an edit. Stop at an authentication prompt for the supported sign-in flow. Never put credentials, reusable profiles or snapshots in the repository.
 
 ## Playwright troubleshooting
 
@@ -216,14 +137,7 @@ playwright-cli -s=local close                                   # close session
 
 ### Modal and dialog interference
 
-When a modal or draft dialog is open, most commands (click, eval, run-code) fail:
-
-```bash
-playwright-cli -s=local press Escape    # close modal
-playwright-cli -s=local dialog-accept   # dismiss "discard changes?" (stacks — repeat as needed)
-```
-
-Draft dialogs accumulate during testing; if many stack up, accept in a loop or reload.
+Distinguish a DOM modal from a browser dialog. Locate the modal’s own cancel or close button; do not assume Escape is bound. Handle an expected confirmation once, checking its message before accepting. Never blindly dismiss drafts or discard changes. For unexpected prompts, stop and inspect the page or start a fresh disposable session.
 
 ### Locator conflicts
 
@@ -239,5 +153,5 @@ playwright-cli -s=local click ".tc-modal-body select:first-of-type"
 For multi-step tests use `--filename` with a `.js` file containing a single `async page => { ... }` (avoids shell escaping):
 
 ```bash
-playwright-cli -s=local run-code --filename=/tmp/my-test.js
+playwright-cli -s=local run-code --filename="$TMPDIR/my-test.js"
 ```

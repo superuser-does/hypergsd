@@ -1,10 +1,18 @@
 # List Settings and performance checks
 
+## Identify the owner of each value
+
+- `Settings/Lists` includes dashboard settings under `Settings/Lists/Dashboard`, not in a sibling family. Check exact membership, order and the optional Contact and Context views. Do not replace a parent prefix across its subtree.
+- `group-enabled` and `sort-enabled` (`yes`/`no`) control capabilities. `group-control` and `sort-control` (`show`/`hide`) control the live UI. Fixed `group-by` is separate. Check `filter-by-parent-status` independently of organisation.
+- Definition defaults `hgsd-group-default` and `hgsd-sort-default` and call arguments `group-default` and `sort-default` take eligible organisation **keys**. Prefer `hgsd-organisation-key`; inspect `modules/organisation-options.js` for legacy fallback. The `hgsd-group-default()` function returns member titles, not the similarly named field. `default` sort keeps filter order; `modified-desc` means newest first.
+- Saved `hgsd-group` and `hgsd-sort` store **member titles**. Resolve the eligible choice from `$:/config/hypergsd/Lists/views/<host>/<heading>`, then `Lists/defaults/<heading>` under the same root, then the author default. Equal resolved captions share defaults. Keep the full suffix intact. Manual order and temporary fold state use different identities.
+- For a GroupBy member check `hgsd-group-label-filter` and `hgsd-group-heading-mode` (`plain` or `link`) in the rendered heading. Do not infer display mode from the label text.
+
 ## Verify offered options separately from saved choices
 
 - Run `node tests/run-all.js list-settings`, `node tests/run-all.js organisation-options`, and `node tests/run-all.js dashboard-list`. Use `tests/list-settings-test.js` to mount Settings and the live list from the same fixture. Test empty, populated and context-filtered lists: a declared `hgsd-type` determines eligibility even when no rows survive, and Settings must not evaluate the row filter to infer it.
 - Locate Settings selects by their bound `field` and member; read live grouping values from the `hgsd-group-option` widgets' `value` attribute in fakeDOM. Compare offered member titles, not selected values or captions. Check the Settings reset value `""` separately from explicit `none`, which overrides the grouping default. Check sort options by direct children and by `optgroup`, not just flattened values: empty categories disappear, singletons stay, and uncategorised sort choices have no `hgsd-sort-category` field.
-- Hide a saved option, assert the displayed fallback and row order, then restore visibility and verify the original selection returns without rewriting the stored choice. Separately exercise all `show-sort`/`show-group` combinations: the corresponding live control disappears, but Settings still offers and applies the choice and instance overrides still win. While grouping is active, hiding Group by must not disable include ungrouped.
+- Hide a saved option, assert the displayed fallback and row order, then restore visibility and verify the original selection returns without rewriting the stored choice. Separately exercise all `sort-control`/`group-control` combinations: the corresponding live control disappears, but Settings still offers and applies the choice and instance overrides still win. While grouping is active, hiding Group by must not disable include ungrouped.
 - When changing list declarations or caption resolution, compare the exact preference and fold-state titles before and after. Test dashboard mounting, ordinary and template transclusion, and a nested disclosure using the real caller scope, without injecting a dashboard's variables into a direct render.
 
 ## Separate choice construction, row sorting and refresh
