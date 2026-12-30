@@ -19,7 +19,7 @@ Before joining anything, decide:
 
 !! Join points, in build order
 
-# ''[[Type tag list]]'' — tag `$:/GSD/Event` with `$:/tags/hypergsd/Type` and set `hgsd-type: event`. Add `hgsd-tag-pill: yes` if items are tags. For statuses, adapt `hgsd-status-set` and `hgsd-status-default` as described in [[Action]]. Conversion remains action to project only.
+# ''[[Type tag list]]'' — tag `$:/GSD/Event` with `$:/tags/hypergsd/Types` and set `hgsd-type: event`. Add `hgsd-tag-pill: yes` if items are tags. For statuses, adapt `hgsd-status-set` and `hgsd-status-default` as described in [[Action]]. Conversion remains action to project only.
 # ''[[ViewPlacement]]'' — register a member with `hgsd-type-tag: $:/GSD/Event` and list the templates to render above or below the body.
 # ''Panel sections'' — members of `$:/tags/hypergsd/PanelTemplate` (with a Portion/''n'' claim) render in the view panel; the same tiddlers tagged `$:/tags/hypergsd/ModalTemplate` (with its own Portion claim) render as the new-item modal's attribute rows. Dual-context sections read `section-target`/`section-type`/`section-mode` instead of hard-coding `currentTiddler`.
 # ''List blocks'' — for each dashboard you want the type listed on, ship a member of that dashboard's tag list with `caption`, `hgsd-type` and a Portion claim. Visibility rides the dashboard's visibility base; order rides the tag list (the core-owned `list` field plus member `list-before`/`list-after` pins — users reorder via Settings, whose drag writes the list field).

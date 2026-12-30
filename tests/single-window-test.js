@@ -45,7 +45,7 @@ for (const fixture of ["fixture-wiki", "fixture-absent"]) {
   wiki.setText(action, "gsd_status", null, "waiting");
   view.widget.refresh({ [action]: { modified: true } });
   t("Child moves to the waiting list in the existing window", view.text.includes(action) && view.text.indexOf(action) > view.text.indexOf("Waiting actions"), true);
-  const placement = "$:/config/hypergsd/Placement/Project";
+  const placement = "$:/config/hypergsd/ViewPlacement/Project";
   add(placement, { text: "top" });
   view.widget.refresh({ [placement]: { modified: true } });
   t("Placement setting moves the project lists above the body", view.text.includes(action) && view.text.indexOf(action) < view.text.indexOf(notes), true);

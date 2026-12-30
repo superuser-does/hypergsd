@@ -2,7 +2,7 @@ caption: {{$:/language/hypergsd/Lists/CompletedActions}}
 description: {{$:/language/hypergsd/Settings/Lists/CleanupActions/Hint}}
 hgsd-type: action
 hgsd-filter: [gsd_complete[true]]
-hgsd-sort: completed-desc
+hgsd-sort-default: completed-desc
 tags: $:/tags/hypergsd/Lists/Cleanup
 title: $:/plugins/yan/hypergsd/ui/lists/cleanup-actions
 

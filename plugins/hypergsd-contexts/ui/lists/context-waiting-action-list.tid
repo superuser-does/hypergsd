@@ -2,10 +2,10 @@ caption: {{$:/language/hypergsd/Lists/WaitingActions}}
 description: {{$:/language/hypergsd/Settings/Lists/WaitingActions/Hint}}
 hgsd-type: action
 hgsd-filter: [gsd_status[waiting]gsd_complete[false]]
-hgsd-group: project
+hgsd-group-default: project
 tags: $:/tags/hypergsd/Lists/ContextAction
 title: $:/plugins/yan/hypergsd-contexts/ui/lists/context-waiting-action-list
 
-<$hgsd.list definition=<<thisTiddler>> filter="[tag<currentTiddler>]" show-sort="no" show-group="no"
+<$hgsd.list definition=<<thisTiddler>> filter="[tag<currentTiddler>]" sort-control="hide" group-control="hide"
   add-button="<<hgsd-new-button-action waiting>>"
-  default-group={{{ [{$:/state/hypergsd/context-group}match[false]then[none]else[project]] }}}/>
+  group-default={{{ [{$:/state/hypergsd/context-group}match[false]then[none]else[project]] }}}/>

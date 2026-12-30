@@ -29,9 +29,9 @@ title: $:/plugins/yan/hypergsd-ticklers/modules/alert-body
 </label>
 <!-- Alert members shift from NOW (a repeating tickler's stored date has already rolled forward, so shifting the stored date instead would double-shift); the shared widget carries the shift and the history append, and after-shift-actions binds the banner's deletion (the $button widget stops click propagation, so the catcher cannot see shift clicks) -->
 <$set name="tickler-alert-title" value=<<currentTiddler>>>
-<$list filter="[[$:/tags/hypergsd/Ticklers/Alert]] :and[tagging[]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/Ticklers/Alert/visibility/]get[text]else[show]match[show]]" variable="shift-member">
+<$list filter="[[$:/tags/hypergsd/Ticklers/Shifts/Alert]] :and[tagging[]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/Ticklers/Shifts/Alert/visibility/]get[text]else[show]match[show]]" variable="shift-member">
 <$tiddler tiddler=<<shift-member>>>
-<$hgsd.tickler-shift target-tiddler=<<target-tiddler>> base-date=<<now-raw>> days={{!!days}} label={{!!label}} tooltip={{!!tooltip}} after-shift-actions="""<$action-deletetiddler $tiddler=<<tickler-alert-title>>/>"""/>
+<$hgsd.tickler-shift target-tiddler=<<target-tiddler>> base-date=<<now-raw>> days={{!!hgsd-shift-days}} label={{!!caption}} tooltip={{!!tooltip}} after-shift-actions="""<$action-deletetiddler $tiddler=<<tickler-alert-title>>/>"""/>
 </$tiddler>
 </$list>
 </$set>

@@ -12,7 +12,7 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
 <%endif%>
 \end
 
-\procedure create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,gsd-update-status,gsd-calling-tiddler,new-title)
+\procedure create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,gsd-status-update,gsd-calling-tiddler,new-title)
   <$action-createtiddler
     $basetitle=<<new-title>>
     tags="">
@@ -21,23 +21,23 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
     <$transclude $variable="hgsd-seed-core-fields" create-title={{{ [<createTiddler-title>] }}} seed-type={{{ [<gsd-type>] }}} seed-status={{{ [<gsd-status>] }}} seed-complete={{{ [<gsd-complete>] }}} />
     <!-- Inheritance rules: $:/tags/hypergsd/Inheritance members run only here, at the point of creation (the submit action — never a render path). Contract: create-title, new-type, calling-tiddler (blank = invoked outside a tiddler panel, e.g. the toolbar), new-data-title, new-state. Tag rules send tm-add-tag within the fieldmangler. Field-writing rules are point-less: the pass-through below copies the temp's RENDER-TIME fields (a rendered list's children cache — mid-submit temp mutation, deletion included, never reaches it), so field values are the attribute sections' responsibility at pick time. Plain tag scan, deliberately no list-field pinning: members are removable by untagging (Inheritance). -->
         <$list filter="[all[shadows+tiddlers]tag[$:/tags/hypergsd/Inheritance]!is[draft]]" variable="inheritance-rule">
-      <$let create-title=<<createTiddler-title>> new-type=<<gsd-type>> calling-tiddler=<<gsd-calling-tiddler>> new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state">
+      <$let create-title=<<createTiddler-title>> new-type=<<gsd-type>> calling-tiddler=<<gsd-calling-tiddler>> new-data-title="$:/temp/hypergsd/creation/data" new-state="$:/temp/hypergsd/creation/state">
         <$transclude $tiddler=<<inheritance-rule>> $mode="block"/>
       </$let>
     </$list>
-    <!-- Every field on $:/temp/gsd-new-temp (the DATA temp — internal modal state lives on $:/temp/gsd-new-state) becomes a field on the created tiddler, blanks skipped; gsd_status/gsd_complete are written explicitly above. The fixed -title runs are STRUCTURAL (housekeeping fields), and negated -enlist[...] runs do not parse — negated title runs are the safe exclusion form. A sub-plugin section just writes gsd_whatever to the data temp. -->
-    <$list filter="[[$:/temp/gsd-new-temp]fields[]] -title -text -tags -type -created -modified" variable="copy-field">
-      <$transclude $variable="hgsd-set-field-if-present" target=<<createTiddler-title>> field=<<copy-field>> value={{{ [[$:/temp/gsd-new-temp]get<copy-field>] }}} />
+    <!-- Every field on $:/temp/hypergsd/creation/data (the DATA temp — internal modal state lives on $:/temp/hypergsd/creation/state) becomes a field on the created tiddler, blanks skipped; gsd_status/gsd_complete are written explicitly above. The fixed -title runs are STRUCTURAL (housekeeping fields), and negated -enlist[...] runs do not parse — negated title runs are the safe exclusion form. A sub-plugin section just writes gsd_whatever to the data temp. -->
+    <$list filter="[[$:/temp/hypergsd/creation/data]fields[]] -title -text -tags -type -created -modified" variable="copy-field">
+      <$transclude $variable="hgsd-set-field-if-present" target=<<createTiddler-title>> field=<<copy-field>> value={{{ [[$:/temp/hypergsd/creation/data]get<copy-field>] }}} />
     </$list>
     <!-- Status updates via gsd-calling-tiddler (for contact delegation, etc.). Nested ifs rather than [X]:and[Y]: a variable run inside :and acts as a constructor and replaces the input, so both branches would always fire. -->
     <%if [<gsd-calling-tiddler>!is[blank]] %>
       <%if [<gsd-calling-tiddler>tag[$:/GSD/Action]] %>
-        <%if [<gsd-update-status>match[true]] %>
+        <%if [<gsd-status-update>match[yes]] %>
           <$action-setfield $tiddler=<<gsd-calling-tiddler>> $field="gsd_status" $value="waiting" />
         <%endif%>
       <%endif%>
       <%if [<gsd-calling-tiddler>tag[$:/GSD/Project]] %>
-        <%if [<gsd-update-status>match[true]] %>
+        <%if [<gsd-status-update>match[yes]] %>
           <$action-setfield $tiddler=<<gsd-calling-tiddler>> $field="gsd_status" $value="future" />
         <%endif%>
       <%endif%>
@@ -46,11 +46,11 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
     <$transclude $variable="hgsd-run-after-create" new-title=<<createTiddler-title>> new-type=<<gsd-type>> calling-tiddler=<<gsd-calling-tiddler>> new-source="modal" />
     <!-- Navigation, AFTER the hook (the former navigate rule — moved here so field-writing rules can never be cut short by the story changing mid-chain). The modal always navigates by type rule: actions honour new-action-navigate, projects new-project-navigate, every other type always. Pickers navigate by the same action/project toggles inside hgsd-create-and-add-actions (every other picker type stays in place — its field-add is the point), which is why navigation lives in the creation paths and not in the hook. -->
     <%if [<gsd-type>match[action]] %>
-      <%if [[$:/config/hypergsd/new-action-navigate]get[text]else[yes]match[yes]] %>
+      <%if [[$:/config/hypergsd/creation/navigate-after/action]get[text]else[yes]match[yes]] %>
         <$action-navigate $to=<<createTiddler-title>> />
       <%endif%>
     <%elseif [<gsd-type>match[project]] %>
-      <%if [[$:/config/hypergsd/new-project-navigate]get[text]else[yes]match[yes]] %>
+      <%if [[$:/config/hypergsd/creation/navigate-after/project]get[text]else[yes]match[yes]] %>
         <$action-navigate $to=<<createTiddler-title>> />
       <%endif%>
     <%else%>
@@ -62,7 +62,7 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
 \end
 
 \procedure hgsd-modal-submit()
-<$let final-title={{{ [[$:/temp/gsd-new-title]get[hgsd-title]trim[]] }}}>
+<$let final-title={{{ [[$:/temp/hypergsd/creation/title]get[hgsd-title]trim[]] }}}>
 <%if [<final-title>!match[]] %>
   <!-- The per-type draft takes priority over inherited and default statuses; types without a status set pass the raw value through. -->
   <!-- Project resolution and the status cascade stay here (core relationships); contact/realm/context inheritance lives in $:/tags/hypergsd/Inheritance members applied inside create-gsd-tiddler at the point of creation. -->
@@ -85,13 +85,13 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
     <%else%>
       <$action-setfield $tiddler=<<new-data-title>> gsd_status=<<raw-status>>/>
     <%endif%>
-    <$transclude $variable="create-gsd-tiddler" gsd-type=<<final-type>> gsd-status={{{ [<new-data-title>get[gsd_status]] }}} gsd-complete=<<gsd-complete>> gsd-update-status=<<gsd-update-status>> gsd-calling-tiddler=<<gsd-calling-tiddler>> new-title=<<final-title>>/>
+    <$transclude $variable="create-gsd-tiddler" gsd-type=<<final-type>> gsd-status={{{ [<new-data-title>get[gsd_status]] }}} gsd-complete=<<gsd-complete>> gsd-status-update=<<gsd-status-update>> gsd-calling-tiddler=<<gsd-calling-tiddler>> new-title=<<final-title>>/>
     </$let>
   </$let>
   <!-- Create another: the modal's whole context (type, status memory, project, contact, contexts) lives on the two temps below, so keeping them and re-sending tm-modal reopens with every attribute retained and only the title wiped. create-gsd-tiddler has already closed the modal by here. The title temp is CLEARED, not deleted: a deletion forces the modal's change listener to rebuild the edit-text and drop focus; a blank field syncs the input value in place. -->
-  <%if [[$:/state/hypergsd/create-another]get[text]match[yes]] %>
-    <$action-setfield $tiddler="$:/temp/gsd-new-title" hgsd-title="" />
-    <$action-sendmessage $message="tm-modal" $param="$:/plugins/yan/hypergsd/ui/new-gsd-modal" gsd-type=<<gsd-type>> gsd-status=<<gsd-status>> gsd-complete=<<gsd-complete>> gsd-project=<<gsd-project>> gsd-contact=<<gsd-contact>> gsd-update-status=<<gsd-update-status>> gsd-calling-tiddler=<<gsd-calling-tiddler>> />
+  <%if [[$:/state/hypergsd/creation/create-another]get[text]match[yes]] %>
+    <$action-setfield $tiddler="$:/temp/hypergsd/creation/title" hgsd-title="" />
+    <$action-sendmessage $message="tm-modal" $param="$:/plugins/yan/hypergsd/ui/new-gsd-modal" gsd-type=<<gsd-type>> gsd-status=<<gsd-status>> gsd-complete=<<gsd-complete>> gsd-project=<<gsd-project>> gsd-contact=<<gsd-contact>> gsd-status-update=<<gsd-status-update>> gsd-calling-tiddler=<<gsd-calling-tiddler>> />
     <!-- Focus: the edit-text's focus=true fires while the wrapper is still detached (modal.js appends after render), so it never takes. The selector is scoped to the LAST wrapper because the modal being replaced lingers ~400ms for its close animation, and a bare .gsd-new-modal resolves to that dying wrapper's input first. -->
     <$action-sendmessage $message="tm-focus-selector" $param=".tc-modal-wrapper:last-of-type .gsd-new-modal" />
   <%else%>
@@ -99,12 +99,12 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
   <!-- The temps are deleted only on submit, never on cancel: a cancelled modal (Esc or mask click) deliberately keeps its entries so they survive into the next open. The title lives on its OWN temp so title keystrokes never touch gsd-new-temp — that is what lets the $refresh gate below freeze the attribute sections while typing (fallback reads gsd-new-temp's gsd-title for pre-split state). -->
   <$action-deletetiddler $tiddler=<<new-data-title>> />
   <$action-deletetiddler $tiddler=<<new-state>> />
-  <$action-deletetiddler $tiddler="$:/temp/gsd-new-title" />
+  <$action-deletetiddler $tiddler="$:/temp/hypergsd/creation/title" />
   <%endif%>
 <%endif%>
 </$let>
 \end
-<$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state">
+<$let new-data-title="$:/temp/hypergsd/creation/data" new-state="$:/temp/hypergsd/creation/state">
   <$keyboard tag="div" key="((hgsd-modal-close))" actions="""<$action-sendmessage $message="tm-close-tiddler" />""">
     <$let current-type={{{ [<new-state>get[hgsd-type]else<gsd-type>] }}}>
       <!-- Scope the submit shortcut to the title input so Enter can activate the focused attribute control. -->
@@ -112,8 +112,8 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
       <!-- No wrapping label: the placeholder alone names the input ($edit-text forwards no id, so for/id is unreachable) — a label's content would displace the placeholder and pull the sibling button captions into the accessible name (name from content), and hidden caption text renders through <$text> or it linkifies, a hidden link voice access reads as a click target. -->
       <!-- flex-wrap: wrap is locally applied on the row so "[ ] create another" and, at extreme narrowness, the Create button can wrap to a second line -->
       <div class="gsd-list-item hgsd-sizer-droplist" style="flex-wrap: wrap">
-          <span class={{{ [all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]hgsd-type<current-type>get[hgsd-tag-pill]match[yes]then[tc-tag-label]else[]] }}}><$keyboard key="((hgsd-modal-submit))" actions=<<hgsd-modal-submit>>><$edit-text
-            tiddler="$:/temp/gsd-new-title"
+          <span class={{{ [all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]hgsd-type<current-type>get[hgsd-tag-pill]match[yes]then[tc-tag-label]else[]] }}}><$keyboard key="((hgsd-modal-submit))" actions=<<hgsd-modal-submit>>><$edit-text
+            tiddler="$:/temp/hypergsd/creation/title"
             field="hgsd-title"
             placeholder={{{ [[$:/language/hypergsd/NewItem/TitlePlaceholder]] :map[get[text]] +[addsuffix[ ]] +[addsuffix<current-type>] }}}
             class="gsd-new-modal hgsd-tag-pill-input"
@@ -121,22 +121,22 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
           <$button actions=<<hgsd-modal-submit>> class="gsd-new-modal-btn">
             <<lingo Create>>
           </$button>
-        <$checkbox tiddler="$:/state/hypergsd/create-another" field="text" checked="yes" unchecked="no" default="no">
+        <$checkbox tiddler="$:/state/hypergsd/creation/create-another" field="text" checked="yes" unchecked="no" default="no">
           <span class="tc-tiny-gap-left"><<lingo CreateAnother>></span>
         </$checkbox>
       </div>
 
       <!-- Core's bad-character title warning, tested against the title temp this row edits (the row sits above the attribute gate, so the box live-updates per keystroke) -->
-      <$transclude $variable="hgsd-title-warning" typed-value={{{ [[$:/temp/gsd-new-title]get[hgsd-title]] }}} warning-style="box" />
+      <$transclude $variable="hgsd-title-warning" typed-value={{{ [[$:/temp/hypergsd/creation/title]get[hgsd-title]] }}} warning-style="box" />
 
       <!-- Inline parse mode inside <$keyboard> never forms paragraphs from blank lines, so the gap above Attributes is a literal empty paragraph -->
       <p>&nbsp;</p>
 
-      <!-- Attribute rows are tag-driven sections: $:/tags/hypergsd/ModalTemplate (order = the engine's sortByList: the core-only list field, member list-before/list-after pins, then alphabetical), Group/1, Group/2, ... tags for placement (untagged sections land in Group/1), visibility via $:/config/hypergsdModal/visibility/<title>. Chassis variables (new-data-title, current-type) and the tm-modal parameters propagate into the transcluded sections. -->
+      <!-- Attribute rows are tag-driven sections: $:/tags/hypergsd/ModalTemplate (order = the engine's sortByList: the core-only list field, member list-before/list-after pins, then alphabetical), Group/1, Group/2, ... tags for placement (untagged sections land in Group/1), visibility via $:/config/hypergsd/ModalTemplate/visibility/<title>. Chassis variables (new-data-title, current-type) and the tm-modal parameters propagate into the transcluded sections. -->
       <fieldset class="hgsd-modal-attributes">
         <legend><h3><<lingo Attributes>></h3></legend>
         <!-- Freezes the attribute sections against unrelated cycles (title typing lives on gsd-new-title, outside this whitelist). Prefix/tag runs ONLY — a literal [[title]] run emits unconditionally and defeats the gate. Never a run-level :and here: it intersects the ENTIRE accumulated output and replaces it, so a second scoped chain mid-list starves every run before it (the CODEMAP's one-:and-chain rule). The add- run needs no suffix scoping: refresh.js evaluates this filter over the CHANGED titles, and while the modal is open it is the only surface whose pickers can write add- temps (the mask blocks interaction behind it, and the family never stacks modals), so the one prefix admits exactly this modal's pick-field drafts (data-temp suffix) and pick-append drafts (state-temp suffix). The gsd-new-realm-name run admits the realm pill's typing temp so its title warning live-updates per keystroke — the same chassis re-render the add- run already costs on every picker keystroke, scoped to the modal. The popup/tag run admits core tag-pill dropdowns ($:/state/popup/tag-<qualify>, from $:/core/ui/TagTemplate) rendered by modal sections. -->
-        <$refresh subfilter="[prefix[$:/temp/hypergsd/add-]] [prefix[$:/temp/gsd-new-realm-name]] [tag[$:/tags/hypergsd/ModalTemplate]] [prefix[$:/tags/hypergsd/ModalTemplate]] [tag[$:/tags/hypergsd/Type]] [prefix[$:/temp/gsd-new-temp]] [prefix[$:/temp/gsd-new-state]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd]] [prefix[$:/GSD/Realm/]] -[is[draft]]">
+        <$refresh subfilter="[prefix[$:/temp/hypergsd/add-]] [prefix[$:/temp/hypergsd/creation/realm-name]] [tag[$:/tags/hypergsd/ModalTemplate]] [prefix[$:/tags/hypergsd/ModalTemplate]] [tag[$:/tags/hypergsd/Types]] [prefix[$:/temp/hypergsd/creation/data]] [prefix[$:/temp/hypergsd/creation/state]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd]] [prefix[$:/GSD/Realm/]] -[is[draft]]">
         <!-- SECTION CONTEXT: the same names view-body sets — dual-context sections (ui/attributes) read these. section-target is the DATA temp (submit copies it onto the created tiddler); gsd_status is deliberately NOT seeded (the pass-through would overwrite the per-type status resolution at submit — status flows through new-state instead). member-gate-base is the blanket per-section admission for undeclared modal members: every hypergsd temp plus the modal's own gsd-new- temps and popup states, everything the modal gate above already let through. member-gate-common is admitted for EVERY member, declared or not: the data and state temps the host writes directly — a section's clear button, instant commits and the type select write these, and a declared section would otherwise starve on its own host's writes. -->
         <!-- Status buttons write their draft directly; the delegated handler serves raw controls. -->
         <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> $change=<<hgsd-handle-click>> >
@@ -145,8 +145,8 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
           section-status-target=<<new-state>>
           section-type=<<current-type>>
           member-gate-base="[prefix[$:/temp/hypergsd/]] [prefix[$:/temp/gsd-new-]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]]"
-          member-gate-common="[prefix[$:/temp/gsd-new-temp]] [prefix[$:/temp/gsd-new-state]]">
-        <$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/ModalTemplate" visibility-base="$:/config/hypergsdModal/visibility/" />
+          member-gate-common="[prefix[$:/temp/hypergsd/creation/data]] [prefix[$:/temp/hypergsd/creation/state]]">
+        <$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/ModalTemplate" visibility-base="$:/config/hypergsd/ModalTemplate/visibility/" />
         </$let>
         </$eventcatcher>
         </$refresh>

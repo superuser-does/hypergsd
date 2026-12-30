@@ -4,7 +4,7 @@ title: Boilerplate: realm scoping
 
 [[$hgsd.list|hgsd.list widget]], [[$hgsd.pick|hgsd.pick widget]] and [[$hgsd.pick-field|hgsd.pick-field widget]] use the review sidebar selection by default. Pass `realm-scope=""` for all items or `realm-scope="[[no-realm]]"` for items without realm tags.
 
-`$:/config/hypergsd/realm-selection` stores full realm tag titles in `list`. An item matches any selected realm. `no-realm` includes items without a realm. A missing selection tiddler means everything; an empty list means nothing.
+`$:/config/hypergsd/filters/realms` stores full realm tag titles in `list`. An item matches any selected realm. `no-realm` includes items without a realm. A missing selection tiddler means everything; an empty list means nothing.
 
 ! Custom lists
 
@@ -20,4 +20,4 @@ Reuse the global scope procedures. Replace `$:/GSD/MyType` with your type tag:
 </$let>
 ```
 
-`hgsd-realm-warning(linked-tiddler)` shows a globe for a target outside the sidebar selection, not the list’s custom scope. Rows, field links and prerequisite links call it directly. Set `$:/config/hypergsd/realm-warning` to `hide` to suppress it.
+`hgsd-realm-warning(linked-tiddler)` shows a globe for a target outside the sidebar selection, not the list’s custom scope. Rows, field links and prerequisite links call it directly. Set `$:/config/hypergsd/realms/visibility/out-of-scope-warning` to `hide` to suppress it.

@@ -2,10 +2,10 @@ caption: {{$:/language/hypergsd/Lists/FutureActions}}
 description: {{$:/language/hypergsd/Settings/Lists/FutureActions/Hint}}
 hgsd-type: action
 hgsd-filter: [gsd_status[future]gsd_complete[false]]
-hgsd-group: project
+hgsd-group-default: project
 tags: $:/tags/hypergsd/Lists/ContextAction
 title: $:/plugins/yan/hypergsd-contexts/ui/lists/context-future-action-list
 
-<$hgsd.list definition=<<thisTiddler>> filter="[tag<currentTiddler>]" show-sort="no" show-group="no"
+<$hgsd.list definition=<<thisTiddler>> filter="[tag<currentTiddler>]" sort-control="hide" group-control="hide"
   add-button="<<hgsd-new-button-action future>>"
-  default-group={{{ [{$:/state/hypergsd/context-group}match[false]then[none]else[project]] }}}/>
+  group-default={{{ [{$:/state/hypergsd/context-group}match[false]then[none]else[project]] }}}/>

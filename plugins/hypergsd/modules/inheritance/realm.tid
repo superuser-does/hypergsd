@@ -4,8 +4,8 @@ title: $:/plugins/yan/hypergsd/modules/inheritance/realm
 \whitespace trim
 
 <!-- Realm tags for the new item: the modal's effective-realm state (NoRealm/none guards; a typed new-realm name wins) plus the caller's realm tags, unique. The caller harvest rides the list filter directly — a triple-brace $let attribute truncates multi-item outputs to the first. Point-of-creation only. -->
-<$let raw-realm={{{ [[$:/state/hypergsd/effective-realm]get[text]else[]] }}}
-  new-realm-name={{{ [[$:/temp/gsd-new-realm-name]get[text]trim[]] }}}
+<$let raw-realm={{{ [[$:/state/hypergsd/creation/default-realm]get[text]else[]] }}}
+  new-realm-name={{{ [[$:/temp/hypergsd/creation/realm-name]get[text]trim[]] }}}
   final-realm={{{ [<raw-realm>match[new]then<new-realm-name>else<raw-realm>] }}}
   effective-realm-tag={{{ [<final-realm>!match[NoRealm]!match[none]!match[]then[$:/GSD/Realm/]addsuffix<final-realm>] }}} >
 <$list filter="[<effective-realm-tag>!match[]] [<calling-tiddler>tags[]prefix[$:/GSD/Realm/]]" variable="realm-tag-item">

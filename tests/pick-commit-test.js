@@ -38,9 +38,9 @@ const openPicker = (inner, currentTiddler, popTitle) => {
   if (!sw) throw new Error("no select rendered for " + popTitle);
   return sw;
 };
-const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/gsd-new-temp",
+const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hypergsd/creation/data",
   "$:/temp/hypergsd/add-t1-ZZ host", "$:/temp/hypergsd/add-prereq-ZZ host", "$:/temp/hypergsd/add-dependant-ZZ host",
-  "$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp", "$:/state/hypergsd/edit-gsd_project-$:/temp/gsd-new-temp",
+  "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data", "$:/state/hypergsd/edit-gsd_project-$:/temp/hypergsd/creation/data",
   "$:/state/popup/pick-t1-ZZ host", "$:/state/popup/pick-prereq-ZZ host", "$:/state/popup/pick-dependant-ZZ host",
   "$:/state/popup/pick-project-ZZ modal host", "$:/info/browser/pointer-coarse", "$:/config/hypergsd/picker-instant-commit/fine", "$:/config/hypergsd/picker-instant-commit/coarse"];
 
@@ -171,15 +171,15 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/gsd-
 
 // --- pick-field: editing state also clears the edit-mode state
 {
-  wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp");
-  wiki.addTiddler({title: "$:/temp/gsd-new-temp", gsd_project: "ZZ proj one"});
-  wiki.addTiddler({title: "$:/state/hypergsd/edit-gsd_project-$:/temp/gsd-new-temp", text: "yes"});
+  wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data");
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/data", gsd_project: "ZZ proj one"});
+  wiki.addTiddler({title: "$:/state/hypergsd/edit-gsd_project-$:/temp/hypergsd/creation/data", text: "yes"});
   wiki.addTiddler({title: "$:/state/popup/pick-project-ZZ modal host", text: "(0,0,0,0)"});
-  const r = render('<$hgsd.pick-field tiddler="$:/temp/gsd-new-temp" field="gsd_project" list-filter="[tag[$:/GSD/Project]]" id="project" />', "ZZ modal host");
+  const r = render('<$hgsd.pick-field tiddler="$:/temp/hypergsd/creation/data" field="gsd_project" list-filter="[tag[$:/GSD/Project]]" id="project" />', "ZZ modal host");
   const sw = findSelect(r.w);
   pick(sw, "ZZ proj one");
-  t("pick-field editing (modal drafting): pick re-drafts the temp field", field("$:/temp/gsd-new-temp", "gsd_project"), "ZZ proj one");
-  t("pick-field editing: edit-mode state cleared (Save semantics)", wiki.getTiddlerText("$:/state/hypergsd/edit-gsd_project-$:/temp/gsd-new-temp"), "");
+  t("pick-field editing (modal drafting): pick re-drafts the temp field", field("$:/temp/hypergsd/creation/data", "gsd_project"), "ZZ proj one");
+  t("pick-field editing: edit-mode state cleared (Save semantics)", wiki.getTiddlerText("$:/state/hypergsd/edit-gsd_project-$:/temp/hypergsd/creation/data"), "");
 }
 
 cleanup.forEach(x => wiki.deleteTiddler(x));

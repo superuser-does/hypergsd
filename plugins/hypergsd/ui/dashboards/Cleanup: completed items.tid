@@ -51,18 +51,18 @@ title: GSD/Cleanup: completed items
 </$action-confirm>
 \end
 
-<$checkbox tiddler="$:/config/hypergsd/cleanup-uncompleted-project-actions"
+<$checkbox tiddler="$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects"
   field="text" checked="show" unchecked="hide" default="hide"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/cleanup-uncompleted-project-actions" class="tc-tiny-gap-left"><<lingo Cleanup/UncompletedProjectActions>></$link></$checkbox>
+><$link to="$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects" class="tc-tiny-gap-left"><<lingo Cleanup/UncompletedProjectActions>></$link></$checkbox>
 
-<$checkbox tiddler="$:/config/hypergsd/cleanup-archived-items"
+<$checkbox tiddler="$:/config/hypergsd/cleanup/include-archived-items"
   field="text" checked="show" unchecked="hide" default="hide"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/cleanup-archived-items" class="tc-tiny-gap-left"><<lingo Cleanup/ArchivedItems>></$link></$checkbox>
+><$link to="$:/config/hypergsd/cleanup/include-archived-items" class="tc-tiny-gap-left"><<lingo Cleanup/ArchivedItems>></$link></$checkbox>
 
 <<lingo Cleanup/DaysLabel>><$edit-text
-  tiddler="$:/config/hypergsd/cleanup-age-in-days"
+  tiddler="$:/config/hypergsd/cleanup/minimum-days-since-completion"
   tag="input"
   field="text"
   type="number"
@@ -70,9 +70,9 @@ title: GSD/Cleanup: completed items
   rows="1"/>
 
 <!-- age-in-days feeds the lists' !days:gsd_comp_date<age-in-days> minimum-age threshold (negative offset: items appear once older than N days). show-uncompleted-parent-items is derived once here so the buttons' loops and the actions list share one source. archived-exclude-prefix is the lists' conditional exclusion: $:/GSD/ hides archived rows (the default), a never-matching sentinel shows them — the sentinel run form because a static filter attribute cannot carry conditional runs. -->
-<$let age-in-days={{{ [[-]addsuffix{$:/config/hypergsd/cleanup-age-in-days}] }}}
-  show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup-uncompleted-project-actions]get[text]match[show]then[true]else[false]] }}}
-  archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup-archived-items]get[text]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
+<$let age-in-days={{{ [[-]addsuffix{$:/config/hypergsd/cleanup/minimum-days-since-completion}] }}}
+  show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects]get[text]match[show]then[true]else[false]] }}}
+  archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup/include-archived-items]get[text]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
 
 <$list filter="[[$:/tags/hypergsd/Cleanup/ArchiveButtons]tagging[]!is[draft]]" variable="archive-button">
   <$transclude $tiddler=<<archive-button>>/>

@@ -3,8 +3,8 @@ const { wiki, doc, $tw } = boot();
 const render = makeRender(wiki, doc, $tw);
 const dashboard = "GSD/Dashboard";
 const modalTitle = "$:/plugins/yan/hypergsd/ui/new-gsd-modal";
-const state = "$:/temp/gsd-new-state";
-const draftTitle = "$:/temp/gsd-new-title";
+const state = "$:/temp/hypergsd/creation/state";
+const draftTitle = "$:/temp/hypergsd/creation/title";
 const quickAdds = container => findByClass(container, "gsd-list-new-button");
 function findButton(widget, node) {
   if (widget.parseTreeNode.tag === "$button" && widget.domNodes.includes(node)) return widget;
@@ -35,7 +35,7 @@ for (const type of ["actions", "projects"]) {
   wiki.addTiddler({ title: `$:/state/hypergsd/show-completed/${type}@${dashboard}`, text: "show" });
 }
 for (const type of ["action", "project"]) {
-  wiki.addTiddler({ title: `$:/config/hypergsd/new-${type}-navigate`, text: "no" });
+  wiki.addTiddler({ title: `$:/config/hypergsd/creation/navigate-after/${type}`, text: "no" });
 }
 
 const { w, c } = renderPage(dashboard);

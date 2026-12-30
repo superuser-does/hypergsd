@@ -1,7 +1,6 @@
 caption: {{$:/language/hypergsd/Sections/Tickler/Shift/Year/Short}}
-days: 365
+hgsd-shift-days: 365
 description: {{$:/language/hypergsd/Sections/Tickler/Shift/Year/Hint}}
-label: <<lingo Tickler/Shift/Year/Short>>
-tags: $:/tags/hypergsd/Ticklers/Shift
+tags: $:/tags/hypergsd/Ticklers/Shifts/Panel
 title: $:/plugins/yan/hypergsd-ticklers/ui/shift/year
 tooltip: <<lingo Tickler/Shift/Year/Hint>>

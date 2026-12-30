@@ -4,10 +4,10 @@ const { boot, makeRender, textOf, findByClass, t, finish } = require("./lib/harn
 const { $tw, wiki, doc } = boot();
 const page = "GSD/References";
 const selection = "$:/config/hypergsd/reference-project-filter/selection";
-const contactSelection = "$:/config/hypergsd/contact-filter/selection";
+const contactSelection = "$:/config/hypergsd/filters/contacts";
 const popup = "$:/state/popup/pick-reference-project-filter-" + page;
 const pick = "$:/temp/hypergsd/reference-project-filter/pick";
-const viewState = "$:/config/hypergsd/list-view/" + page + "/References";
+const viewState = "$:/config/hypergsd/Lists/views/" + page + "/References";
 const projects = ["ZZ First project", "ZZ Second project", "ZZ Other project"];
 projects.forEach(title => wiki.addTiddler({ title, tags: ["$:/GSD/Project"], gsd_complete: "false" }));
 wiki.addTiddler({ title: "ZZ Other contact", tags: ["$:/GSD/Contact"] });

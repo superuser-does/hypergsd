@@ -2,9 +2,9 @@ const { boot, makeRender, t, finish } = require("./lib/harness");
 const fixture = process.argv[2];
 const { wiki, doc, $tw } = boot(fixture);
 const render = makeRender(wiki, doc, $tw);
-const data = "$:/temp/gsd-new-temp";
-const state = "$:/temp/gsd-new-state";
-const realm = "$:/state/hypergsd/effective-realm";
+const data = "$:/temp/hypergsd/creation/data";
+const state = "$:/temp/hypergsd/creation/state";
+const realm = "$:/state/hypergsd/creation/default-realm";
 
 function clickButtons(text, currentTiddler = "My dashboard") {
   for (const title of [data, state, realm]) wiki.deleteTiddler(title);
@@ -21,7 +21,7 @@ function clickButtons(text, currentTiddler = "My dashboard") {
     button.invokeActions(button, { type: "click" });
     const result = [modal?.["gsd-type"], modal?.["gsd-status"] || "", modal?.["gsd-calling-tiddler"],
       wiki.getTiddler(data)?.fields.gsd_project || "", wiki.getTiddler(data)?.fields.gsd_contact || "",
-      wiki.filterTiddlers("[[$:/temp/gsd-new-state]get[gsd_context]enlist-input[]]"), wiki.getTiddlerText(realm, "")];
+      wiki.filterTiddlers("[[$:/temp/hypergsd/creation/state]get[gsd_context]enlist-input[]]"), wiki.getTiddlerText(realm, "")];
     for (const title of [data, state, realm]) wiki.deleteTiddler(title);
     modal = undefined;
     return result;

@@ -16,9 +16,9 @@ wiki.addTiddlers([
   {title: "Sort Z", tags: ["$:/GSD/Action"], gsd_complete: "false", modified: "20260101000000000"}
 ]);
 const rawFilter = "[tag[$:/GSD/Action]gsd_complete<completion>]  +[!sort[title]]";
-const state = "$:/config/hypergsd/list-view/GSD/Test/Sort test";
+const state = "$:/config/hypergsd/Lists/views/GSD/Test/Sort test";
 const { w, c } = render(undefined, {variables: {completion: "false"}, text:
-  '<$hgsd.list list-heading="Sort test" sort-select="yes" list-filter="' + rawFilter + '" />'});
+  '<$hgsd.list list-heading="Sort test" sort-enabled="yes" list-filter="' + rawFilter + '" />'});
 t("implicit default keeps the base filter order", rows(c), ["Sort Z", "Sort A"]);
 t("Default order is selected and is the first direct option", [select(c).value, select(c).children[0].attributes.value], [defaultOrder, defaultOrder]);
 t("Default order's label is localised", textOf(select(c).children[0]), "Default order");
@@ -63,7 +63,7 @@ t("all five project lists offer Sort by and no grouping radios", sortStrips.map(
 t("project lists retain status, completion, archive exclusion and subproject order",
   projectLists.map(rows).sort((left, right) => left[0].localeCompare(right[0])),
   [["Future action"], ["Next action"], ["Waiting action"], ["Z active project", "B future project", "A completed project"], ["Z newer action", "A older action"]]);
-const completedSort = "$:/config/hypergsd/list-view/" + project + "/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/CompletedActions");
+const completedSort = "$:/config/hypergsd/Lists/views/" + project + "/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/CompletedActions");
 wiki.addTiddler({title: completedSort, "hgsd-sort": titleAscending});
 projectView.w.refresh({[completedSort]: {}});
 t("changing the completed-actions sort refreshes through the project view", rows(projectView.c).filter(title => /older|newer/.test(title)), ["A older action", "Z newer action"]);

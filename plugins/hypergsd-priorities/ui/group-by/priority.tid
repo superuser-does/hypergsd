@@ -1,8 +1,8 @@
 caption: {{$:/language/hypergsd/Lists/GroupBy/priority}}
 hgsd-group-filter: [all[current]get[gsd_priority]]
 hgsd-organisation-key: priority
-hgsd-label-filter: [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<currentTiddler>get[text]trim[]minlength[1]] [<currentTiddler>] +[limit[1]]
-hgsd-synthetic-keys: yes
+hgsd-group-label-filter: [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<currentTiddler>get[text]trim[]minlength[1]] [<currentTiddler>] +[limit[1]]
+hgsd-group-heading-mode: plain
 hgsd-types: action project
 list-before: $:/plugins/yan/hypergsd/ui/group-by/status
 tags: $:/tags/hypergsd/GroupBy

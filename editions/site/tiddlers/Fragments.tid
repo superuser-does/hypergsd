@@ -4,18 +4,18 @@ tags: Documentation [[HyperGSD API]]
 
 ! Summary
 
-Add a fragment to ~HyperGSD by tagging a tiddler with a placement tag under the `$:/tags/hypergsd/Fragment/` root.
+Add a fragment to ~HyperGSD by tagging a tiddler with a placement tag under the `$:/tags/hypergsd/Fragments/` root.
 
 ! Detail
 
 A placement is a tag list under one of two families:
 
-* `$:/tags/hypergsd/Fragment/Row/Prefix` and `/Row/Suffix` — the closed row pair: fragments render before or after the title link in every list row (dashboards, project and contact views)
-* `$:/tags/hypergsd/Fragment/Panel` — fragments render after a ''value link'': a link showing a field or list value pointing at another item. Every host is a panel or modal surface — the project, contact and sub-project picks (`pick-field`'s set state) and the pre-requisites/dependants rows. One placement for all of them: applicability rides the type tick boxes, keyed on the link target's type. `hgsd-panel-items(linked-tiddler)` hosts them; write `<$link>` followed by that transclusion to host your own (its `panel-tag` parameter overrides the family for an exotic placement).
+* `$:/tags/hypergsd/Fragments/Row/Prefix` and `/Row/Suffix` — the closed row pair: fragments render before or after the title link in every list row (dashboards, project and contact views)
+* `$:/tags/hypergsd/Fragments/Panel` — fragments render after a ''value link'': a link showing a field or list value pointing at another item. Every host is a panel or modal surface — the project, contact and sub-project picks (`pick-field`'s set state) and the pre-requisites/dependants rows. One placement for all of them: applicability rides the type tick boxes, keyed on the link target's type. `hgsd-panel-items(linked-tiddler)` hosts them; write `<$link>` followed by that transclusion to host your own (its `panel-tag` parameter overrides the family for an exotic placement).
 
 ```
 title: My due-date fragment
-tags: $:/tags/hypergsd/Fragment/Row/Suffix
+tags: $:/tags/hypergsd/Fragments/Row/Suffix
 
 <%if [all[current]tag[$:/GSD/Action]has[due]] %>
 <span class="gsd-muted">due {{!!due}}</span>
@@ -28,7 +28,7 @@ tags: $:/tags/hypergsd/Fragment/Row/Suffix
 * ''Suppression signals'': `storyTiddler` holds the tiddler whose view the row renders inside (snapshotted by the core ViewTemplate before any list loop redefines `currentTiddler`; unset outside the story river) — a match with a row-item field means "this row already lives on that tiddler's page". `current-group` holds the grouped list's heading value (ambient only in the grouped branch; every shipped grouping is by `gsd_project` or `gsd_contact`) — a match means the heading already links there. The built-in jump links (`project-link`, and the contacts sub-plugin's `contact-link`) use both to hide exactly where the target is already on screen; their tooltip is the target tiddler's title.
 * Fragments must ''self-gate'' — render nothing when they do not apply, like the built-in fragments in `$:/plugins/yan/hypergsd/ui/list-items/`.
 * ''Ordering'': the engine's tag-list order — any tag-tiddler `list` first, then member `list-before`/`list-after` pins, unlisted fragments appending alphabetically. The plugin ships a `list` on the Row/Suffix tag tiddler pinning `comp-date → body-text → project-link → delete`; the priorities sub-plugin's select pins itself after the status buttons with a `list-after` on the fragment. A user-level `list` field on either tag tiddler overrides both.
-* ''Type suppression is engine-owned'': `$:/config/hypergsd/Fragment/type-hide/<full member title>/<type>` reading `hide` keeps the fragment off that item type's rows — and, on Link families, beside links whose ''target'' is of that type (the same tiddlers govern both). Absent = show. The Fragments tab's tick boxes — one per type in the vocabulary, on every row — write these tiddlers directly; a fragment may still self-gate on top. The plugin ships a default matrix: everything shows on Actions; Contacts and Contexts show nothing; Projects show the status selector, project link, priority, trash and the contextualise button; References show the project link.
+* ''Type suppression is engine-owned'': `$:/config/hypergsd/Fragments/visibility-by-type/<full member title>/<type>` reading `hide` keeps the fragment off that item type's rows — and, on Link families, beside links whose ''target'' is of that type (the same tiddlers govern both). Absent = show. The Fragments tab's tick boxes — one per type in the vocabulary, on every row — write these tiddlers directly; a fragment may still self-gate on top. The plugin ships a default matrix: everything shows on Actions; Contacts and Contexts show nothing; Projects show the status selector, project link, priority, trash and the contextualise button; References show the project link.
 * Adding or editing a fragment updates open views immediately; ''removing'' one takes effect on the next view refresh (frozen views cannot match a tiddler that no longer exists).
 * ''Interactive fragments'' (a `<$reveal>`, a picker) declare their state and temp tiddlers in a `hgsd-refresh-whitelist` field on the fragment tiddler — single bracketed runs, space-separated — and the engine composes them into the row's freeze gate and every gate above the rows, so one field covers dashboards, views and the placement slot (see [[Refresh gates|Refresh gates]]). Alternatively, keep state under prefixes the chassis gates already admit (`$:/state/hypergsd/*`, `$:/state/popup/pick-*`, `$:/config/hypergsd/*`). Prefix runs only, never a literal `[[title]]` run (it emits unconditionally and defeats the gate). The worked examples are the contexts sub-plugin's contextualise fragment (`$:/plugins/yan/hypergsd-contexts/ui/list-items/context`) and, for a Strip member, the contacts sub-plugin's filter picker (`$:/plugins/yan/hypergsd-contacts/ui/components/contact-select`).
 
@@ -36,7 +36,7 @@ tags: $:/tags/hypergsd/Fragment/Row/Suffix
 
 Members receive `linked-tiddler` (the link target's title) with the ambient scope intact.
 
-The placement ships no members of its own. The cross-realm globe that once rode here is host-rendered infrastructure instead — the row composer, `$hgsd.pick-field` and the pre-requisite rows call `hgsd-realm-warning` directly, so it is one indicator behind one switch (`$:/config/hypergsd/realm-warning`, Settings → Lists), never on Contexts, and never a fragment.
+The placement ships no members of its own. The cross-realm globe that once rode here is host-rendered infrastructure instead — the row composer, `$hgsd.pick-field` and the pre-requisite rows call `hgsd-realm-warning` directly, so it is one indicator behind one switch (`$:/config/hypergsd/realms/visibility/out-of-scope-warning`, Settings → Lists), never on Contexts, and never a fragment.
 
 * ''One placement tag per member'': the Fragments tab's placement select stays single-valued.
 * ''Order'': the tag tiddler's `list` field pins members; unlisted members append alphabetically.
@@ -46,7 +46,7 @@ The placement ships no members of its own. The cross-realm globe that once rode 
 
 !! Settings
 
-The Fragments tab is data-driven over the root: one draggable per placement tag tiddler (a family exists the moment its tag tiddler does — empty placements stay visible as drag targets). Drag reorders within a placement; the placement select moves a fragment between the three placements (its label is the placement tag tiddler's `caption` field, falling back to the path's last segment); the type tick boxes govern applicability. Per-member visibility lives at `$:/config/hypergsd/Fragment/<placement-path>/visibility/<title>`, derived from the tag.
+The Fragments tab is data-driven over the root: one draggable per placement tag tiddler (a family exists the moment its tag tiddler does — empty placements stay visible as drag targets). Drag reorders within a placement; the placement select moves a fragment between the three placements (its label is the placement tag tiddler's `caption` field, falling back to the path's last segment); the type tick boxes govern applicability. Per-member visibility lives at `$:/config/hypergsd/Fragments/<placement-path>/visibility/<title>`, derived from the tag.
 
 ! Best Practice
 

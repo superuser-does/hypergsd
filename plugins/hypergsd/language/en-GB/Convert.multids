@@ -1,6 +1,6 @@
 title: $:/language/hypergsd/Convert/
 
-# Action-to-project conversion. Fragment tiddlers ($:/tags/hypergsd/Convert/Warning)
+# Action-to-project conversion. Fragment tiddlers ($:/tags/hypergsd/Warnings/Conversion)
 # carry a warning field holding the KEY of an entry under Warnings/ below.
 Base: Convert this action into a project?
 DefaultButtonLabel: convert

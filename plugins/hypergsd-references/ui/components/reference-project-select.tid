@@ -1,6 +1,6 @@
-tags: $:/tags/hypergsd/Strip
+tags: $:/tags/hypergsd/ListControls
 title: $:/plugins/yan/hypergsd-references/ui/components/reference-project-select
-hgsd-strip-host: References
+hgsd-host-list-heading: References
 hgsd-refresh-whitelist: [prefix[$:/state/popup/pick-reference-project-filter]] [prefix[$:/temp/hypergsd/reference-project-filter/]]
 
 \whitespace trim

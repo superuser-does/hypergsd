@@ -9,7 +9,7 @@ title: $:/plugins/yan/hypergsd/ui/components/list-item-template
     list-type={{{ [all[current]get[hgsd-type]] }}}
     organisation-options={{{ [all[current]get[hgsd-organisation-options]] }}}>
     <%if [function[hgsd-type-tag],<list-type>] :filter[<caption-text>!match[]] %>
-      <$let list-default-heading={{{ [<caption-text>addprefix[$:/config/hypergsd/list-default/]] }}}
+      <$let list-default-heading={{{ [<caption-text>addprefix[$:/config/hypergsd/Lists/defaults/]] }}}
         offered-sort-members={{{ [function[hgsd-offered-members],[SortBy],<list-type>,<organisation-options>format:titlelist[]join[ ]] }}}
         offered-group-members={{{ [function[hgsd-offered-members],[GroupBy],<list-type>,<organisation-options>format:titlelist[]join[ ]] }}}>
         <%if [<offered-sort-members>!match[]] %>

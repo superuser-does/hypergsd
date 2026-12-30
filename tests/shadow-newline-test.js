@@ -43,13 +43,13 @@ const t = (name, got, exp) => {
 // match[hide] — the shipped .tid carries no trailing newline, so the shadow's
 // clean text is load-bearing here (a dirty text field would flip the gate).
 t("shadow sweep hides future-parented (dashboard case)",
-  render({"future-items-sweep": "yes", "group-state": "false"}).items,
+  render({"filter-by-parent-status": "yes", "group-state": "false"}).items,
   ["A under active", "C no project"]);
-wiki.addTiddler({title: "$:/config/hypergsd/dashboard-future-project-items", text: "show"});
+wiki.addTiddler({title: "$:/config/hypergsd/filters/items-under-non-active-projects", text: "show"});
 t("sweep config override show reveals future-parented",
-  render({"future-items-sweep": "yes", "group-state": "false"}).items,
+  render({"filter-by-parent-status": "yes", "group-state": "false"}).items,
   ["A under active", "B under future", "C no project"]);
-wiki.deleteTiddler("$:/config/hypergsd/dashboard-future-project-items");
+wiki.deleteTiddler("$:/config/hypergsd/filters/items-under-non-active-projects");
 // Lint: with the trim[] guards gone, exact-match config reads depend on
 // shipped shadows carrying no trailing newline in their TEXT field (the
 // header ends at the blank line; only text swallows the file's final byte).

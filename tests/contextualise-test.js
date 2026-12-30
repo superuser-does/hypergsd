@@ -134,8 +134,8 @@ const renderOpen = (host, listFilter, heading) => {
   // the scope component is the ambient listState collapse title sans prefix
   const cb = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$checkbox" &&
     typeof n.getAttribute === "function" && typeof n.getAttribute("tiddler") === "string" &&
-    n.getAttribute("tiddler").indexOf("$:/temp/gsd-list/") === 0).pop();
-  const scope = cb.getAttribute("tiddler").slice("$:/temp/gsd-list/".length);
+    n.getAttribute("tiddler").indexOf("$:/temp/hypergsd/list-fold/") === 0).pop();
+  const scope = cb.getAttribute("tiddler").slice("$:/temp/hypergsd/list-fold/".length);
   t("state title is row-group-scope (flat: empty group)", state, "$:/state/hypergsd/contextualise-B open--" + scope);
   t("popup title carries the copy too", pop, "$:/state/popup/pick-contextualise--" + scope + "-B open");
   const toggles = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" &&
@@ -352,7 +352,7 @@ const pills = (vars) => {
 // text "no" hides ONLY the pills (button remains); deleting restores ---
 {
   wiki.addTiddler({title: "C gate2", tags: ["$:/GSD/Action", "@Phone"], gsd_status: "next", gsd_complete: "false"});
-  wiki.addTiddler({title: "$:/config/hypergsd/Contexts/show-contexts", text: "no"});
+  wiki.addTiddler({title: "$:/config/hypergsd/contexts/visibility/row-links", text: "no"});
   const out = pills();
   t("config no: pills hidden", out["C gate2"], undefined);
   t("config no: contextualise button remains", rowCtxButtons((() => {
@@ -362,7 +362,7 @@ const pills = (vars) => {
     const c = doc.createElement("div"); w.render(c);
     return c;
   })())["C gate2"], 1);
-  wiki.deleteTiddler("$:/config/hypergsd/Contexts/show-contexts");
+  wiki.deleteTiddler("$:/config/hypergsd/contexts/visibility/row-links");
   t("config deleted: pills return", pills()["C gate2"], ["@Phone"]);
   wiki.deleteTiddler("C gate2");
   // the Settings tab renders the core-styled checkbox with its label
@@ -384,8 +384,8 @@ const pills = (vars) => {
 // closed (the 2026-09-13 "picker open in every copy" bug, A14) ---
 {
   wiki.addTiddler({title: "D dual", tags: ["$:/GSD/Action", "@Phone", "@out and about"], gsd_status: "next", gsd_complete: "false"});
-  wiki.addTiddler({title: "$:/config/hypergsd/list-view/GSD/Grp/T", "hgsd-group": "$:/plugins/yan/hypergsd-contexts/ui/group-by/context"});
-  const body = '<$hgsd.list list-heading="T" list-filter="[all[tiddlers]tag[$:/GSD/Action]] +[sort[title]]" group-select="yes" />';
+  wiki.addTiddler({title: "$:/config/hypergsd/Lists/views/GSD/Grp/T", "hgsd-group": "$:/plugins/yan/hypergsd-contexts/ui/group-by/context"});
+  const body = '<$hgsd.list list-heading="T" list-filter="[all[tiddlers]tag[$:/GSD/Action]] +[sort[title]]" group-enabled="yes" />';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"),
     {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Grp"}});
   const c = doc.createElement("div");
@@ -396,8 +396,8 @@ const pills = (vars) => {
   t("grouped: copies carry distinct state titles", new Set(sets).size, 2);
   const cb = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$checkbox" &&
     typeof n.getAttribute === "function" && typeof n.getAttribute("tiddler") === "string" &&
-    n.getAttribute("tiddler").indexOf("$:/temp/gsd-list/") === 0).pop();
-  const scope9 = cb.getAttribute("tiddler").slice("$:/temp/gsd-list/".length);
+    n.getAttribute("tiddler").indexOf("$:/temp/hypergsd/list-fold/") === 0).pop();
+  const scope9 = cb.getAttribute("tiddler").slice("$:/temp/hypergsd/list-fold/".length);
   t("grouped: copy under @out and about", sets[0], "$:/state/hypergsd/contextualise-D dual-@out and about-" + scope9);
   t("grouped: copy under @Phone", sets[1], "$:/state/hypergsd/contextualise-D dual-@Phone-" + scope9);
   // open ONE copy: its picker renders, the sibling stays closed (no second picker)
@@ -411,7 +411,7 @@ const pills = (vars) => {
   t("grouped: sibling copy stays closed", wiki.tiddlerExists(sets[1]), false);
   wiki.deleteTiddler(sets[0]); wiki.deleteTiddler(ets[0].getAttribute("tiddler"));
   wiki.deleteTiddler("D dual");
-  wiki.deleteTiddler("$:/config/hypergsd/list-view/GSD/Grp/T");
+  wiki.deleteTiddler("$:/config/hypergsd/Lists/views/GSD/Grp/T");
 }
 
 // --- 10. cross-instance: the same row on two list instances carries different

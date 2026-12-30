@@ -5,9 +5,9 @@ title: $:/plugins/yan/hypergsd/modules/inheritance/informal-tags
 
 <!-- Registered type tags can be ordinary titles. Inheriting one would give the new item the caller's type as well as its own. -->
 <!-- The Settings → Behaviour kill switch: off stops tag inheritance; realm/context rules are unaffected (deliberate mechanisms with their own contracts). -->
-<%if [[$:/config/hypergsd/inherit-tags]get[text]else[yes]match[yes]] %>
+<%if [[$:/config/hypergsd/creation/inherit-informal-tags]get[text]else[yes]match[yes]] %>
 <%if [<calling-tiddler>!is[blank]] %>
-<$list filter="[<calling-tiddler>tags[]!prefix[$:/]!tag[$:/tags/hypergsd/Type]]" variable="inherited-tag">
+<$list filter="[<calling-tiddler>tags[]!prefix[$:/]!tag[$:/tags/hypergsd/Types]]" variable="inherited-tag">
 <$action-sendmessage $message="tm-add-tag" $param=<<inherited-tag>>/>
 </$list>
 <%endif%>

@@ -20,13 +20,13 @@ Content becomes the button label.
 |gsd-contact |Contact title to preselect |
 |gsd-context |One context tiddler title to add to the modal's selected contexts |
 |gsd-realm |Realm name without `$:/GSD/Realm/`; seeds the effective realm only when it is unset |
-|gsd-update-status |`true` sets a calling action to `waiting` or a calling project to `future` on modal creation. Default: `no`. |
+|gsd-status-update |`yes` sets a calling action to `waiting` or a calling project to `future` on modal creation. Default: `no`. |
 |gsd-calling-tiddler |Title of the invoking tiddler; blank = the tiddler the button renders in. Resolves the Inheritance rules' caller harvest (realms, informal tags) and the AfterCreation rules |
 |class, style, role, tooltip |Forwarded to the button. |
 
 ! Panel-link stamp
 
-When this button is rendered by a pick row (the plain "new" fallback of [[$hgsd.pick-field|hgsd.pick-field widget]] or [[$hgsd.pick-append|hgsd.pick-append widget]]), its click also stamps the row's write shape onto `$:/temp/gsd-new-state` (`hgsd-link-kind`, `hgsd-link-field`, `hgsd-link-type`), and the created item is linked to the calling tiddler exactly as the row's create-and-add would: the calling tiddler's field is set (pick-field), the created title is appended to the calling tiddler's list ("Depends on"), or the calling tiddler is appended to the created tiddler's list ("Prerequisite of"). A type switched inside the modal skips the write, and every non-pick button stamps blanks, so standalone buttons never link.
+When this button is rendered by a pick row (the plain "new" fallback of [[$hgsd.pick-field|hgsd.pick-field widget]] or [[$hgsd.pick-append|hgsd.pick-append widget]]), its click also stamps the row's write shape onto `$:/temp/hypergsd/creation/state` (`hgsd-link-kind`, `hgsd-link-field`, `hgsd-link-type`), and the created item is linked to the calling tiddler exactly as the row's create-and-add would: the calling tiddler's field is set (pick-field), the created title is appended to the calling tiddler's list ("Depends on"), or the calling tiddler is appended to the created tiddler's list ("Prerequisite of"). A type switched inside the modal skips the write, and every non-pick button stamps blanks, so standalone buttons never link.
 
 ''For plugin authors'': you are unlikely to need any of this. Buttons you place yourself behave like the shipped sidebar and quick-add buttons (no link), and any pick-field/pick-append section you write links automatically, for any item type or field, with no extra wiring. The one escape hatch: a hand-rolled picker built from raw `$hgsd.pick` plus its own buttons can opt into the same linking by binding `new-kind` (`field`, `own` or `item`) and `new-link-field` in the scope around its `$hgsd.new-button`. Without them the button links nothing, exactly as before.
 

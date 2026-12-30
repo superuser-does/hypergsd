@@ -1,15 +1,15 @@
-caption: {{$:/language/hypergsd/Settings/Pages/Contexts/Caption}}
-tags: $:/tags/hypergsd/Settings/List
+caption: {{$:/language/hypergsd/Settings/ContextView/Caption}}
+tags: $:/tags/hypergsd/Settings/Lists
 title: $:/plugins/yan/hypergsd-contexts/ui/control-panel/context-list
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Settings/
 
 <!-- The checkbox mirrors core's ToolbarButtons entries: yes/no with the default on the widget, the label linking to the config tiddler. -->
-<$checkbox tiddler="$:/config/hypergsd/Contexts/show-contexts"
+<$checkbox tiddler="$:/config/hypergsd/contexts/visibility/row-links"
   field="text" checked="yes" unchecked="no" default="yes"
   class="tc-control-panel-item">
-  <$link to="$:/config/hypergsd/Contexts/show-contexts" class="tc-tiny-gap-left">
+  <$link to="$:/config/hypergsd/contexts/visibility/row-links" class="tc-tiny-gap-left">
     <<lingo Fragments/Contextualise/ShowApplied>>
   </$link>
 </$checkbox>

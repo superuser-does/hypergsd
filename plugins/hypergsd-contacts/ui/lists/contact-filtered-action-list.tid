@@ -2,15 +2,15 @@ caption: {{$:/language/hypergsd/Lists/ContactFilter}}
 description: {{$:/language/hypergsd/Settings/Lists/ContactFilter/Hint}}
 hgsd-type: action
 hgsd-filter: [gsd_status[next]gsd_complete[false]has[gsd_contact]] [gsd_status[waiting]gsd_complete[false]has[gsd_contact]] [gsd_status[future]gsd_complete[false]has[gsd_contact]]
-hgsd-sort: title-asc
-hgsd-group: contact
+hgsd-sort-default: title-asc
+hgsd-group-default: contact
 tags: $:/tags/hypergsd/Lists/Contact $:/tags/hypergsd/Lists/Contact/Portion/1
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-filtered-action-list
 
 \whitespace trim
 <!-- The selection only decides whether to apply the gate; listed[list] reads membership directly from the title list. -->
-<$let contact-gate="[all[]] :filter[get[gsd_contact]listed[list]match[$:/config/hypergsd/contact-filter/selection]]"
-  meeting-filter={{{ [[$:/config/hypergsd/contact-filter/selection]get[list]enlist-input[]limit[1]then<contact-gate>] }}}>
-  <$hgsd.list definition=<<thisTiddler>> show-group="no"
+<$let contact-gate="[all[]] :filter[get[gsd_contact]listed[list]match[$:/config/hypergsd/filters/contacts]]"
+  meeting-filter={{{ [[$:/config/hypergsd/filters/contacts]get[list]enlist-input[]limit[1]then<contact-gate>] }}}>
+  <$hgsd.list definition=<<thisTiddler>> group-control="hide"
     filter=<<meeting-filter>>/>
 </$let>

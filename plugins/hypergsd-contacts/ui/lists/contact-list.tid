@@ -1,7 +1,7 @@
 caption: {{$:/language/hypergsd/Lists/Contacts}}
 description: {{$:/language/hypergsd/Settings/Lists/ContactList/Hint}}
 hgsd-type: contact
-tags: $:/tags/hypergsd/Lists/Contact $:/tags/hypergsd/Lists/Contact/Portion/Full
+tags: $:/tags/hypergsd/Lists/Contact $:/tags/hypergsd/Lists/Contact/Portion/Bottom
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-list
 
 <$hgsd.list definition=<<thisTiddler>>

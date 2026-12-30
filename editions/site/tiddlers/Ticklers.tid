@@ -14,7 +14,7 @@ A tickler is an [[Action]] with a reminder date.
 
 ! Alerts and rollover
 
-The browser checks at startup, hourly and at local midnight. The first check each local day or session raises one banner per due or overdue action. `$:/temp/hypergsd/Ticklers/AlertDay` prevents further alert passes that day. A newly assigned reminder date does not trigger an immediate banner.
+The browser checks at startup, hourly and at local midnight. The first check each local day or session raises one banner per due or overdue action. `$:/temp/hypergsd/ticklers/alert-day` prevents further alert passes that day. A newly assigned reminder date does not trigger an immediate banner.
 
 * One-shot: only incomplete actions qualify. Dismissing the banner leaves the date in place.
 * Repeating: completed actions also qualify and stay complete. The banner shows the stored date before rollover, not one banner per missed interval. Each check advances the date by whole intervals to the first occurrence after today in UTC.
@@ -28,8 +28,8 @@ The alert links to the action. Completing it uses the usual [[Completion warning
 
 ! Shift buttons
 
-Tag a button `$:/tags/hypergsd/Ticklers/Shift` for the panel or `$:/tags/hypergsd/Ticklers/Alert` for the banner, or both. Set `days`, `label` and `tooltip`. Negative days move the date earlier. Day and week ship on both surfaces; month and year are panel-only. Year is hidden by default.
+Tag a button `$:/tags/hypergsd/Ticklers/Shifts/Panel` for the panel or `$:/tags/hypergsd/Ticklers/Shifts/Alert` for the banner, or both. Set `hgsd-shift-days`, `caption` and `tooltip`. Negative days move the date earlier. Day and week ship on both surfaces; month and year are panel-only. Year is hidden by default.
 
-Settings → ~HyperGSD → Ticklers controls the two lists independently under `$:/config/hypergsd/Ticklers/Shift/visibility/` and `$:/config/hypergsd/Ticklers/Alert/visibility/` followed by the member title.
+Settings → ~HyperGSD → Ticklers controls the two lists independently under `$:/config/hypergsd/Ticklers/Shifts/Panel/visibility/` and `$:/config/hypergsd/Ticklers/Shifts/Alert/visibility/` followed by the member title.
 
 To render a button directly, pass `target-tiddler`, `base-date`, `days`, `label` and `tooltip` to `$hgsd.tickler-shift`. Optional parameters are `class`, `after-shift-actions` and `lingo-base` (default `$:/language/hypergsd/Sections/`).

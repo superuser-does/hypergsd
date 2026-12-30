@@ -41,9 +41,9 @@ const runCheck = () => {
   return tree.invokeActions(tree, {type: "tm-generic"});
 };
 // The raise passes run only on a day's first check (gated on the temp marker
-// $:/temp/hypergsd/Ticklers/AlertDay); a section exercising a raise simulates
+// $:/temp/hypergsd/ticklers/alert-day); a section exercising a raise simulates
 // that first check by clearing the marker.
-const openAlertDay = () => wiki.deleteTiddler("$:/temp/hypergsd/Ticklers/AlertDay");
+const openAlertDay = () => wiki.deleteTiddler("$:/temp/hypergsd/ticklers/alert-day");
 
 // ── Check: the GSD5 NaN regression (GitLab work item 14) ─────────────────────
 wiki.addTiddler({title: "TK one-shot", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_tickler_date: past});
@@ -57,7 +57,7 @@ wiki.addTiddler({title: "TK due-now-done", tags: "$:/GSD/Action", gsd_status: "n
 wiki.addTiddler({title: "TK due-now-repeat", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_tickler_date: todayAlert, gsd_tickler_repeat_days: "7"});
 wiki.addTiddler({title: "TK done-past", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "true", gsd_tickler_date: past});
 t("check procedure fires", runCheck());
-t("raise pass writes the day marker", fields("$:/temp/hypergsd/Ticklers/AlertDay").text === todayAlert.substring(0, 8));
+t("raise pass writes the day marker", fields("$:/temp/hypergsd/ticklers/alert-day").text === todayAlert.substring(0, 8));
 t("one-shot past-due: date retained", fields("TK one-shot").gsd_tickler_date === past);
 t("repeat zero past-due: date retained", fields("TK zero").gsd_tickler_date === past);
 t("non-numeric repeat past-due: date retained", fields("TK garbage-days").gsd_tickler_date === past);
@@ -173,8 +173,8 @@ t("empty event straight after a pick keeps the picked date", (() => {
 t("a second pick appends; the history is chronological", JSON.stringify(historyOf("TK nan")) === JSON.stringify(["20300615000000000","20310309000000000"]));
 wiki.addTiddler({title: "TK undated-input", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false"});
 t("empty event on a dateless target writes nothing", driveChange("TK undated-input", "") === undefined);
-t("empty event leaves no discard residue", !wiki.getTiddler("$:/temp/hgsd-date-discard"));
-t("temp cleared for re-seeding", (wiki.getTiddler("$:/temp/hgsd-date/TK nan/gsd_tickler_date") || {fields: {}}).fields.text === undefined);
+t("empty event leaves no discard residue", !wiki.getTiddler("$:/temp/hypergsd/ticklers/date-discard"));
+t("temp cleared for re-seeding", (wiki.getTiddler("$:/temp/hypergsd/ticklers/date/TK nan/gsd_tickler_date") || {fields: {}}).fields.text === undefined);
 
 // ── Date arithmetic (core filters: format:date[TIMESTAMP] → add → format:timestamp) ──
 const plusOneDay = wiki.filterTiddlers(`[[${midnight(0)}]format:date[TIMESTAMP]add[86400000]format:timestamp[]]`)[0];
@@ -188,15 +188,15 @@ t("date section registered in panel portion 3 and modal portion 2", wiki.filterT
 t("repeat section registered in panel portion 3 and modal portion 2", wiki.filterTiddlers("[[$:/tags/hypergsd/ModalTemplate/Portion/2]] :and[tagging[]]").includes("$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat") && wiki.filterTiddlers("[[$:/tags/hypergsd/PanelTemplate/Portion/3]] :and[tagging[]]").includes("$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat"));
 t("modal repeat section cites the date section via list-after", (wiki.getTiddler("$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat")||{fields:{}}).fields["list-after"] === "$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler");
 t("panel repeat section cites the date section via list-after", (wiki.getTiddler("$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat")||{fields:{}}).fields["list-after"] === "$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler");
-t("row suffix registered", wiki.filterTiddlers("[[$:/tags/hypergsd/Fragment/Row/Suffix]] :and[tagging[]]").includes("$:/plugins/yan/hypergsd-ticklers/ui/list-items/tickler"));
+t("row suffix registered", wiki.filterTiddlers("[[$:/tags/hypergsd/Fragments/Row/Suffix]] :and[tagging[]]").includes("$:/plugins/yan/hypergsd-ticklers/ui/list-items/tickler"));
 t("check procedure is Global-tagged", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/Global]]").includes("$:/plugins/yan/hypergsd-ticklers/modules/tickler-check"));
-t("shift tag-list order follows the tag list", JSON.stringify(wiki.filterTiddlers("[[$:/tags/hypergsd/Ticklers/Shift]] :and[tagging[]]")) === JSON.stringify(["$:/plugins/yan/hypergsd-ticklers/ui/shift/day","$:/plugins/yan/hypergsd-ticklers/ui/shift/week","$:/plugins/yan/hypergsd-ticklers/ui/shift/month","$:/plugins/yan/hypergsd-ticklers/ui/shift/year"]));
-t("alert tags exactly day and week", JSON.stringify(wiki.filterTiddlers("[[$:/tags/hypergsd/Ticklers/Alert]] :and[tagging[]]")) === JSON.stringify(["$:/plugins/yan/hypergsd-ticklers/ui/shift/day","$:/plugins/yan/hypergsd-ticklers/ui/shift/week"]));
+t("shift tag-list order follows the tag list", JSON.stringify(wiki.filterTiddlers("[[$:/tags/hypergsd/Ticklers/Shifts/Panel]] :and[tagging[]]")) === JSON.stringify(["$:/plugins/yan/hypergsd-ticklers/ui/shift/day","$:/plugins/yan/hypergsd-ticklers/ui/shift/week","$:/plugins/yan/hypergsd-ticklers/ui/shift/month","$:/plugins/yan/hypergsd-ticklers/ui/shift/year"]));
+t("alert tags exactly day and week", JSON.stringify(wiki.filterTiddlers("[[$:/tags/hypergsd/Ticklers/Shifts/Alert]] :and[tagging[]]")) === JSON.stringify(["$:/plugins/yan/hypergsd-ticklers/ui/shift/day","$:/plugins/yan/hypergsd-ticklers/ui/shift/week"]));
 t("members are data-only (no body to drift)", ["day","week","month","year"].every(m => (wiki.getTiddler("$:/plugins/yan/hypergsd-ticklers/ui/shift/" + m).fields.text || "") === ""));
 
 // ── Section gating + Grade-2 pass-through data temp ──────────────────────────
-const modalSrc = type => `<$let section-target="$:/temp/gsd-new-test" section-type="${type}" section-mode="modal" new-data-title="$:/temp/gsd-new-test" new-state="$:/temp/gsd-new-state" current-type="${type}"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler" $mode="block" /></$let>`;
-const modalRepeatSrc = type => `<$let section-target="$:/temp/gsd-new-test" section-type="${type}" section-mode="modal" new-data-title="$:/temp/gsd-new-test" new-state="$:/temp/gsd-new-state" current-type="${type}"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat" $mode="block" /></$let>`;
+const modalSrc = type => `<$let section-target="$:/temp/gsd-new-test" section-type="${type}" section-mode="modal" new-data-title="$:/temp/gsd-new-test" new-state="$:/temp/hypergsd/creation/state" current-type="${type}"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler" $mode="block" /></$let>`;
+const modalRepeatSrc = type => `<$let section-target="$:/temp/gsd-new-test" section-type="${type}" section-mode="modal" new-data-title="$:/temp/gsd-new-test" new-state="$:/temp/hypergsd/creation/state" current-type="${type}"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler-repeat" $mode="block" /></$let>`;
 const clearTip = (wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Clear/Hint") || "").trim();
 const findClearButton = r => { let btn = null; (function f(n){ if(!n||btn||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
   if(n.parseTreeNode && n.parseTreeNode.tag === "$button" && (n.domNodes||[])[0] && (n.domNodes[0].attributes || {}).title === clearTip) { btn = n; return; }
@@ -312,7 +312,7 @@ const suffixEditTexts = c => {
 const suffixRender = render(suffixSrc("TK valid"));
 const suffixInputs = suffixEditTexts(suffixRender);
 t("row suffix renders the in-place date input", suffixInputs.length === 1);
-t("row suffix input targets the row's tickler field", suffixInputs[0] && suffixInputs[0].getAttribute("tiddler") === "$:/temp/hgsd-date/TK valid/gsd_tickler_date");
+t("row suffix input targets the row's tickler field", suffixInputs[0] && suffixInputs[0].getAttribute("tiddler") === "$:/temp/hypergsd/ticklers/date/TK valid/gsd_tickler_date");
 t("row suffix hidden without a reminder date", txt(render(suffixSrc("TK undated-input")).c) === "");
 let suffixStrayGt = 0;
 (function f(n){ if(!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
@@ -412,7 +412,7 @@ t("toolbar-closed banner stays dismissed for the rest of the day", !wiki.getTidd
 wiki.addTiddler({title: "TK late-add", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false", gsd_tickler_date: todayAlert});
 runCheck();
 t("a same-day addition dated today raises nothing", !wiki.getTiddler("$:/temp/alert/TK late-add"));
-wiki.addTiddler({title: "$:/temp/hypergsd/Ticklers/AlertDay", text: midnightLocal(-1).substring(0, 8)});
+wiki.addTiddler({title: "$:/temp/hypergsd/ticklers/alert-day", text: midnightLocal(-1).substring(0, 8)});
 runCheck();
 t("the next day's first check re-raises the unhandled tickler", !!wiki.getTiddler("$:/temp/alert/TK due-now"));
 t("...and the same-day addition with it", !!wiki.getTiddler("$:/temp/alert/TK late-add"));

@@ -3,11 +3,11 @@ title: $:/plugins/yan/hypergsd/ui/components/realm-warning
 
 \whitespace trim
 
-<!-- Cross-realm warning: the globe beside a link whose target falls outside the realm selection — the same hgsd-realm-selection scope the list engine filters rows with, so the globe means "this link is filtered out of your current view". Visibility mirrors the engine's sentinel branching: a realmed link is visible iff at least one of its realms is selected; a realm-less link only when the no-realm sentinel is present. Realm membership uses the tags[]prefix idiom — !tags[prefix[...]] does not parse. HOST-RENDERED, not a fragment: the row composer (hgsd-item, after the Suffix loop), pick-field's set state and the prereq rows call this procedure directly — the warning applies wherever realms do, so it is ONE indicator behind ONE switch ($:/config/hypergsd/realm-warning in Settings → Lists), never a placement member. Contexts carry no realms: a context-typed target renders no globe (the type derived through the Type tag list, the row engine's item-type shape). -->
+<!-- Cross-realm warning: the globe beside a link whose target falls outside the realm selection — the same hgsd-realm-selection scope the list engine filters rows with, so the globe means "this link is filtered out of your current view". Visibility mirrors the engine's sentinel branching: a realmed link is visible iff at least one of its realms is selected; a realm-less link only when the no-realm sentinel is present. Realm membership uses the tags[]prefix idiom — !tags[prefix[...]] does not parse. HOST-RENDERED, not a fragment: the row composer (hgsd-item, after the Suffix loop), pick-field's set state and the prereq rows call this procedure directly — the warning applies wherever realms do, so it is ONE indicator behind ONE switch ($:/config/hypergsd/realms/visibility/out-of-scope-warning in Settings → Lists), never a placement member. Contexts carry no realms: a context-typed target renders no globe (the type derived through the Type tag list, the row engine's item-type shape). -->
 \procedure hgsd-realm-warning(linked-tiddler)
-<%if [[$:/config/hypergsd/realm-warning]get[text]else[show]!match[hide]] %>
+<%if [[$:/config/hypergsd/realms/visibility/out-of-scope-warning]get[text]else[show]!match[hide]] %>
 <%if [<linked-tiddler>!match[]] %>
-<$let linked-type={{{ [<linked-tiddler>tags[]] :filter[tag[$:/tags/hypergsd/Type]] :and[get[hgsd-type]] }}}>
+<$let linked-type={{{ [<linked-tiddler>tags[]] :filter[tag[$:/tags/hypergsd/Types]] :and[get[hgsd-type]] }}}>
 <%if [<linked-type>match[context]] %>
 <!-- contexts carry no realms: no globe (branch body must never be empty) -->
 <%else%>

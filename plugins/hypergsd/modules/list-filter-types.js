@@ -6,7 +6,7 @@ module-type: filteroperator
 (function() {
 "use strict";
 
-const typeTag = "$:/tags/hypergsd/Type";
+const typeTag = "$:/tags/hypergsd/Types";
 // An unfamiliar operator may emit new titles, so only recognise selectors and sorts used by the list filters.
 const rowOperators = new Set(["tag", "field", "gsd_status", "gsd_complete", "gsd_project", "gsd_contact", "has", "prefix", "days", "sort", "nsort"]);
 

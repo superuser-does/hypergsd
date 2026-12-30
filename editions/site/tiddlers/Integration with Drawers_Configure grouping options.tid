@@ -15,7 +15,7 @@ To remove a grouping option, delete its run from the filter.
 For example, removing Priority leaves the filter reading:
 
 ```
-offered-members={{{ [<project-member>] :filter[has[title]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/GroupBy/hidden/]get[text]else[show]match[show]] +[format:titlelist[]join[ ]] }}}
+offered-members={{{ [<project-member>] :filter[has[title]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/GroupBy/visibility/]get[text]else[show]match[show]] +[format:titlelist[]join[ ]] }}}
 ```
 
 !! Adding a grouping option
@@ -27,7 +27,7 @@ As an example, adding Realms takes one line plus its run:
 
 ```
 realm-member="$:/plugins/yan/hypergsd/ui/group-by/realm"
-offered-members={{{ [<priority-member>] [<realm-member>] [<project-member>] :filter[has[title]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/GroupBy/hidden/]get[text]else[show]match[show]] +[format:titlelist[]join[ ]] }}}
+offered-members={{{ [<priority-member>] [<realm-member>] [<project-member>] :filter[has[title]] :filter[<currentTiddler>addprefix[$:/config/hypergsd/GroupBy/visibility/]get[text]else[show]match[show]] +[format:titlelist[]join[ ]] }}}
 ```
 
 You can find every standard grouping option by [[searching shadow tiddlers|$:/core/ui/AdvancedSearch/Shadows]] for `ui/group-by/`.

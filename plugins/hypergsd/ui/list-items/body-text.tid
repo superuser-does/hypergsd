@@ -1,6 +1,6 @@
 caption: {{$:/language/hypergsd/Settings/Fragments/BodyText/Caption}}
 description: {{$:/language/hypergsd/Settings/Fragments/BodyText/Hint}}
-tags: $:/tags/hypergsd/Fragment/Row/Suffix
+tags: $:/tags/hypergsd/Fragments/Row/Suffix
 title: $:/plugins/yan/hypergsd/ui/list-items/body-text
 
 \whitespace trim

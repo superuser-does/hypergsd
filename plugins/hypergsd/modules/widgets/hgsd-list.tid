@@ -5,15 +5,15 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 
 <!-- Scope: $:/tags/Global/View — every consumer renders inside a ViewTemplate (dashboards-in-story, view bodies, panels) — no modal/sidebar/chrome use. -->
 
-<!-- ROW COMPOSITION: Prefix fragments, title link, Suffix fragments — the closed row pair of the Fragment root (ui/tags/hypergsd/Fragment/Row/*). The literal-input tag list form makes sortByList honour the tag tiddler's list field first and member list-before/list-after pins after (Suffix pins comp-date/note/realm/delete via the core-only list field; Prefix members self-pin — complete checkbox, status pills, then the priorities select). Fragments must self-gate and render with currentTiddler = the row item (plain transclusion inherits the caller's scope); unlisted ones append alphabetically. Visibility is per placement ($:/config/hypergsd/Fragment/Row/<placement>/visibility/<title>). Type suppression is engine-owned: a fragment hidden for a type via $:/config/hypergsd/Fragment/type-hide/<title>/<type> reading hide (absent = show) renders nowhere on those rows; the config prefix rides every gate, so box writes in Settings live-update. item-type is derived once per row above the loops and flows ambiently into fragments. -->
+<!-- ROW COMPOSITION: Prefix fragments, title link, Suffix fragments — the closed row pair of the Fragments root (ui/tags/hypergsd/Fragments/Row/*). The literal-input tag list form makes sortByList honour the tag tiddler's list field first and member list-before/list-after pins after (Suffix pins comp-date/note/realm/delete via the core-only list field; Prefix members self-pin — complete checkbox, status pills, then the priorities select). Fragments must self-gate and render with currentTiddler = the row item (plain transclusion inherits the caller's scope); unlisted ones append alphabetically. Visibility is per placement ($:/config/hypergsd/Fragments/Row/<placement>/visibility/<title>). Type suppression is engine-owned: a fragment hidden for a type via $:/config/hypergsd/Fragments/visibility-by-type/<title>/<type> reading hide (absent = show) renders nowhere on those rows; the config prefix rides every gate, so box writes in Settings live-update. item-type is derived once per row above the loops and flows ambiently into fragments. -->
 \procedure hgsd-item()
 <!-- ROW FREEZE: one membership check at the row door — the whitelist is composed per list (hgsd-row-whitelist-expression, the file-top function, retrieved by hgsd-render-inner): the engine's base runs plus every row fragment's refresh-whitelist field, so a stateful fragment declares its own dependencies instead of the main plugin hardcoding them (the base's [match<currentTiddler>] is input-driven: a changed title passes only if it IS this row's item). An unrelated item edit stops here instead of descending the row's fragment tree. Membership (row added/removed) stays with the outer list patching. subfilter-tag-inputs caches the derivation (refresh.js): the two row tag lists' membership and member fields are its only tiddler inputs, so the subfilter re-derives only when those change — not per row per admitted pass. -->
-<$refresh subfilter={{{ [function[hgsd-row-whitelist-expression]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix">
-<$let item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Type]] :and[get[hgsd-type]] }}}>
+<$refresh subfilter={{{ [function[hgsd-row-whitelist-expression]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix">
+<$let item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Types]] :and[get[hgsd-type]] }}}>
 <div class="gsd-list-item">
-  <$list filter="[[$:/tags/hypergsd/Fragment/Row/Prefix]] :and[tagging[]]" variable="list-item">
-    <%if [[$:/config/hypergsd/Fragment/Row/Prefix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
-      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
+  <$list filter="[[$:/tags/hypergsd/Fragments/Row/Prefix]] :and[tagging[]]" variable="list-item">
+    <%if [[$:/config/hypergsd/Fragments/Row/Prefix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
+      <%if [[$:/config/hypergsd/Fragments/visibility-by-type/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
         <!-- suppressed for this row type -->
       <%else%>
         <$transclude $tiddler=<<list-item>> />
@@ -21,9 +21,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     <%endif%>
   </$list>
   <$link class="gsd-list-item-title" to=<<currentTiddler>> data-hgsd-order-title=<<currentTiddler>>><$view field="title" /></$link>
-  <$list filter="[[$:/tags/hypergsd/Fragment/Row/Suffix]] :and[tagging[]]" variable="list-item">
-    <%if [[$:/config/hypergsd/Fragment/Row/Suffix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
-      <%if [[$:/config/hypergsd/Fragment/type-hide/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
+  <$list filter="[[$:/tags/hypergsd/Fragments/Row/Suffix]] :and[tagging[]]" variable="list-item">
+    <%if [[$:/config/hypergsd/Fragments/Row/Suffix/visibility/]addsuffix<list-item>get[text]else[show]match[show]] %>
+      <%if [[$:/config/hypergsd/Fragments/visibility-by-type/]addsuffix<list-item>addsuffix[/]addsuffix<item-type>get[text]match[hide]] %>
         <!-- suppressed for this row type -->
       <%else%>
         <$transclude $tiddler=<<list-item>> />
@@ -38,27 +38,27 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 \end
 
 <!-- Row-freeze whitelist derivation, the ONE source for both consumers: render-inner's per-list $let (inside the engine) and hgsd-item's refresh attribute (the view-body alias path outside it — without a default the alias rows' subfilter was undefined and refresh.js inhibited them permanently). A \function, not a procedure: the engine side must retrieve the JOINED STRING inside a filter expression, and [function[...]] is the sanctioned transport (an attribute-position macrocall of a procedure injects body markup, not its output). The base runs ride as the param DEFAULT: they stay unevaluated data until the $refresh subfilter runs with row scope (match<currentTiddler> is input-driven per row; run strings ending in ]] cannot be [[literals]]). -->
-\function hgsd-row-whitelist-expression(base-whitelist:"[match<currentTiddler>] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] -[is[draft]]")
+\function hgsd-row-whitelist-expression(base-whitelist:"[match<currentTiddler>] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragments]] [tags[]prefix[$:/tags/hypergsd/Fragments]] -[is[draft]]")
 [function[hgsd-row-feature-runs]] [<base-whitelist>] +[join[ ]]
 \end
 
-<!-- Feature-run derivations shared by every gate with fragments or strips below it. Contract: a stateful member carries its prefixes in an hgsd-refresh-whitelist field — space-separated single bracketed runs, no bare spaces inside (the same field the row freeze composes). hgsd-row-feature-runs unions the two row placements' members' runs (row-fragment state must pass every gate above the rows); link-family members are read-only adornments and keep state under gate-admitted prefixes instead. hgsd-strip-feature-runs adds the Strip members bound to THIS list (hgsd-strip-host = the heading text; hostless members render nowhere and stay out). The joined runs are literal data until the consuming gate's subfilter evaluates them over a change set. -->
+<!-- Feature-run derivations shared by every gate with fragments or strips below it. Contract: a stateful member carries its prefixes in an hgsd-refresh-whitelist field — space-separated single bracketed runs, no bare spaces inside (the same field the row freeze composes). hgsd-row-feature-runs unions the two row placements' members' runs (row-fragment state must pass every gate above the rows); link-family members are read-only adornments and keep state under gate-admitted prefixes instead. hgsd-strip-feature-runs adds the ListControls members bound to THIS list (hgsd-host-list-heading = the heading text; hostless members render nowhere and stay out). The joined runs are literal data until the consuming gate's subfilter evaluates them over a change set. -->
 \function hgsd-row-feature-runs()
-[[$:/tags/hypergsd/Fragment/Row/Prefix]] [[$:/tags/hypergsd/Fragment/Row/Suffix]] :and[tagging[]] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
+[[$:/tags/hypergsd/Fragments/Row/Prefix]] [[$:/tags/hypergsd/Fragments/Row/Suffix]] :and[tagging[]] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
 \end
 
 \function hgsd-strip-feature-runs()
-[[$:/tags/hypergsd/Strip]] :and[tagging[]] :filter[get[hgsd-strip-host]else[]match<effective-heading>] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
+[[$:/tags/hypergsd/ListControls]] :and[tagging[]] :filter[get[hgsd-host-list-heading]else[]match<effective-heading>] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
 \end
 
 <!-- Gate compositions: base runs (engine-owned, unevaluated data until the subfilter runs) plus the derivations above; subfilter-tag-inputs fingerprints the three tag lists so the joined string re-derives only on membership or member-field changes. -->
-\procedure hgsd-list-settings-scope() -[prefix[$:/config/hypergsd/list-view/]!match<view-state-title>] -[prefix[$:/config/hypergsd/list-default/]!match<list-default-heading>]
+\procedure hgsd-list-settings-scope() -[prefix[$:/config/hypergsd/Lists/views/]!match<view-state-title>] -[prefix[$:/config/hypergsd/Lists/defaults/]!match<list-default-heading>]
 
-\function hgsd-list-inner-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [!is[tiddler]] [match<listState>] [match<manual-order-title>] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragment]] [tags[]prefix[$:/tags/hypergsd/Fragment]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
+\function hgsd-list-inner-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [!is[tiddler]] [match<listState>] [match<manual-order-title>] [prefix[$:/config/hypergsd]] [prefix[$:/tags/hypergsd/Fragments]] [tags[]prefix[$:/tags/hypergsd/Fragments]] -[is[draft]] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
 [function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] [<hgsd-list-settings-scope>] +[join[ ]]
 \end
 
-\function hgsd-list-outer-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/Type]] [prefix[$:/GSD/Realm/]] [prefix[$:/config/hypergsd]] [prefix[$:/temp/gsd-list/]] [match<manual-order-title>] [!is[tiddler]] -[is[draft]] -[prefix[$:/temp/gsd-list/]!prefix<list-fold-prefix>] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
+\function hgsd-list-outer-whitelist(base-whitelist:"[subfilter<hgsd-type-gate>] [tag[$:/tags/hypergsd/Types]] [prefix[$:/GSD/Realm/]] [prefix[$:/config/hypergsd]] [prefix[$:/temp/hypergsd/list-fold/]] [match<manual-order-title>] [!is[tiddler]] -[is[draft]] -[prefix[$:/temp/hypergsd/list-fold/]!prefix<list-fold-prefix>] -[prefix[$:/keepstate/hypergsd/list-order/]!match<manual-order-title>]")
 [function[hgsd-row-feature-runs]] [function[hgsd-strip-feature-runs]] [<base-whitelist>] [<hgsd-list-settings-scope>] +[join[ ]]
 \end
 
@@ -70,7 +70,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 [subfilter<realm-scope-filter>format:titlelist[]join[ ]] :let[title[scope-list]]
 [enlist<scope-list>!match[no-realm]format:titlelist[]join[ ]] :let[title[scope-tags]]
 [enlist<scope-list>match[no-realm]then<hgsd-scope-include>else<hgsd-scope-exclude>] :let[title[realm-member-filter]]
-[<future-items-sweep>match[yes]] :filter[title[$:/config/hypergsd/dashboard-future-project-items]get[text]else[hide]match[hide]] :map[<hgsd-sweep-eligible>]
+[<filter-by-parent-status>match[yes]] :filter[title[$:/config/hypergsd/filters/items-under-non-active-projects]get[text]else[hide]match[hide]] :map[<hgsd-sweep-eligible>]
 :else[<realm-member-filter>] :let[title[eligible-filter]]
 [subfilter<eligible-filter>]
 \end
@@ -92,14 +92,12 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   <$list filter="[enlist<hgsd-titles>] :map:flat[subfilter<group-filter>] :and[unique[]sort[title]!match[]]" variable="current-group">
     <div class="tc-menu-list-item hgsd-project-list" data-hgsd-order-group="named" data-hgsd-order-group-title=<<current-group>>>
       <div class="hgsd-group-title">
-        <!-- Members with synthetic keys (not tiddler titles) declare hgsd-synthetic-keys — plain headings; everyone else links (missing-title keys are intentional: realm/project links navigate-create) -->
-        <$let plain-heading={{{ [<effective-group>get[hgsd-synthetic-keys]match[yes]] }}}>
-        <%if [<plain-heading>match[yes]] %>
+        <!-- Members with synthetic keys use hgsd-group-heading-mode: plain; other headings link (missing-title keys are intentional: realm/project links navigate-create) -->
+        <%if [<effective-group>get[hgsd-group-heading-mode]match[plain]] %>
           <$text text={{{ [<current-group>] :map[subfilter<member-label-filter>first[]else<current-group>] }}} />
         <%else%>
           <$link to=<<current-group>>><$text text={{{ [<current-group>] :map[subfilter<member-label-filter>first[]else<current-group>] }}} /></$link>
         <%endif%>
-        </$let>
       </div>
       <$let loop-base="[enlist<hgsd-titles>] :filter[subfilter<group-filter>match<current-group>]" rows-filter={{{ [<loop-base>] [<sort-expression>] +[join[ ]] }}} >
       <$hgsd-ordered-list filter=<<rows-filter>>>
@@ -141,7 +139,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 \end
 
 \procedure hgsd-render-inner(hgsd-titles)
-<$qualify title={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}} name="listState">
+<$qualify title={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}} name="listState">
 <div class="tw-menu-list-item">
   <div class="tc-flex hgsd-list-header">
     <span class="gsd-list-heading">
@@ -160,10 +158,10 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   </div>
   <hr />
   <$reveal state=<<listState>> type="match" text="show" default="show" retain="yes">
-    <!-- Freezes this list against the global refresh cycle. No broad $:/state/hypergsd run: a changed hgsd-titles string busts the gate via hgsd-filter-buster, so a state run would only add cross-list amplification. Feature-owned state prefixes are DERIVED — the row fragments' and this heading's Strip members' hgsd-refresh-whitelist fields, composed by hgsd-list-inner-whitelist (file top) with the fingerprint cache on the three tag lists. The view strip below reads its config tiddler inside this gate — the config prefix run already carries those writes. -->
+    <!-- Freezes this list against the global refresh cycle. No broad $:/state/hypergsd run: a changed hgsd-titles string busts the gate via hgsd-filter-buster, so a state run would only add cross-list amplification. Feature-owned state prefixes are DERIVED — the row fragments' and this heading's ListControls members' hgsd-refresh-whitelist fields, composed by hgsd-list-inner-whitelist (file top) with the fingerprint cache on the three tag lists. The view strip below reads its config tiddler inside this gate — the config prefix run already carries those writes. -->
     <$refresh
       subfilter={{{ [function[hgsd-list-inner-whitelist]] }}}
-      subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip"
+      subfilter-tag-inputs="$:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix $:/tags/hypergsd/ListControls"
       hgsd-group-buster=<<group-state>>
       hgsd-filter-buster=<<hgsd-titles>> >
     <!-- The delegated handler serves raw row controls; status buttons invoke their own actions. -->
@@ -173,27 +171,27 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     <$let hgsd-row-whitelist={{{ [function[hgsd-row-whitelist-expression]] }}}>
 
     <!-- Infer types before consulting rows so empty lists keep their choices. The deprecated group-members override bypasses normal checks for compatibility with explicit grouping filters. -->
-    <$let strip-members={{{ [[$:/tags/hypergsd/Strip]] :and[tagging[]] :filter[get[hgsd-strip-host]else[]match<effective-heading>] +[format:titlelist[]join[ ]] }}}
-      list-types={{{ [<declared-type>!match[]] ~[hgsd-list-filter-types<list-filter>] ~[enlist<hgsd-titles>tags[]tag[$:/tags/hypergsd/Type]get[hgsd-type]] +[format:titlelist[]join[ ]] }}}>
+    <$let strip-members={{{ [[$:/tags/hypergsd/ListControls]] :and[tagging[]] :filter[get[hgsd-host-list-heading]else[]match<effective-heading>] +[format:titlelist[]join[ ]] }}}
+      list-types={{{ [<declared-type>!match[]] ~[hgsd-list-filter-types<list-filter>] ~[enlist<hgsd-titles>tags[]tag[$:/tags/hypergsd/Types]get[hgsd-type]] +[format:titlelist[]join[ ]] }}}>
 
     <$set name="offered-members-filter" value=<<group-members>> emptyValue="[function[hgsd-offered-members],[GroupBy],<list-types>,<organisation-options>]">
 
     <!-- :all preserves a saved choice's precedence even if the same title is also the widget default. -->
-    <$let offered-group-members={{{ [<group-select>match[yes]] :then[subfilter<offered-members-filter>format:titlelist[]join[ ]else[]] }}}
-      offered-sort-members={{{ [<sort-select>match[yes]] :then[function[hgsd-offered-members],[SortBy],<list-types>,<organisation-options>format:titlelist[]join[ ]else[]] }}}
-      author-group={{{ [<definition>match[]then<group-default>] ~[<declared-group>match[none]] ~[function[hgsd-list-default-member],[GroupBy],<offered-group-members>,<declared-group>] }}}
-      author-sort={{{ [<definition>match[]then<sort-default>] ~[function[hgsd-list-default-member],[SortBy],<offered-sort-members>,<declared-sort>] }}}
+    <$let offered-group-members={{{ [<group-enabled>match[yes]] :then[subfilter<offered-members-filter>format:titlelist[]join[ ]else[]] }}}
+      offered-sort-members={{{ [<sort-enabled>match[yes]] :then[function[hgsd-offered-members],[SortBy],<list-types>,<organisation-options>format:titlelist[]join[ ]else[]] }}}
+      author-group={{{ [<declared-group>match[none]] ~[function[hgsd-list-default-member],[GroupBy],<offered-group-members>,<declared-group>] }}}
+      author-sort={{{ [function[hgsd-list-default-member],[SortBy],<offered-sort-members>,<declared-sort>] }}}
       effective-group={{{ [<view-state-title>get[hgsd-group]] :all[<list-default-heading>get[hgsd-group]] :all[<author-group>] :intersection[<offered-group-members>addprefix[none ]enlist-input[]] +[first[]else[none]] }}}
       effective-sort-member={{{ [<view-state-title>get[hgsd-sort]] :all[<list-default-heading>get[hgsd-sort]] :all[<author-sort>] :intersection[enlist<offered-sort-members>] ~[<definition>match[]then<organisation-options>!match[]then<offered-sort-members>enlist-input[]] +[first[]] }}}
       sort-expression={{{ [<effective-sort-member>get[hgsd-sort-filter]] }}}
-      visible-sort={{{ [<show-sort>!match[no]then<offered-sort-members>] }}}
-      visible-group={{{ [<show-group>!match[no]then<offered-group-members>] }}}>
+      visible-sort={{{ [<sort-control>!match[hide]then<offered-sort-members>] }}}
+      visible-group={{{ [<group-control>!match[hide]then<offered-group-members>] }}}>
 
     <!-- Keep both sets above the choice gate so a visibility change refreshes the options even when the selection stays the same. -->
     <%if [<visible-sort>!match[]] [<visible-group>!match[]] [<effective-group>!match[none]!match[]] [<strip-members>!match[]] :and[limit[1]] %>
 
     <div class="hgsd-group-strip">
-    <!-- STRIP MEMBERS (the $:/tags/hypergsd/Strip tag list): feature controls rendered as the strip's leading children, on the one list whose HEADING equals their hgsd-strip-host field — the heading is the engine's per-list identity (view-state and list-default key on it), and no title-based binding exists down here: the chassis transclusion does not rebind currentTiddler (core sets thisTiddler, which the variable-transclusion into this renderer clobbers), so heading text is the one stable token every caller carries (a list rendered on several surfaces collects its strip member on each). The operand-form match<effective-heading> inside :filter resolves against the widget's derivation scope. Deliberately OUTSIDE the choice-buster gate below: that gate whitelists nothing (buster-only), so a member-hosted popup or reveal would freeze on its own state writes inside it. Consequently a strip member declares its state prefixes in an hgsd-refresh-whitelist field, and THIS gate's subfilter plus the chassis gates above derive them (hgsd-strip-feature-runs and the transitive chassis derivation — the Contacts picker is the shipped example). Membership follows plugin-refresh semantics (no gate runs for it). The lookup costs one tag-index probe per list render; ordering is the tag list's list field, then alphabetical. -->
+    <!-- STRIP MEMBERS (the $:/tags/hypergsd/ListControls tag list): feature controls rendered as the strip's leading children, on the one list whose HEADING equals their hgsd-host-list-heading field — the heading is the engine's per-list identity (view-state and list-default key on it), and no title-based binding exists down here: the chassis transclusion does not rebind currentTiddler (core sets thisTiddler, which the variable-transclusion into this renderer clobbers), so heading text is the one stable token every caller carries (a list rendered on several surfaces collects its strip member on each). The operand-form match<effective-heading> inside :filter resolves against the widget's derivation scope. Deliberately OUTSIDE the choice-buster gate below: that gate whitelists nothing (buster-only), so a member-hosted popup or reveal would freeze on its own state writes inside it. Consequently a strip member declares its state prefixes in an hgsd-refresh-whitelist field, and THIS gate's subfilter plus the chassis gates above derive them (hgsd-strip-feature-runs and the transitive chassis derivation — the Contacts picker is the shipped example). Membership follows plugin-refresh semantics (no gate runs for it). The lookup costs one tag-index probe per list render; ordering is the tag list's list field, then alphabetical. -->
     <$list filter="[enlist<strip-members>]" variable="strip-member">
       <$transclude $tiddler=<<strip-member>>/>
     </$list>
@@ -240,11 +238,11 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     </div>
     <%endif%>
 
-    <!-- Branch selection: the strip's chosen member (group-filter from the tag list, label-filter, ungrouped from the strip's toggle) or the legacy group-by field (subfilter resolves its variable operand; no label filter; No group always shown). group-select wins when both are passed. -->
-    <%if [<group-select>match[yes]] %>
+    <!-- Branch selection: the strip's chosen member (group-filter from the tag list, label-filter, ungrouped from the strip's toggle) or the legacy group-by field (subfilter resolves its variable operand; no label filter; No group always shown). group-enabled wins when both are passed. -->
+    <%if [<group-enabled>match[yes]] %>
       <%if [<effective-group>!match[none]!match[]] %>
         <$let group-filter={{{ [<effective-group>get[hgsd-group-filter]else[]] }}}
-          member-label-filter={{{ [<effective-group>get[hgsd-label-filter]else[]] }}}
+          member-label-filter={{{ [<effective-group>get[hgsd-group-label-filter]else[]] }}}
           show-ungrouped={{{ [<view-state-title>get[hgsd-ungrouped]else[yes]] }}} >
         <<hgsd-render-grouped>>
         </$let>
@@ -274,13 +272,13 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 \end
 
 \widget $hgsd.list()
-<$parameters $params="list-parameters" definition="" filter="" show-sort="yes" show-group="yes" default-group="">
+<$parameters $params="list-parameters" definition="" filter="" sort-control="show" group-control="show" group-default="" sort-default="">
 <$let declared-type={{{ [<definition>get[hgsd-type]] }}}
   inline-list={{{ [<list-parameters>jsonindexes[]match[definition]] ~[[yes]] }}}
   declared-caption={{{ [function[hgsd-list-caption],<definition>] }}}
   source-tag={{{ [function[hgsd-type-tag],<declared-type>] }}}
-  declared-sort={{{ [<definition>get[hgsd-sort]else[default]] }}}
-  declared-group={{{ [<default-group>!match[]] ~[<definition>get[hgsd-group]else[none]] }}}
+  declared-sort={{{ [<sort-default>!match[]] ~[<definition>get[hgsd-sort-default]else[default]] }}}
+  declared-group={{{ [<group-default>!match[]] ~[<definition>get[hgsd-group-default]else[none]] }}}
   declared-refinement={{{ [<definition>get[hgsd-filter]] }}}
   source-run="[tag<source-tag>]"
   refinement-run="+[function[hgsd-list-refine],<declared-refinement>]"
@@ -290,24 +288,24 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   list-heading=<<declared-caption>>
   list-filter={{{ [<definition>!match[]then<source-run>] :all[<declared-refinement>!match[]then<refinement-run>] :all[<filter>!match[]then<context-run>] +[join[ ]] }}}
   group-by="" group-state=""
-  group-select={{{ [<definition>!match[]then[yes]else[no]] }}}
+  group-enabled={{{ [<definition>!match[]then[yes]else[no]] }}}
   group-members=""
-  sort-select={{{ [<definition>!match[]then[yes]else[no]] }}}
-  sort-default="$:/plugins/yan/hypergsd/ui/sort-by/default" group-default="" add-button="" future-items-sweep="no"
+  sort-enabled={{{ [<definition>!match[]then[yes]else[no]] }}}
+  add-button="" filter-by-parent-status="no"
   realm-scope="[subfilter<hgsd-realm-selection>]"
   organisation-options={{{ [<definition>get[hgsd-organisation-options]] }}}>
-<!-- realm-scope is an EVALUATED FILTER EXPRESSION whose output is the scope list (realm tags + the `no-realm` sentinel when realm-less items are included). Blank falls back to [subfilter<hgsd-realm-all>] (observably unscoped); any other value is evaluated as given — the same contract as $hgsd.pick. The set arithmetic lives in hgsd-scope-include/exclude (scope-base/scope-tags ambient). FUTURE-ITEMS-SWEEP: when "yes" and the config ($:/config/hypergsd/dashboard-future-project-items, show/hide) says hide, items are filtered to active-parent (parentless items always pass); the sweep run travels as string data through a quoted $let and joins into the rows filter (the sort-expression idiom — an empty sweep-run joins to a no-op), because brackets inside then[] operands terminate the operand. -->
+<!-- realm-scope is an EVALUATED FILTER EXPRESSION whose output is the scope list (realm tags + the `no-realm` sentinel when realm-less items are included). Blank falls back to [subfilter<hgsd-realm-all>] (observably unscoped); any other value is evaluated as given — the same contract as $hgsd.pick. The set arithmetic lives in hgsd-scope-include/exclude (scope-base/scope-tags ambient). FILTER-BY-PARENT-STATUS: when "yes" and the config ($:/config/hypergsd/filters/items-under-non-active-projects, show/hide) says hide, items are filtered to active-parent (parentless items always pass); the sweep run travels as string data through a quoted $let and joins into the rows filter (the sort-expression idiom — an empty sweep-run joins to a no-op), because brackets inside then[] operands terminate the operand. -->
 <!-- OUTER DERIVATION GATE: without it the $let tree (list-filter evaluation + realm scope arithmetic) re-executed its filter-valued attributes on every global refresh descent (~0.3ms per item per list, paid on unrelated edits). The gate admits exactly what the derivation reads: item edits (type gate), realm tag-tiddlers, $:/config/hypergsd/*, and deletions — a deleted title has no tags, so only [!is[tiddler]] catches it. No realm-membership run: :and REPLACES the accumulated output (one :and chain per filter), and on GSD items the type gate already catches membership changes. Fragment and strip state prefixes arrive as DERIVED runs (hgsd-list-outer-whitelist, file top): this gate sits ABOVE the row freeze, so without them the members' state changes never reach it. The view strip's config tiddler rides the config prefix run the same way. The scoped gsd-list temp pair (prefix plus subtraction) passes THIS list's collapse write through — the fold reveal and checkbox label sit below this gate and would freeze on it otherwise. -->
-<!-- The resolved heading keys view state, per-list defaults and Strip membership. Keep a literal heading when no language tiddler exists. -->
+<!-- The resolved heading keys view state, per-list defaults and ListControls membership. Keep a literal heading when no language tiddler exists. -->
 <$qualify name="inline-list-identity" title={{{ [[inline/]addsuffix<list-heading>] }}}>
 <$let effective-heading={{{ [<definition>!match[]then<declared-caption>] ~[<list-heading>prefix[$:/]get[text]else<list-heading>] }}}
   order-member={{{ [<portion-member>!match[]else<inline-list-identity>] }}}
   manual-order-title={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]addsuffix<order-member>] }}}
-  view-state-title={{{ [[$:/config/hypergsd/list-view/]addsuffix<currentTiddler>addsuffix[/]addsuffix<effective-heading>] }}}
-  list-fold-prefix={{{ [[$:/temp/gsd-list/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}}
-  list-default-heading={{{ [[$:/config/hypergsd/list-default/]addsuffix<effective-heading>] }}}
+  view-state-title={{{ [[$:/config/hypergsd/Lists/views/]addsuffix<currentTiddler>addsuffix[/]addsuffix<effective-heading>] }}}
+  list-fold-prefix={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}}
+  list-default-heading={{{ [[$:/config/hypergsd/Lists/defaults/]addsuffix<effective-heading>] }}}
   filter-summary={{{ [<source-tag>!match[]] [<declared-refinement>!match[]] [<filter>!match[]] +[join[ → ]] ~[<list-filter>] }}}>
-<$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragment/Row/Prefix $:/tags/hypergsd/Fragment/Row/Suffix $:/tags/hypergsd/Strip">
+<$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix $:/tags/hypergsd/ListControls">
 <$set name=realm-scope-filter value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
 <$let hgsd-titles={{{ [function[hgsd-list-eligible]format:titlelist[]join[ ]] }}}>
   <$transclude $variable="hgsd-render-inner" hgsd-titles=<<hgsd-titles>> />

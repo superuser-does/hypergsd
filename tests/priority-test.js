@@ -45,9 +45,9 @@ t("priority sort order A,B,C,unset", JSON.stringify(sorted) === JSON.stringify([
 
 // 6. the GroupBy member: fields, label fallback, and a grouped render through the real engine
 const gbm = (wiki.getTiddler("$:/plugins/yan/hypergsd-priorities/ui/group-by/priority") || {fields: {}}).fields;
-t("group-by member ships with synthetic keys and type scoping", gbm["hgsd-synthetic-keys"] === "yes" && gbm["hgsd-types"] === "action project" && gbm["hgsd-group-filter"] === "[all[current]get[gsd_priority]]", JSON.stringify({synthetic: gbm["hgsd-synthetic-keys"], types: gbm["hgsd-types"]}));
+t("group-by member ships with synthetic keys and type scoping", gbm["hgsd-group-heading-mode"] === "plain" && gbm["hgsd-types"] === "action project" && gbm["hgsd-group-filter"] === "[all[current]get[gsd_priority]]", JSON.stringify({synthetic: gbm["hgsd-group-heading-mode"], types: gbm["hgsd-types"]}));
 function labelOfKey(key) {
-	const shipped = gbm["hgsd-label-filter"];
+	const shipped = gbm["hgsd-group-label-filter"];
 	const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$text text={{{ ' + shipped + ' }}} />\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: key}});
 	const c = doc.createElement("div"); w.render(c);
 	return textOf(c.children);

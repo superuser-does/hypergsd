@@ -1,12 +1,12 @@
 hgsd-type: context
 hgsd-tag-pill: yes
 icon: $:/plugins/yan/hypergsd-contexts/images/context
-tags: $:/tags/hypergsd/Type
+tags: $:/tags/hypergsd/Types
 title: GSD/Contexts
 
 \whitespace trim
 \procedure add-context-actions()
-<$let newContextState="$:/temp/hypergsd/NewContextName"
+<$let newContextState="$:/temp/hypergsd/creation/context-name"
   newContextName={{{ [<newContextState>get[text]trim[]] }}}>
   <$list filter="[<newContextName>!is[blank]]" variable="ignore">
     <!-- Tags the tiddler with this dashboard's own title — the dashboard IS the context tag list (user-data tag lists are open GSD/* dashboard tags; extension tag lists stay $:/tags/hypergsd/*). If the tiddler does not exist, TW creates it automatically with the tag. -->
@@ -18,17 +18,17 @@ title: GSD/Contexts
 \end
 
 \procedure clear-context-input-actions()
-<$action-deletetiddler $tiddler="$:/temp/hypergsd/NewContextName" />
-<$action-deletetiddler $tiddler="$:/temp/hypergsd/NewContextName/input" />
+<$action-deletetiddler $tiddler="$:/temp/hypergsd/creation/context-name" />
+<$action-deletetiddler $tiddler="$:/temp/hypergsd/creation/context-name/input" />
 \end
 
 <!-- The add row rides core's keyboard-driven-input (the tag editor's engine): commit and cancel follow the wiki's configured input shortcuts (input-accept Enter, input-cancel Escape — escape clears the input through the same mirror-temp pair the engine writes; the mirror is write-only here, no dropdown reads it). gsd-list-item's gap spaces the label and the Add button (trim removes inter-widget whitespace — the &nbsp; inside the label is load-bearing), and the wrapper div carries the print hook on an element with no display rule of its own — the pick-append pattern, so the print hide never needs a specificity escalation. The input renders in core's tag-pill chrome — the realm modal's pill minus prefix and ink, a textless pill having no inked content — with core's own tag-name placeholder and editor-input chrome (tc-edit-texteditor inside the add-field row's tc-edit-field-add-name-wrapper — the width:auto that stops a framed host's width:100% editor rule from stretching the pill), and the visible label stays the input's accessible name. -->
 <div class="hgsd-pick-append-row">
   <div class="gsd-list-item">
-    <$let newContextState="$:/temp/hypergsd/NewContextName">
+    <$let newContextState="$:/temp/hypergsd/creation/context-name">
       <label>{{$:/language/hypergsd/Dashboards/Contexts/NewContext/Label}}&nbsp;<span class="tc-tag-label tc-btn-invisible"><span class="tc-edit-field-add-name-wrapper"><$transclude $variable="keyboard-driven-input"
         tiddler=<<newContextState>>
-        storeTitle="$:/temp/hypergsd/NewContextName/input"
+        storeTitle="$:/temp/hypergsd/creation/context-name/input"
         inputAcceptActions=<<add-context-actions>>
         inputCancelActions=<<clear-context-input-actions>>
         tag="input"
@@ -41,7 +41,7 @@ title: GSD/Contexts
     </$let>
   </div>
   <!-- Core's bad-character title warning over the typed context name (the name becomes both a tiddler title and a tag); the page body carries no refresh gate, so the box live-updates per keystroke -->
-  <$transclude $variable="hgsd-title-warning" typed-value={{{ [[$:/temp/hypergsd/NewContextName]get[text]] }}} warning-style="box" />
+  <$transclude $variable="hgsd-title-warning" typed-value={{{ [[$:/temp/hypergsd/creation/context-name]get[text]] }}} warning-style="box" />
 </div>
 
 <!-- The context list: each li is a real tag pill via tag-pill-BODY directly — the row fragment's mechanism (the outer tag-pill hop only wraps and rebinds currentTiddler), so colour and icon ride the standard cascades and the pill's ink is core's own contrastcolour — clicking navigates, the list keeping its ul/li structure. -->

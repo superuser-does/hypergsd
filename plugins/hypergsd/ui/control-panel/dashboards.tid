@@ -9,17 +9,17 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/dashboards
 
 ! <<lingo Dashboards/General>>
 
-<$checkbox tiddler="$:/config/hypergsd/dashboard-future-project-items"
+<$checkbox tiddler="$:/config/hypergsd/filters/items-under-non-active-projects"
   field="text" checked="show" unchecked="hide" default="hide"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/dashboard-future-project-items" class="tc-tiny-gap-left"><<lingo Dashboards/FutureProjectItems>></$link></$checkbox>
+><$link to="$:/config/hypergsd/filters/items-under-non-active-projects" class="tc-tiny-gap-left"><<lingo Dashboards/FutureProjectItems>></$link></$checkbox>
 
 ! <<lingo Dashboards/Grouping/Heading>>
 
 <$transclude
   $variable="hgsd-visibility-list"
   tag-list="$:/tags/hypergsd/GroupBy"
-  visibility-base="$:/config/hypergsd/GroupBy/hidden/"
+  visibility-base="$:/config/hypergsd/GroupBy/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
   portions="no"/>
 
@@ -28,7 +28,7 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/dashboards
 <$transclude
   $variable="hgsd-visibility-list"
   tag-list="$:/tags/hypergsd/SortBy"
-  visibility-base="$:/config/hypergsd/SortBy/hidden/"
+  visibility-base="$:/config/hypergsd/SortBy/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
   portions="no"/>
 
@@ -39,5 +39,5 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/dashboards
 <<tabs
   "[all[shadows+tiddlers]tag[$:/tags/hypergsd/Settings/Lists/Dashboard]!is[draft]]"
   "$:/plugins/yan/hypergsd/ui/control-panel/dashboards/main-dashboard-list"
-  "$:/state/tab/hypergsdlistpanel"
+  "$:/state/tab/hypergsd/settings/lists/dashboard"
   "tc-vertical">>

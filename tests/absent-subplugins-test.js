@@ -26,7 +26,7 @@ t("core-only Cleanup has only action and project archive members",
   ["$:/plugins/yan/hypergsd/ui/cleanup/archive-actions", "$:/plugins/yan/hypergsd/ui/cleanup/archive-projects"]);
 
 // 1. type tag list: contact member gone
-t("type tag list has no contact member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]").indexOf("$:/GSD/Contact") === -1);
+t("type tag list has no contact member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]]").indexOf("$:/GSD/Contact") === -1);
 
 // 2. capture sidebar: no new-contact button, but the tag list still renders the
 //    four main entries (sub-plugin member drops out structurally)
@@ -80,7 +80,7 @@ t("settings tabs have no Ticklers page", wiki.filterTiddlers("[all[shadows+tiddl
   .every(x => x.indexOf("hypergsd-ticklers") === -1));
 
 // 6. Contexts sub-plugin absent: type member, page, capture members, modal section, review link, view template, CSS
-t("type tag list has no context member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]").indexOf("GSD/Contexts") === -1);
+t("type tag list has no context member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]]").indexOf("GSD/Contexts") === -1);
 t("GSD/Contexts page absent", !wiki.getTiddler("GSD/Contexts"));
 const capCtx = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/capture-sidebar" />');
 t("capture sidebar hides the new-context entry", capCtx.text.indexOf("new context") === -1);
@@ -97,7 +97,7 @@ const ctxView = render('<$tiddler tiddler="Orphan context"><$transclude $tiddler
 t("context-tagged tiddler renders no context view", ctxView.text.indexOf("HyperGSD context") === -1);
 wiki.deleteTiddler("Orphan context");
 // and the type tag list offers no context type
-t("type tag list has no context type", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]")
+t("type tag list has no context type", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]]")
   .every(x => (wiki.getTiddler(x) || {fields: {}}).fields["hgsd-type"] !== "context"));
 
 // 8. Ticklers sub-plugin absent: modal/panel sections, row suffix, review link,
@@ -106,7 +106,7 @@ t("modal sections have no tickler", wiki.filterTiddlers("[all[shadows+tiddlers]t
   .every(x => x.indexOf("hypergsd-ticklers") === -1));
 t("panel sections have no tickler", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/PanelTemplate]]")
   .every(x => x.indexOf("hypergsd-ticklers") === -1));
-t("row suffixes have no tickler", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Fragment/Row/Suffix]]")
+t("row suffixes have no tickler", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Fragments/Row/Suffix]]")
   .every(x => x.indexOf("hypergsd-ticklers") === -1));
 t("GSD/Ticklers page absent", !wiki.getTiddler("GSD/Ticklers"));
 const reviewTk = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/review-sidebar" />');
@@ -114,7 +114,7 @@ t("review sidebar hides the Ticklers link", reviewTk.text.indexOf("Ticklers") ==
 t("no snooze tag list", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Ticklers/Snooze]]").length === 0);
 t("no Global-tagged tickler members", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/Global]]")
   .every(x => x.indexOf("hypergsd-ticklers") === -1));
-t("no tickler type in the type tag list", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]")
+t("no tickler type in the type tag list", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]]")
   .every(x => (wiki.getTiddler(x) || {fields: {}}).fields["hgsd-type"] !== "tickler"));
 // an action with GSD5-era tickler fields renders an untouched plain row
 wiki.addTiddler({title: "Orphan tickler", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_tickler_date: "20300101000000000"});
@@ -124,7 +124,7 @@ wiki.deleteTiddler("Orphan tickler");
 
 // 9. References sub-plugin absent: type member, page, capture button, review
 //    link, project-view section, settings page, Global/View component
-t("type tag list has no reference member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]]").indexOf("$:/GSD/Reference") === -1);
+t("type tag list has no reference member", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]]").indexOf("$:/GSD/Reference") === -1);
 t("GSD/References page absent", !wiki.getTiddler("GSD/References"));
 const capRef = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/capture-sidebar" />');
 t("capture sidebar hides the new-reference entry", capRef.text.indexOf("new reference") === -1);

@@ -14,7 +14,7 @@ Both choices respect items you've arranged by dragging. Use ''reset to automatic
 
 !! Adding a sorting option
 
-To let readers change the order, set `sort-select="yes"` on the [[list widget|hgsd.list widget]]. You can put an initial sort directly in `list-filter`. To make it available as a separate choice on other lists, create a tiddler tagged `$:/tags/hypergsd/SortBy`. For example:
+To let readers change the order, set `sort-enabled="yes"` on the [[list widget|hgsd.list widget]]. You can put an initial sort directly in `list-filter`. To make it available as a separate choice on other lists, create a tiddler tagged `$:/tags/hypergsd/SortBy`. For example:
 
 ```
 title: $:/plugins/MyStuff/ui/sort-by/publication-date
@@ -35,6 +35,6 @@ You don't need to register a category separately. Options from different plugins
 
 !! Choosing the initial sort
 
-The dropdown saves the member title in `hgsd-sort` on `$:/config/hypergsd/list-view/<host>/<heading>`. The [[shared Settings default|Dashboard tag lists]] comes next, then the definition’s `hgsd-sort` key or the inline `sort-default` member title.
+The dropdown saves the member title in `hgsd-sort` on `$:/config/hypergsd/Lists/views/<host>/<heading>`. The [[shared Settings default|Dashboard tag lists]] comes next, then the definition’s `hgsd-sort-default` key. The `sort-default` widget input overrides that key, not a saved choice.
 
-The built-in options include ''Default order'', title, creation date and modification date. Actions and projects also offer completion date and, with the Priorities plugin, priority. Untick a sorting option in Settings → Dashboards to hide it from lists and settings pickers (`hide` under `$:/config/hypergsd/SortBy/hidden/<member>`). The list skips unavailable choices. If `organisation-options` excludes all defaults, inline lists use the first remaining sort. Definitions keep their filter order. With no options left, the dropdown disappears and the list keeps its filter order.
+The built-in options include ''Default order'', title, creation date and modification date. Actions and projects also offer completion date and, with the Priorities plugin, priority. Untick a sorting option in Settings → Dashboards to hide it from lists and settings pickers (`hide` under `$:/config/hypergsd/SortBy/visibility/<member>`). The list skips unavailable choices. If `organisation-options` excludes all defaults, inline lists use the first remaining sort. Definitions keep their filter order. With no options left, the dropdown disappears and the list keeps its filter order.

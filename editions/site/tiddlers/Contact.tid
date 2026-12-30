@@ -19,9 +19,9 @@ Contacts accept realm tags like any item.
 
 The contact view shows next, waiting and future actions and a completed section that loads when opened. The + beside each open-action list preselects that contact and the list's status. The + on the Contacts dashboard creates a contact instead (see [[list creation buttons|Procedures and Globals]]).
 
-Both creation buttons in an action’s contact picker set `gsd_contact`. Only the full modal also sets the action to `waiting` (`gsd-update-status="true"`).
+Both creation buttons in an action’s contact picker set `gsd_contact`. Only the full modal also sets the action to `waiting` (`gsd-status-update="yes"`).
 
-Elsewhere, rows of delegated actions carry the ''Contact link'' suffix (`ui/list-items/contact-link`, tagged `$:/tags/hypergsd/Fragment/Row/Suffix`): a jump-to-contact icon with the contact's title as tooltip, hidden on the contact tiddler and in lists grouped by contact (the same `storyTiddler`/`current-group` suppression the core project link uses).
+Elsewhere, rows of delegated actions carry the ''Contact link'' suffix (`ui/list-items/contact-link`, tagged `$:/tags/hypergsd/Fragments/Row/Suffix`): a jump-to-contact icon with the contact's title as tooltip, hidden on the contact tiddler and in lists grouped by contact (the same `storyTiddler`/`current-group` suppression the core project link uses).
 
 ! Best Practice
 

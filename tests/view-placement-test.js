@@ -56,13 +56,13 @@ t("reference default: top fieldset, bottom empty", [renderSide(TOP, "R one"), re
   [{fieldset: 1, view: 0}, {fieldset: 0, view: 0}]);
 
 // 2. config flips the side
-wiki.addTiddler({title: "$:/config/hypergsd/Placement/Action", text: "top"});
+wiki.addTiddler({title: "$:/config/hypergsd/ViewPlacement/Action", text: "top"});
 t("action configured top: fieldset moves", [renderSide(TOP, "A one").fieldset, renderSide(BOTTOM, "A one").fieldset], [1, 0]);
-wiki.addTiddler({title: "$:/config/hypergsd/Placement/Contact", text: "bottom"});
+wiki.addTiddler({title: "$:/config/hypergsd/ViewPlacement/Contact", text: "bottom"});
 t("contact configured bottom: view moves", [renderSide(TOP, "C one").view, renderSide(BOTTOM, "C one").view], [0, 1]);
 
 // 3. the split: flipping Project leaves the action panel alone
-wiki.addTiddler({title: "$:/config/hypergsd/Placement/Project", text: "top"});
+wiki.addTiddler({title: "$:/config/hypergsd/ViewPlacement/Project", text: "top"});
 t("project top: action panel stays where Action says", [renderSide(TOP, "A one").fieldset, renderSide(BOTTOM, "A one").fieldset], [1, 0]);
 t("project top: both bodies moved together", [renderSide(TOP, "P one").fieldset, renderSide(TOP, "P one").view], [1, 1]);
 

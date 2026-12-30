@@ -16,28 +16,28 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/behaviour
   class="tc-control-panel-item"
 ><$link to="$:/config/hypergsd/picker-instant-commit/coarse" class="tc-tiny-gap-left"><<lingo Behaviour/PickerInstantCommit/Coarse>></$link></$checkbox>
 
-<$checkbox tiddler="$:/config/hypergsd/inherit-tags"
+<$checkbox tiddler="$:/config/hypergsd/creation/inherit-informal-tags"
   field="text" checked="yes" unchecked="no" default="yes"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/inherit-tags" class="tc-tiny-gap-left"><<lingo Behaviour/InheritTags>></$link></$checkbox><br />
+><$link to="$:/config/hypergsd/creation/inherit-informal-tags" class="tc-tiny-gap-left"><<lingo Behaviour/InheritTags>></$link></$checkbox><br />
 //<<lingo Behaviour/InheritTags/Prompt>>//
 
-<$checkbox tiddler="$:/config/hypergsd/new-action-navigate"
+<$checkbox tiddler="$:/config/hypergsd/creation/navigate-after/action"
   field="text" checked="yes" unchecked="no" default="yes"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/new-action-navigate" class="tc-tiny-gap-left"><<lingo Behaviour/NewActionNavigate>></$link></$checkbox>
+><$link to="$:/config/hypergsd/creation/navigate-after/action" class="tc-tiny-gap-left"><<lingo Behaviour/NewActionNavigate>></$link></$checkbox>
 <br />
-<$checkbox tiddler="$:/config/hypergsd/new-project-navigate"
+<$checkbox tiddler="$:/config/hypergsd/creation/navigate-after/project"
   field="text" checked="yes" unchecked="no" default="yes"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/new-project-navigate" class="tc-tiny-gap-left"><<lingo Behaviour/NewProjectNavigate>></$link></$checkbox>
+><$link to="$:/config/hypergsd/creation/navigate-after/project" class="tc-tiny-gap-left"><<lingo Behaviour/NewProjectNavigate>></$link></$checkbox>
 
 <<lingo Behaviour/CloseOnComplete>><br />
 <$radio tiddler="$:/config/hypergsd/close-on-complete" value="always" default="never"><span class="tc-tiny-gap-left"><<lingo Behaviour/CloseOnComplete/Always>></span></$radio><br />
 <$radio tiddler="$:/config/hypergsd/close-on-complete" value="own-page" default="never"><span class="tc-tiny-gap-left"><<lingo Behaviour/CloseOnComplete/Itself>></span></$radio><br />
 <$radio tiddler="$:/config/hypergsd/close-on-complete" value="never" default="never"><span class="tc-tiny-gap-left"><<lingo Behaviour/CloseOnComplete/Never>></span></$radio>
 
-<$checkbox tiddler="$:/config/hypergsd/print-blank-fields"
+<$checkbox tiddler="$:/config/hypergsd/print/visibility/blank-fields"
   field="text" checked="show" unchecked="hide" default="hide"
   class="tc-control-panel-item"
-><$link to="$:/config/hypergsd/print-blank-fields" class="tc-tiny-gap-left"><<lingo Behaviour/PrintBlankFields>></$link></$checkbox>
+><$link to="$:/config/hypergsd/print/visibility/blank-fields" class="tc-tiny-gap-left"><<lingo Behaviour/PrintBlankFields>></$link></$checkbox>

@@ -1,4 +1,4 @@
-caption: $:/tags/hypergsd/Type
+caption: $:/tags/hypergsd/Types
 tags: Documentation [[HyperGSD API]]
 title: Type tag list
 
@@ -8,11 +8,11 @@ Register a new item type.
 
 ! Detail
 
-Create a tiddler tagged `$:/tags/hypergsd/Type` with an `hgsd-type` field holding the type name (must be unique — the creation mapping keeps the first match on duplicates):
+Create a tiddler tagged `$:/tags/hypergsd/Types` with an `hgsd-type` field holding the type name (must be unique — the creation mapping keeps the first match on duplicates):
 
 ```
 title: $:/GSD/Stakeholder
-tags: $:/tags/hypergsd/Type
+tags: $:/tags/hypergsd/Types
 hgsd-type: stakeholder
 ```
 

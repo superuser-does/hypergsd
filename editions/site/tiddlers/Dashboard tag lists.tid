@@ -26,7 +26,7 @@ Tag a tiddler with one of the list-family tags; the block then appears in that d
 |`$:/tags/hypergsd/Lists/ContactAction` |Ships from the Contacts sub-plugin — the contact page's own next/waiting/future/completed lists for that contact |
 |`$:/tags/hypergsd/Lists/ContextAction` |Ships from the Contexts sub-plugin — the per-context view's next, waiting and future actions, plus projects |
 
-The plain membership tag adds the list. A `/Portion/Top`, `/Portion/Full` or numbered portion tag only positions it. Each dashboard has its own placement and visibility settings, even for the same member.
+The plain membership tag adds the list. A `/Portion/Top`, `/Portion/Bottom` or numbered portion tag only positions it. Each dashboard has its own placement and visibility settings, even for the same member.
 
 The tagged tiddler's body is usually a single `$hgsd.list` invocation:
 
@@ -35,7 +35,7 @@ title: $:/plugins/MyPlugin/ui/lists/waiting-actions
 caption: Waiting actions
 hgsd-type: action
 hgsd-filter: [gsd_status[waiting]gsd_complete[false]]
-hgsd-group: project
+hgsd-group-default: project
 tags: $:/tags/hypergsd/Lists/Dashboard
 
 <$hgsd.list definition=<<thisTiddler>> />
@@ -45,8 +45,8 @@ The caption appears on the list and in Settings. Its resolved text keys the shar
 
 To add a + to the caption, pass `add-button="<<hgsd-new-button-action waiting>>"`. See [[list creation buttons|Procedures and Globals]] for other buttons.
 
-Both organisation pickers offer options appropriate to the declared item type. `show-sort="no"` and `show-group="no"` hide the corresponding live controls, but users can still choose defaults in Settings. Lists with the same caption share a saved default; a choice on a particular host takes precedence. See [[$hgsd.list|hgsd.list widget]] for the field and attribute reference.
+Both organisation pickers offer options appropriate to the declared item type. `sort-control="hide"` and `group-control="hide"` hide the corresponding live controls, but users can still choose defaults in Settings. Lists with the same caption share a saved default; a choice on a particular host takes precedence. See [[$hgsd.list|hgsd.list widget]] for the field and attribute reference.
 
 ! Best Practice
 
-Pass `future-items-sweep="yes"` on project-parented lists so future projects park consistently across dashboards.
+Pass `filter-by-parent-status="yes"` on project-parented lists so future projects park consistently across dashboards.

@@ -16,6 +16,6 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-contact-]] [prefix[$:/state
   label={{$:/language/hypergsd/Sections/Contact/Label}}
   new-type="contact"
   new-status="next"
-  new-update-status="true"
+  gsd-status-update="yes"
 />
 <%endif%>

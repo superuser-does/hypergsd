@@ -1,12 +1,12 @@
 caption: {{$:/language/hypergsd/Settings/Fragments/Status/Caption}}
 description: {{$:/language/hypergsd/Settings/Fragments/Status/Hint}}
-tags: $:/tags/hypergsd/Fragment/Row/Prefix
+tags: $:/tags/hypergsd/Fragments/Row/Prefix
 title: $:/plugins/yan/hypergsd/ui/list-items/status
 
 \whitespace trim
 
 <$let item-title=<<currentTiddler>>
-  item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Type]] :and[get[hgsd-type]] }}}>
+  item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Types]] :and[get[hgsd-type]] }}}>
 <%if [<item-type>!match[]] %>
 <%if [all[current]gsd_complete[false]] %>
   <$transclude $variable="hgsd-status-buttons" target-tiddler=<<item-title>> current-type=<<item-type>> presentation="compact" />

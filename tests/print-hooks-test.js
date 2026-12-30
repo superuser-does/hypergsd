@@ -97,19 +97,19 @@ const attrHost = (member, title) => render('<$tiddler tiddler="' + title + '"><$
 const hasLink = r => { let hit = false; (function f(n){ if(!n||hit||typeof n!=='object')return; if(Array.isArray(n))return n.forEach(f);
 	if(n.isTiddlyWikiFakeDom && n.tag === 'a') { hit = true; return; } (n.children||[]).forEach(f); })(r.c); return hit; };
 t("blank-field hook present by default (the plugin ships hide)", anyNodeHasClass(attrHost("$:/plugins/yan/hypergsd-contacts/ui/attributes/contact", "ZZ blank host"), "hgsd-print-hide-blank"));
-wiki.addTiddler({title: "$:/config/hypergsd/print-blank-fields", text: "hide"});
+wiki.addTiddler({title: "$:/config/hypergsd/print/visibility/blank-fields", text: "hide"});
 t("hook on an unset host when set to hide (contact)", anyNodeHasClass(attrHost("$:/plugins/yan/hypergsd-contacts/ui/attributes/contact", "ZZ blank host"), "hgsd-print-hide-blank"));
 t("hook on an unset host when set to hide (of project)", anyNodeHasClass(attrHost("$:/plugins/yan/hypergsd/ui/attributes/project", "ZZ blank host"), "hgsd-print-hide-blank"));
 const contactSet = attrHost("$:/plugins/yan/hypergsd-contacts/ui/attributes/contact", "ZZ contact host");
 t("set host carries NO hook — its value link spares it (the hook rides the empty state's label only)", !anyNodeHasClass(contactSet, "hgsd-print-hide-blank") && hasLink(contactSet));
 const projectSet = attrHost("$:/plugins/yan/hypergsd/ui/attributes/project", "ZZ project host");
 t("set of-project host likewise", !anyNodeHasClass(projectSet, "hgsd-print-hide-blank") && hasLink(projectSet));
-wiki.addTiddler({title: "$:/config/hypergsd/print-blank-fields", text: "show"});
+wiki.addTiddler({title: "$:/config/hypergsd/print/visibility/blank-fields", text: "show"});
 t("explicit show drops the hook again", !anyNodeHasClass(attrHost("$:/plugins/hypergsd-contacts/ui/attributes/contact", "ZZ blank host"), "hgsd-print-hide-blank"));
-wiki.deleteTiddler("$:/config/hypergsd/print-blank-fields");
+wiki.deleteTiddler("$:/config/hypergsd/print/visibility/blank-fields");
 
 // ── the multi-row sections: empty prereq/dependants hide under the toggle; a row's link spares a populated section; the add-row hides unconditionally ──
-wiki.addTiddler({title: "$:/config/hypergsd/print-blank-fields", text: "hide"});
+wiki.addTiddler({title: "$:/config/hypergsd/print/visibility/blank-fields", text: "hide"});
 wiki.addTiddler({title: "ZZ prereq host", tags: "$:/GSD/Action", gsd_complete: "false", gsd_prerequisites: "ZZ bare"});
 const sectionHost = (member, title) => render('<$tiddler tiddler="' + title + '"><$transclude $tiddler="' + member + '" $mode="block" /></$tiddler>');
 const emptyPrereq = sectionHost("$:/plugins/yan/hypergsd/ui/panel/prereq", "ZZ blank host");
@@ -126,7 +126,7 @@ wiki.addTiddler({title: "ZZ dated host", tags: "$:/GSD/Action", gsd_status: "nex
 const datedTickler = render('<$tiddler tiddler="ZZ dated host"><$let section-target="ZZ dated host" section-type="action" section-mode="panel"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/attributes/tickler" $mode="block" /></$let></$tiddler>');
 t("date-shift buttons carry the ticklers print hook", anyNodeHasClass(datedTickler, "hgsd-tickler-shift"));
 t("ticklers stylesheet hides the shift buttons in print", /@media print[\s\S]*\.hgsd-tickler-shift/.test(textOf("$:/plugins/yan/hypergsd-ticklers/ui/stylesheet/ticklers")));
-wiki.deleteTiddler("$:/config/hypergsd/print-blank-fields");
+wiki.deleteTiddler("$:/config/hypergsd/print/visibility/blank-fields");
 
 console.log(fails === 0 ? "ALL PRINT-HOOK CHECKS PASS" : fails + " PRINT-HOOK CHECK(S) FAILED");
 process.exit(fails === 0 ? 0 : 1);

@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const {chromium} = require(process.env.HGS_PLAYWRIGHT || "playwright");
 const url = process.argv[2];
 assert.ok(url && ["127.0.0.1", "localhost", "[::1]"].includes(new URL(url).hostname), "Use a disposable loopback wiki; this test saves fixtures");
-const view = "$:/config/hypergsd/list-view/GSD/Dashboard/Next actions";
+const view = "$:/config/hypergsd/Lists/views/GSD/Dashboard/Next actions";
 const plugin = "$:/plugins/yan/hypergsd";
 const record = "$:/keepstate/hypergsd/list-order/GSD/Dashboard/" + plugin + "/ui/lists/next-action-list";
 const alpha = "Order fixture Alpha", bravo = "Order fixture Bravo", charlie = "Order fixture Charlie";

@@ -28,7 +28,7 @@ const makeView = () => {
 };
 const makeModal = () => {
   const body = wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/new-gsd-modal" $mode="block" />\n\n</$importvariables>');
-  return wiki.makeWidget(body, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "$:/temp/gsd-new-state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-update-status": "no", "gsd-calling-tiddler": ""}});
+  return wiki.makeWidget(body, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-status-update": "no", "gsd-calling-tiddler": ""}});
 };
 
 const results = {};
@@ -63,7 +63,7 @@ const timeTyping = (name, make, tempTitle, tempField) => {
 console.log("title-warning baseline (" + new Date().toISOString().slice(0, 10) + ")");
 timeConstruct("action view construct (panel host)", makeView);
 timeConstruct("new-item modal construct", makeModal);
-timeTyping("modal title typing loop (hgsd-title)", makeModal, "$:/temp/gsd-new-title", "hgsd-title");
+timeTyping("modal title typing loop (hgsd-title)", makeModal, "$:/temp/hypergsd/creation/title", "hgsd-title");
 timeTyping("prereq pick-append typing loop (hgsd-pick)", makeView, "$:/temp/hypergsd/add-prereq-ZZB A1", "hgsd-pick");
 timeTyping("project pick-field typing loop (hgsd-pick)", makeView, "$:/temp/hypergsd/add-project-ZZB A1", "hgsd-pick");
 console.log(JSON.stringify(results, null, 1));

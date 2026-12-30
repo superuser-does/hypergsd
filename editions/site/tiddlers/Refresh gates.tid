@@ -10,11 +10,11 @@ List the prefixes your control reads in `hgsd-refresh-whitelist`. Separate filte
 
 ```
 title: My due-date control
-tags: $:/tags/hypergsd/Fragment/Row/Suffix
+tags: $:/tags/hypergsd/Fragments/Row/Suffix
 hgsd-refresh-whitelist: [prefix[$:/state/MyPlugin/due]] [prefix[$:/temp/MyPlugin/due]]
 ```
 
-* [[Row fragments|Fragments]], dashboard list members, Strip members and [[ViewPlacement]] bodies contribute their declarations to the gates that host them. For a Strip member, `hgsd-strip-host` must match the resolved list caption.
+* [[Row fragments|Fragments]], dashboard list members, list controls and [[ViewPlacement]] bodies contribute their declarations to the gates that host them. For a Strip member, `hgsd-host-list-heading` must match the resolved list caption.
 * Panel and modal sections have individual gates. Their declaration replaces the default temporary and popup prefixes for that section. Include every such prefix it needs. The modal’s two working tiddlers remain covered. The outer panel or modal must also admit the change.
 * Panel fragments share their host’s gates. Keep them read-only or use state the host already admits.
 

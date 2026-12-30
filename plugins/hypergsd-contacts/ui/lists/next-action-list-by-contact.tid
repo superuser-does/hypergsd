@@ -2,7 +2,7 @@ caption: {{$:/language/hypergsd/Lists/NextByContact}}
 description: {{$:/language/hypergsd/Settings/Lists/NextByContact/Hint}}
 hgsd-type: action
 hgsd-filter: [gsd_status[next]gsd_complete[false]has[gsd_contact]]
-hgsd-group: contact
+hgsd-group-default: contact
 list-before: $:/plugins/yan/hypergsd/ui/lists/waiting-action-list
 tags: $:/tags/hypergsd/Lists/Dashboard
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/next-action-list-by-contact

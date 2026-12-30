@@ -7,10 +7,10 @@ const plugin = "$:/plugins/yan/hypergsd";
 const prioritySort = plugin + "-priorities/ui/sort-by/priority";
 const priorityGroup = plugin + "-priorities/ui/group-by/priority";
 const defaultOrder = plugin + "/ui/sort-by/default";
-const view = "$:/config/hypergsd/list-view/GSD/Test/Options";
-const defaults = "$:/config/hypergsd/list-default/Options";
+const view = "$:/config/hypergsd/Lists/views/GSD/Test/Options";
+const defaults = "$:/config/hypergsd/Lists/defaults/Options";
 const list = (options, extra = "", filter = "[tag[$:/GSD/Action]]") => {
-  const {w, c} = render(undefined, {text: '<$hgsd.list list-heading="Options" group-select="yes" sort-select="yes" list-filter="' + filter + '" organisation-options="' + options + '" ' + extra + ' />'});
+  const {w, c} = render(undefined, {text: '<$hgsd.list list-heading="Options" group-enabled="yes" sort-enabled="yes" list-filter="' + filter + '" organisation-options="' + options + '" ' + extra + ' />'});
   const strip = () => findByClass(c, "hgsd-group-strip")[0];
   const select = () => findByTag(strip(), "select")[0];
   return {

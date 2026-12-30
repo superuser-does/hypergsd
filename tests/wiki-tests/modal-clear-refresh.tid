@@ -2,12 +2,12 @@ title: wiki-test/modal-clear-refresh
 description: Clearing a set pick-field through the modal member gate refreshes the section into its empty state (a declared section starves on host data-temp writes without the common runs)
 type: text/vnd.tiddlywiki-multiple
 
-title: $:/temp/gsd-new-temp
+title: $:/temp/hypergsd/creation/data
 gsd_project: P one
 
 +
 
-title: $:/temp/gsd-new-state
+title: $:/temp/hypergsd/creation/state
 gsd_status: next
 
 +
@@ -23,15 +23,15 @@ title: Output
 
 \whitespace trim
 
-<$let section-target="$:/temp/gsd-new-temp" section-mode="modal" section-status-target="$:/temp/gsd-new-state" section-type="action" member-gate-base="[prefix[$:/temp/hypergsd/]] [prefix[$:/temp/gsd-new-]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]]" member-gate-common="[prefix[$:/temp/gsd-new-temp]] [prefix[$:/temp/gsd-new-state]]">
-<$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/ModalTemplate" visibility-base="$:/config/hypergsdModal/visibility/"/>
+<$let section-target="$:/temp/hypergsd/creation/data" section-mode="modal" section-status-target="$:/temp/hypergsd/creation/state" section-type="action" member-gate-base="[prefix[$:/temp/hypergsd/]] [prefix[$:/temp/gsd-new-]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]]" member-gate-common="[prefix[$:/temp/hypergsd/creation/data]] [prefix[$:/temp/hypergsd/creation/state]]">
+<$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/ModalTemplate" visibility-base="$:/config/hypergsd/ModalTemplate/visibility/"/>
 </$let>
 
 +
 
 title: Actions
 
-<$action-setfield $tiddler="$:/temp/gsd-new-temp" gsd_project=""/>
+<$action-setfield $tiddler="$:/temp/hypergsd/creation/data" gsd_project=""/>
 
 +
 

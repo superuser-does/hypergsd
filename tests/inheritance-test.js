@@ -22,10 +22,10 @@ const members = wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/
 t("rail members: informal-tags, realm, context-tags", JSON.stringify(members.slice().sort()) === JSON.stringify([RULE_CONTEXT, RULE_INFORMAL, RULE_REALM]), JSON.stringify(members));
 
 function submit(variables) {
-  wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "ZZ informal probe"});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "ZZ informal probe"});
   const modal = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki",
     G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/new-gsd-modal" $mode="block" />\n\n</$importvariables>'),
-    {document: doc, parentWidget: $tw.rootWidget, variables: Object.assign({currentTiddler: "$:/temp/gsd-new-state"}, variables)});
+    {document: doc, parentWidget: $tw.rootWidget, variables: Object.assign({currentTiddler: "$:/temp/hypergsd/creation/state"}, variables)});
   const c = doc.createElement("div"); modal.render(c);
   let btn = null;
   (function f(n){ if(btn||!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
@@ -40,8 +40,8 @@ function submit(variables) {
 
 // 1. informal tags: caller action carrying informal + system tags
 wiki.addTiddler({title: "ZZ caller action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home", "chess", "work"], gsd_status: "next", gsd_complete: "false"});
-wiki.addTiddler({title: "$:/state/hypergsd/effective-realm", text: "NoRealm"});
-let created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-update-status": "no", "gsd-calling-tiddler": "ZZ caller action"});
+wiki.addTiddler({title: "$:/state/hypergsd/creation/default-realm", text: "NoRealm"});
+let created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-status-update": "no", "gsd-calling-tiddler": "ZZ caller action"});
 t("informal tags inherited", created && created.fields.tags.indexOf("chess") !== -1 && created.fields.tags.indexOf("work") !== -1, JSON.stringify(created && created.fields.tags));
 t("caller type tag NOT inherited", created && created.fields.tags.indexOf("$:/GSD/Action") !== -1 && created.fields.tags.filter(function(x){return x === "$:/GSD/Action";}).length === 1, JSON.stringify(created && created.fields.tags));
 t("caller realm tag inherited once (realm rule, not leak)", created && created.fields.tags.indexOf("$:/GSD/Realm/Home") !== -1 && created.fields.tags.indexOf("$:/GSD/Realm/Home") === created.fields.tags.lastIndexOf("$:/GSD/Realm/Home"), JSON.stringify(created && created.fields.tags));
@@ -49,28 +49,28 @@ t("no other system tags leaked", created && created.fields.tags.filter(function(
 
 // 2. blank caller: toolbar-style, nothing informal inherited
 wiki.deleteTiddler("ZZ informal probe");
-created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-update-status": "no", "gsd-calling-tiddler": ""});
+created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-status-update": "no", "gsd-calling-tiddler": ""});
 t("blank caller inherits nothing informal", created && created.fields.tags.indexOf("chess") === -1 && created.fields.tags.indexOf("work") === -1, JSON.stringify(created && created.fields.tags));
 
 // 3. valid contact carries through the temp pass-through (field values are the sections' responsibility)
 wiki.deleteTiddler("ZZ informal probe");
-wiki.addTiddler({title: "$:/temp/gsd-new-temp", "gsd_contact": "ZZ real contact"});
-created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-update-status": "no", "gsd-calling-tiddler": ""});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data", "gsd_contact": "ZZ real contact"});
+created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-status-update": "no", "gsd-calling-tiddler": ""});
 t("real contact kept as field", created && created.fields.gsd_contact === "ZZ real contact", JSON.stringify(created && created.fields.gsd_contact));
 
 // 4. Settings kill switch: off stops informal inheritance only; realm rule unaffected
 wiki.deleteTiddler("ZZ informal probe");
-wiki.addTiddler({title: "$:/config/hypergsd/inherit-tags", text: "no"});
-created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-update-status": "no", "gsd-calling-tiddler": "ZZ caller action"});
+wiki.addTiddler({title: "$:/config/hypergsd/creation/inherit-informal-tags", text: "no"});
+created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-status-update": "no", "gsd-calling-tiddler": "ZZ caller action"});
 t("kill switch stops informal inheritance", created && created.fields.tags.indexOf("chess") === -1, JSON.stringify(created && created.fields.tags));
 t("kill switch leaves realm rule alone", created && created.fields.tags.indexOf("$:/GSD/Realm/Home") !== -1, JSON.stringify(created && created.fields.tags));
-wiki.deleteTiddler("$:/config/hypergsd/inherit-tags"); // absent config = default on
+wiki.deleteTiddler("$:/config/hypergsd/creation/inherit-informal-tags"); // absent config = default on
 wiki.deleteTiddler("ZZ informal probe");
 
 // 5. removal contract: untagging the shipped rule (a user override without the tag) drops it from the rail
 wiki.deleteTiddler("ZZ informal probe");
 wiki.addTiddler({title: RULE_INFORMAL, tags: [], text: ""}); // user override supersedes the shadow, tag removed
-created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-update-status": "no", "gsd-calling-tiddler": "ZZ caller action"});
+created = submit({"gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-project": "", "gsd-status-update": "no", "gsd-calling-tiddler": "ZZ caller action"});
 t("untagged rule no longer applies", created && created.fields.tags.indexOf("chess") === -1, JSON.stringify(created && created.fields.tags));
 wiki.deleteTiddler(RULE_INFORMAL); // remove override; shadow returns
 const membersAfter = wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/Inheritance]!is[draft]]");

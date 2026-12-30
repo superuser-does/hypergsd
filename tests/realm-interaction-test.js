@@ -21,7 +21,7 @@ const seedRealmFixture = require("./lib/realm-fixture");
 
 const { $tw, wiki, doc } = boot();
 const fixture = seedRealmFixture(wiki);
-const SEL = "$:/config/hypergsd/realm-selection";
+const SEL = "$:/config/hypergsd/filters/realms";
 const COMPONENT = "$:/plugins/yan/hypergsd/ui/components/realm-selection";
 const FULL = fixture.realms.concat(["no-realm"]); // sorted tag titles + sentinel
 

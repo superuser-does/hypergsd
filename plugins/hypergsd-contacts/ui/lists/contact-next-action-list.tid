@@ -5,5 +5,5 @@ hgsd-filter: [gsd_status[next]gsd_complete[false]]
 tags: $:/tags/hypergsd/Lists/ContactAction
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-next-action-list
 
-<$hgsd.list definition=<<thisTiddler>> filter="[gsd_contact<currentTiddler>]" show-sort="no" show-group="no"
+<$hgsd.list definition=<<thisTiddler>> filter="[gsd_contact<currentTiddler>]" sort-control="hide" group-control="hide"
   add-button="<<hgsd-new-button-action>>" />

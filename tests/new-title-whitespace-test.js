@@ -3,9 +3,9 @@
 const { boot, makeRender, resetFixtures, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
 const render = makeRender(wiki, doc, $tw);
-const titleDraft = "$:/temp/gsd-new-title";
-const realmDraft = "$:/temp/gsd-new-realm-name";
-const realmState = "$:/state/hypergsd/effective-realm";
+const titleDraft = "$:/temp/hypergsd/creation/title";
+const realmDraft = "$:/temp/hypergsd/creation/realm-name";
+const realmState = "$:/state/hypergsd/creation/default-realm";
 const modal = "$:/plugins/yan/hypergsd/ui/new-gsd-modal";
 const fieldPicker = '<$hgsd.pick-field field="gsd_contact" list-filter="[tag[$:/GSD/Contact]]" id="contact" new-type="contact" />';
 const appendPicker = '<$hgsd.pick-append field="gsd_prerequisites" list-filter="[tag[$:/GSD/Action]]" id="prereq" new-type="action" />';
@@ -39,14 +39,14 @@ function pressEnter(widget) {
 function submit(value) {
   wiki.addTiddler({title: titleDraft, "hgsd-title": value});
   const { w } = render(modal, { mode: "block", variables: {
-    currentTiddler: "$:/temp/gsd-new-state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false"
+    currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false"
   }});
   click(button(w, "gsd-new-modal-btn"));
 }
 
 function reset() {
   resetFixtures(wiki);
-  wiki.addTiddler({title: "$:/config/hypergsd/new-action-navigate", text: "no"});
+  wiki.addTiddler({title: "$:/config/hypergsd/creation/navigate-after/action", text: "no"});
   wiki.addTiddler({title: "Host", tags: ["$:/GSD/Action"], gsd_complete: "false"});
 }
 

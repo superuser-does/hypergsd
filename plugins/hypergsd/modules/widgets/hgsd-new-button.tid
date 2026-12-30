@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
   gsd-contact,
   gsd-context,
   gsd-realm,
-  gsd-update-status: "no",
+  gsd-status-update: "no",
   gsd-calling-tiddler,
   class,
   style,
@@ -28,24 +28,24 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
     tooltip=<<tooltip>> >
     <$slot $name="ts-raw">{{$:/language/hypergsd/Widgets/NewButtonDefault}}</$slot>
     <!-- Always reset the type to ensure the button's intent wins over any stale temp state. -->
-    <$action-setfield $tiddler="$:/temp/gsd-new-state" hgsd-type=<<gsd-type>> />
+    <$action-setfield $tiddler="$:/temp/hypergsd/creation/state" hgsd-type=<<gsd-type>> />
     <!-- Panel-link stamp, same reset principle as the type: pick-row fallbacks render inside the pick widget's scope, where new-kind/new-link-field are bound; every other caller leaves them undefined, and a filtered transclusion of an undefined variable is blank, so each button open overwrites any stale stamp. The AfterCreation panel-link rule consumes the stamp at submit. -->
-    <$action-setfield $tiddler="$:/temp/gsd-new-state" hgsd-link-kind={{{ [<new-kind>] }}} hgsd-link-field={{{ [<new-link-field>] }}} hgsd-link-type={{{ [<gsd-type>] }}} />
+    <$action-setfield $tiddler="$:/temp/hypergsd/creation/state" hgsd-link-kind={{{ [<new-kind>] }}} hgsd-link-field={{{ [<new-link-field>] }}} hgsd-link-type={{{ [<gsd-type>] }}} />
     <!-- Only overwrite project inheritance when the button explicitly belongs to a project. -->
     <%if [<gsd-project>!is[blank]] %>
-      <$action-setfield $tiddler="$:/temp/gsd-new-temp" gsd_project=<<gsd-project>> />
+      <$action-setfield $tiddler="$:/temp/hypergsd/creation/data" gsd_project=<<gsd-project>> />
     <%endif%>
     <!-- Contact inheritance seeds the data temp — the unified contact section is a pick-field over the target, so the seeded value drives both its display and the submit resolution. -->
     <%if [<gsd-contact>!is[blank]] %>
-      <$action-setfield $tiddler="$:/temp/gsd-new-temp" gsd_contact=<<gsd-contact>> />
+      <$action-setfield $tiddler="$:/temp/hypergsd/creation/data" gsd_contact=<<gsd-contact>> />
     <%endif%>
     <%if [<gsd-context>!is[blank]] %>
-      <$action-listops $tiddler="$:/temp/gsd-new-state" $field="gsd_context" $subfilter="[<gsd-context>]"/>
+      <$action-listops $tiddler="$:/temp/hypergsd/creation/state" $field="gsd_context" $subfilter="[<gsd-context>]"/>
     <%endif%>
     <!-- Inherit realm from parent tiddler only if user hasn't explicitly set one -->
     <%if [<gsd-realm>!is[blank]] %>
-      <%if [[$:/state/hypergsd/effective-realm]!has[text]] %>
-        <$action-setfield $tiddler="$:/state/hypergsd/effective-realm" text=<<gsd-realm>> />
+      <%if [[$:/state/hypergsd/creation/default-realm]!has[text]] %>
+        <$action-setfield $tiddler="$:/state/hypergsd/creation/default-realm" text=<<gsd-realm>> />
       <%endif%>
     <%endif%>
     <!-- The caller reaches the modal resolved — an explicit gsd-calling-tiddler wins, else the tiddler the button renders in — so the Inheritance rules' caller harvests cover panel and list quick-adds; sidebar and toolbar buttons render with a blank currentTiddler and forward nothing. The !match[] guard matters: an unset parameter yields [""] in a filter pipeline, which does not trigger a plain else (empty strings are not empty pipelines). -->
@@ -58,7 +58,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
       gsd-complete=<<gsd-complete>>
       gsd-project=<<gsd-project>>
       gsd-contact=<<gsd-contact>>
-      gsd-update-status=<<gsd-update-status>>
+      gsd-status-update=<<gsd-status-update>>
       gsd-calling-tiddler={{{ [<gsd-calling-tiddler>!match[]else<currentTiddler>] }}} />
     <$action-sendmessage $message="gsd-select-entry" />
   </$button>

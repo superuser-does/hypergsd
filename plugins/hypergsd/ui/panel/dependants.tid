@@ -11,7 +11,7 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-dependant-]] [prefix[$:/sta
 <$let viewing-title=<<currentTiddler>> >
 <div class="hgsd-interactive">
   <!-- hgsd-print-hide-blank is the print stylesheet's blank-field hook, carried only while Behaviour is set to hide (the config prefix rides the view-body gate, so the toggle live-updates open pages) -->
-  <div class={{{ [[$:/config/hypergsd/print-blank-fields]get[text]match[hide]then[hgsd-print-hide-blank]] }}}>
+  <div class={{{ [[$:/config/hypergsd/print/visibility/blank-fields]get[text]match[hide]then[hgsd-print-hide-blank]] }}}>
     <<lingo PrereqOf/Label>>
     <br />
     <!-- Rows freeze: the reverse-relationship scan (every action's gsd_prerequisites tested against the viewing title) re-runs only for real data changes, never for the add-row's typing — the pick temp refreshes the add-row alone. Item edits and deletions ride the type-gate run; the viewing action's own edits are the host title, also a type-gate hit. -->

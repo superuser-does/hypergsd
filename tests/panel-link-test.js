@@ -1,5 +1,5 @@
 // panel-link stamp: a pick row's plain new-button stamps the row's write shape
-// onto $:/temp/gsd-new-state at click; the AfterCreation panel-link rule performs
+// onto $:/temp/hypergsd/creation/state at click; the AfterCreation panel-link rule performs
 // the kind-mapped write for modal creations. Covers the four panel surfaces, the
 // blank-stamp reset, in-modal type switching and the stale-stamp source gate.
 const $tw = require("/home/yan/tiddlywiki/tw5source/boot/boot.js").TiddlyWiki();
@@ -76,7 +76,7 @@ const fireFallback = (src, cur) => {
 // hgsd-modal-submit in its invocation scope (the create-another harness shape)
 const submitVia = (caller, type, status, update, complete = "false") => {
   const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]">'
-    + '<$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state" gsd-type="' + type + '" gsd-status="' + status + '" gsd-complete="' + complete + '" gsd-project="" gsd-contact="" gsd-update-status="' + (update || "no") + '" gsd-calling-tiddler="' + caller + '">'
+    + '<$let new-data-title="$:/temp/hypergsd/creation/data" new-state="$:/temp/hypergsd/creation/state" gsd-type="' + type + '" gsd-status="' + status + '" gsd-complete="' + complete + '" gsd-project="" gsd-contact="" gsd-status-update="' + (update || "no") + '" gsd-calling-tiddler="' + caller + '">'
     + '<$button><$transclude $variable="hgsd-modal-submit" /></$button>'
     + '</$let></$importvariables>';
   const w = render(body, caller);
@@ -87,8 +87,8 @@ const submitVia = (caller, type, status, update, complete = "false") => {
 };
 
 const resetHost = () => wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_prerequisites: "[[Old dep]]"});
-const stateFields = () => (wiki.getTiddler("$:/temp/gsd-new-state") || {fields: {}}).fields;
-const cleanTemps = () => ["$:/temp/gsd-new-state", "$:/temp/gsd-new-temp", "$:/temp/gsd-new-title"].forEach(x => wiki.deleteTiddler(x));
+const stateFields = () => (wiki.getTiddler("$:/temp/hypergsd/creation/state") || {fields: {}}).fields;
+const cleanTemps = () => ["$:/temp/hypergsd/creation/state", "$:/temp/hypergsd/creation/data", "$:/temp/hypergsd/creation/title"].forEach(x => wiki.deleteTiddler(x));
 
 let fails = 0;
 const t = (name, ok, extra) => { if (Array.isArray(ok)) ok = JSON.stringify(ok) === JSON.stringify(extra); if (!ok) fails++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : " " + extra)); };
@@ -99,9 +99,9 @@ const projSrc = '<$hgsd.pick-field field="gsd_project" list-filter="[all[tiddler
 let params = fireFallback(projSrc, "Host action");
 t("project row: stamp kind/field/type", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"], stateFields()["hgsd-link-type"]], ["field", "gsd_project", "project"]);
 t("project row: row target forwarded as calling tiddler", params && params["gsd-calling-tiddler"], "Host action");
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Parent"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-update-status"], params["gsd-complete"] ?? "");
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh Parent"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-status-update"], params["gsd-complete"] ?? "");
 t("project row: host gains the created project", wiki.getTiddler("Host action").fields.gsd_project, "Fresh Parent");
 t("project row: created carries the project tag", ((wiki.getTiddler("Fresh Parent") || {fields: {tags: []}}).fields.tags || []).indexOf("$:/GSD/Project") !== -1);
 t("project row: created project qualifies for the active projects list", wiki.filterTiddlers("[tag[$:/GSD/Project]gsd_status[active]gsd_complete[false]]").includes("Fresh Parent"));
@@ -111,9 +111,9 @@ wiki.deleteTiddler("Fresh Parent"); cleanTemps();
 params = fireFallback(projSrc, "Host project");
 t("subproject row: stamp field/gsd_project/project", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"], stateFields()["hgsd-link-type"]], ["field", "gsd_project", "project"]);
 t("subproject row: target is the viewed project", params && params["gsd-calling-tiddler"], "Host project");
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Grandparent"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-update-status"], params["gsd-complete"] ?? "");
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh Grandparent"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-status-update"], params["gsd-complete"] ?? "");
 t("subproject row: viewed project gains the created parent", wiki.getTiddler("Host project").fields.gsd_project, "Fresh Grandparent");
 wiki.deleteTiddler("Fresh Grandparent"); cleanTemps();
 wiki.addTiddler({title: "Host project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false"});
@@ -123,8 +123,8 @@ resetHost();
 const prereqSrc = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/panel/prereq" />';
 params = fireFallback(prereqSrc, "Host action");
 t("depends-on row: stamp own/gsd_prerequisites/action", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"], stateFields()["hgsd-link-type"]], ["own", "gsd_prerequisites", "action"]);
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Blocker"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh Blocker"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
 submitVia("Host action", "action", "next");
 t("depends-on row: created appended to the calling action's list",
   JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")), JSON.stringify(["Old dep", "Fresh Blocker"]));
@@ -135,20 +135,20 @@ wiki.deleteTiddler("Fresh Blocker"); cleanTemps(); resetHost();
 const depSrc = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/panel/dependants" />';
 params = fireFallback(depSrc, "Host action");
 t("prereq-of row: stamp item/gsd_prerequisites/action", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"], stateFields()["hgsd-link-type"]], ["item", "gsd_prerequisites", "action"]);
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Dependant"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh Dependant"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
 submitVia("Host action", "action", "future");
 t("prereq-of row: created gains the calling action", JSON.stringify($tw.wiki.getTiddlerList("Fresh Dependant", "gsd_prerequisites")), JSON.stringify(["Host action"]));
 t("prereq-of row: calling action's own list untouched", JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")), JSON.stringify(["Old dep"]));
 wiki.deleteTiddler("Fresh Dependant"); cleanTemps(); resetHost();
 
 // 5. Contact field (rule retired): the created contact lands on the action and the caller flips to waiting
-const contactSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" new-status="next" new-update-status="true" />';
+const contactSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" new-status="next" gsd-status-update="yes" />';
 params = fireFallback(contactSrc, "Host action");
 t("contact row: stamp field/gsd_contact/contact", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"], stateFields()["hgsd-link-type"]], ["field", "gsd_contact", "contact"]);
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Fresh Person"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-submitVia("Host action", "contact", "next", "true");
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh Person"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+submitVia("Host action", "contact", "next", "yes");
 t("contact row: host gains the created contact (no delegation rule needed)", wiki.getTiddler("Host action").fields.gsd_contact, "Fresh Person");
 t("contact row: caller flipped to waiting", wiki.getTiddler("Host action").fields.gsd_status, "waiting");
 wiki.deleteTiddler("Fresh Person"); cleanTemps(); resetHost();
@@ -158,8 +158,8 @@ const plainSrc = '<$hgsd.new-button gsd-type="action" gsd-status="next" gsd-comp
 fireActions(findNewButton(render(plainSrc, "$:/SiteTitle")));
 t("plain button: stamp kind/field blanked", [stateFields()["hgsd-link-kind"], stateFields()["hgsd-link-field"]], ["", ""]);
 t("plain button: type stamps from gsd-type", stateFields()["hgsd-link-type"], "action");
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Sidebar Made"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Sidebar Made"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
 submitVia("", "action", "next");
 t("plain button: modal creation links nothing", wiki.getTiddler("Host action").fields.gsd_project === undefined && JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Old dep"]));
 wiki.deleteTiddler("Sidebar Made"); cleanTemps();
@@ -167,15 +167,15 @@ wiki.deleteTiddler("Sidebar Made"); cleanTemps();
 // 7. Type switched in-modal: the origin-type gate skips the write
 resetHost();
 fireFallback(projSrc, "Host action");
-wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/temp/gsd-new-state"), {"hgsd-type": "contact"}));
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Switched Contact"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
+wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/temp/hypergsd/creation/state"), {"hgsd-type": "contact"}));
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Switched Contact"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
 submitVia("Host action", "contact", "next");
 t("type switch: created, but no link write", !!wiki.getTiddler("Switched Contact") && wiki.getTiddler("Host action").fields.gsd_project === undefined);
 wiki.deleteTiddler("Switched Contact"); cleanTemps(); resetHost();
 
 // 8. Source gate: a picker creation ignores a stale stamp left by a cancelled modal
-wiki.addTiddler({title: "$:/temp/gsd-new-state", "hgsd-type": "action", "hgsd-link-kind": "item", "hgsd-link-field": "gsd_prerequisites", "hgsd-link-type": "action"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-type": "action", "hgsd-link-kind": "item", "hgsd-link-field": "gsd_prerequisites", "hgsd-link-type": "action"});
 const PREREQTEMP = "$:/temp/hypergsd/add-prereq-Host action";
 wiki.addTiddler({title: PREREQTEMP, "hgsd-pick": "Core Made Dep"});
 const pickerBtn = findCreateButton(render(prereqSrc, "Host action"));

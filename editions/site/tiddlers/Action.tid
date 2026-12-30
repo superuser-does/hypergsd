@@ -29,7 +29,7 @@ Actions can carry multiple [[context tags|Context]] and realm tags.
 
 !! UI Controls
 
-The attributes panel for actions is assembled from [[PanelTemplate|PanelTemplate]] sections; its placement defaults to ''bottom'' (`$:/config/hypergsd/Placement/Action`).
+The attributes panel for actions is assembled from [[PanelTemplate|PanelTemplate]] sections; its placement defaults to ''bottom'' (`$:/config/hypergsd/ViewPlacement/Action`).
 
 ! Best Practice
 

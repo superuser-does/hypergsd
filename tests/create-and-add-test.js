@@ -57,7 +57,7 @@ const render = (src, cur) => {
 // Canonical click-equivalent in fakeDOM: exactly what ButtonWidget.handleClick runs
 const fireActions = (wid) => { wid.invokeActions(wid, {type: "click"}); };
 
-const pickFieldSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" new-update-status="true" />';
+const pickFieldSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" gsd-status-update="yes" />';
 let fails = 0;
 const t = (name, ok, extra) => { if (Array.isArray(ok)) ok = JSON.stringify(ok) === JSON.stringify(extra); if (!ok) fails++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !extra ? "" : " " + extra)); };
 const has = (a, s) => a.some(x => x.indexOf(s) !== -1);
@@ -105,9 +105,9 @@ t("editing state: created + linked + editor closed",
 // 6. Unified project section in modal context: pick-field drafts on the data
 // temp; typed non-existent pick offers create-and-add (new-button suppressed)
 wiki.deleteTiddler(EDITPOP);
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp", "hgsd-pick": "Fresh Project"});
-const modalSrc = '<$let section-target="$:/temp/gsd-new-temp" section-type="action" section-mode="modal" new-data-title="$:/temp/gsd-new-temp" current-type="action" gsd-project=""><$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" /></$let>';
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data", "hgsd-pick": "Fresh Project"});
+const modalSrc = '<$let section-target="$:/temp/hypergsd/creation/data" section-type="action" section-mode="modal" new-data-title="$:/temp/hypergsd/creation/data" current-type="action" gsd-project=""><$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" /></$let>';
 const r6 = render(modalSrc, "$:/plugins/yan/hypergsd/ui/new-gsd-modal");
 t("modal: create button shown", has(r6.buttons, 'create Fresh Project and add') && !!r6.createBtnWidget, JSON.stringify(r6.buttons));
 if (r6.createBtnWidget) fireActions(r6.createBtnWidget);
@@ -116,8 +116,8 @@ t("modal: project created active/incomplete, no realm inherited",
   !!fp && fp.fields.tags.indexOf("$:/GSD/Project") !== -1 && fp.fields.gsd_status === "active" && fp.fields.gsd_complete === "false"
   && !(fp.fields.tags || []).some(x => x.indexOf("$:/GSD/Realm/") === 0),
   JSON.stringify(fp && fp.fields));
-t("modal: temp field holds created title (not blanked)", wiki.getTiddler("$:/temp/gsd-new-temp").fields.gsd_project === "Fresh Project");
-wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp");
+t("modal: temp field holds created title (not blanked)", wiki.getTiddler("$:/temp/hypergsd/creation/data").fields.gsd_project === "Fresh Project");
+wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data");
 
 // 7. Prereq panel: append semantics + project inheritance
 wiki.deleteTiddler(EDITPOP);
@@ -346,15 +346,15 @@ wiki.deleteTiddler("Quiet Person");
 
 
 // GENERIC DATA-FIELD PASS-THROUGH (2026-08-30 Grade-2 split): create-gsd-tiddler copies
-// every field from the DATA temp ($:/temp/gsd-new-temp) onto the created tiddler, blanks
-// skipped; internal modal state lives on $:/temp/gsd-new-state. gsd_status/gsd_complete
+// every field from the DATA temp ($:/temp/hypergsd/creation/data) onto the created tiddler, blanks
+// skipped; internal modal state lives on $:/temp/hypergsd/creation/state. gsd_status/gsd_complete
 // are written explicitly. Simulates a THIRD-PARTY field (gsd_stakeholder) to prove a
 // sub-plugin section needs zero main-plugin changes.
 const createVia = (title, type, tempFields) => {
-  wiki.deleteTiddler("$:/temp/gsd-new-temp");
-  if (tempFields) wiki.addTiddler(Object.assign({title: "$:/temp/gsd-new-temp"}, tempFields));
+  wiki.deleteTiddler("$:/temp/hypergsd/creation/data");
+  if (tempFields) wiki.addTiddler(Object.assign({title: "$:/temp/hypergsd/creation/data"}, tempFields));
   // create-gsd-tiddler is modal-file-local (not Global-tagged) — import the file explicitly
-  const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]"><$button><$transclude $variable="create-gsd-tiddler" gsd-type="' + type + '" gsd-status="next" gsd-complete="false" gsd-update-status="no" gsd-calling-tiddler="" new-title="' + title + '" gsd-realm-tags="" gsd-context-tags="" /></$button></$importvariables>';
+  const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]"><$button><$transclude $variable="create-gsd-tiddler" gsd-type="' + type + '" gsd-status="next" gsd-complete="false" gsd-status-update="no" gsd-calling-tiddler="" new-title="' + title + '" gsd-realm-tags="" gsd-context-tags="" /></$button></$importvariables>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"), {document: doc, parentWidget: $tw.rootWidget});
   const c = doc.createElement("div"); w.render(c);
   let btn = null;
@@ -364,7 +364,7 @@ const createVia = (title, type, tempFields) => {
   const t = wiki.getTiddler(title);
   const out = t ? t.fields : null;
   wiki.deleteTiddler(title);
-  wiki.deleteTiddler("$:/temp/gsd-new-temp");
+  wiki.deleteTiddler("$:/temp/hypergsd/creation/data");
   return out;
 };
 let cf = createVia("GT one", "action", null);
@@ -393,7 +393,7 @@ $tw.rootWidget.dispatchEvent = function(event) {
 };
 const submitVia = () => {
   const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]">'
-    + '<$let new-data-title="$:/temp/gsd-new-temp" new-state="$:/temp/gsd-new-state" gsd-type="action" gsd-status="next" gsd-complete="false" gsd-project="" gsd-contact="" gsd-update-status="no" gsd-calling-tiddler="">'
+    + '<$let new-data-title="$:/temp/hypergsd/creation/data" new-state="$:/temp/hypergsd/creation/state" gsd-type="action" gsd-status="next" gsd-complete="false" gsd-project="" gsd-contact="" gsd-status-update="no" gsd-calling-tiddler="">'
     + '<$button><$transclude $variable="hgsd-modal-submit" /></$button>'
     + '</$let></$importvariables>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"), {document: doc, parentWidget: $tw.rootWidget});
@@ -404,40 +404,40 @@ const submitVia = () => {
   btn.invokeActions(btn, {type: "click"});
 };
 wiki.addTiddler({title: "Fresh Project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false"});
-wiki.addTiddler({title: "$:/temp/gsd-new-state", "hgsd-type": "action"});
-wiki.addTiddler({title: "$:/temp/gsd-new-temp", gsd_project: "Fresh Project"});
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Batch one"});
-wiki.addTiddler({title: "$:/state/hypergsd/create-another", text: "yes"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-type": "action"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data", gsd_project: "Fresh Project"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Batch one"});
+wiki.addTiddler({title: "$:/state/hypergsd/creation/create-another", text: "yes"});
 modalEvents = []; submitVia();
 t("another: tiddler created with status/project/complete",
   (() => { const f = wiki.getTiddler("Batch one") && wiki.getTiddler("Batch one").fields;
     return !!f && f.gsd_status === "next" && f.gsd_project === "Fresh Project" && f.gsd_complete === "false"; })(),
   JSON.stringify(wiki.getTiddler("Batch one") && wiki.getTiddler("Batch one").fields));
 t("another: title temp cleared in place (deletion would drop edit-text focus)",
-  (() => { const t = wiki.getTiddler("$:/temp/gsd-new-title"); return !!t && t.fields["hgsd-title"] === ""; })(),
-  JSON.stringify(wiki.getTiddler("$:/temp/gsd-new-title") && wiki.getTiddler("$:/temp/gsd-new-title").fields));
+  (() => { const t = wiki.getTiddler("$:/temp/hypergsd/creation/title"); return !!t && t.fields["hgsd-title"] === ""; })(),
+  JSON.stringify(wiki.getTiddler("$:/temp/hypergsd/creation/title") && wiki.getTiddler("$:/temp/hypergsd/creation/title").fields));
 t("another: context temps survive",
-  !!wiki.getTiddler("$:/temp/gsd-new-temp") && wiki.getTiddler("$:/temp/gsd-new-temp").fields.gsd_project === "Fresh Project"
-  && !!wiki.getTiddler("$:/temp/gsd-new-state"));
+  !!wiki.getTiddler("$:/temp/hypergsd/creation/data") && wiki.getTiddler("$:/temp/hypergsd/creation/data").fields.gsd_project === "Fresh Project"
+  && !!wiki.getTiddler("$:/temp/hypergsd/creation/state"));
 t("another: tm-modal re-sent with the invocation params",
   modalEvents.length === 1 && modalEvents[0].param === "$:/plugins/yan/hypergsd/ui/new-gsd-modal"
   && modalEvents[0].params["gsd-type"] === "action" && modalEvents[0].params["gsd-status"] === "next",
   JSON.stringify(modalEvents));
 // second round: same temps, new title — the batch loop
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Batch two"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Batch two"});
 modalEvents = []; submitVia();
 t("another: second submit creates the second tiddler",
   !!wiki.getTiddler("Batch two") && wiki.getTiddler("Batch two").fields.gsd_project === "Fresh Project"
   && modalEvents.length === 1);
 // deselected: normal path — close, all temps deleted, no reopen
-wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/state/hypergsd/create-another"), {text: "no"}));
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Batch three"});
+wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/state/hypergsd/creation/create-another"), {text: "no"}));
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Batch three"});
 modalEvents = []; submitVia();
 t("normal: tiddler created, no reopen", !!wiki.getTiddler("Batch three") && modalEvents.length === 0);
 t("normal: all three temps deleted",
-  !wiki.getTiddler("$:/temp/gsd-new-temp") && !wiki.getTiddler("$:/temp/gsd-new-state") && !wiki.getTiddler("$:/temp/gsd-new-title"));
+  !wiki.getTiddler("$:/temp/hypergsd/creation/data") && !wiki.getTiddler("$:/temp/hypergsd/creation/state") && !wiki.getTiddler("$:/temp/hypergsd/creation/title"));
 $tw.rootWidget.dispatchEvent = spyDispatch;
-["Batch one", "Batch two", "Batch three", "Fresh Project", "$:/state/hypergsd/create-another"].forEach(x => wiki.deleteTiddler(x));
+["Batch one", "Batch two", "Batch three", "Fresh Project", "$:/state/hypergsd/creation/create-another"].forEach(x => wiki.deleteTiddler(x));
 
 
 console.log(fails === 0 ? "ALL CREATE-AND-ADD CASES PASS" : fails + " FAILURES");

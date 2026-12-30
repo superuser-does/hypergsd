@@ -2,14 +2,14 @@ caption: Convert warnings
 tags: Documentation [[HyperGSD API]]
 title: Convert warnings
 
-Tag a tiddler with `$:/tags/hypergsd/Convert/Warning`. Set `hgsd-warning` to the key of a sentence under `$:/language/hypergsd/Convert/Warnings/`. Omit `hgsd-conditions` for an unconditional warning.
+Tag a tiddler with `$:/tags/hypergsd/Warnings/Conversion`. Set `hgsd-warning` to the key of a sentence under `$:/language/hypergsd/Convert/Warnings/`. Omit `hgsd-conditions` for an unconditional warning.
 
 The Contacts plugin warns when the action being converted (`host-title`) has a contact:
 
 ```
 hgsd-conditions: [<host-title>get[gsd_contact]!match[]]
 hgsd-warning: Contact
-tags: $:/tags/hypergsd/Convert/Warning
+tags: $:/tags/hypergsd/Warnings/Conversion
 title: $:/plugins/yan/hypergsd-contacts/modules/convert-warnings/contact
 ```
 

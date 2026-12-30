@@ -238,7 +238,7 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
   addBtn.invokeActions(addBtn, {type: "click"});
   $tw.rootWidget.dispatchEvent = origDispatch;
   check("contacts roster: button opens the new-GSD modal as contact type",
-    [modalParams && modalParams["gsd-type"], (wiki.getTiddler("$:/temp/gsd-new-state") || {fields: {}}).fields["hgsd-type"]],
+    [modalParams && modalParams["gsd-type"], (wiki.getTiddler("$:/temp/hypergsd/creation/state") || {fields: {}}).fields["hgsd-type"]],
     ["contact", "contact"]);
 }
 
@@ -361,7 +361,7 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
   check("tag-basis: portions list carries tag line + portion sentence in one paragraph (line break, no full stop after the pill)",
     noteOf(pv).some(s => s.indexOf("Tiddlers tagged with") === 0 && s.indexOf("Portions are the layout slots") !== -1 && s.indexOf(".") > s.indexOf("Portions are")), true);
   const sb = dom("$:/plugins/yan/hypergsd/ui/control-panel/sidebar");
-  check("tag-basis: sidebar lists carry the note with the numbered portion sentence (no Top/Full slots)",
+  check("tag-basis: sidebar lists carry the note with the numbered portion sentence (no Top/Bottom slots)",
     [noteOf(sb).length >= 2, noteOf(sb).every(s => s.indexOf("Tiddlers tagged with") === 0 && s.indexOf("Portions are the layout slots") !== -1 && s.indexOf("Portion/Top") === -1)], [true, true]);
   const db = dom("$:/plugins/yan/hypergsd/ui/control-panel/dashboards");
   check("tag-basis: Group by / Sort by sections carry the note without the portion clause",
@@ -503,7 +503,7 @@ check("strip sort select: option LABELS render (not just values)",
 }
 
 // 10. Grouping strip (list-level, tag list-driven): flat default offering every dimension
-const GST = "$:/config/hypergsd/list-view/GSD/Test/References";
+const GST = "$:/config/hypergsd/Lists/views/GSD/Test/References";
 const GBT = "$:/plugins/yan/hypergsd/ui/group-by/";
 let refs = renderRefs();
 check("strip flat default: no groups, type-relevant dimensions only",
@@ -544,11 +544,11 @@ wiki.addTiddler({title: GST, "hgsd-group": GBT + "project", "hgsd-ungrouped": "y
 
 // 11d. Group by status: ships hidden; enabled, groups follow status-set order with plain (unlinked) headings
 {
-  const HS = "$:/config/hypergsd/GroupBy/hidden/$:/plugins/yan/hypergsd/ui/group-by/status";
+  const HS = "$:/config/hypergsd/GroupBy/visibility/$:/plugins/yan/hypergsd/ui/group-by/status";
   wiki.addTiddler({title: "A fut", tags: ["$:/GSD/Action"], gsd_status: "future", gsd_complete: "false", gsd_project: "P one"});
   wiki.addTiddler({title: "A bare", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_project: "P one"});
   const renderStatus = () => {
-    const body = G + '\n\n<$hgsd.list list-heading="S" list-filter="[tag[$:/GSD/Action]] -[field:gsd_complete[true]]" group-select="yes" />\n\n</$importvariables>';
+    const body = G + '\n\n<$hgsd.list list-heading="S" list-filter="[tag[$:/GSD/Action]] -[field:gsd_complete[true]]" group-enabled="yes" />\n\n</$importvariables>';
     const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
     const c = doc.createElement("div"); w.render(c);
     const out = {groups: [], strip: []};
@@ -572,7 +572,7 @@ wiki.addTiddler({title: GST, "hgsd-group": GBT + "project", "hgsd-ungrouped": "y
     })(c);
     return out;
   };
-  const VS = "$:/config/hypergsd/list-view/GSD/Test/S";
+  const VS = "$:/config/hypergsd/Lists/views/GSD/Test/S";
   check("status: hidden by default — no radio", renderStatus().strip.indexOf("Status") === -1, true);
   wiki.addTiddler({title: HS, text: "show"});
   const st = renderStatus();
@@ -599,7 +599,7 @@ wiki.addTiddler({title: "R multi", tags: ["$:/GSD/Reference", "CtxA", "CtxB"]});
 const contextDimension = "$:/plugins/yan/hypergsd-contexts/ui/group-by/context";
 wiki.addTiddler({title: GST, "hgsd-group": contextDimension});
 check("a saved action-only dimension cannot silently group references", renderRefs().groups, []);
-refs = renderRefs('<$hgsd.list list-heading="References" list-filter="[tag[$:/GSD/Reference]]" group-select="yes" group-members="[[' + contextDimension + ']]" />');
+refs = renderRefs('<$hgsd.list list-heading="References" list-filter="[tag[$:/GSD/Reference]]" group-enabled="yes" group-members="[[' + contextDimension + ']]" />');
 check("context grouping: item under both groups",
   [refs.groups, refs.rows.filter(r => r === "R multi").length],
   [["CtxA|link", "CtxB|link", "No group|plain"], 2]);
@@ -622,25 +622,25 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     return collectStrip(c, false);
   };
   check("action list offers every dimension (contact/context declare action)",
-    stripOf('list-heading="TX" list-filter="[tag[$:/GSD/Action]]" group-select="yes"'),
+    stripOf('list-heading="TX" list-filter="[tag[$:/GSD/Action]]" group-enabled="yes"'),
     ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
   check("empty action list offers the same dimensions as a populated action list",
-    stripOf('list-heading="TX empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" group-select="yes"'),
+    stripOf('list-heading="TX empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" group-enabled="yes"'),
     ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
   check("an action tag in an exclusion does not classify an empty project list as actions",
-    stripOf('list-heading="TX subtract" list-filter="[tag[$:/GSD/Project]tag[ZZ absent tag]] -[tag[$:/GSD/Action]get[gsd_project]]" group-select="yes"'),
+    stripOf('list-heading="TX subtract" list-filter="[tag[$:/GSD/Project]tag[ZZ absent tag]] -[tag[$:/GSD/Action]get[gsd_project]]" group-enabled="yes"'),
     ["None", "Projects", "Realms", "Priority"]);
   check("an empty union of typed runs offers the dimensions of both types",
-    stripOf('list-heading="TX union" list-filter="[tag[$:/GSD/Reference]tag[ZZ absent tag]] [tag[$:/GSD/Action]tag[ZZ absent tag]]" group-select="yes"'),
+    stripOf('list-heading="TX union" list-filter="[tag[$:/GSD/Reference]tag[ZZ absent tag]] [tag[$:/GSD/Action]tag[ZZ absent tag]]" group-enabled="yes"'),
     ["None", "Projects", "Contacts", "Contexts", "Realms", "Priority"]);
   check("a title-changing operator falls back to the types of the actual results",
-    stripOf('list-heading="TX transform" list-filter="[tag[$:/GSD/Action]get[gsd_project]tag[$:/GSD/Project]]" group-select="yes"'),
+    stripOf('list-heading="TX transform" list-filter="[tag[$:/GSD/Action]get[gsd_project]tag[$:/GSD/Project]]" group-enabled="yes"'),
     ["None", "Projects", "Realms", "Priority"]);
   check("group-members overwrite wins over relevance",
-    stripOf('list-heading="TY" list-filter="[tag[$:/GSD/Reference]]" group-select="yes" group-members="[[$:/plugins/yan/hypergsd-contacts/ui/group-by/contact]] [[$:/plugins/yan/hypergsd/ui/group-by/realm]]"'),
+    stripOf('list-heading="TY" list-filter="[tag[$:/GSD/Reference]]" group-enabled="yes" group-members="[[$:/plugins/yan/hypergsd-contacts/ui/group-by/contact]] [[$:/plugins/yan/hypergsd/ui/group-by/realm]]"'),
     ["None", "Contacts", "Realms"]);
   check("group-members subtracts from the full tag list",
-    stripOf('list-heading="TZ" list-filter="[tag[$:/GSD/Reference]]" group-select="yes" group-members="[subfilter<hgsd-group-default>] -[[$:/plugins/yan/hypergsd/ui/group-by/project]]"'),
+    stripOf('list-heading="TZ" list-filter="[tag[$:/GSD/Reference]]" group-enabled="yes" group-members="[subfilter<hgsd-group-default>] -[[$:/plugins/yan/hypergsd/ui/group-by/project]]"'),
     ["None", "Contacts", "Contexts", "Realms", "Priority", "Status"]);
 }
 
@@ -666,16 +666,16 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
   const sortOptionsOf = attrs => sortStrip(attrs).options;
   wiki.addTiddler({title: "ZZ typed cat sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "ZZ Cat", "hgsd-sort-category": "ZZ Cat", "hgsd-types": "action"});
   wiki.addTiddler({title: "ZZ typed bare sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "ZZ bare", "hgsd-types": "action project"});
-  const references = sortStrip('list-heading="TR" list-filter="[tag[$:/GSD/Reference]]" sort-select="yes"');
+  const references = sortStrip('list-heading="TR" list-filter="[tag[$:/GSD/Reference]]" sort-enabled="yes"');
   check("sort categories exclude irrelevant members", references.labels(), ["Created", "Modified", "Title"]);
-  const unknown = sortStrip('list-heading="Unknown" list-filter="[tag[ZZ absent tag]]" sort-select="yes"');
+  const unknown = sortStrip('list-heading="Unknown" list-filter="[tag[ZZ absent tag]]" sort-enabled="yes"');
   check("unknown empty list keeps universal sorts only", unknown.options, references.options);
   wiki.addTiddler({title: "ZZ other sort", tags: ["$:/tags/hypergsd/SortBy"], caption: "Other", "hgsd-sort-category": "ZZ Cat", "hgsd-types": "reference"});
-  const mixed = sortStrip('list-heading="Mixed" list-filter="[tag[$:/GSD/Action]] [tag[$:/GSD/Project]]" sort-select="yes"');
+  const mixed = sortStrip('list-heading="Mixed" list-filter="[tag[$:/GSD/Action]] [tag[$:/GSD/Project]]" sort-enabled="yes"');
   check("multiple matching types keep one Priority option under Priority", mixed.members("Priority"), ["Priority"]);
   check("multiple matching types keep one bare option", mixed.options.filter(value => value === "ZZ typed bare sort").length, 1);
   check("single custom option retains its category", mixed.members("ZZ Cat"), ["ZZ Cat"]);
-  const hidden = "$:/config/hypergsd/SortBy/hidden/ZZ typed cat sort";
+  const hidden = "$:/config/hypergsd/SortBy/visibility/ZZ typed cat sort";
   wiki.addTiddler({title: hidden, text: "hide"});
   mixed.w.refresh({[hidden]: {modified: true}});
   check("hiding the last offered sort removes its category on refresh", mixed.labels().includes("ZZ Cat"), false);
@@ -686,11 +686,11 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     references.options
       .filter(v => v.indexOf("ZZ typed") === 0), []);
   wiki.addTiddler({title: "ZZ act2", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
-  const actionOpts = sortOptionsOf('list-heading="TA" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" sort-select="yes"');
+  const actionOpts = sortOptionsOf('list-heading="TA" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" sort-enabled="yes"');
   check("sort-only ACTION list offers both typed members",
     [actionOpts.indexOf("ZZ typed cat sort") !== -1, actionOpts.indexOf("ZZ typed bare sort") !== -1], [true, true]);
   check("empty sort-only action list offers the same options",
-    sortOptionsOf('list-heading="TA empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" sort-select="yes"'),
+    sortOptionsOf('list-heading="TA empty" list-filter="[tag[$:/GSD/Action]tag[ZZ absent tag]]" sort-enabled="yes"'),
     actionOpts);
   wiki.deleteTiddler("ZZ other sort"); wiki.deleteTiddler("ZZ typed cat sort"); wiki.deleteTiddler("ZZ typed bare sort"); wiki.deleteTiddler("ZZ act2"); wiki.deleteTiddler("R2");
 }
@@ -744,9 +744,9 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
 // 12g-bis. Explicit None beats group-default (the sentinel regression: get[]
 // on an existing-but-empty field emitted nothing, resurrecting the default)
 {
-  const GST2 = "$:/config/hypergsd/list-view/GSD/Test/Next actions";
+  const GST2 = "$:/config/hypergsd/Lists/views/GSD/Test/Next actions";
   wiki.deleteTiddler(GST2);
-  const body = '<$hgsd.list list-heading="Next actions" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" group-select="yes" group-default="$:/plugins/yan/hypergsd/ui/group-by/project" />';
+  const body = '<$hgsd.list list-heading="Next actions" list-filter="[tag[$:/GSD/Action]gsd_complete[false]]" group-enabled="yes" group-default="project" />';
   const render2 = () => {
     const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
     const c = doc.createElement("div"); w.render(c);
@@ -788,17 +788,17 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     return out;
   };
   // action dashboard: grouped by project out of the box (group-default)
-  wiki.deleteTiddler("$:/config/hypergsd/list-view/GSD/Action dashboard/Next actions");
+  wiki.deleteTiddler("$:/config/hypergsd/Lists/views/GSD/Action dashboard/Next actions");
   const ad = stripAndRows("GSD/Action dashboard");
   check("action list: grouped by project by default, radio displays it",
     [ad.groups > 0, ad.selectedRadio], [true, "Projects"]);
   // completed page: completion-date order, select displays completed-desc
-  wiki.deleteTiddler("$:/config/hypergsd/list-view/GSD/Actions completed/Completed actions");
+  wiki.deleteTiddler("$:/config/hypergsd/Lists/views/GSD/Actions completed/Completed actions");
   const ca = stripAndRows("GSD/Actions completed");
   check("completed page: select displays the completion-date default",
     ca.selectValue, "$:/plugins/yan/hypergsd/ui/sort-by/completed-desc");
   // contacts: project/contact dims hidden (relevance), realm offered
-  wiki.deleteTiddler("$:/config/hypergsd/list-view/GSD/Contacts/Contacts");
+  wiki.deleteTiddler("$:/config/hypergsd/Lists/views/GSD/Contacts/Contacts");
   const co = stripAndRows("GSD/Contacts");
   let coLabels = [];
   {
@@ -822,7 +822,7 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     [coLabels.indexOf("Projects") === -1, coLabels.indexOf("Contacts") === -1, coLabels.indexOf("Realms") !== -1],
     [true, true, true]);
   // ticklers: grouping strip, no sort select (tickler harness covers the page)
-  wiki.deleteTiddler("$:/config/hypergsd/list-view/GSD/Ticklers/Upcoming ticklers");
+  wiki.deleteTiddler("$:/config/hypergsd/Lists/views/GSD/Ticklers/Upcoming ticklers");
 }
 
 // 12f. Sort behaviour: engine default, per-list state, within-group scope,
@@ -831,7 +831,7 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
   wiki.addTiddler({title: "ZZ sa", tags: ["$:/GSD/Reference"], gsd_project: "P one", modified: "20260901120000000"});
   wiki.addTiddler({title: "ZZ sc", tags: ["$:/GSD/Reference"], gsd_project: "P one", modified: "20260903120000000"});
   wiki.addTiddler({title: "ZZ sb", tags: ["$:/GSD/Reference"], gsd_project: "P two", modified: "20260902120000000"});
-  const ATS = "$:/config/hypergsd/list-view/GSD/Test/TS";
+  const ATS = "$:/config/hypergsd/Lists/views/GSD/Test/TS";
   const rowsOf = (attrs, state) => {
     wiki.deleteTiddler(ATS);
     if (state) wiki.addTiddler(state);
@@ -848,15 +848,15 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
     })(c);
     return rows.filter(r => r.indexOf("ZZ s") === 0);
   };
-  const AT = 'list-heading="TS" list-filter="[tag[$:/GSD/Reference]] -[is[draft]]" sort-select="yes"';
+  const AT = 'list-heading="TS" list-filter="[tag[$:/GSD/Reference]] -[is[draft]]" sort-enabled="yes"';
   check("default sort uses the list filter's title order",
     rowsOf(AT), ["ZZ sa", "ZZ sb", "ZZ sc"]);
   check("explicit modified-desc default keeps newest modified first",
-    rowsOf(AT + ' sort-default="$:/plugins/yan/hypergsd/ui/sort-by/modified-desc"'), ["ZZ sc", "ZZ sb", "ZZ sa"]);
+    rowsOf(AT + ' sort-default="modified-desc"'), ["ZZ sc", "ZZ sb", "ZZ sa"]);
   check("title-asc state sorts A-Z",
     rowsOf(AT, {title: ATS, "hgsd-sort": "$:/plugins/yan/hypergsd/ui/sort-by/title-asc"}), ["ZZ sa", "ZZ sb", "ZZ sc"]);
   check("sort applies within groups (title-asc under project headings)",
-    rowsOf(AT + ' group-select="yes"', {title: ATS, "hgsd-group": "$:/plugins/yan/hypergsd/ui/group-by/project", "hgsd-sort": "$:/plugins/yan/hypergsd/ui/sort-by/title-asc"}),
+    rowsOf(AT + ' group-enabled="yes"', {title: ATS, "hgsd-group": "$:/plugins/yan/hypergsd/ui/group-by/project", "hgsd-sort": "$:/plugins/yan/hypergsd/ui/sort-by/title-asc"}),
     ["ZZ sa", "ZZ sc", "ZZ sb"]);
   wiki.addTiddler({title: "ZZ sort member", tags: ["$:/tags/hypergsd/SortBy"], "sort-key": "zz-multi", "sort-filter": "+[nsort[gsd_status]] +[sort[title]]"});
   wiki.addTiddler({title: "ZZ sd", tags: ["$:/GSD/Reference"], gsd_status: "waiting", modified: "20260904120000000"});
@@ -1049,7 +1049,7 @@ check("context view: future block titled", ctxText.indexOf("Future") !== -1, tru
 check("context view: projects render, open before completed", [ctxText.indexOf("CP open") !== -1, ctxText.indexOf("CP open") < ctxText.indexOf("CP done")], [true, true]);
 check("context view: projects block titled", ctxText.indexOf("Projects") !== -1, true);
 check("context view: projects below the actions", ctxText.indexOf("CP open") > ctxText.indexOf("CA waiting"), true);
-// structural: the projects member renders in the chassis's Portion/Full band, after the columns row holding the action lists
+// structural: the projects member renders in the chassis's Portion/Bottom band, after the columns row holding the action lists
 {
   const ctxDivText = d => { let s = ""; (function g(x){ if(!x||typeof x!=="object")return; if(Array.isArray(x))return x.forEach(g); if(x.isTiddlyWikiFakeDom)return (x.children||[]).forEach(g); s += (x.textContent||""); })(d); return s; };
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + ctxSrc + "\n\n</$importvariables>");
@@ -1058,7 +1058,7 @@ check("context view: projects below the actions", ctxText.indexOf("CP open") > c
   let fullBand = null, columnsSeen = false;
   (function f(n){ if(!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
     if(n.isTiddlyWikiFakeDom){ const cls = (n.attributes||{}).class||""; if(cls.includes("hgsd-portion-columns")) columnsSeen = true; if(cls.includes("hgsd-portion-full")) fullBand = n; (n.children||[]).forEach(f); } })(cc);
-  check("context view: projects sit in the Portion/Full band below the columns", [!!fullBand, fullBand ? ctxDivText(fullBand).includes("CP open") : false, fullBand ? !ctxDivText(fullBand).includes("CA next") : false, columnsSeen], [true, true, true, true]);
+  check("context view: projects sit in the Portion/Bottom band below the columns", [!!fullBand, fullBand ? ctxDivText(fullBand).includes("CP open") : false, fullBand ? !ctxDivText(fullBand).includes("CA next") : false, columnsSeen], [true, true, true, true]);
 }
 wiki.addTiddler({title: "$:/config/hypergsd/Lists/ContextAction/visibility/$:/plugins/yan/hypergsd-contexts/ui/lists/context-waiting-action-list", text: "hide"});
 check("context view: visibility hides the waiting block", ctxRender().indexOf("CA waiting") === -1, true);
@@ -1067,13 +1067,13 @@ check("context tag list pins four blocks", wiki.filterTiddlers("[[$:/tags/hyperg
 wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTiddler("CP open"); wiki.deleteTiddler("CP done"); wiki.deleteTiddler("Ctx one");
 
 // portion routing (modules/section-portions): Portion/2 members land in the
-// second column div; Portion/Full members render only in the Full region
+// second column div; Portion/Bottom members render only in the Bottom region
 // (GSD/Dashboard skips it — its Full slot is the completed reveal); Portion/Top
 // members render only in a band BEFORE the columns; the picker's retag effect
 // is simulated by the tag changes themselves
 {
   wiki.addTiddler({title: "ZZ portion two", tags: ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Dashboard/Portion/2"], text: "EXT-P2"});
-  wiki.addTiddler({title: "ZZ portion full", tags: ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Dashboard/Portion/Full"], text: "EXT-PF"});
+  wiki.addTiddler({title: "ZZ portion full", tags: ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Dashboard/Portion/Bottom"], text: "EXT-PF"});
   wiki.addTiddler({title: "ZZ portion top", tags: ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Dashboard/Portion/Top"], text: "EXT-PT"});
   const containerOf = page => {
     const body = G + '\n\n<$transclude $tiddler="' + page + '" />\n\n</$importvariables>';
@@ -1111,11 +1111,11 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     regionOrder(containerOf("GSD/Action dashboard")), ["hgsd-portion-columns", "hgsd-portion-full"]);
   check("portions: Full band absent when no member claims it (References tag list)",
     regionOrder(containerOf("GSD/References")), ["hgsd-portion-columns"]);
-  wiki.addTiddler({title: "ZZ portion full", tags: ["$:/tags/hypergsd/Lists/Action", "$:/tags/hypergsd/Lists/Action/Portion/Full"], text: "EXT-PF"});
+  wiki.addTiddler({title: "ZZ portion full", tags: ["$:/tags/hypergsd/Lists/Action", "$:/tags/hypergsd/Lists/Action/Portion/Bottom"], text: "EXT-PF"});
   let fullRegion = null, columnsSeen = false;
   (function f(n){ if(!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
     if(n.isTiddlyWikiFakeDom){ const cls = (n.attributes||{}).class||""; if(cls.includes("hgsd-portion-columns")) columnsSeen = true; if(cls.includes("hgsd-portion-full")) fullRegion = n; (n.children||[]).forEach(f); } })(containerOf("GSD/Action dashboard"));
-  check("portions: Full region renders after the columns on other pages",
+  check("portions: Bottom region renders after the columns on other pages",
     [!!fullRegion, fullRegion ? divText(fullRegion).includes("EXT-PF") : false, columnsSeen], [true, true, true]);
   wiki.deleteTiddler("ZZ portion two"); wiki.deleteTiddler("ZZ portion full");
 }
@@ -1125,8 +1125,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 // the picker's next-free derivation (bands are excluded from the count)
 {
   wiki.addTiddler({title: "ZZ panel top", tags: ["$:/tags/hypergsd/PanelTemplate", "$:/tags/hypergsd/PanelTemplate/Portion/Top"], text: "PANEL-TOP-MARK"});
-  wiki.addTiddler({title: "ZZ panel full", tags: ["$:/tags/hypergsd/PanelTemplate", "$:/tags/hypergsd/PanelTemplate/Portion/Full"], text: "PANEL-FULL-MARK"});
-  const body = G + '\n\n<$tiddler tiddler="A next"><$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsdPanel/visibility/" /></$tiddler>\n\n</$importvariables>';
+  wiki.addTiddler({title: "ZZ panel full", tags: ["$:/tags/hypergsd/PanelTemplate", "$:/tags/hypergsd/PanelTemplate/Portion/Bottom"], text: "PANEL-FULL-MARK"});
+  const body = G + '\n\n<$tiddler tiddler="A next"><$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsd/PanelTemplate/visibility/" /></$tiddler>\n\n</$importvariables>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget});
   const c = doc.createElement("div"); w.render(c);
   const order = [];
@@ -1184,14 +1184,14 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     pickers[COMPLETE].domNodes[0].value, P(1));
   check("picker: the two bands bracket the numbered range through next-free",
     (pickers[COMPLETE].domNodes[0].children || []).filter(ch => ch.tag === "option").map(ch => ch.attributes.value),
-    [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL + "/Portion/Full"]);
+    [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL + "/Portion/Bottom"]);
 
   pick(pickers[COMPLETE], P(2));
   check("picker: pick 2 keeps the tag and swaps the portion", tags(COMPLETE), [PANEL, P(2)].sort());
   check("picker: member still in the tag list after a pick",
     wiki.filterTiddlers("[[" + COMPLETE + "]tag[" + PANEL + "]]").length, 1);
-  pick(pickers[COMPLETE], PANEL + "/Portion/Full");
-  check("picker: pick Full swaps to the Full tag", tags(COMPLETE), [PANEL, PANEL + "/Portion/Full"].sort());
+  pick(pickers[COMPLETE], PANEL + "/Portion/Bottom");
+  check("picker: pick Full swaps to the Full tag", tags(COMPLETE), [PANEL, PANEL + "/Portion/Bottom"].sort());
   pick(pickers[COMPLETE], P(1));
   check("picker: re-pick a number returns from Full", tags(COMPLETE), [PANEL, P(1)].sort());
   const modifiedBefore = wiki.getTiddler(COMPLETE).fields.modified;
@@ -1211,7 +1211,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
       if(n.domNodes&&n.domNodes[0]&&n.domNodes[0].tag==="select"&&n.getVariable("currentTiddler")===COMPLETE) sw=n; else if(n.children)n.children.forEach(f); })(w2);
     check("picker: Top claim does not bump next-free (no fresh column)",
       (sw.domNodes[0].children||[]).filter(ch=>ch.tag==="option").map(ch=>ch.attributes.value),
-      [PANEL+"/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL+"/Portion/Full"]);
+      [PANEL+"/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL+"/Portion/Bottom"]);
   }
   pick(pickers[COMPLETE], P(1));
 
@@ -1259,35 +1259,35 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   reset([[], [], []]);
   check("next-free: all-untagged tag list offers a fresh number (the main-Dashboard scenario)",
-    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(2), V("Full")]);
+    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(2), V("Bottom")]);
 
   pick(pickerOf(renderScratch(), rows(0)), V(2));
   check("next-free: picking the fresh number mints the portion (tag kept)",
     (wiki.getTiddler(rows(0)).fields.tags || []).slice().sort(), [REG, V(2)].sort());
   check("next-free: minted portion is then offered as in-use, next-free steps up",
-    optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V(3), V("Full")]);
+    optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V(3), V("Bottom")]);
 
   reset([[V(2)], [V(4)]]);
   check("picker: portions 2 and 4 offer the missing 3 and a fresh 5",
-    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(2), V(3), V(4), V(5), V("Full")]);
+    optionsOf(renderScratch(), rows(0)), [V("Top"), V(1), V(2), V(3), V(4), V(5), V("Bottom")]);
 
   reset([[V(2)], [V(9)]]);
   const scratch = renderScratch();
   check("picker: portions 2 and 9 offer every number through 10 in order",
-    optionsOf(scratch, rows(0)), [V("Top"), ...Array.from({length: 10}, (_, i) => V(i + 1)), V("Full")]);
+    optionsOf(scratch, rows(0)), [V("Top"), ...Array.from({length: 10}, (_, i) => V(i + 1)), V("Bottom")]);
   pick(pickerOf(scratch, rows(0)), V(3));
   check("picker: picking a gap moves only the selected member",
     [0, 1].map(i => wiki.getTiddler(rows(i)).fields.tags.slice().sort()), [[REG, V(3)], [REG, V(9)]]);
 
-  reset([[V("Full")], []]);
+  reset([[V("Bottom")], []]);
   check("next-free: a Full claim never suppresses the fresh number",
-    optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V("Full")]);
+    optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V("Bottom")]);
 
   reset([]);
 }
 
 // Per-list group/sort defaults (list-item-template + the widget's default chain):
-// the Settings pickers write $:/config/hypergsd/list-default/<heading> directly
+// the Settings pickers write $:/config/hypergsd/Lists/defaults/<heading> directly
 // (heading field -> lingo text == the widget's list-heading); the widget reads
 // view state first, then that config, then its hardcoded parameters. Rows
 // without a heading field show no organisation pickers.
@@ -1295,8 +1295,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   const NEXT = "$:/plugins/yan/hypergsd/ui/lists/next-action-list";
   const GROUP_BY_REALM = "$:/plugins/yan/hypergsd/ui/group-by/realm";
   const SORT_BY_TITLE = "$:/plugins/yan/hypergsd/ui/sort-by/title-asc";
-  const DEFAULT_T = "$:/config/hypergsd/list-default/Next actions";
-  const VIEW_T = "$:/config/hypergsd/list-view/GSD/Dashboard/Next actions";
+  const DEFAULT_T = "$:/config/hypergsd/Lists/defaults/Next actions";
+  const VIEW_T = "$:/config/hypergsd/Lists/views/GSD/Dashboard/Next actions";
   const pageSrc = () => wiki.parseText("text/vnd.tiddlywiki",
     G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/control-panel/dashboards/main-dashboard-list" $mode="block" />\n\n</$importvariables>');
   const renderPage = () => { const w = wiki.makeWidget(pageSrc(), {document: doc, parentWidget: $tw.rootWidget});
@@ -1369,7 +1369,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 }
 
 // Option withdrawal (Settings -> Dashboards untick): members with a hide
-// config under $:/config/hypergsd/<Tag list>/hidden/ vanish from every
+// config under $:/config/hypergsd/<Tag list>/visibility/ vanish from every
 // offered set; view states and defaults naming them fall back; explicit
 // group-members lists are exempt; the Settings page keeps listing them.
 {
@@ -1377,8 +1377,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   const PROJECT = "$:/plugins/yan/hypergsd/ui/group-by/project";
   const TITLE_ASC = "$:/plugins/yan/hypergsd/ui/sort-by/title-asc";
   const MOD_DESC = "$:/plugins/yan/hypergsd/ui/sort-by/modified-desc";
-  const HIDDEN_REALM = "$:/config/hypergsd/GroupBy/hidden/" + REALM;
-  const VIEW_T = "$:/config/hypergsd/list-view/GSD/Dashboard/Next actions";
+  const HIDDEN_REALM = "$:/config/hypergsd/GroupBy/visibility/" + REALM;
+  const VIEW_T = "$:/config/hypergsd/Lists/views/GSD/Dashboard/Next actions";
   const stripRadios = c => { const out = [];
     (function f(n) { if (!n || typeof n !== "object" || Array.isArray(n)) return;
       if (n.isTiddlyWikiFakeDom && n.tag === "label" && ((n.attributes || {}).class || "").indexOf("tc-radio") !== -1)
@@ -1428,8 +1428,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     !!checkboxesFor(dp2.w, REALM), true);
 
   // A withdrawn per-list default stays out of the strip.
-  wiki.addTiddler({title: "$:/config/hypergsd/SortBy/hidden/" + MOD_DESC, text: "hide"});
-  const referenceDefault = "$:/config/hypergsd/list-default/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/References");
+  wiki.addTiddler({title: "$:/config/hypergsd/SortBy/visibility/" + MOD_DESC, text: "hide"});
+  const referenceDefault = "$:/config/hypergsd/Lists/defaults/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/References");
   wiki.addTiddler({title: referenceDefault, "hgsd-sort": MOD_DESC});
   const refs = renderPage("GSD/References");
   let sortSelect = null;
@@ -1441,14 +1441,14 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   // explicit group-members is exempt: the author's set is final
   const exempt = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki",
-    G + '\n\n<$hgsd.list list-heading="ZZ exempt" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" group-select="yes" group-members="[[$:/plugins/yan/hypergsd/ui/group-by/realm]]" />\n\n</$importvariables>'),
+    G + '\n\n<$hgsd.list list-heading="ZZ exempt" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" group-enabled="yes" group-members="[[$:/plugins/yan/hypergsd/ui/group-by/realm]]" />\n\n</$importvariables>'),
     {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const ec = doc.createElement("div"); exempt.render(ec);
   check("withdrawal: explicit group-members keeps a withdrawn dimension",
     stripRadios(ec).some(r => r.indexOf("Realms") !== -1), true);
 
   wiki.deleteTiddler(HIDDEN_REALM);
-  wiki.deleteTiddler("$:/config/hypergsd/SortBy/hidden/" + MOD_DESC);
+  wiki.deleteTiddler("$:/config/hypergsd/SortBy/visibility/" + MOD_DESC);
   wiki.deleteTiddler(referenceDefault);
 }
 
@@ -1489,30 +1489,30 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   // relevance alone empties the set: a contacts-only list matches no typed member,
   // so with the universal (realm) member withdrawn nothing is offered
-  wiki.addTiddler({title: "$:/config/hypergsd/GroupBy/hidden/" + GBT2 + "realm", text: "hide"});
-  const relEmpty = stripInfo('list-heading="ZZ rel" list-filter="[tag[$:/GSD/Contact]]" group-select="yes"');
+  wiki.addTiddler({title: "$:/config/hypergsd/GroupBy/visibility/" + GBT2 + "realm", text: "hide"});
+  const relEmpty = stripInfo('list-heading="ZZ rel" list-filter="[tag[$:/GSD/Contact]]" group-enabled="yes"');
   check("auto-hide: nothing type-relevant, no strip at all",
     [relEmpty.divs, relEmpty.radios.length, relEmpty.hasGroupLabel], [0, 0, false]);
-  const relSort = stripInfo('list-heading="ZZ rel2" list-filter="[tag[$:/GSD/Contact]]" group-select="yes" sort-select="yes"');
+  const relSort = stripInfo('list-heading="ZZ rel2" list-filter="[tag[$:/GSD/Contact]]" group-enabled="yes" sort-enabled="yes"');
   check("auto-hide: sort select keeps the row, no group controls",
     [relSort.divs, relSort.hasSelect, relSort.radios.length, relSort.hasGroupLabel], [1, true, 0, false]);
-  wiki.deleteTiddler("$:/config/hypergsd/GroupBy/hidden/" + GBT2 + "realm");
+  wiki.deleteTiddler("$:/config/hypergsd/GroupBy/visibility/" + GBT2 + "realm");
 
-  const emptyList = stripInfo('list-heading="ZZ empty" list-filter="[tag[ZZ absent tag]]" group-select="yes"');
+  const emptyList = stripInfo('list-heading="ZZ empty" list-filter="[tag[ZZ absent tag]]" group-enabled="yes"');
   check("auto-hide: an empty list of unknown type keeps universal dimensions",
     emptyList.radios, ["None", "Realms"]);
 
   // every member unticked: hidden config alone empties the set
-  ALL_MEMBERS.forEach(m => wiki.addTiddler({title: "$:/config/hypergsd/GroupBy/hidden/" + m, text: "hide"}));
-  const allHidden = stripInfo('list-heading="ZZ hid" list-filter="[tag[$:/GSD/Action]]" group-select="yes"');
+  ALL_MEMBERS.forEach(m => wiki.addTiddler({title: "$:/config/hypergsd/GroupBy/visibility/" + m, text: "hide"}));
+  const allHidden = stripInfo('list-heading="ZZ hid" list-filter="[tag[$:/GSD/Action]]" group-enabled="yes"');
   check("auto-hide: every shipped dimension withdrawn except the priorities member — strip survives on it",
     [allHidden.divs, allHidden.radios], [1, ["None", "Priority"]]);
 
   // explicit group-members that evaluates empty withdraws the block too
-  const explicitEmpty = stripInfo('list-heading="ZZ exp" list-filter="[tag[$:/GSD/Action]]" group-select="yes" group-members="[tag[ZZNoSuchDimensionTag]]"');
+  const explicitEmpty = stripInfo('list-heading="ZZ exp" list-filter="[tag[$:/GSD/Action]]" group-enabled="yes" group-members="[tag[ZZNoSuchDimensionTag]]"');
   check("auto-hide: explicit empty set, no strip at all",
     [explicitEmpty.divs, explicitEmpty.radios], [0, []]);
-  ALL_MEMBERS.forEach(m => wiki.deleteTiddler("$:/config/hypergsd/GroupBy/hidden/" + m));
+  ALL_MEMBERS.forEach(m => wiki.deleteTiddler("$:/config/hypergsd/GroupBy/visibility/" + m));
 }
 
 console.log(fails === 0 ? "ALL DASHBOARD-LIST CASES PASS" : fails + " FAILURES");

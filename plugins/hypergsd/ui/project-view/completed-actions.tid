@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd/ui/project-view/completed-actions
   text={{$:/language/hypergsd/Lists/ShowCompletedActions}}
   hide-text={{$:/language/hypergsd/Lists/HideCompletedActions}}
   class="hgsd-completed-toggle tc-btn-invisible tc-tiddlylink">
-  <$hgsd.list definition=<<list-definition>> filter="[gsd_project<currentTiddler>]" show-group="no"
+  <$hgsd.list definition=<<list-definition>> filter="[gsd_project<currentTiddler>]" group-control="hide"
 
     realm-scope=""/> <!-- !is[system] keeps archived rows out (renamed $:/GSD/-prefixed items keep tags, project link and completion); undated legacy items sink; equal timestamps fall back to the default title order -->
 </$hgsd.toggle>

@@ -102,7 +102,7 @@ t("actions buttons hidden when no unarchived rows remain",
   [!!findButton(r.w, ARCH_A), !!findButton(r.w, DEL_A)], [false, false]);
 
 // show-archived: rows return with delete buttons (delete stays available for them)
-wiki.addTiddler({title: "$:/config/hypergsd/cleanup-archived-items", text: "show"});
+wiki.addTiddler({title: "$:/config/hypergsd/cleanup/include-archived-items", text: "show"});
 r = render(PAGE, {mode: "block"});
 const archivedRows = rows(r.c);
 t("show-archived: archived rows listed", [archivedRows.indexOf("$:/GSD/Old task") !== -1, archivedRows.indexOf("$:/GSD/P done") !== -1], [true, true]);
@@ -111,7 +111,7 @@ t("show-archived: fresh task still age-gated out", archivedRows.indexOf("Fresh t
 const deleteButtons = findAll(r.c, n => n.tag === "button" && (n.attributes || {})["data-hgsd-action"] === "delete");
 t("archived rows keep their delete button", deleteButtons.length >= 2, true);
 
-const archiveVisibility = "$:/config/hypergsd/cleanup-archived-items";
+const archiveVisibility = "$:/config/hypergsd/cleanup/include-archived-items";
 for (const text of ["hide", "show", ""]) {
   wiki.addTiddler({title: archiveVisibility, text});
   r.w.refresh({[archiveVisibility]: {modified: true}});
@@ -146,7 +146,7 @@ r = render(PAGE, {mode: "block"}); btn = findButton(r.w, ARCH_A);
 t("hide config: actions buttons hidden when only parent-hidden items qualify",
   [!!btn, !!findButton(r.w, DEL_A)], [false, false]);
 t("uncompleted-parent config hide: action not archived", [!!wiki.getTiddler("Under live project"), !!wiki.getTiddler("$:/GSD/Under live project")], [true, false]);
-wiki.addTiddler({title: "$:/config/hypergsd/cleanup-uncompleted-project-actions", text: "show"});
+wiki.addTiddler({title: "$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects", text: "show"});
 r = render(PAGE, {mode: "block"}); btn = findButton(r.w, ARCH_A);
 t("show config: actions buttons back", !!btn, true);
 fire(btn);

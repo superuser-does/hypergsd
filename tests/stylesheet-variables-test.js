@@ -4,7 +4,7 @@ const { wiki, $tw, doc } = boot();
 const parser = wiki.parseTiddler("$:/core/ui/PageStylesheet");
 function renderStylesheet(palette, layout) {
   wiki.addTiddler({ title: "$:/palette", text: "$:/palettes/" + palette });
-  wiki.addTiddler({ title: "$:/config/hypergsd/panel-layout", text: layout });
+  wiki.addTiddler({ title: "$:/config/hypergsd/section-layout", text: layout });
   const style = doc.createElement("style");
   wiki.makeWidget(parser, { document: doc, parentWidget: $tw.rootWidget }).render(style);
   return textOf(style);

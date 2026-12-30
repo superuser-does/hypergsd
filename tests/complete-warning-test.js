@@ -128,15 +128,15 @@ t("un-complete: cleared + no modal",
 
 // 8. List-field removal retires the shipped built-in.
 wiki.addTiddler({title: "Warn project 2", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false", gsd_project: "Warn project"});
-wiki.addTiddler({title: "$:/tags/hypergsd/Complete/Warning", list: []});
+wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: []});
 fireClick("complete", "Warn project 2");
 t("list-field removal: warning retired", [wiki.getTiddler("Warn project 2").fields.gsd_complete, modalOpened], ["true", null]);
-wiki.deleteTiddler("$:/tags/hypergsd/Complete/Warning");
+wiki.deleteTiddler("$:/tags/hypergsd/Warnings/Completion");
 
 // 9. Custom member: trips where the built-in does not, lingo fallback to the
 //    raw warning key, conditions output linked.
-wiki.addTiddler({title: "My custom warning", tags: ["$:/tags/hypergsd/Complete/Warning"], "hgsd-conditions": "[<host-title>get[gsd_contact]!match[]]", "hgsd-warning": "HasContact"});
-wiki.addTiddler({title: "$:/tags/hypergsd/Complete/Warning", list: ["$:/plugins/yan/hypergsd/modules/complete-warnings/open-actions", "My custom warning"]});
+wiki.addTiddler({title: "My custom warning", tags: ["$:/tags/hypergsd/Warnings/Completion"], "hgsd-conditions": "[<host-title>get[gsd_contact]!match[]]", "hgsd-warning": "HasContact"});
+wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: ["$:/plugins/yan/hypergsd/modules/complete-warnings/open-actions", "My custom warning"]});
 wiki.addTiddler({title: "Contacted project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false", gsd_contact: "Alice C"});
 fireClick("complete", "Contacted project");
 t("custom member: trips", [wiki.getTiddler("Contacted project").fields.gsd_complete, modalOpened], ["false", "$:/plugins/yan/hypergsd/ui/complete-warning-modal"]);
@@ -145,13 +145,13 @@ t("custom member: fallback label + conditions output linked",
   [customBody.some(l => l.includes("HasContact")), customBody.some(l => l.includes("Alice C"))], [true, true]);
 
 // 10. Conditions-less member is inert.
-wiki.deleteTiddler("$:/tags/hypergsd/Complete/Warning");
+wiki.deleteTiddler("$:/tags/hypergsd/Warnings/Completion");
 wiki.deleteTiddler("My custom warning");
-wiki.addTiddler({title: "Bare member", tags: ["$:/tags/hypergsd/Complete/Warning"]});
-wiki.addTiddler({title: "$:/tags/hypergsd/Complete/Warning", list: ["$:/plugins/yan/hypergsd/modules/complete-warnings/open-children", "Bare member"]});
+wiki.addTiddler({title: "Bare member", tags: ["$:/tags/hypergsd/Warnings/Completion"]});
+wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: ["$:/plugins/yan/hypergsd/modules/complete-warnings/open-children", "Bare member"]});
 fireClick("complete", "Contacted project");
 t("conditions-less member: inert", [wiki.getTiddler("Contacted project").fields.gsd_complete, modalOpened], ["true", null]);
-wiki.deleteTiddler("$:/tags/hypergsd/Complete/Warning");
+wiki.deleteTiddler("$:/tags/hypergsd/Warnings/Completion");
 wiki.deleteTiddler("Bare member");
 
 console.log(fails === 0 ? "ALL COMPLETE-WARNING CASES PASS" : fails + " FAILURE(S)");

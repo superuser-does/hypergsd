@@ -38,7 +38,7 @@ title: $:/plugins/yan/hypergsd/modules/event-handler
     <$transclude $variable="hgsd-do-complete" item-title=<<item-title>>/>
   <%else%>
     <!-- Completion warning: the tag's list field IS the membership ([list[]], not tagging[] — a deleted entry retires its warning). host-title must be bound BEFORE the gate so member conditions (evaluated via subfilter) can see it; +[limit[1]] keeps the gate's output single-item so the $let survives the triple-brace trap. -->
-    <$let host-title=<<item-title>> warn-first={{{ [list[$:/tags/hypergsd/Complete/Warning]] :filter[has[hgsd-conditions]subfilter{!!hgsd-conditions}] +[limit[1]] }}}>
+    <$let host-title=<<item-title>> warn-first={{{ [list[$:/tags/hypergsd/Warnings/Completion]] :filter[has[hgsd-conditions]subfilter{!!hgsd-conditions}] +[limit[1]] }}}>
     <%if [<warn-first>!match[]] %>
       <!-- Identical-value write: still fires a change event, re-rendering the natively-toggled checkbox unchecked — without touching the modified timestamp. -->
       <$action-setfield $tiddler=<<item-title>> gsd_complete={{{ [<item-title>get[gsd_complete]else[false]] }}} $timestamp="no"/>
@@ -73,9 +73,9 @@ title: $:/plugins/yan/hypergsd/modules/event-handler
   <$transclude $variable="hgsd-handle-complete-event" item-title=<<clickedTiddler>>/>
 <%elseif [<dom-data-hgsd-action>match[status]] %>
   <$action-setfield $tiddler=<<clickedTiddler>> gsd_status=<<dom-data-status>> />
-  <!-- Per-type status memory exists ONLY for the modal's state tiddler ($:/temp/gsd-new-state): the fields remember each type's last pick across modal type flips. The shared radio renderer carries data-hgsd-status-field in both contexts, so this write is guarded to the temp — no reader consults the field on real tiddlers. -->
+  <!-- Per-type status memory exists ONLY for the modal's state tiddler ($:/temp/hypergsd/creation/state): the fields remember each type's last pick across modal type flips. The shared radio renderer carries data-hgsd-status-field in both contexts, so this write is guarded to the temp — no reader consults the field on real tiddlers. -->
   <%if [<dom-data-hgsd-status-field>!match[]] %>
-    <%if [<clickedTiddler>match[$:/temp/gsd-new-state]] %>
+    <%if [<clickedTiddler>match[$:/temp/hypergsd/creation/state]] %>
       <$action-setfield $tiddler=<<clickedTiddler>> $field=<<dom-data-hgsd-status-field>> $value=<<dom-data-status>> />
     <%endif%>
   <%endif%>

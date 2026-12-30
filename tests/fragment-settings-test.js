@@ -10,10 +10,10 @@ const { $tw, wiki, doc } = boot();
 const render = makeRender(wiki, doc, $tw);
 
 const TAB = "$:/plugins/yan/hypergsd/ui/control-panel/fragments";
-const ROW_PREFIX = "$:/tags/hypergsd/Fragment/Row/Prefix", ROW_SUFFIX = "$:/tags/hypergsd/Fragment/Row/Suffix";
-const PANEL = "$:/tags/hypergsd/Fragment/Panel";
-const PANEL_EXTRA = "$:/tags/hypergsd/Fragment/Panel/Extra";
-const placements = () => wiki.filterTiddlers("[all[shadows+tiddlers]prefix[$:/tags/hypergsd/Fragment/]] +[sort[title]]");
+const ROW_PREFIX = "$:/tags/hypergsd/Fragments/Row/Prefix", ROW_SUFFIX = "$:/tags/hypergsd/Fragments/Row/Suffix";
+const PANEL = "$:/tags/hypergsd/Fragments/Panel";
+const PANEL_EXTRA = "$:/tags/hypergsd/Fragments/Panel/Extra";
+const placements = () => wiki.filterTiddlers("[all[shadows+tiddlers]prefix[$:/tags/hypergsd/Fragments/]] +[sort[title]]");
 const membersOf = tag => wiki.filterTiddlers("[[" + tag + "]] :and[tagging[]]");
 const widget = (w, pred) => {
   const out = [];
@@ -37,7 +37,7 @@ const totalMembers = shippedPlacements.reduce((n, tag) => n + membersOf(tag).len
 const { w: tabw, c: tabc } = render(TAB, { mode: "block" });
 const allSelects = widget(tabw, n => n.parseTreeNode && n.parseTreeNode.tag === "$select");
 // the placement select's retag strips by the Fragment prefix; no other select rides the rows
-const placementSelects = allSelects.filter(s => (s.getAttribute("actions") || "").indexOf("$:/tags/hypergsd/Fragment") !== -1);
+const placementSelects = allSelects.filter(s => (s.getAttribute("actions") || "").indexOf("$:/tags/hypergsd/Fragments") !== -1);
 t("one placement select per member row", placementSelects.length, totalMembers);
 t("no second select rides the rows (the Portion picker is gone from this tab)",
   allSelects.length, placementSelects.length);
@@ -54,10 +54,10 @@ t("fixture placement's option label reads its caption",
 t("the prompt names the drag, ordering and dropdown semantics", [textOf(tabc).indexOf("Choose which fragments are displayed") !== -1, textOf(tabc).indexOf("Drag and drop to change the ordering") !== -1, textOf(tabc).indexOf("Use the dropdown to move a fragment between rows and links") !== -1], [true, true, true]);
 
 // ── 2. type tick row: on the two Row placements only, one box per type ──
-const typeWords = wiki.filterTiddlers("[[$:/tags/hypergsd/Type]] :and[tagging[]] :and[get[hgsd-type]]");
+const typeWords = wiki.filterTiddlers("[[$:/tags/hypergsd/Types]] :and[tagging[]] :and[get[hgsd-type]]");
 const typeBoxes = placementSelects.map(s => {
   const member = s.getVariable("currentTiddler");
-  const prefix = "$:/config/hypergsd/Fragment/type-hide/" + member + "/";
+  const prefix = "$:/config/hypergsd/Fragments/visibility-by-type/" + member + "/";
   const boxes = widget(tabw, n => n.parseTreeNode && n.parseTreeNode.tag === "$checkbox" && typeof n.getAttribute("tiddler") === "string" && n.getAttribute("tiddler").indexOf(prefix) === 0);
   return { member, boxes };
 });
@@ -70,7 +70,7 @@ t("comp-date ships Projects unticked (the seeded type-hide)",
    compDateBoxes.boxes.find(b => b.getAttribute("tiddler").endsWith("/project")).getValue()],
   [true, false]);
 const BODY_TEXT = "$:/plugins/yan/hypergsd/ui/list-items/body-text";
-const typeHideTitle = (member, type) => "$:/config/hypergsd/Fragment/type-hide/" + member + "/" + type;
+const typeHideTitle = (member, type) => "$:/config/hypergsd/Fragments/visibility-by-type/" + member + "/" + type;
 const bodyTextBoxes = typeBoxes.find(r => r.member === BODY_TEXT);
 const boxFor = word => bodyTextBoxes.boxes.find(b => b.getAttribute("tiddler").endsWith("/" + word));
 t("body-text ships everything but Actions unticked",
@@ -134,7 +134,7 @@ resetFixtures(wiki);
   for (const member of shippedMembers) {
     for (const w of typeWords) {
       const wantHidden = (HIDES[member] || []).indexOf(w) !== -1;
-      const isHidden = wiki.getTiddlerText("$:/config/hypergsd/Fragment/type-hide/" + member + "/" + w, "show") === "hide";
+      const isHidden = wiki.getTiddlerText("$:/config/hypergsd/Fragments/visibility-by-type/" + member + "/" + w, "show") === "hide";
       if (wantHidden !== isHidden) wrong.push(member + "/" + w + (wantHidden ? " missing-seed" : " unexpected-seed"));
       if (w === "action" && isHidden) wrong.push(member + "/action hidden");
     }
@@ -147,7 +147,7 @@ resetFixtures(wiki);
   wiki.addTiddler({title: "ZZ probe badge", tags: [PANEL], text: "PROBE"});
   wiki.addTiddler({title: "ZZ ctx target", tags: ["GSD/Contexts"]});
   wiki.addTiddler({title: "ZZ act target", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
-  wiki.addTiddler({title: "$:/config/hypergsd/Fragment/type-hide/ZZ probe badge/context", text: "hide"});
+  wiki.addTiddler({title: "$:/config/hypergsd/Fragments/visibility-by-type/ZZ probe badge/context", text: "hide"});
   const probe = target => {
     const { c } = render(null, { text: '<$transclude $variable="hgsd-panel-items" linked-tiddler="' + target + '" />' });
     return textOf(c).indexOf("PROBE") !== -1;

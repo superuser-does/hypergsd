@@ -55,7 +55,7 @@ async page => {
   await page.mouse.move(0, 0);
   await opacity('Completed Action', '0.76');
   await panel.getByRole('button', {name: 'cancel', exact: true}).click();
-  await page.evaluate(() => $tw.wiki.addTiddler({title: '$:/config/hypergsdPanel/visibility/$:/plugins/yan/hypergsd/ui/panel/complete', text: 'hide'}));
+  await page.evaluate(() => $tw.wiki.addTiddler({title: '$:/config/hypergsd/PanelTemplate/visibility/$:/plugins/yan/hypergsd/ui/panel/complete', text: 'hide'}));
   await page.waitForFunction(() => !document.querySelector('.hgsd-panel-fieldset input[data-hgsd-action="complete"]'));
   await rest();
   await opacity('Completed Action', '1');

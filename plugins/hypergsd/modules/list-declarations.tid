@@ -18,7 +18,7 @@ title: $:/plugins/yan/hypergsd/modules/list-declarations
 [get[hgsd-types]enlist-input[]] :intersection[enlist<list-types>] ~[!has[hgsd-types]]
 \end
 \function hgsd-offered-members(family, list-types, organisation-options)
-[<family>addprefix[$:/config/hypergsd/]addsuffix[/hidden/]] :let[[visibility-base]]
+[<family>addprefix[$:/config/hypergsd/]addsuffix[/visibility/]] :let[[visibility-base]]
 [<family>addprefix[$:/tags/hypergsd/]tagging[]]
 :filter[addprefix<visibility-base>get[text]else[show]match[show]]
 :filter[function[hgsd-view-relevant],<list-types>]

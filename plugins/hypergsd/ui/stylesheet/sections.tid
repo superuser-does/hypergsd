@@ -12,8 +12,8 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
 .hgsd-capture {
   display: flex;
   flex-wrap: wrap;
-  align-items: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[center]else[flex-start]] }}};
-  gap: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[0.6rem 2em]else[2em]] }}};
+  align-items: {{{ [[$:/config/hypergsd/section-layout]get[text]match[horizontal]then[center]else[flex-start]] }}};
+  gap: {{{ [[$:/config/hypergsd/section-layout]get[text]match[horizontal]then[0.6rem 2em]else[2em]] }}};
   width: fit-content;
   max-width: 100%;
 }
@@ -31,7 +31,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
    the right edge. Panel and modal share the chassis, so both follow the
    setting. */
 .hgsd-capture > div {
-  display: {{{ [[$:/config/hypergsd/panel-layout]get[text]match[horizontal]then[contents]else[flex]] }}};
+  display: {{{ [[$:/config/hypergsd/section-layout]get[text]match[horizontal]then[contents]else[flex]] }}};
   flex-direction: column;
   row-gap: 0.6rem;
   &:empty {
@@ -47,7 +47,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
    fit-content row, sandwiched between the bands). The two band slots
    bracket the row as plain block siblings, so each spans the full width:
    Portion/Top above (its margin-bottom replaces the row's gap),
-   Portion/Full below (margin-top likewise).
+   Portion/Bottom below (margin-top likewise).
    Members carry no layout CSS — only these chassis wrappers do.
    Tracks are auto-fit grid columns with a font-relative readable floor
    (min() caps the floor at the container, so a narrow host collapses to

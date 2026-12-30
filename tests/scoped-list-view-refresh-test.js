@@ -4,8 +4,8 @@ const {boot, makeRender, findByClass, textOf, resetFixtures, t, finish} = requir
 const {$tw, wiki, doc} = boot();
 const render = makeRender(wiki, doc, $tw);
 const plugin = "$:/plugins/yan/hypergsd";
-const viewPrefix = "$:/config/hypergsd/list-view/";
-const defaults = "$:/config/hypergsd/list-default/First";
+const viewPrefix = "$:/config/hypergsd/Lists/views/";
+const defaults = "$:/config/hypergsd/Lists/defaults/First";
 const view = viewPrefix + "Host/First";
 const descending = plugin + "/ui/sort-by/title-desc";
 const ascending = plugin + "/ui/sort-by/title-asc";
@@ -18,7 +18,7 @@ for (const project of ["Project A", "Project B"]) wiki.addTiddler({title: projec
 for (const [index, title] of targetTitles.entries()) {
   wiki.addTiddler({title, gsd_project: index % 2 ? "Project B" : "Project A", tags: ["$:/GSD/Action"]});
 }
-const list = heading => '<$hgsd.list list-heading="' + heading + '" list-filter="[tag[$:/GSD/Action]]" sort-select="yes" group-select="yes" sort-default="' + ascending + '"/>';
+const list = heading => '<$hgsd.list list-heading="' + heading + '" list-filter="[tag[$:/GSD/Action]]" sort-enabled="yes" group-enabled="yes" sort-default="title-asc"/>';
 const fixtures = [["Host", "First"], ["Host", "First"], ["Host", "Second"], ["Other host", "First"]].map(([host, heading]) =>
   render(null, {text: list(heading), variables: {currentTiddler: host}}));
 const rowTitles = fixture => findByClass(fixture.c, "gsd-list-item-title").map(textOf);
@@ -71,7 +71,7 @@ refresh({[defaults]: {modified: true}});
 t("a changed default does not replace explicit sort and group choices", [grouped(fixtures[0]), rowTitles(fixtures[0])], [[], ["Item B", "Item A", "Item C", "Item D"]]);
 t("a changed group default reaches a host without an explicit group", grouped(fixtures[3]), [["Item C", "Item A"], ["Item D", "Item B"]]);
 
-const hidden = "$:/config/hypergsd/SortBy/hidden/" + descending;
+const hidden = "$:/config/hypergsd/SortBy/visibility/" + descending;
 wiki.addTiddler({title: hidden, text: "hide"});
 refresh({[hidden]: {modified: true}});
 t("hiding a sort option still updates dependent hosts", grouped(fixtures[3]), [["Item A", "Item C"], ["Item B", "Item D"]]);

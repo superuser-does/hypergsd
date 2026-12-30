@@ -38,7 +38,7 @@ t("project view headings resolved", headings(project),
 
 // Direct invocation: a literal declaration needs no language tiddler.
 const direct = render("probe", {text:
-  '<$hgsd.list list-heading="My direct literal" list-filter="[tag[$:/GSD/Action]has[gsd_tickler_date]]" group-select="yes"/>'}).c;
+  '<$hgsd.list list-heading="My direct literal" list-filter="[tag[$:/GSD/Action]has[gsd_tickler_date]]" group-enabled="yes"/>'}).c;
 t("direct invocation literal declaration", headings(direct), ["My direct literal"]);
 
 // An invalid caption must not expose the internal language title or produce rows.

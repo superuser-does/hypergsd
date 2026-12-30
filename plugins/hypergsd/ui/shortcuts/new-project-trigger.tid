@@ -3,7 +3,7 @@ tags: $:/tags/KeyboardShortcut
 title: $:/plugins/yan/hypergsd/ui/shortcuts/new-project-trigger
 
 \whitespace trim
-<$action-deletefield $tiddler="$:/temp/gsd-new-temp" $field="gsd_project" />
+<$action-deletefield $tiddler="$:/temp/hypergsd/creation/data" $field="gsd_project" />
 <!-- tv-story-list/tv-history-list: the shortcut renders outside the story river's navigator, so modal.js cannot capture them from scope — without them the modal's own navigator gets a bogus story title and navigations from inside the modal (created-tiddler opens, create-another reopens) write to a tiddler literally titled "undefined". -->
 <$action-sendmessage
   $message="tm-modal"

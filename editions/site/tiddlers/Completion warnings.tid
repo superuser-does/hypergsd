@@ -2,7 +2,7 @@ caption: Completion warnings
 tags: Documentation [[HyperGSD API]]
 title: Completion warnings
 
-Add the warning title to the `list` field of `$:/tags/hypergsd/Complete/Warning`. The tag alone does not activate it. Remove the title to disable it. The default list checks for open actions and open subprojects.
+Add the warning title to the `list` field of `$:/tags/hypergsd/Warnings/Completion`. The tag alone does not activate it. Remove the title to disable it. The default list checks for open actions and open subprojects.
 
 * `hgsd-conditions` returns the titles to show under //Relevant tiddlers//. An empty result suppresses the warning. `host-title` is the item being completed.
 * `hgsd-warning` names the message under `$:/language/hypergsd/Sections/Complete/Warnings/`. If omitted, the member title supplies the key.
@@ -11,7 +11,7 @@ Add the warning title to the `list` field of `$:/tags/hypergsd/Complete/Warning`
 
 ```
 title: $:/plugins/MyPlugin/complete-warnings/waiting
-tags: $:/tags/hypergsd/Complete/Warning
+tags: $:/tags/hypergsd/Warnings/Completion
 hgsd-conditions: [all[tiddlers]tag[$:/GSD/Action]gsd_project<host-title>!is[draft]gsd_status[waiting]gsd_complete[false]]
 hgsd-warning: WaitingActions
 ```

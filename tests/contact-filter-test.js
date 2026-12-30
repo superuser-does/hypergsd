@@ -1,7 +1,7 @@
 // Multi-contact search (hypergsd-contacts 0.2.1): the picker strip member
 // (Strip tag list, bound to the "Actions by contact" heading) rendered inside
 // the host list's view strip ahead of Sort by, plus the always-grouped
-// combined member in Portion/1 and the roster's Portion/Full band. Covers
+// combined member in Portion/1 and the roster's Portion/Bottom band. Covers
 // strip placement, no placeholder, Group by withdrawn on the combined list,
 // popup and typing THROUGH the chassis and row gates (the freeze
 // regressions), instant commit with the coarse-pointer Add fallback and the
@@ -12,7 +12,7 @@ global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
 
-const SELECTION = "$:/config/hypergsd/contact-filter/selection";
+const SELECTION = "$:/config/hypergsd/filters/contacts";
 const POPUP = "$:/state/popup/pick-contact-filter-GSD/Contacts";
 const TEMP = "$:/temp/hypergsd/contact-filter/pick";
 

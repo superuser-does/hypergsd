@@ -16,7 +16,7 @@ function textOf(n) { if (!n || typeof n !== "object") return ""; if (Array.isArr
 
 // the strip radios must offer the member on the action dashboard, and a seeded
 // view state must drive the grouping: High, Medium, Low, then No group
-const stateTitle = "$:/config/hypergsd/list-view/GSD/Action dashboard/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/NextActions");
+const stateTitle = "$:/config/hypergsd/Lists/views/GSD/Action dashboard/" + wiki.getTiddlerText("$:/language/hypergsd/Lists/NextActions");
 wiki.addTiddler({title: stateTitle, "hgsd-group": "$:/plugins/yan/hypergsd-priorities/ui/group-by/priority", "hgsd-ungrouped": "yes", type: "text/vnd.tiddlywiki"});
 const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="GSD/Action dashboard" $mode="block" />\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Action dashboard"}});
 const c = doc.createElement("div"); w.render(c);

@@ -7,14 +7,14 @@ A side-by-side of the two plugins' extension surfaces, for content migrating fro
 ! Identity model
 
 |Dimension |GSD5 |~HyperGSD |h
-|Item type |`gsd_type` field with five fixed values |Type ''tags'' (`$:/GSD/Action` etc.) via the extensible `$:/tags/hypergsd/Type` tag list |
-|Realm |`gsd_realm` field + `$:/currentRealm` ("all") |`$:/GSD/Realm/<name>` tags + `$:/config/hypergsd/realm-selection` (multi-select set + `no-realm` sentinel; pristine = all; realm-less inclusion orthogonal) |
+|Item type |`gsd_type` field with five fixed values |Type ''tags'' (`$:/GSD/Action` etc.) via the extensible `$:/tags/hypergsd/Types` tag list |
+|Realm |`gsd_realm` field + `$:/currentRealm` ("all") |`$:/GSD/Realm/<name>` tags + `$:/config/hypergsd/filters/realms` (multi-select set + `no-realm` sentinel; pristine = all; realm-less inclusion orthogonal) |
 |Context |`gsd_type[context]` tension |`GSD/Contexts` tag (the dashboard is the tag list); multiple context tags per action |
 
 ! Lists
 
 |GSD5 |~HyperGSD |h
-|`<<gsd5-list>>` macro — fixed questionnaire (`gsd_type`, `gsd_status`, `gsd_complete`, `realmAware`, `sort`, `order`, `groupBy`, `customFilter`, `dateTemplate`, `ownerField/owner`, `hideFutureProj`) assembled by the `list-composer` JS macro |`<$hgsd.list list-filter="…">` — any filter; `group-by`/`group-state`, `future-items-sweep` (≈`hideFutureProj`, actually enforced); `ownerField/owner` and `dateTemplate` have no equivalent |
+|`<<gsd5-list>>` macro — fixed questionnaire (`gsd_type`, `gsd_status`, `gsd_complete`, `realmAware`, `sort`, `order`, `groupBy`, `customFilter`, `dateTemplate`, `ownerField/owner`, `hideFutureProj`) assembled by the `list-composer` JS macro |`<$hgsd.list list-filter="…">` — any filter; `group-by`/`group-state`, `filter-by-parent-status` (≈`hideFutureProj`, actually enforced); `ownerField/owner` and `dateTemplate` have no equivalent |
 
 ! Widgets
 
@@ -31,11 +31,11 @@ A side-by-side of the two plugins' extension surfaces, for content migrating fro
 ! Extension tags
 
 |GSD5 |~HyperGSD |h
-|`$:/tags/GSD5ListItemPrefix` / `Suffix` |`$:/tags/hypergsd/Fragment/Row/Prefix` / `/Suffix` (restored; ordering opt-in via tag-tiddler `list`) |
+|`$:/tags/GSD5ListItemPrefix` / `Suffix` |`$:/tags/hypergsd/Fragments/Row/Prefix` / `/Suffix` (restored; ordering opt-in via tag-tiddler `list`) |
 |`$:/tags/GSD5DashboardLists` + per-dashboard tags |`$:/tags/hypergsd/Lists/Dashboard` + family |
 |`GSD5PanelCore` + hardcoded panel doodads |`$:/tags/hypergsd/PanelTemplate` + `Portion/*` (tag-driven, ordered) |
 |— |`$:/tags/hypergsd/ModalTemplate` + `Portion/*` |
-|— |`$:/tags/hypergsd/Type` tag list and `$:/tags/hypergsd/AfterCreation` |
+|— |`$:/tags/hypergsd/Types` tag list and `$:/tags/hypergsd/AfterCreation` |
 |`$:/config/GSD5*/visibility/*` |`$:/config/hypergsd*/visibility/*` (multids defaults) |
 
 ! Fields

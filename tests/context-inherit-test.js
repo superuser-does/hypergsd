@@ -21,10 +21,10 @@ const G = '<$importvariables filter="[[\$:/core/ui/PageMacros]] [all[shadows+tid
 let fails = 0;
 const t = (name, ok, extra) => { if (Array.isArray(ok)) ok = JSON.stringify(ok) === JSON.stringify(extra); if (!ok) fails++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !extra ? "" : " " + extra)); };
 
-const PICK_TEMP = "$:/temp/hypergsd/add-context-$:/temp/gsd-new-state";
-const picked = () => wiki.filterTiddlers("[[$:/temp/gsd-new-state]get[gsd_context]enlist-input[]]");
+const PICK_TEMP = "$:/temp/hypergsd/add-context-$:/temp/hypergsd/creation/state";
+const picked = () => wiki.filterTiddlers("[[$:/temp/hypergsd/creation/state]get[gsd_context]enlist-input[]]");
 const renderModal = (vars) => {
-  const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/new-gsd-modal" $mode="block" />\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: Object.assign({currentTiddler: "$:/temp/gsd-new-state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-update-status": "no", "gsd-calling-tiddler": ""}, vars)});
+  const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/new-gsd-modal" $mode="block" />\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: Object.assign({currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-status-update": "no", "gsd-calling-tiddler": ""}, vars)});
   const c = doc.createElement("div"); w.render(c);
   return {w, c};
 };
@@ -38,7 +38,7 @@ wiki.addTiddler({title: "ZZ person", tags: ["GSD/Contact"]});
 wiki.addTiddler({title: "ZZ proj", tags: ["$:/GSD/Project", "$:/GSD/Realm/Home", "$:/GSD/Realm/Work", "ZZ ctx", "ZZ person", "chess"], gsd_status: "active", gsd_complete: "false"});
 wiki.addTiddler({title: "ZZ alpha", tags: ["GSD/Contexts"]});
 wiki.addTiddler({title: "ZZ beta", tags: ["GSD/Contexts"]});
-wiki.addTiddler({title: "$:/state/hypergsd/effective-realm", text: "Home"});
+wiki.addTiddler({title: "$:/state/hypergsd/creation/default-realm", text: "Home"});
 
 // 1. fire the project view's quick-add button (context inheritance seed)
 const pv = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-project" $mode="block" />\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "ZZ proj"}});
@@ -55,10 +55,10 @@ $tw.rootWidget.dispatchEvent = function(ev) { if (ev.type === "tm-modal") modalP
 qbtn.invokeActions(qbtn, {type: "click"});
 $tw.rootWidget.dispatchEvent = origDispatch;
 t("button forwards the resolved caller to the modal", (modalParams && modalParams["gsd-calling-tiddler"]) === "ZZ proj", JSON.stringify(modalParams && modalParams["gsd-calling-tiddler"]));
-t("button seeds the project on the data temp", (wiki.getTiddler("$:/temp/gsd-new-temp")||{fields:{}}).fields.gsd_project === "ZZ proj");
+t("button seeds the project on the data temp", (wiki.getTiddler("$:/temp/hypergsd/creation/data")||{fields:{}}).fields.gsd_project === "ZZ proj");
 
 // 2. render the modal as tm-modal would, title typed, submit
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "ZZ inherit probe"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "ZZ inherit probe"});
 let m = renderModal({"gsd-calling-tiddler": "ZZ proj", "gsd-project": "ZZ proj"});
 const cbtn = findAll(m.w, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" && n.domNodes && ((n.domNodes[0].attributes||{}).class||"").indexOf("gsd-new-modal-btn")!==-1)[0];
 t("modal Create button rendered", !!cbtn);
@@ -117,7 +117,7 @@ buttonsWithText(m.w, "add").filter(b => (b.domNodes[0].textContent || "") === "a
 t("second context appended", picked(), ["ZZ fresh context", "ZZ alpha"]);
 
 // 10. live refresh: the modal's $refresh gate must admit BOTH picker draft families while typing (a run-level :and intersects the whole accumulated output, so a second scoped add- pair mid-list starves the data-temp drafts — create buttons only appeared after an outside click; the add- run is one unscoped prefix)
-const PROJECT_PICK_TEMP = "$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp";
+const PROJECT_PICK_TEMP = "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data";
 const createAndAddFor = (root, name) => findAll(root, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" && n.domNodes && n.domNodes[0] && (n.domNodes[0].textContent || "").indexOf(name) !== -1 && (n.domNodes[0].textContent || "").indexOf("and add") !== -1).length;
 let m10 = renderModal();
 t("no create-and-add while nothing is drafted", createAndAddFor(m10.w, "and add") === 0, true);
@@ -130,7 +130,7 @@ t("context draft (state temp) live-renders its create-and-add", createAndAddFor(
 wiki.deleteTiddler(PROJECT_PICK_TEMP);
 
 // 9. submit stamps every picked context as a tag
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "ZZ multi probe"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "ZZ multi probe"});
 m = renderModal();
 const cbtn2 = findAll(m.w, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" && n.domNodes && ((n.domNodes[0].attributes||{}).class||"").indexOf("gsd-new-modal-btn")!==-1)[0];
 cbtn2.invokeActionString("<<hgsd-modal-submit>>", cbtn2, {type: "click"});
@@ -148,13 +148,13 @@ t("context list quick-adds", quickAdds.length === 4, quickAdds.length);
 const opened = [];
 contextView.addEventListener("tm-modal", event => { opened.push(event.paramObject); return false; });
 for (const button of quickAdds) {
-  wiki.deleteTiddler("$:/temp/gsd-new-state");
+  wiki.deleteTiddler("$:/temp/hypergsd/creation/state");
   button.invokeActions(button, {type: "click"});
   t("quick-add selects the entire context title", picked(), ["ZZ ctx"]);
   const parameters = opened.at(-1);
   if (!parameters) continue;
   const title = "ZZ context quick-add " + parameters["gsd-status"];
-  wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": title});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": title});
   const modal = renderModal(parameters);
   const create = findAll(modal.w, widget => widget.parseTreeNode?.tag === "$button" && widget.getAttribute("class") === "gsd-new-modal-btn")[0];
   create.invokeActionString("<<hgsd-modal-submit>>", create, {type: "click"});
@@ -167,7 +167,7 @@ t("context list modal defaults", opened.map(parameters => [parameters["gsd-type"
   [["action", "future", "false"], ["action", "next", "false"], ["action", "waiting", "false"], ["project", "active", "false"]]);
 
 ["ZZ inherit probe", "ZZ multi probe", "ZZ fresh context", "ZZ alpha", "ZZ beta", "ZZ proj", "ZZ ctx", "ZZ person", PICK_TEMP,
- "$:/state/hypergsd/effective-realm", "$:/temp/gsd-new-state", "$:/temp/gsd-new-temp", "$:/temp/gsd-new-title",
- "$:/state/hypergsd/create-another"].forEach(x => wiki.deleteTiddler(x));
+ "$:/state/hypergsd/creation/default-realm", "$:/temp/hypergsd/creation/state", "$:/temp/hypergsd/creation/data", "$:/temp/hypergsd/creation/title",
+ "$:/state/hypergsd/creation/create-another"].forEach(x => wiki.deleteTiddler(x));
 console.log(fails === 0 ? "ALL CONTEXT-INHERIT CASES PASS" : fails + " FAILURE(S)");
 process.exit(fails === 0 ? 0 : 1);

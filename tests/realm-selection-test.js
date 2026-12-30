@@ -1,4 +1,4 @@
-// Realm set scoping: one state tiddler ($:/config/hypergsd/realm-selection, list
+// Realm set scoping: one state tiddler ($:/config/hypergsd/filters/realms, list
 // field) = full realm tag titles + optional `no-realm` sentinel. Pristine
 // (missing) = all realms + sentinel. Empty = nothing (sentinel may re-add
 // realm-less items). Matrix over selection × sentinel, plus sidebar UI
@@ -12,7 +12,7 @@ wiki.addTiddler({title: "P one", tags: ["$:/GSD/Project"], gsd_complete: "false"
 wiki.addTiddler({title: "W item", tags: ["$:/GSD/Action", "$:/GSD/Realm/Work"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "H item", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
 wiki.addTiddler({title: "N item", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
-const SEL = "$:/config/hypergsd/realm-selection";
+const SEL = "$:/config/hypergsd/filters/realms";
 const G = '<$importvariables filter="[[\$:/core/ui/PageMacros]] [all[shadows+tiddlers]tag[\$:/tags/Macro]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global/View]!is[draft]]">';
 const LF = "[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]] +[sort[title]]";
 const setSel = (list) => list === undefined ? wiki.deleteTiddler(SEL)
@@ -114,9 +114,9 @@ t("warning: Work+sentinel, globe only for the Home link", [warnSvg("W item"), wa
 setSel(["Work"]);
 t("warning: Work only, globes for Home and the realmless link", [warnSvg("H item"), warnSvg("N item")], [1, 1]);
 setSel(["Work", sentinel]);
-wiki.addTiddler({title: "$:/config/hypergsd/realm-warning", text: "hide"});
+wiki.addTiddler({title: "$:/config/hypergsd/realms/visibility/out-of-scope-warning", text: "hide"});
 t("warning: config hide turns every surface off", warnSvg("H item"), 0);
-wiki.deleteTiddler("$:/config/hypergsd/realm-warning");
+wiki.deleteTiddler("$:/config/hypergsd/realms/visibility/out-of-scope-warning");
 t("warning: empty linked renders nothing", warnSvg(""), 0);
 setSel(undefined);
 wiki.deleteTiddler("R ref");
@@ -141,9 +141,9 @@ t("row globe: other-realm item is outside the selection", rowGlobes("H item"), 1
 setSel(["Work", sentinel]);
 t("row globe: sentinel opt-in removes it", rowGlobes("N item"), 0);
 setSel(["Work"]);
-wiki.addTiddler({title: "$:/config/hypergsd/realm-warning", text: "hide"});
+wiki.addTiddler({title: "$:/config/hypergsd/realms/visibility/out-of-scope-warning", text: "hide"});
 t("row globe: config hide removes it", rowGlobes("N item"), 0);
-wiki.deleteTiddler("$:/config/hypergsd/realm-warning");
+wiki.deleteTiddler("$:/config/hypergsd/realms/visibility/out-of-scope-warning");
 setSel(undefined);
 t("row globe: pristine selection has none", rowGlobes("N item"), 0);
 
@@ -205,8 +205,8 @@ setSel(undefined);
 // ── The Fragments tab names no tag title (data-driven over the root) ──
 const tabSrc = wiki.getTiddlerText("$:/plugins/yan/hypergsd/ui/control-panel/fragments") || "";
 t("settings: the Fragments tab is data-driven (names no placement tag title)",
-  ["$:/tags/hypergsd/Fragment/Link/Action", "$:/tags/hypergsd/Fragment/Link/Project", "$:/tags/hypergsd/Fragment/Row/Prefix", "$:/tags/hypergsd/Fragment/Row/Suffix"]
-    .every(tag => tabSrc.indexOf(tag) === -1) && tabSrc.indexOf("prefix[$:/tags/hypergsd/Fragment/") !== -1, true);
+  ["$:/tags/hypergsd/Fragments/Link/Action", "$:/tags/hypergsd/Fragments/Link/Project", "$:/tags/hypergsd/Fragments/Row/Prefix", "$:/tags/hypergsd/Fragments/Row/Suffix"]
+    .every(tag => tabSrc.indexOf(tag) === -1) && tabSrc.indexOf("prefix[$:/tags/hypergsd/Fragments/") !== -1, true);
 setSel(undefined);
 
 console.log(fails === 0 ? "ALL REALM-SELECTION CASES PASS" : fails + " FAILURE(S)");

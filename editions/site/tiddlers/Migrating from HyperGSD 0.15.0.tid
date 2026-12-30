@@ -1,0 +1,149 @@
+tags: Documentation
+title: Migrating from HyperGSD 0.15.0
+type: text/vnd.tiddlywiki
+
+\function migration.tag(name)
+[<name>match[$:/tags/hypergsd/Type]then[$:/tags/hypergsd/Types]]
+[<name>match[$:/tags/hypergsd/Strip]then[$:/tags/hypergsd/ListControls]]
+[<name>match[$:/tags/hypergsd/Complete/Warning]then[$:/tags/hypergsd/Warnings/Completion]]
+[<name>match[$:/tags/hypergsd/Convert/Warning]then[$:/tags/hypergsd/Warnings/Conversion]]
+[<name>match[$:/tags/hypergsd/Ticklers/Shift]then[$:/tags/hypergsd/Ticklers/Shifts/Panel]]
+[<name>match[$:/tags/hypergsd/Ticklers/Alert]then[$:/tags/hypergsd/Ticklers/Shifts/Alert]]
+[<name>removeprefix[$:/tags/hypergsd/Fragment/]addprefix[$:/tags/hypergsd/Fragments/]]
+[<name>regexp[^\$:/tags/hypergsd/(Lists/.+|ProjectView|PanelTemplate|ModalTemplate)/Portion/Full$]removesuffix[Full]addsuffix[Bottom]]
+\end
+\function migration.setting(name)
+[<name>match[panel-layout]then[section-layout]]
+[<name>match[new-action-navigate]then[creation/navigate-after/action]]
+[<name>match[new-project-navigate]then[creation/navigate-after/project]]
+[<name>match[inherit-tags]then[creation/inherit-informal-tags]]
+[<name>match[realm-selection]then[filters/realms]]
+[<name>match[contact-filter/selection]then[filters/contacts]]
+[<name>match[dashboard-future-project-items]then[filters/items-under-non-active-projects]]
+[<name>match[Contexts/show-contexts]then[contexts/visibility/row-links]]
+[<name>match[print-blank-fields]then[print/visibility/blank-fields]]
+[<name>match[realm-warning]then[realms/visibility/out-of-scope-warning]]
+[<name>match[cleanup-age-in-days]then[cleanup/minimum-days-since-completion]]
+[<name>match[cleanup-archived-items]then[cleanup/include-archived-items]]
+[<name>match[cleanup-uncompleted-project-actions]then[cleanup/include-completed-actions-under-open-projects]]
+[<name>removeprefix[GroupBy/hidden/]addprefix[GroupBy/visibility/]]
+[<name>removeprefix[SortBy/hidden/]addprefix[SortBy/visibility/]]
+[<name>removeprefix[Placement/]addprefix[ViewPlacement/]]
+[<name>removeprefix[list-default/]addprefix[Lists/defaults/]]
+[<name>removeprefix[list-view/]addprefix[Lists/views/]]
+[<name>removeprefix[Fragment/type-hide/]addprefix[Fragments/visibility-by-type/]]
+[<name>!prefix[Fragment/type-hide/]removeprefix[Fragment/]regexp[/visibility/]addprefix[Fragments/]]
+[<name>removeprefix[Ticklers/Shift/visibility/]addprefix[Ticklers/Shifts/Panel/visibility/]]
+[<name>removeprefix[Ticklers/Alert/visibility/]addprefix[Ticklers/Shifts/Alert/visibility/]]
+\end
+\function migration.destination(source)
+[<source>removeprefix[$:/config/hypergsd/]] :map[function[migration.setting],<currentTiddler>addprefix[$:/config/hypergsd/]]
+[<source>removeprefix[$:/config/hypergsdPanel/visibility/]addprefix[$:/config/hypergsd/PanelTemplate/visibility/]]
+[<source>removeprefix[$:/config/hypergsdPanel/folded/]addprefix[$:/config/hypergsd/PanelTemplate/visibility-when-folded/]]
+[<source>removeprefix[$:/config/hypergsdModal/visibility/]addprefix[$:/config/hypergsd/ModalTemplate/visibility/]]
+[<source>match[$:/language/hypergsd/Lists/SortBy/modified]addsuffix[-desc]]
+[<source>match[$:/language/hypergsd/Settings/PanelModal/PortionTop]then[$:/language/hypergsd/Settings/Portions/Top/Caption]]
+[<source>match[$:/language/hypergsd/Settings/PanelModal/PortionFull]then[$:/language/hypergsd/Settings/Portions/Bottom/Caption]]
+[<source>match[$:/language/hypergsd/Settings/PanelModal/Portion/Hint]then[$:/language/hypergsd/Settings/Portions/Hint]]
+[<source>match[$:/language/hypergsd/Settings/Pages/Contexts/Caption]then[$:/language/hypergsd/Settings/ContextView/Caption]]
+[function[migration.tag],<source>]
+\end
+\function migration.bottom(name)
+[function[migration.tag],<name>removesuffix[/Portion/Bottom]] :filter[<member>tag<currentTiddler>] +[addsuffix[/Portion/]] :filter[<member>tags[]prefix<currentTiddler>count[]match[1]] +[addsuffix[Bottom]]
+\end
+\function migration.renamed(name)
+[<name>match[$:/tags/hypergsd/Settings/List]then[$:/tags/hypergsd/Settings/Lists]]
+[function[migration.tag],<name>!suffix[/Portion/Bottom]]
+[function[migration.bottom],<name>]
+~[<name>]
+\end
+\procedure migration.field(old,new,value)
+<$let replacement={{{ [<value>!match[]] ~[<member>get<old>] }}}>
+<%if [<member>has<old>!has:field<new>] :filter[<replacement>!match[]] %>
+  <%if [<mode>match[apply]] %>
+    <$action-setfield $tiddler=<<member>> $field=<<new>> $value=<<replacement>> $timestamp="no"/>
+    <$action-deletefield $tiddler=<<member>> $field=<<old>> $timestamp="no"/>
+  <%else%>
+    <div><$text text=<<member>>/>: <<old>> → <<new>></div>
+  <%endif%>
+<%endif%>
+</$let>
+\end
+\procedure migration.key(family,old)
+<$let key={{{ [<member>get<old>] }}}>
+<%if [all[shadows+tiddlers]tag<family>!match<member>get[hgsd-organisation-key]match<key>] %><%else%><$transclude $variable="migration.field" old=<<old>> new="hgsd-organisation-key"/><%endif%>
+</$let>
+\end
+\procedure migration.run(mode)
+<$let receipt="$:/config/hypergsd/upgrades/0.15.0/copies" drafts={{{ [all[tiddlers]is[draft]get[draft.of]format:titlelist[]join[ ]] }}}>
+<$list filter="[all[tiddlers]prefix[$:/config/hypergsd]] [all[tiddlers]prefix[$:/language/hypergsd/]] [all[tiddlers]prefix[$:/tags/hypergsd/]] +[!is[draft]!has[plugin-type]!has[module-type]] -[enlist<drafts>]" variable="source">
+  <$let destination={{{ [function[migration.destination],<source>] }}}>
+  <%if [<destination>!match[]!is[tiddler]] -[enlist<drafts>] %>
+    <%if [<receipt>getindex<source>] [<receipt>is[tiddler]!type[application/json]] [enlist<drafts>match<receipt>] %><%else%>
+      <%if [<mode>match[apply]] %>
+        <$action-createtiddler $template=<<source>> $basetitle=<<destination>> $overwrite="yes" $timestamp="no"/>
+        <$list filter="[[list-before]] [[list-after]]" variable="pin">
+          <$let target={{{ [<source>get<pin>] }}} moved={{{ [function[migration.tag],<target>] }}}>
+          <%if [<moved>!match[]] %><$action-setfield $tiddler=<<destination>> $field=<<pin>> $value=<<moved>> $timestamp="no"/><%endif%>
+          </$let>
+        </$list>
+        <$action-setfield $tiddler=<<receipt>> $index=<<source>> $value=<<destination>> $timestamp="no"/>
+      <%else%>
+        <div><$text text=<<source>>/> → <$text text=<<destination>>/></div>
+      <%endif%>
+    <%endif%>
+  <%endif%>
+  </$let>
+</$list>
+<$list filter="[all[tiddlers]!is[draft]!has[plugin-type]!has[module-type]!has[gsd_status]] :filter[tags[]prefix[$:/tags/hypergsd/]] -[enlist<drafts>] -[all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]tagging[]] -[all[shadows+tiddlers]tag[$:/tags/hypergsd/Type]tagging[]]" variable="member">
+  <$let shift={{{ [<member>tag[$:/tags/hypergsd/Ticklers/Shift]] [<member>tag[$:/tags/hypergsd/Ticklers/Alert]] }}}>
+  <%if [<member>tag[$:/tags/hypergsd/Strip]has:field[hgsd-strip-host]has:field[hgsd-host-list-heading]] %>
+  <%elseif [<shift>!match[]!has[caption]] [<shift>has[label]] [<shift>has:field[hgsd-shift-days]has:field[days]] [<shift>get[days]!regexp[^\d+$]] %>
+  <%else%>
+  <%if [<member>tag[$:/tags/hypergsd/GroupBy]!tag[$:/tags/hypergsd/SortBy]] %>
+    <<migration.key $:/tags/hypergsd/GroupBy hgsd-group-key>>
+    <<migration.field hgsd-label-filter hgsd-group-label-filter>>
+    <%if [<member>get[hgsd-synthetic-keys]match[yes]] %><<migration.field hgsd-synthetic-keys hgsd-group-heading-mode plain>>
+    <%elseif [<member>get[hgsd-synthetic-keys]match[no]] %><<migration.field hgsd-synthetic-keys hgsd-group-heading-mode link>><%endif%>
+  <%elseif [<member>tag[$:/tags/hypergsd/SortBy]!tag[$:/tags/hypergsd/GroupBy]] %>
+    <%if [<member>match[$:/plugins/yan/hypergsd/ui/sort-by/modified-desc]get[hgsd-sort-key]match[modified]] %><<migration.field hgsd-sort-key hgsd-organisation-key modified-desc>>
+    <%else%><<migration.key $:/tags/hypergsd/SortBy hgsd-sort-key>><%endif%>
+  <%elseif [<member>tag[$:/tags/hypergsd/ViewPlacement]] %>
+    <<migration.field hgsd-config hgsd-placement-key>>
+    <%if [<member>get[hgsd-default]regexp[^(top|bottom)$]] %><<migration.field hgsd-default hgsd-placement-default>><%endif%>
+  <%elseif [<member>tag[$:/tags/hypergsd/Strip]] %>
+    <<migration.field hgsd-strip-host hgsd-host-list-heading>>
+  <%elseif [<shift>!match[]] %>
+    <<migration.field days hgsd-shift-days>>
+  <%endif%>
+  <$let old-tags={{{ [<member>tags[]format:titlelist[]join[ ]] }}} new-tags={{{ [<member>tags[]] :map[function[migration.renamed],<currentTiddler>] +[format:titlelist[]join[ ]] }}}>
+  <%if [<new-tags>!match<old-tags>] %>
+    <%if [<mode>match[apply]] %><$action-setfield $tiddler=<<member>> tags=<<new-tags>> $timestamp="no"/>
+    <%else%><div><$text text=<<member>>/>: update tags</div><%endif%>
+  <%endif%>
+  </$let>
+  <%endif%>
+  </$let>
+</$list>
+</$let>
+\end
+\procedure migration.actions()
+<$action-confirm $message="Have you made a backup? Migrate the settings listed on this page?">
+  <<migration.run apply>>
+</$action-confirm>
+\end
+
+Back up your wiki, update the ~HyperGSD plugins you use, then save and reload. Drag [[Migrating from HyperGSD 0.15.0]] into your wiki and open it there.
+
+<$button actions=<<migration.actions>>>Migrate HyperGSD settings</$button>
+
+<details>
+<summary>Changes to make</summary>
+
+<<migration.run preview>>
+
+</details>
+
+The button copies settings and translations to their new titles and updates registration tags and fields. It skips existing settings and open drafts. You can run it again. There is no need to turn off timestamps.
+
+Save and reload afterwards. If you use Drawers, check your drawer against the updated `Drawers/GSD` example. The button does not rewrite local copies of plugin code or other wikitext.

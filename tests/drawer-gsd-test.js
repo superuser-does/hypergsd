@@ -17,8 +17,8 @@ wiki.addTiddler({title: "Drawers/GSD", text: raw.substring(raw.indexOf("\n\n") +
 
 const PRIORITY_MEMBER = "$:/plugins/yan/hypergsd-priorities/ui/group-by/priority";
 const PROJECT_MEMBER = "$:/plugins/yan/hypergsd/ui/group-by/project";
-const VIEW_STATE = "$:/config/hypergsd/list-view/GSD drawer actions/Actions";
-const HIDDEN = "$:/config/hypergsd/GroupBy/hidden/" + PRIORITY_MEMBER;
+const VIEW_STATE = "$:/config/hypergsd/Lists/views/GSD drawer actions/Actions";
+const HIDDEN = "$:/config/hypergsd/GroupBy/visibility/" + PRIORITY_MEMBER;
 const NO_GROUP = () => wiki.getTiddlerText("$:/language/hypergsd/Lists/NoGroup");
 
 function renderDrawer() {

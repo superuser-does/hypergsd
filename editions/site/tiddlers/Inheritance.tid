@@ -25,7 +25,7 @@ Field values are the attribute sections' responsibility at pick time.
 
 !! Shipped members
 
-* `HyperGSD` — ''tag inheritance'': the caller's tags flow onto the new item, except `$:/`-prefixed system tags and registered [[type tags|Type tag list]]. For example, the non-system type tag `GSD/Contexts` is not copied from a context tiddler. A blank caller contributes nothing. Users can turn this off in Settings → Behaviour (`$:/config/hypergsd/inherit-tags`); realm and context rules are unaffected.
+* `HyperGSD` — ''tag inheritance'': the caller's tags flow onto the new item, except `$:/`-prefixed system tags and registered [[type tags|Type tag list]]. For example, the non-system type tag `GSD/Contexts` is not copied from a context tiddler. A blank caller contributes nothing. Users can turn this off in Settings → Behaviour (`$:/config/hypergsd/creation/inherit-informal-tags`); realm and context rules are unaffected.
 * `HyperGSD` — ''realm tags'': the modal's effective-realm state (NoRealm/none guards; a typed new-realm name wins) plus the caller's realm tags, unique.
 * `HyperGSD-Contexts` — ''context tags'': the modal's selected contexts, the effective-context state and the caller's context tags, validated as contexts, for types that take contexts.
 

@@ -11,8 +11,8 @@ const priority = "$:/plugins/yan/hypergsd-priorities/ui/";
 const testTag = "$:/tags/hypergsd/Lists/Test parity";
 const testHost = "Settings test dashboard";
 const testMember = "Settings test member";
-const testDefault = "$:/config/hypergsd/list-default/Test actions";
-const testView = "$:/config/hypergsd/list-view/" + testHost + "/Test actions";
+const testDefault = "$:/config/hypergsd/Lists/defaults/Test actions";
+const testView = "$:/config/hypergsd/Lists/views/" + testHost + "/Test actions";
 const testFilter = "[gsd_complete[false]]";
 const settingsMarkup = '<$transclude $variable="hgsd-visibility-list" tag-list="' + testTag + '" visibility-base="$:/config/hypergsd/test-visibility/" item-template="' + main + 'ui/components/list-item-template"/>';
 const dashboardMarkup = '<$transclude $variable="hgsd-dashboard-portions" tag-list="' + testTag + '" visibility-base="$:/config/hypergsd/test-visibility/"/>';
@@ -91,8 +91,8 @@ change(dashboard, action);
 t("The tagged member supplies the list filter without rebinding the host", rows(dashboard), [action]);
 parity("Restricted populated Actions", settings, dashboard, testMember);
 t("Member heading keys host-specific persistence", select(dashboard, "hgsd-sort")?.getAttribute("tiddler"), testView);
-const fold = findWidgets(dashboard.w, widget => widget.getAttribute("checked") === "hide" && widget.getAttribute("tiddler")?.startsWith("$:/temp/gsd-list/"))[0];
-t("Member heading keys fold state under the host", fold?.getAttribute("tiddler").startsWith("$:/temp/gsd-list/" + testHost + "-Test actions-"), true);
+const fold = findWidgets(dashboard.w, widget => widget.getAttribute("checked") === "hide" && widget.getAttribute("tiddler")?.startsWith("$:/temp/hypergsd/list-fold/"))[0];
+t("Member heading keys fold state under the host", fold?.getAttribute("tiddler").startsWith("$:/temp/hypergsd/list-fold/" + testHost + "-Test actions-"), true);
 
 const dateSort = main + "ui/sort-by/modified-desc";
 const defaultSort = main + "ui/sort-by/default";
@@ -100,7 +100,7 @@ clickOption(select(settings, "hgsd-sort", testMember), dateSort);
 change(dashboard, testDefault);
 t("Settings writes the heading default", wiki.getTiddler(testDefault)?.fields["hgsd-sort"], dateSort);
 t("The dashboard follows the default without a saved override", select(dashboard, "hgsd-sort")?.domNodes[0].value, dateSort);
-const hidden = add({ title: "$:/config/hypergsd/SortBy/hidden/" + dateSort, text: "hide" });
+const hidden = add({ title: "$:/config/hypergsd/SortBy/visibility/" + dateSort, text: "hide" });
 change(settings, hidden);
 change(dashboard, hidden);
 parity("Hidden sort on refresh", settings, dashboard, testMember);
@@ -125,7 +125,7 @@ const projectGroup = main + "ui/group-by/project";
 add({ title: testDefault, "hgsd-sort": descending, "hgsd-group": projectGroup });
 for (const [showSort, showGroup] of [[true, true], [false, true], [true, false], [false, false]]) {
   const visibility = `sort=${showSort}, group=${showGroup}`;
-  add({ ...declaredMember, text: `<$hgsd.list definition=<<thisTiddler>> show-sort="${showSort ? "yes" : "no"}" show-group="${showGroup ? "yes" : "no"}" />` });
+  add({ ...declaredMember, text: `<$hgsd.list definition=<<thisTiddler>> sort-control="${showSort ? "show" : "hide"}" group-control="${showGroup ? "show" : "hide"}" />` });
   dashboard = renderDashboard();
   settings = renderSettings();
   t(visibility + " controls", [!!select(dashboard, "hgsd-sort"), !!liveGroups(dashboard).length], [showSort, showGroup]);
@@ -157,7 +157,7 @@ for (const [label, text, host] of [
 ]) {
   const standalone = render(null, { text, variables: { currentTiddler: testHost } });
   t(label + " transclusion has the declared rows", rows(standalone), [otherAction, action]);
-  t(label + " transclusion keeps the native host", select(standalone, "hgsd-sort")?.getAttribute("tiddler"), "$:/config/hypergsd/list-view/" + host + "/Test actions");
+  t(label + " transclusion keeps the native host", select(standalone, "hgsd-sort")?.getAttribute("tiddler"), "$:/config/hypergsd/Lists/views/" + host + "/Test actions");
 }
 const projectWithNext = add({ title: "Project with next action", tags: "$:/GSD/Project", gsd_status: "active", gsd_complete: "false" });
 const projectWithoutNext = add({ title: "Project without next action", tags: "$:/GSD/Project", gsd_status: "active", gsd_complete: "false" });
@@ -167,7 +167,7 @@ t("Projects without next actions subtracts using the action collection",
 
 const narrowed = render(null, { text: '<$hgsd.list definition="' + testMember + '" filter="[match[Action two]]" />' });
 t("A runtime refinement narrows the declared rows", rows(narrowed), [otherAction]);
-add({ ...declaredMember, "hgsd-filter": "[match[Action two]] [match[Action one]] [[Project one]]", "hgsd-sort": "default" });
+add({ ...declaredMember, "hgsd-filter": "[match[Action two]] [match[Action one]] [[Project one]]", "hgsd-sort-default": "default" });
 wiki.deleteTiddler(testDefault);
 t("A union preserves branch order without admitting other GSD types", rows(renderDashboard()), [otherAction, action]);
 add(declaredMember);

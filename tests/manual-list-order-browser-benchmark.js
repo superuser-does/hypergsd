@@ -4,7 +4,7 @@
 const assert = require("node:assert/strict");
 const {chromium} = require(process.env.HGS_PLAYWRIGHT || "playwright");
 const record = "$:/keepstate/hypergsd/list-order/GSD/Dashboard/$:/plugins/yan/hypergsd/ui/lists/next-action-list";
-const view = "$:/config/hypergsd/list-view/GSD/Dashboard/Next actions";
+const view = "$:/config/hypergsd/Lists/views/GSD/Dashboard/Next actions";
 const count = 360;
 const rowTitle = number => "Order benchmark " + String(number).padStart(3, "0");
 const median = values => values.slice().sort((left, right) => left - right)[Math.floor(values.length / 2)];

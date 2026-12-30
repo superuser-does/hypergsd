@@ -52,7 +52,7 @@ Because the value is just a filter, scopes compose:
 <$hgsd.pick … realm-scope="[subfilter<a>] [subfilter<b>] +[unique[]]"/>   <- composed
 ```
 
-Pristine sidebar state (no `$:/config/hypergsd/realm-selection` tiddler) scopes to everything, so the default filters nothing until a selection exists.
+Pristine sidebar state (no `$:/config/hypergsd/filters/realms` tiddler) scopes to everything, so the default filters nothing until a selection exists.
 
 ! Example
 

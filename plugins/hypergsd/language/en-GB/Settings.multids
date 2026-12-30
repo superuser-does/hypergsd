@@ -41,10 +41,10 @@ PanelModal/Modal: Modal sections
 PanelModal/FoldedVisibility/Hint: Visibility when tiddler is folded
 PanelModal/FoldedVisibility/Shown: Shown when folded
 PanelModal/FoldedVisibility/Hidden: Hidden when folded
-PanelModal/PortionTop: Top, full-width
-PanelModal/PortionFull: Bottom, full-width
-PanelModal/Portion/Hint: Choose a numbered group or a full-width position at the top or bottom. Groups appear in numerical order. Sets tag
-PanelModal/Portion/Hint/Numbered: Choose a numbered group. Groups appear in numerical order. Sets tag
+Portions/Top/Caption: Top, full-width
+Portions/Bottom/Caption: Bottom, full-width
+Portions/Hint: Choose a numbered group or a full-width position at the top or bottom. Groups appear in numerical order. Sets tag
+Portions/Hint/Numbered: Choose a numbered group. Groups appear in numerical order. Sets tag
 
 # Lists settings tab ($:/plugins/yan/hypergsd/ui/control-panel/lists)
 Lists/Caption: Lists

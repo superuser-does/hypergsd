@@ -14,15 +14,15 @@ Tag a tiddler with `$:/tags/hypergsd/ViewPlacement`:
 title: $:/plugins/your-plugin/ui/view-placement/note
 tags: $:/tags/hypergsd/ViewPlacement
 caption: {{$:/language/YourPlugin/Settings/Position/Note}}
-hgsd-config: Note
-hgsd-default: bottom
+hgsd-placement-key: Note
+hgsd-placement-default: bottom
 hgsd-type-tag: $:/GSD/Note
 list: $:/plugins/your-plugin/ui/ViewTemplate/view-body-note
 ```
 
 * `caption` — the row label in the settings (a lingo transclusion, the core PageControls convention).
-* `hgsd-config` — the leaf name under `$:/config/hypergsd/Placement/` holding the saved side (`top` or `bottom`).
-* `hgsd-default` — the side assumed while that config is unset; the default-side radio shows as selected.
+* `hgsd-placement-key` — the leaf name under `$:/config/hypergsd/ViewPlacement/` holding the saved side (`top` or `bottom`).
+* `hgsd-placement-default` — the side assumed while that config is unset; the default-side radio shows as selected.
 * `hgsd-type-tag` — the GSD type tag your view renders on; the hooks only render the member when the viewed tiddler carries this tag.
 * `list` — body templates in transclusion order (the core convention: listed titles, space-separated). Ship one per member where possible; the shipped project member is the only one listing two bodies.
 
@@ -32,4 +32,4 @@ Each body self-gates on its own applicability when needed: the shipped `view-bod
 
 ! Best Practice
 
-Keep `hgsd-config` leaf names unique — two members sharing a leaf would write the same config tiddler from two radio pairs.
+Keep `hgsd-placement-key` leaf names unique — two members sharing a leaf would write the same config tiddler from two radio pairs.

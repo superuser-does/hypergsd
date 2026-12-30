@@ -13,13 +13,14 @@ A one-row list adder wrapping `<$hgsd.pick>` — the pick family's list member, 
 |tiddler |(blank) |Write target; blank = the current tiddler |
 |id |— |''Required.'' Unique per control within the tiddler (popup/temp state keys derive from it) |
 |list-filter |— |''Required.'' Candidate filter for the inner picker |
+|realm-scope |`[subfilter<hgsd-realm-selection>]` |Use the current realm selection by default, an empty string for all realms, or a filter giving the required scope. Applies in both directions. |
 |direction |`own` |The one semantic bit: `own` appends the picked title to the target's field; `item` appends the target's title to the ''picked'' tiddler's field (the mirror side — the other action gains the pre-requisite) |
 |group-by |(blank) |Field to group the picker's candidates by |
 |none-label |(blank) |Placeholder text of the picker's empty option |
 |search-mode |`extended` |The inner picker's search mode |
 |new-type |(blank) |Type tag for create-and-add / the new button; blank omits both |
 |new-status |`next` |Status written to created tiddlers |
-|new-update-status |`no` |Pass `true` to update the caller’s status through the [[new-item modal|hgsd.new-button widget]]. |
+|gsd-status-update |`no` |Pass `yes` to update the caller’s status through the [[new-item modal|hgsd.new-button widget]]. |
 |new-project |(blank) |Project written to created tiddlers (the panels pass the host's `gsd_project`) |
 |new-complete |`false` |Completion written to created tiddlers |
 |tooltip |(blank) |Overrides the new button's tooltip; blank = the generic "Add new «type»". The plain new fallback links the created item per this row's direction through the [[panel-link stamp|hgsd.new-button widget]] and forwards the row target as the calling tiddler |

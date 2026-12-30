@@ -10,7 +10,7 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-prereq-]] [prefix[$:/state/
 <!-- Rows and the add-row are the shared prereq twins: hgsd-prereq-row draws each row (direction "own" — the × trims the row item off THIS action's list), $hgsd.pick-append adds to it (picked title appended to gsd_prerequisites). -->
 <div class="hgsd-interactive">
   <!-- hgsd-print-hide-blank is the print stylesheet's blank-field hook, carried only while Behaviour is set to hide (the config prefix rides the view-body gate, so the toggle live-updates open pages) -->
-  <div class={{{ [[$:/config/hypergsd/print-blank-fields]get[text]match[hide]then[hgsd-print-hide-blank]] }}}>
+  <div class={{{ [[$:/config/hypergsd/print/visibility/blank-fields]get[text]match[hide]then[hgsd-print-hide-blank]] }}}>
     <<lingo DependsOn/Label>>
     <br />
     <!-- Rows freeze: the existing rows depend on real data only (the host's list field, the items' completion), never on the add-row's pick temp — typing refreshes the add-row below, not this scan. Type-gate carries every item edit (both ends of the relationship are actions); the host's own list-field write is the host title itself, also a type-gate hit. -->

@@ -11,8 +11,8 @@ Add a section to the new-item modal.
 Tag a section with `$:/tags/hypergsd/ModalTemplate`. It defaults to `Portion/1`. For another position, add a tag such as `$:/tags/hypergsd/ModalTemplate/Portion/2`. See [[PanelTemplate]] for the shared placement rules.
 
 | !Variable | !Meaning |
-|new-data-title |The working temp tiddler (`$:/temp/gsd-new-temp`) — read/write values here |
-|new-state |The internal state temp (`$:/temp/gsd-new-state`: selected type, status pick, per-type memory) |
+|new-data-title |The working temp tiddler (`$:/temp/hypergsd/creation/data`) — read/write values here |
+|new-state |The internal state temp (`$:/temp/hypergsd/creation/state`: selected type, status pick, per-type memory) |
 |current-type |Currently selected type name |
 |section-target / section-type / section-mode / section-status-target |The chassis contract the panel sets too — dual-context sections (ui/attributes) read these instead of assuming `currentTiddler`; here `section-target` is the data temp and `section-mode` is `modal` |
 |gsd-* |The invoking button's parameters |
@@ -28,7 +28,7 @@ tags: $:/tags/hypergsd/ModalTemplate
 </label>
 ```
 
-Sections are visibility-gated per `$:/config/hypergsdModal/visibility/<section>` (default show).
+Sections are visibility-gated per `$:/config/hypergsd/ModalTemplate/visibility/<section>` (default show).
 
 ! Best Practice
 

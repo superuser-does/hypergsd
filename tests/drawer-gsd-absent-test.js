@@ -14,7 +14,7 @@ const raw = fs.readFileSync(path.join(REPO, "editions/site/tiddlers/Drawers_GSD.
 wiki.addTiddler({title: "Drawers/GSD", text: raw.substring(raw.indexOf("\n\n") + 2), type: "text/vnd.tiddlywiki"});
 
 const PRIORITY_MEMBER = "$:/plugins/yan/hypergsd-priorities/ui/group-by/priority";
-const VIEW_STATE = "$:/config/hypergsd/list-view/GSD drawer actions/Actions";
+const VIEW_STATE = "$:/config/hypergsd/Lists/views/GSD drawer actions/Actions";
 
 function renderDrawer() {
   const { c } = render("Drawers/GSD", {mode: "block"});

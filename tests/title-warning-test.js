@@ -53,28 +53,28 @@ const MESSAGE_PLAIN = "Warning: avoid using any of the characters | [ ] { } in t
 }
 
 // 4. Modal title row: box below the row, live per keystroke (the row sits above the attribute gate)
-const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { variables: { currentTiddler: "$:/temp/gsd-new-state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-update-status": "no", "gsd-calling-tiddler": "" } });
+const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { variables: { currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false", "gsd-status-update": "no", "gsd-calling-tiddler": "" } });
 {
-  wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Bad [modal title"});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Bad [modal title"});
   const { c } = renderModal();
   t("modal: box present for bad title", boxes(c).length, 1);
   resetFixtures(wiki);
-  wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": "Clean modal title"});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Clean modal title"});
   const m = renderModal();
   t("modal: no box for clean title", boxes(m.c).length, 0);
-  wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/temp/gsd-new-title"), {"hgsd-title": "Now {bad}"}));
-  m.w.refresh({"$:/temp/gsd-new-title": {title: "$:/temp/gsd-new-title"}});
+  wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/temp/hypergsd/creation/title"), {"hgsd-title": "Now {bad}"}));
+  m.w.refresh({"$:/temp/hypergsd/creation/title": {title: "$:/temp/hypergsd/creation/title"}});
   t("modal: box appears live on keystroke refresh", boxes(m.c).length, 1);
 }
 
 // 5. Realm pill: the small icon beside the pill, live through the modal gate (the gsd-new-realm-name prefix run)
 {
   resetFixtures(wiki);
-  wiki.addTiddler({title: "$:/state/hypergsd/effective-realm", text: "new"});
+  wiki.addTiddler({title: "$:/state/hypergsd/creation/default-realm", text: "new"});
   const m = renderModal();
   t("realm: pill flow open, no warning yet", icons(m.c).length, 0);
-  wiki.addTiddler({title: "$:/temp/gsd-new-realm-name", text: "Half [time"});
-  m.w.refresh({"$:/temp/gsd-new-realm-name": {title: "$:/temp/gsd-new-realm-name"}});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/realm-name", text: "Half [time"});
+  m.w.refresh({"$:/temp/hypergsd/creation/realm-name": {title: "$:/temp/hypergsd/creation/realm-name"}});
   t("realm: icon appears through the gate on refresh", [icons(m.c).length, boxes(m.c).length], [1, 0]);
   t("realm: icon tooltip carries the substituted message", (icons(m.c)[0].attributes || {}).title, MESSAGE);
 }
@@ -143,8 +143,8 @@ const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { v
   resetFixtures(wiki);
   const page = render("GSD/Contexts");
   t("contexts: no box on cold render", boxes(page.c).length, 0);
-  wiki.addTiddler({title: "$:/temp/hypergsd/NewContextName", text: "Week[end]"});
-  page.w.refresh({"$:/temp/hypergsd/NewContextName": {title: "$:/temp/hypergsd/NewContextName"}});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/context-name", text: "Week[end]"});
+  page.w.refresh({"$:/temp/hypergsd/creation/context-name": {title: "$:/temp/hypergsd/creation/context-name"}});
   t("contexts: box appears on keystroke refresh", [boxes(page.c).length, textOf(boxes(page.c)[0])], [1, MESSAGE_PLAIN]);
 }
 

@@ -75,7 +75,7 @@ check("override removed", render("$:/plugins/yan/hypergsd/ui/control-panel/view-
 // 5. Every family ships its expected shadows (en-GB, main plugin)
 const famCount = (prefix) => wiki.filterTiddlers("[all[shadows]prefix[" + prefix + "]]").length;
 const fams = {
-  "$:/language/hypergsd/Settings/": 165, "$:/language/hypergsd/Sections/": 76,
+  "$:/language/hypergsd/Settings/": 166, "$:/language/hypergsd/Sections/": 76,
   "$:/language/hypergsd/Convert/": 5, "$:/language/hypergsd/Lists/": 92,
   "$:/language/hypergsd/Dashboards/": 27, "$:/language/hypergsd/Toolbar/": 12,
   "$:/language/hypergsd/Sidebar/": 42, "$:/language/hypergsd/NewItem/": 5,
@@ -98,7 +98,7 @@ check("references Settings keys", wiki.getTiddlerText("$:/language/hypergsd/Sett
 check("references Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/Add/Reference"), "add new reference");
 check("contacts Lists add key", wiki.getTiddlerText("$:/language/hypergsd/Lists/Add/Contact"), "add new contact");
 check("references Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/NewReference/Label"), "new reference");
-check("portion band labels", [wiki.getTiddlerText("$:/language/hypergsd/Settings/PanelModal/PortionTop"), wiki.getTiddlerText("$:/language/hypergsd/Settings/PanelModal/PortionFull")], ["Top, full-width", "Bottom, full-width"]);
+check("portion band labels", [wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Top/Caption"), wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Bottom/Caption")], ["Top, full-width", "Bottom, full-width"]);
 check("tag-basis note lingo", [wiki.getTiddlerText("$:/language/hypergsd/Settings/TagBasis/Prompt"), wiki.getTiddlerText("$:/language/hypergsd/Settings/TagBasis/Portions")], ["Tiddlers tagged with", "Portions are the layout slots an entry renders in. Each portion is a tag named by adding a suffix -- such as `/Portion/1` or `/Portion/Top`, to this tag"]);
 check("picker instant-commit labels present", [/instantly/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit") || ""), /fine pointers/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit/Fine") || ""), /coarse pointers/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit/Coarse") || "")], [true, true, true]);
 
@@ -117,7 +117,7 @@ check("capture sidebar renders", [capture.includes("Default context:"), capture.
 
 // 9. Global-tagged widget defaults: full-path transclusions resolve (create-and-add label, convert button)
 wiki.addTiddler({title: "Lingo host", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_status: "next"});
-wiki.addTiddler({title: "$:/temp/gsd-new-title", "hgsd-title": ""});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": ""});
 const btn = (b) => b.tag === "button";
 const renderBtns = (title, vars) => {
   const body = G + '\n\n<$tiddler tiddler="' + title + '">' + vars + '</$tiddler>\n\n</$importvariables>';

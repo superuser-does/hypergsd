@@ -122,21 +122,21 @@ t("project panel: set state's clear button sits outside any label", buttonInside
 
 // project: modal branch — pick-field over the temp, new-button suppressed
 wiki.deleteTiddler("$:/temp/hypergsd/add-project-Host action");
-wiki.addTiddler({title: "$:/temp/gsd-new-temp"});
-const prModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/gsd-new-temp", "$:/temp/sec-state"));
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+const prModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/hypergsd/creation/data", "$:/temp/sec-state"));
 t("project modal: no plain new-button (suppressed), no create button (blank pick)",
   buttons(prModalR.c).filter(b => /new project|create/.test(b)).length, 0);
-wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp", "hgsd-pick": "Nowhere"});
-const prModal2R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/gsd-new-temp", "$:/temp/sec-state"));
+wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data", "hgsd-pick": "Nowhere"});
+const prModal2R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/hypergsd/creation/data", "$:/temp/sec-state"));
 t("project modal: typed non-existent pick offers create-and-add",
   buttons(prModal2R.c).some(b => b.indexOf("create") !== -1 && b.indexOf("Nowhere") !== -1), true);
-wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp");
-wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/gsd-new-temp", "hgsd-pick": "Some project"});
-const prModal3R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/gsd-new-temp", "$:/temp/sec-state"));
+wiki.deleteTiddler("$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data");
+wiki.addTiddler({title: "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data", "hgsd-pick": "Some project"});
+const prModal3R = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/project" $mode="block" />', "action", "$:/temp/hypergsd/creation/data", "$:/temp/sec-state"));
 const saveBtn2 = findButton(prModal3R.c, L("$:/language/Buttons/Save/Caption"));
 if (saveBtn2) fireActions(buttonWidgets(prModal3R.w)[0]);
 t("project modal: save writes the DATA TEMP (drafting, not the host)",
-  wiki.getTiddler("$:/temp/gsd-new-temp").fields.gsd_project, "Some project");
+  wiki.getTiddler("$:/temp/hypergsd/creation/data").fields.gsd_project, "Some project");
 t("project modal: host action untouched by modal drafting",
   wiki.getTiddler("Host action").fields.gsd_project, "Some project");
 
@@ -154,23 +154,23 @@ t("project modal: host action untouched by modal drafting",
 })();
 
 // seeded inheritance: new-button's gsd_contact seeding drives display + submit target
-wiki.deleteTiddler("$:/temp/gsd-new-temp");
-wiki.addTiddler({title: "$:/temp/gsd-new-temp", gsd_contact: "Ana"});
-const ctModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd-contacts/ui/attributes/contact" $mode="block" />', "action", "$:/temp/gsd-new-temp", "$:/temp/sec-state"));
+wiki.deleteTiddler("$:/temp/hypergsd/creation/data");
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data", gsd_contact: "Ana"});
+const ctModalR = render(modalCtx('<$transclude $tiddler="$:/plugins/yan/hypergsd-contacts/ui/attributes/contact" $mode="block" />', "action", "$:/temp/hypergsd/creation/data", "$:/temp/sec-state"));
 t("contact modal: seeded contact shows as the current value (link state)",
   /Ana/.test(txt(ctModalR.c)) && buttons(ctModalR.c).some(x => x.indexOf(L("$:/language/hypergsd/Widgets/Change")) !== -1), true);
 
 // Activate the actual status buttons for draft and live writes.
 {
   wiki.deleteTiddler("$:/temp/sec-state");
-  wiki.addTiddler({title: "$:/temp/gsd-new-state", "hgsd-type": "action"});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-type": "action"});
   const section = '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/attributes/status" $mode="block" />';
-  const modal = render(modalCtx(section, "action", "$:/temp/sec-temp", "$:/temp/gsd-new-state"));
+  const modal = render(modalCtx(section, "action", "$:/temp/sec-temp", "$:/temp/hypergsd/creation/state"));
   t("status modal: no status radios", hasStatusRadio(modal.c), false);
   const future = statusButtons(modal.w).find(button => txt(button.domNodes[0]) === "future");
   if (future) fireActions(future);
   t("click merge: gsd_status + per-type memory land on the state temp",
-    [wiki.getTiddler("$:/temp/gsd-new-state").fields.gsd_status, wiki.getTiddler("$:/temp/gsd-new-state").fields.gsd_action_status],
+    [wiki.getTiddler("$:/temp/hypergsd/creation/state").fields.gsd_status, wiki.getTiddler("$:/temp/hypergsd/creation/state").fields.gsd_action_status],
     ["future", "future"]);
   // per-type write guard: a REAL tiddler gets gsd_status but never the memory field
   const panel = render(panelCtx(section, "Host action"));
@@ -199,9 +199,9 @@ t("contact modal: seeded contact shows as the current value (link state)",
 {
   const ss = () => txt(render('{{||$:/plugins/yan/hypergsd/ui/stylesheet/sections}}').c);
   t("stylesheet: absent setting keeps groups as flex boxes", /display:\s*contents\s*;/.test(ss()), false);
-  wiki.addTiddler({title: "$:/config/hypergsd/panel-layout", text: "horizontal"});
+  wiki.addTiddler({title: "$:/config/hypergsd/section-layout", text: "horizontal"});
   t("stylesheet: horizontal flattens groups (display: contents)", /display:\s*contents\s*;/.test(ss()), true);
-  wiki.deleteTiddler("$:/config/hypergsd/panel-layout");
+  wiki.deleteTiddler("$:/config/hypergsd/section-layout");
 }
 
 // status vocabulary: hardcoded in modules/status-sets — the tag's
@@ -209,7 +209,7 @@ t("contact modal: seeded contact shows as the current value (link state)",
 // status-sets tiddler (same title, same Global tag, same function names,
 // label/glyph procedures re-shipped)
 {
-  wiki.addTiddler({title: "$:/GSD/Action", tags: ["$:/tags/hypergsd/Type"], "hgsd-type": "action", statuses: "next waiting future someday", "default-status": "next"});
+  wiki.addTiddler({title: "$:/GSD/Action", tags: ["$:/tags/hypergsd/Types"], "hgsd-type": "action", statuses: "next waiting future someday", "default-status": "next"});
   t("tag list statuses field is inert (vocabulary is hardcoded)",
     statusChoices(realPanel("Host action")),
     ["[x]next", "[ ]waiting", "[ ]future"]);

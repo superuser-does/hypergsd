@@ -16,7 +16,7 @@ const STATUS = "$:/plugins/yan/hypergsd/ui/attributes/status";
 const COMPLETE = "$:/plugins/yan/hypergsd/ui/panel/complete";
 const PROJECT = "$:/plugins/yan/hypergsd/ui/attributes/project";
 const PRIORITY = "$:/plugins/yan/hypergsd-priorities/ui/panel/priority";
-const CFG = "$:/config/hypergsdPanel/folded/";
+const CFG = "$:/config/hypergsd/PanelTemplate/visibility-when-folded/";
 const STATE = "$:/state/folded/Host action";
 
 const resetFixtures = () => harness.resetFixtures(wiki);
@@ -55,7 +55,7 @@ const findAll = (n, pred) => {
   return out;
 };
 
-// ── shipped defaults (ui/config/panel-fold/defaults.multids) ─────────────────
+// ── shipped defaults (ui/config/PanelTemplate/visibility-when-folded/defaults.multids) ─────────────────
 t("shipped defaults: status, complete and the sub-plugin priority Shown; the rest default hide", [
   wiki.getTiddlerText(CFG + STATUS),
   wiki.getTiddlerText(CFG + COMPLETE),
@@ -140,14 +140,14 @@ t("priorities folded with no priority: the section renders nothing at all", [
 // ── the Settings row select ──────────────────────────────────────────────────
 resetFixtures();
 const row = render("$:/plugins/yan/hypergsd/ui/components/portion-item-template", {
-  variables: { currentTiddler: STATUS, "fold-visibility-base": CFG, "config-base": "$:/config/hypergsdPanel/visibility/" } });
+  variables: { currentTiddler: STATUS, "fold-visibility-base": CFG, "config-base": "$:/config/hypergsd/PanelTemplate/visibility/" } });
 const select = findAll(row.c, n => n.tag === "select").pop();
 t("settings row: folded-visibility select with the two labelled options", (() => {
   const opts = select ? findAll(select, n => n.tag === "option").map(o => (o.children || []).map(c => c.textContent || "").join("")) : null;
   return opts;
 })(), ["Shown when folded", "Hidden when folded"]);
 const bareRow = render("$:/plugins/yan/hypergsd/ui/components/portion-item-template", {
-  variables: { currentTiddler: STATUS, "config-base": "$:/config/hypergsdPanel/visibility/" } });
+  variables: { currentTiddler: STATUS, "config-base": "$:/config/hypergsd/PanelTemplate/visibility/" } });
 t("settings row: no select where the host list passes no fold base", findAll(bareRow.c, n => n.tag === "select" && findAll(n, o => o.tag === "option" && (o.children || []).some(c => (c.textContent || "") === "Shown when folded")).length > 0).length, 0);
 
 // ── lists fold with the tiddler (the dashboard chassis reveal) ───────────────

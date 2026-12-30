@@ -21,14 +21,14 @@ const surfaces = {
   "dashboard chassis (GSD/Dashboard)":
     '<$transclude $tiddler="GSD/Dashboard" $mode="block" />',
   "panel chassis (hgsd-section-portions, fold params as the panel passes them)":
-    '<$tiddler tiddler="A next"><$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsdPanel/visibility/" fold-state="$:/state/folded/A next" fold-visibility-base="$:/config/hypergsdPanel/folded/" /></$tiddler>',
+    '<$tiddler tiddler="A next"><$transclude $variable="hgsd-section-portions" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsd/PanelTemplate/visibility/" fold-state="$:/state/folded/A next" fold-visibility-base="$:/config/hypergsd/PanelTemplate/visibility-when-folded/" /></$tiddler>',
   "Settings sections page (picker rows)":
     '<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/control-panel/sections" $mode="block" />'
 };
 
 console.log("portion chassis benchmark (" + new Date().toISOString().slice(0, 10) + ")");
-console.log("picker labels: Top=" + JSON.stringify(wiki.getTiddlerText("$:/language/hypergsd/Settings/PanelModal/PortionTop")) +
-  " Full=" + JSON.stringify(wiki.getTiddlerText("$:/language/hypergsd/Settings/PanelModal/PortionFull")));
+console.log("picker labels: Top=" + JSON.stringify(wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Top/Caption")) +
+  " Full=" + JSON.stringify(wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Bottom/Caption")));
 
 const N = 200;
 const results = {};

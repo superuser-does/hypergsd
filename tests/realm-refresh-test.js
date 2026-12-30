@@ -3,7 +3,7 @@
 const {boot, makeRender, findByClass, findByTag, textOf, t, finish} = require("./lib/harness");
 const {$tw, wiki, doc} = boot();
 const render = makeRender(wiki, doc, $tw);
-const selection = "$:/config/hypergsd/realm-selection";
+const selection = "$:/config/hypergsd/filters/realms";
 const work = "$:/GSD/Realm/Work";
 const home = "$:/GSD/Realm/Home";
 const other = "$:/GSD/Realm/Other";

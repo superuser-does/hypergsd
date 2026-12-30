@@ -5,4 +5,4 @@ title: $:/plugins/yan/hypergsd/ui/sidebar/capture/default-realm
 
 \procedure lingo-base() $:/language/hypergsd/Sidebar/
 
-<<lingo Capture/DefaultRealm/Label>><$hgsd.realm-picker state-tiddler="$:/state/hypergsd/effective-realm" />
+<<lingo Capture/DefaultRealm/Label>><$hgsd.realm-picker state-tiddler="$:/state/hypergsd/creation/default-realm" />

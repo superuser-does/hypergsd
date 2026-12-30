@@ -6,7 +6,7 @@ const render = makeRender(wiki, doc, $tw);
 const prefix = "$:/keepstate/hypergsd/list-order/";
 const member = "$:/plugins/yan/hypergsd/ui/lists/next-action-list";
 const record = prefix + "GSD/Dashboard/" + member;
-const view = "$:/config/hypergsd/list-view/GSD/Dashboard/Next actions";
+const view = "$:/config/hypergsd/Lists/views/GSD/Dashboard/Next actions";
 const rows = container => findByClass(container, "gsd-list-item-title").map(textOf);
 const changed = title => ({[title]: {modified: wiki.tiddlerExists(title), deleted: !wiki.tiddlerExists(title)}});
 

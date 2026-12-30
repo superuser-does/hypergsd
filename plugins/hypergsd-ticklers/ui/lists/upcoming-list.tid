@@ -11,6 +11,6 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/lists/upcoming-list
 <!-- Today derives per member; the 17-digit UTC strings compare correctly as strings (the tickler-check idiom). -->
 <$let today=<<now "[UTC]YYYY0MM0DD000000000">>
   runtime-filter="[all[]] :filter[get[gsd_tickler_date]compare:string:gt<today>] +[sort[gsd_tickler_date]]">
-  <$hgsd.list definition=<<thisTiddler>> show-sort="no"
+  <$hgsd.list definition=<<thisTiddler>> sort-control="hide"
     filter=<<runtime-filter>> />
 </$let>

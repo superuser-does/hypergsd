@@ -33,7 +33,7 @@ t("modal second portion: realm, contact, context, ticklers", members(modal, 2), 
 ]);
 t("convert is not explicitly ordered in the panel list", wiki.getTiddlerList(panel).includes(core + "ui/panel/convert"), false);
 t("panel fourth portion: convert", members(panel, 4), [core + "ui/panel/convert"]);
-t("convert remains visible by default", wiki.getTiddlerText("$:/config/hypergsdPanel/visibility/" + core + "ui/panel/convert", "show"), "show");
+t("convert remains visible by default", wiki.getTiddlerText("$:/config/hypergsd/PanelTemplate/visibility/" + core + "ui/panel/convert", "show"), "show");
 t("default layout keeps stacked portions", /display:\s*contents\s*;/.test(textOf(render(core + "ui/stylesheet/sections").c)), false);
 
 finish("SECTION LAYOUT");

@@ -1,12 +1,12 @@
-tags: $:/tags/hypergsd/Strip
+tags: $:/tags/hypergsd/ListControls
 title: $:/plugins/yan/hypergsd-contacts/ui/components/contact-select
-hgsd-strip-host: Actions by contact
+hgsd-host-list-heading: Actions by contact
 hgsd-refresh-whitelist: [prefix[$:/state/popup/pick-contact-filter]] [prefix[$:/temp/hypergsd/contact-filter/]]
 
 \whitespace trim
 <$hgsd.pick-filter
   id="contact-filter"
   list-filter="[tag[$:/GSD/Contact]]"
-  selection-title="$:/config/hypergsd/contact-filter/selection"
+  selection-title="$:/config/hypergsd/filters/contacts"
   pick-tiddler="$:/temp/hypergsd/contact-filter/pick"
   language-base="$:/language/hypergsd/Lists/ContactFilter"/>
