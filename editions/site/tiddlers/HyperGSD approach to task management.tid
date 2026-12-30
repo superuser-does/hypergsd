@@ -13,7 +13,7 @@ The [[basic HyperGSD plugin|$:/plugins/yan/hypergsd]] offers these features to h
 ; Projects
 : A collection of <i>Actions</i> that have a similar purpose or goal.
 ; Realms
-: Divide your <i>Actions</i>/<i>Projects</i> into appropriate, custom groupings by tagging with `$:/GSD/Realm/<RealmName>` (e.g. <<tag-pill $:/GSD/Realm/Personal>>, <<tag-pill $:/GSD/Realm/Professional>>...)
+: Divide your <i>Actions</i>/<i>Projects</i> into appropriate, custom groupings by tagging with `$:/GSD/Realm/<RealmName>` (e.g. <<tag-pill $:/GSD/Realm/Personal>>, <<tag-pill $:/GSD/Realm/Professional>>...).<br />The "Someday/Maybe" list advocated by David Allen is a good fit for Realms, as it can easily be filtered out from the //Review// sidebar tab.
 ; Dashboards
 : Manage your actions and projects through a number of dashboards and views.
 
