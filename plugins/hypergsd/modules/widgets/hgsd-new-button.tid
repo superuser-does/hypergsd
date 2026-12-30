@@ -45,7 +45,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
     <!-- Inherit realm from parent tiddler only if user hasn't explicitly set one -->
     <%if [<gsd-realm>!is[blank]] %>
       <%if [[$:/state/hypergsd/creation/default-realm]!has[text]] %>
-        <$action-setfield $tiddler="$:/state/hypergsd/creation/default-realm" text=<<gsd-realm>> />
+        <%if [[$:/temp/hypergsd/creation/state]!has:field[hgsd-realm]] %>
+          <$action-setfield $tiddler="$:/temp/hypergsd/creation/state" hgsd-realm=<<gsd-realm>> />
+        <%endif%>
       <%endif%>
     <%endif%>
     <!-- The caller reaches the modal resolved — an explicit gsd-calling-tiddler wins, else the tiddler the button renders in — so the Inheritance rules' caller harvests cover panel and list quick-adds; sidebar and toolbar buttons render with a blank currentTiddler and forward nothing. The !match[] guard matters: an unset parameter yields [""] in a filter pipeline, which does not trigger a plain else (empty strings are not empty pipelines). -->

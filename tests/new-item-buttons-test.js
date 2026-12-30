@@ -21,7 +21,8 @@ function clickButtons(text, currentTiddler = "My dashboard") {
     button.invokeActions(button, { type: "click" });
     const result = [modal?.["gsd-type"], modal?.["gsd-status"] || "", modal?.["gsd-calling-tiddler"],
       wiki.getTiddler(data)?.fields.gsd_project || "", wiki.getTiddler(data)?.fields.gsd_contact || "",
-      wiki.filterTiddlers("[[$:/temp/hypergsd/creation/state]get[gsd_context]enlist-input[]]"), wiki.getTiddlerText(realm, "")];
+      wiki.filterTiddlers("[[$:/temp/hypergsd/creation/state]get[gsd_context]enlist-input[]]"), wiki.getTiddler(state)?.fields["hgsd-realm"] || ""];
+    t("caller leaves the Capture realm unset", wiki.tiddlerExists(realm), false);
     for (const title of [data, state, realm]) wiki.deleteTiddler(title);
     modal = undefined;
     return result;

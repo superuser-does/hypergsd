@@ -70,7 +70,7 @@ const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { v
 // 5. Realm pill: the small icon beside the pill, live through the modal gate (the gsd-new-realm-name prefix run)
 {
   resetFixtures(wiki);
-  wiki.addTiddler({title: "$:/state/hypergsd/creation/default-realm", text: "new"});
+  wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
   const m = renderModal();
   t("realm: pill flow open, no warning yet", icons(m.c).length, 0);
   wiki.addTiddler({title: "$:/temp/hypergsd/creation/realm-name", text: "Half [time"});

@@ -688,7 +688,9 @@ plugins/hypergsd/
     │                            rule reading the state stamp. Submit
     │                            tail: $:/state/hypergsd/creation/create-another=yes keeps both
     │                            temps and re-sends tm-modal (only the title wiped);
-    │                            else closes and deletes all three temps
+    │                            else closes and clears title, data, state, new realm
+    │                            name and modal picker drafts. Realm choices and caller
+    │                            seeds use hgsd-realm on state, not the Capture default.
     ├── complete-warning-modal.tid  confirm modal for the completion warning
     │                            (hgsd-host param from tm-modal; re-evaluates the
     │                            tag list for display; complete-confirmed button)

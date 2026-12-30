@@ -58,17 +58,43 @@ t("modal preserves the existing tiddler", wiki.getTiddlerText("Team  call"), "ke
 t("modal does not store the padded title", wiki.tiddlerExists("\tTeam  call  "), false);
 
 const beforeBlank = wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]");
+const modalDrafts = [
+  "$:/temp/hypergsd/add-project-$:/temp/hypergsd/creation/data",
+  "$:/temp/hypergsd/add-contact-$:/temp/hypergsd/creation/data",
+  "$:/temp/hypergsd/add-context-$:/temp/hypergsd/creation/state",
+  "$:/state/hypergsd/edit-gsd_project-$:/temp/hypergsd/creation/data",
+  realmDraft
+];
+for (const title of modalDrafts) setPick(title, "Draft");
+setPick(contactDraft, "Panel draft");
 submit(" \t ");
+t("blank submission keeps every modal draft", modalDrafts.every(title => wiki.tiddlerExists(title)), true);
 t("blank modal submission creates nothing", wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]"), beforeBlank);
 t("blank modal submission retains its draft", wiki.getTiddler(titleDraft)?.fields["hgsd-title"], " \t ");
 
-wiki.addTiddler({title: realmState, text: "new"});
+wiki.addTiddler({title: realmState, text: "Home"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
 wiki.addTiddler({title: realmDraft, text: "  Shared  realm\t"});
 submit("With realm");
+t("successful creation clears modal drafts", modalDrafts.filter(title => wiki.tiddlerExists(title)), []);
+t("panel input survives modal creation", wiki.getTiddler(contactDraft)?.fields["hgsd-pick"], "Panel draft");
 t("new realm uses one trimmed tag with internal spaces intact", wiki.getTiddler("With realm")?.fields.tags, ["$:/GSD/Action", "$:/GSD/Realm/Shared  realm"]);
+submit("With default");
+t("next creation uses the Capture realm", wiki.getTiddler("With default")?.fields.tags, ["$:/GSD/Action", "$:/GSD/Realm/Home"]);
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
 wiki.addTiddler({title: realmDraft, text: "   "});
 submit("Without realm");
 t("blank new realm adds no tag", wiki.getTiddler("Without realm")?.fields.tags, ["$:/GSD/Action"]);
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": ""});
+submit("Explicit no realm");
+t("no realm overrides the default for one item", wiki.getTiddler("Explicit no realm")?.fields.tags, ["$:/GSD/Action"]);
+wiki.addTiddler({title: "Office", tags: ["GSD/Contexts"]});
+wiki.addTiddler({title: "$:/state/hypergsd/creation/default-context", text: "Office"});
+for (const title of ["First default", "Second default"]) {
+  submit(title);
+  const tags = wiki.getTiddler(title)?.fields.tags || [];
+  t(title + " inherits both Capture defaults", tags.includes("$:/GSD/Realm/Home") && tags.includes("Office"), true);
+}
 
 reset();
 const renderField = () => render(null, {text: fieldPicker, variables: {currentTiddler: "Host"}}).w;
