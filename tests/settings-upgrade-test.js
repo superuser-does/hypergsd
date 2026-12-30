@@ -5,7 +5,7 @@ const {boot, makeRender, textOf, t, finish} = require("./lib/harness");
 const {wiki, doc, $tw} = boot();
 const render = makeRender(wiki, doc, $tw);
 const title = "Migrating from HyperGSD 0.15.0";
-const source = path.resolve(__dirname, "../editions/site/tiddlers", title + ".tid");
+const source = path.resolve(__dirname, "../editions/site/tiddlers/versions", title + ".tid");
 wiki.addTiddlers($tw.loadTiddlersFromPath(source)[0].tiddlers);
 const config = "$:/config/hypergsd/", tags = "$:/tags/hypergsd/";
 const add = fields => wiki.addTiddler(new $tw.Tiddler(fields));

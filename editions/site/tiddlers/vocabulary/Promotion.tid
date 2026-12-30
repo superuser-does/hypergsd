@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Promotion
+type: text/vnd.tiddlywiki
+
+Moving an [[action|Vocabulary/Action]] from [[Future|Vocabulary/Future]] to [[Next|Vocabulary/Next]]. Completing one of its prerequisites can promote it even while others remain open. Reopening that prerequisite does not reverse the change.

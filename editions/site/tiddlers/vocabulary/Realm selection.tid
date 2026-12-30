@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Realm selection
+type: text/vnd.tiddlywiki
+
+The [[realms|Vocabulary/Realm]] to include in a view. In [[Review|Vocabulary/Review]] this filters existing items; a default realm in [[Capture|Vocabulary/Capture]] applies to new ones.

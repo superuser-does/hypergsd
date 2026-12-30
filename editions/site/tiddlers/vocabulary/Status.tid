@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Status
+type: text/vnd.tiddlywiki
+
+An [[action|Vocabulary/Action]] can be [[Next|Vocabulary/Next]], [[Waiting|Vocabulary/Waiting]] or [[Future|Vocabulary/Future]]. A [[project|Vocabulary/Project]] can be [[Active|Vocabulary/Active]] or [[Future|Vocabulary/Future]]. `gsd_status` is independent of [[completion|Vocabulary/Completion]].

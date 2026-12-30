@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Refresh dependency
+type: text/vnd.tiddlywiki
+
+A change that can affect what a [[member|Vocabulary/Member]] displays. A contact filter’s selection is a dependency of the list that uses it.

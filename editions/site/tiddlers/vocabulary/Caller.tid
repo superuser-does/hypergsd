@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Caller
+type: text/vnd.tiddlywiki
+
+The tiddler from which you start an operation. If you add an action from a project, the project is the caller and the action is the new item.

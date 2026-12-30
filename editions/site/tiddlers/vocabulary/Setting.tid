@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Setting
+type: text/vnd.tiddlywiki
+
+A configurable choice, such as whether to show a list or how to group it. The Settings tab where it appears need not determine its storage path.

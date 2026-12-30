@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Type key
+type: text/vnd.tiddlywiki
+
+The short name used in a definition or widget call, for example `gsd-type="action"`.

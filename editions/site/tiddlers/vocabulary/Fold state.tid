@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Fold state
+type: text/vnd.tiddlywiki
+
+Whether one [[list instance|Vocabulary/List instance]] is expanded or collapsed. `listState` is the title of the tiddler holding that state.

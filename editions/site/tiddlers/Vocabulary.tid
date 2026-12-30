@@ -1,0 +1,23 @@
+tags: Documentation
+title: Vocabulary
+type: text/vnd.tiddlywiki
+
+<dl>
+
+<$list filter="[tag[Vocabulary]!is[draft]]">
+
+<dt>
+
+<$link><$text text={{{ [<currentTiddler>removeprefix[Vocabulary/]] ~[<currentTiddler>] }}}/></$link>
+
+</dt>
+
+<dd>
+
+<$transclude/>
+
+</dd>
+
+</$list>
+
+</dl>

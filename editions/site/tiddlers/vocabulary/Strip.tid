@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Strip
+type: text/vnd.tiddlywiki
+
+The row of controls associated with a [[list|Vocabulary/List]]. It can contain built-in grouping and sorting controls as well as extra [[list controls|Vocabulary/List control]].

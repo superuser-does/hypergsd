@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Section
+type: text/vnd.tiddlywiki
+
+A separately ordered part of a [[panel|Vocabulary/Panel]] or [[creation modal|Vocabulary/Creation modal]], such as the status choices or project picker.

@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Caption
+type: text/vnd.tiddlywiki
+
+The name of a tab, button, member or option. A list member’s `caption` can supply the [[list heading|Vocabulary/List heading]].

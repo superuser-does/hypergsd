@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Capture
+type: text/vnd.tiddlywiki
+
+Recording new [[items|Vocabulary/Item]]. For example, set a default [[context|Vocabulary/Context]] and [[realm|Vocabulary/Realm]] once, then enter several actions that share them.

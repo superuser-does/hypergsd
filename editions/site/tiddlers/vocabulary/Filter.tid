@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Filter
+type: text/vnd.tiddlywiki
+
+An expression that selects or transforms items. A [[selection|Vocabulary/Selection]] such as two contacts supplies values to a filter.

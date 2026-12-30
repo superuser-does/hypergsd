@@ -1474,7 +1474,7 @@
       "suite": "npm test",
       "downloads": "npm run build:all:dev",
       "browser": "tests/settings-upgrade-browser.js",
-      "package": "editions/site/tiddlers/Migrating from HyperGSD 0.15.0.tid"
+      "package": "editions/site/tiddlers/versions/Migrating from HyperGSD 0.15.0.tid"
     }
   },
   "maintenance": "Keep data mappings in the standalone migration tiddler in step with this record. Test the real button against the v0.15.0 settings and include explicit coverage for conflicts, independent changes, reset and cancellation."

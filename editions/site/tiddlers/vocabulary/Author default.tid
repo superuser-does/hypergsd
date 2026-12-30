@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Author default
+type: text/vnd.tiddlywiki
+
+The fallback specified by the list author in a [[list definition|Vocabulary/List definition]] or widget call.

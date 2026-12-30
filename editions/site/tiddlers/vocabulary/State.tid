@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/State
+type: text/vnd.tiddlywiki
+
+A value describing the current interaction or view. A picker’s unfinished input is temporary; a saved [[preference|Vocabulary/Preference]] survives reopening the wiki.

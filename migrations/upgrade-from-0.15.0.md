@@ -1,6 +1,6 @@
 # Upgrading HyperGSD from 0.15.0
 
-[**Migrating from HyperGSD 0.15.0**](../editions/site/tiddlers/Migrating%20from%20HyperGSD%200.15.0.tid) is a single wikitext tiddler. Back up the wiki, update the plugins together, save and reload. Drag the page into your copy. Expand **Changes to make**, then press **Migrate HyperGSD settings** and confirm. Save and reload after checking the result.
+[**Migrating from HyperGSD 0.15.0**](../editions/site/tiddlers/versions/Migrating%20from%20HyperGSD%200.15.0.tid) is a single wikitext tiddler. Back up the wiki, update the plugins together, save and reload. Drag the page into your copy. Expand **Changes to make**, then press **Migrate HyperGSD settings** and confirm. Save and reload after checking the result.
 
 The button uses core TiddlyWiki actions with `$timestamp="no"`. It copies real settings over shadows, never over real destinations. Open drafts, existing fields and ambiguous inputs are skipped without blocking other changes. The originals of copied titles are retained. `$:/config/hypergsd/upgrades/0.15.0/copies` records the source and destination so resetting a preference does not restore it on a later run. For rollback, restore the complete backup, including the plugins and local overrides.
 

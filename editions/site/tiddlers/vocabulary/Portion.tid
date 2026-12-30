@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Portion
+type: text/vnd.tiddlywiki
+
+A layout slot within a [[tag-list|Vocabulary/Tag-list]]. Several members can share one portion. In [[Project view|Vocabulary/Project view]], References and Sub-projects share the bottom band.

@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Vocabulary/Group heading
+type: text/vnd.tiddlywiki
+
+The displayed label of a [[group|Vocabulary/Group]]. A project heading can be a link; a priority heading can be plain text.
