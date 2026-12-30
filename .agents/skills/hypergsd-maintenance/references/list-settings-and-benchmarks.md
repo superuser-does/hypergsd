@@ -9,6 +9,8 @@
 
 ## Separate choice construction, row sorting and refresh
 
+- Before timing a filter, pass `wiki.filterTiddlers` the rendered widget that owns its variables. Check `getVariable` there and assert known matches and exclusions independently of the baseline. Two variants can agree on an empty result because neither saw the host title or date.
+
 - Use `TZ=UTC node tests/dashboard-seeded-bench.js` for a populated baseline. Both completed lists are open and the timed Next → Waiting edit must actually move a row. Warm both variants, alternate repeated A/B and B/A runs, and report construction and edit-to-refresh separately. Keep checks outside timed sections; report variability, and treat differences within repeat-run variation as inconclusive. Label fakeDOM timings separately from browser layout timings.
 - To isolate sorting, hold the dropdown and selected SortBy member fixed. In a disposable fixture, vary only that member's `hgsd-sort-filter` using a scoped lookup that returns a tiddler copy; do not write a plugin override. Inspect each rendered `hgsd-ordered-list` filter and verify ordered titles before and after the same edit. Use equivalent output order when testing whether an explicit sort is redundant.
 - To diagnose Settings scaling, install counters before filter compilation. Vary row count and registered option count independently; count type-tag lookups and calls or candidates entering `hgsd-organisation-options`. Distinguish parsing from executing a row filter. A microbenchmark of one filter is not evidence of a dashboard speedup.
