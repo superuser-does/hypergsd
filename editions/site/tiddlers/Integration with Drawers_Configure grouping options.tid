@@ -20,7 +20,7 @@ offered-members={{{ [<project-member>] :filter[has[title]] :filter[<currentTiddl
 
 !! Adding a grouping option
 
-To add a grouping option, add a //Group by// tiddler's title (for example `$:/plugins/yan/hypergsd/ui/group-by/realm`) to the filter run. The first available, visible option in the filter is the default. A saved choice takes precedence if it is still offered.
+To add a grouping option, add a //Group by// tiddler's title (for example `$:/plugins/yan/hypergsd/ui/group-by/realm`) to the filter run. The first available, visible option in the filter will act as the default. A saved choice takes precedence if it is still offered.
 
 
 As an example, adding Realms takes one line plus its run. If Priority is hidden, Realms becomes the default:
