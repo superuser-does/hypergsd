@@ -1,6 +1,6 @@
 created: 20260614130152676
 creator: Yannis Anthymidis
-modified: 20261115212935304
+modified: 20261231172836926
 modifier: Yannis Anthymidis
 title: Customise HyperGSD
 type: text/vnd.tiddlywiki
@@ -11,4 +11,5 @@ There are many options for customising ~HyperGSD to your needs and proclivities:
 * Through a selection of [[official sub-plugins and by integrating with other plugins in the TW ecosystem|Other plugins]]
 
 If you want to go further, ~HyperGSD is a highly-extensible platform to help you track what you need to do.
-See more options on the [[HyperGSD API]] documentation.
+
+See more options in the [[Guides]], the [[HyperGSD API]] documentation and the [[Development]] notes.
