@@ -14,24 +14,24 @@ title: $:/plugins/yan/hypergsd/ui/components/list-item-template
         offered-group-members={{{ [function[hgsd-offered-members],[GroupBy],<list-type>,<organisation-options>format:titlelist[]join[ ]] }}}>
         <%if [<offered-sort-members>!match[]] %>
           <span class="gsd-muted">{{$:/language/hypergsd/Lists/SortBy}}</span>
-          <$hgsd-sort-select tiddler=<<list-default-heading>> field="hgsd-sort"
+          <$hgsd-organisation-select tiddler=<<list-default-heading>> field="hgsd-sort"
             default={{{ [<list-default-heading>get[hgsd-sort]] :intersection[enlist<offered-sort-members>] }}}>
             <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
             <$list filter="[enlist<offered-sort-members>]" variable="sort-member">
               <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
             </$list>
-          </$hgsd-sort-select>
+          </$hgsd-organisation-select>
         <%endif%>
         <%if [<offered-group-members>!match[]] %>
           <span class="gsd-muted">{{$:/language/hypergsd/Lists/GroupBy}}</span>
-          <$hgsd-sort-select tiddler=<<list-default-heading>> field="hgsd-group"
+          <$hgsd-organisation-select tiddler=<<list-default-heading>> field="hgsd-group"
             default={{{ [<list-default-heading>get[hgsd-group]] :intersection[<offered-group-members>addprefix[none ]enlist-input[]] }}}>
             <option value="">{{$:/language/hypergsd/Settings/Dashboards/Lists/DefaultOption}}</option>
             <option value="none">{{$:/language/hypergsd/Lists/GroupBy/None}}</option>
             <$list filter="[enlist<offered-group-members>]" variable="group-member">
               <option value=<<group-member>>><$transclude $variable="hgsd-view-label" view-member=<<group-member>> family="GroupBy"/></option>
             </$list>
-          </$hgsd-sort-select>
+          </$hgsd-organisation-select>
         <%endif%>
       </$let>
     <%endif%>

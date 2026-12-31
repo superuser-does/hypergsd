@@ -149,7 +149,7 @@ plugins/hypergsd/
 │   └── widgets/
 │       ├── ordered-list.js      $hgsd-ordered-list: apply saved order to the core list result
 │       ├── list-order-drag.js   $hgsd-order-rows: delegated title-link dragging
-│       ├── organisation-controls.js  $hgsd-sort-select and $hgsd-group-radio
+│       ├── organisation-controls.js  $hgsd-organisation-select and $hgsd-group-radio
 │       ├── hgsd-pick-filter.tid $hgsd.pick-filter: edit a selection list (Global/View)
 │       ├── refresh.js           <$refresh> widget (refresh inhibitor; evaluates
 │       │                        the subfilter with ITSELF as widget context, so

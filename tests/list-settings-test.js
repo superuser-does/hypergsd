@@ -84,6 +84,8 @@ add(declaredMember);
 let settings = renderSettings();
 let dashboard = renderDashboard();
 parity("Restricted empty Actions", settings, dashboard, testMember);
+t("sorting and grouping share the organisation select", ["hgsd-sort", "hgsd-group"].map(field =>
+  select(settings, field, testMember)?.parseTreeNode.tag), ["$hgsd-organisation-select", "$hgsd-organisation-select"]);
 t("Priority is not offered for sorting", values(select(settings, "hgsd-sort", testMember)).includes(priority + "sort-by/priority"), false);
 t("Priority is not offered for grouping", values(select(settings, "hgsd-group", testMember)).includes(priority + "group-by/priority"), false);
 const action = add({ title: "Action one", tags: "$:/GSD/Action", gsd_status: "next", gsd_complete: "false" });

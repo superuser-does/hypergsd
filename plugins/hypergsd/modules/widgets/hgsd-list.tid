@@ -207,7 +207,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
         <$let default-order-hint={{$:/language/hypergsd/Lists/SortBy/Default/Hint}}
           filter-label={{$:/language/hypergsd/Lists/SortBy/Default/FilterLabel}}
           newline={{{ [[%0A]decodeuricomponent[]] }}}>
-        <$hgsd-sort-select class="hgsd-print-hide" tiddler=<<view-state-title>> field="hgsd-sort" default=<<effective-sort-member>>
+        <$hgsd-organisation-select class="hgsd-print-hide" tiddler=<<view-state-title>> field="hgsd-sort" default=<<effective-sort-member>>
           tooltip={{{ [<effective-sort-member>match[$:/plugins/yan/hypergsd/ui/sort-by/default]] :then[<default-order-hint>addsuffix<newline>addsuffix<newline>addsuffix<filter-label>addsuffix<newline>addsuffix<filter-summary>] }}}>
           <$list filter="[enlist<offered-sort-members>!has[hgsd-sort-category]]" variable="sort-member">
             <option value=<<sort-member>>><$transclude $variable="hgsd-view-label" view-member=<<sort-member>> family="SortBy"/></option>
@@ -219,7 +219,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
               </$list>
             </optgroup>
           </$list>
-        </$hgsd-sort-select>
+        </$hgsd-organisation-select>
         </$let>
       <%endif%>
       <%if [<visible-group>!match[]] %>

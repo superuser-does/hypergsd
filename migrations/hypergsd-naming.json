@@ -1335,6 +1335,17 @@
       "test": "tests/list-settings-test.js"
     },
     {
+      "id": "organisation-select",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "$hgsd-sort-select",
+      "target": "$hgsd-organisation-select",
+      "scope": "List organisation controls",
+      "handling": "review",
+      "note": "Both sorting and grouping use this select. Core select attributes and saved values are unchanged.",
+      "test": "tests/list-settings-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

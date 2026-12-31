@@ -10,11 +10,11 @@ const Select = require("$:/core/modules/widgets/select.js").select;
 const Radio = require("$:/core/modules/widgets/radio.js").radio;
 
 // Core writes the user's choices, but its reads would restore an unavailable saved value over the resolved choice.
-function SortSelect(parseTreeNode, options) {
+function OrganisationSelect(parseTreeNode, options) {
 	this.initialise(parseTreeNode, options);
 }
-SortSelect.prototype = new Select();
-SortSelect.prototype.setSelectValue = function() {
+OrganisationSelect.prototype = new Select();
+OrganisationSelect.prototype.setSelectValue = function() {
 	this.getSelectDomNode().value = this.selectDefault;
 };
 
@@ -26,6 +26,6 @@ GroupRadio.prototype.getValue = function() {
 	return this.radioDefault;
 };
 
-exports["hgsd-sort-select"] = SortSelect;
+exports["hgsd-organisation-select"] = OrganisationSelect;
 exports["hgsd-group-radio"] = GroupRadio;
 })();
