@@ -89,7 +89,7 @@ title: $:/plugins/yan/hypergsd/modules/section-portions
   this-list-prefix={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>] }}}
   this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
 <$reveal tag="div" class="hgsd-fold-slot hgsd-fold-view" type="nomatch" stateTitle={{{ [[$:/state/folded/]addsuffix<currentTiddler>] }}} text="hide" default="show" retain="yes" animate="yes">
-<$refresh subfilter={{{ [function[hgsd-chassis-whitelist]] }}} subfilter-tag-inputs={{{ [<tag-list>] [[$:/tags/hypergsd/Fragments/Row/Prefix]] [[$:/tags/hypergsd/Fragments/Row/Suffix]] [[$:/tags/hypergsd/ListControls]] +[join[ ]] }}}>
+<$refresh subfilter={{{ [function[hgsd-chassis-whitelist]] }}}>
 <$transclude $variable="hgsd-portions-core" tag-list=<<tag-list>> visibility-base=<<visibility-base>> columns-class="hgsd-portion-columns"/>
 </$refresh>
 </$reveal>

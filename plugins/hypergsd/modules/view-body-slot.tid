@@ -5,7 +5,7 @@ title: $:/plugins/yan/hypergsd/modules/view-body-slot
 
 <!-- Tag list-driven placement: each $:/tags/hypergsd/ViewPlacement member owns one GSD type's view placement (fields per the tag tiddler's contract). This hook names no plugin — sub-plugin panels arrive here as members, so an absent sub-plugin is simply a shorter tag list. The two ViewTemplate wrappers pick their half of the body via the side param. -->
 
-<!-- Bodies declare their own feature state prefixes in an hgsd-refresh-whitelist field; hgsd-view-slot-whitelist composes them with the ListItem fragment runs into the gate below (subfilter-tag-inputs caches the derivation). -->
+<!-- Bodies declare their own feature state prefixes in an hgsd-refresh-whitelist field; hgsd-view-slot-whitelist composes them with the ListItem fragment runs into the gate below. -->
 \function hgsd-placement-body-feature-runs()
 [[$:/tags/hypergsd/ViewPlacement]] :and[tagging[]] :and[get[list]enlist-input[]] :and[get[hgsd-refresh-whitelist]split[ ]] +[join[ ]]
 \end
@@ -17,7 +17,7 @@ title: $:/plugins/yan/hypergsd/modules/view-body-slot
 \procedure hgsd-view-body-slot(side)
 <!-- Refresh gate: without it every open page re-evaluated every placement member's type condition and side/config derivations on every global cycle (typing anywhere = pages × members × filters). The admission set is the panel gate's proven set (type-gate, state/config/popup/temp prefixes — including the core $:/state/folded/ prefix the panel's per-section folding reveals read, so the built-in fold toggle reaches them through this gate too — ListItem runs, drafts out) plus what this slot uniquely reads (ViewPlacement tag/prefix runs) and what lives BELOW it: feature-owned runs are DERIVED — ListItem fragments' fields, and the placement bodies' own hgsd-refresh-whitelist fields (hgsd-view-slot-whitelist, file top) — so the contexts fragment's pick temp (a row id suffix the scoped add- pair cannot catch) arrives via its declaration instead of a hand-copied run; deletions must pass because the chassis/list machinery below catches removed rows only via !is[tiddler]. -->
 <$let this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
-<$refresh subfilter={{{ [function[hgsd-view-slot-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/ViewPlacement $:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix">
+<$refresh subfilter={{{ [function[hgsd-view-slot-whitelist]] }}}>
 <$list filter="[all[shadows+tiddlers]tag[$:/tags/hypergsd/ViewPlacement]]" variable="position-member">
 <$let member-config={{{ [<position-member>get[hgsd-placement-key]addprefix[$:/config/hypergsd/ViewPlacement/]] }}}
   member-default={{{ [<position-member>get[hgsd-placement-default]] }}}

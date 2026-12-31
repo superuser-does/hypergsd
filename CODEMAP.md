@@ -158,6 +158,8 @@ plugins/hypergsd/
 │       │                        gate's own host: a null context falls back to the
 │       │                        root widget, where those variables are empty and
 │       │                        every scope test degenerates into admit-all)
+│       │                        A changed attribute rebuilds the gate. Static
+│       │                        tag names do not track membership changes.
 │       ├── hgsd-list.tid        $hgsd.list + hgsd-render-inner + hgsd-item (primary
 │       │                        rendering engine; Global/View). VIEW STRIP: grouping,
 │       │                        sort and a persistent config home. ListControls tag-list

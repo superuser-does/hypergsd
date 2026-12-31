@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd-contacts/ui/ViewTemplate/view-body-contact
 <$let this-list-prefix={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>] }}}
   this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
 <$let tag-list="$:/tags/hypergsd/Lists/ContactAction" strip-hosts-regex={{{ [[$:/tags/hypergsd/Lists/ContactAction]] :and[tagging[]] :map[function[hgsd-list-caption],<currentTiddler>!match[]escaperegexp[]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}>
-<$refresh subfilter={{{ [function[hgsd-view-body-contact-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/Lists/ContactAction $:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix $:/tags/hypergsd/ListControls">
+<$refresh subfilter={{{ [function[hgsd-view-body-contact-whitelist]] }}}>
 <!-- Centralised O(1) event listener for all checkboxes and buttons in this view. -->
 <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
   <!-- Every block is a $hgsd.list invocation, so realm scoping, grouping, frozen refresh and the shared row composer all apply. Member visibility and drag-reorder are admitted by the hgsd-dashboard-portions gate this row now transcludes (the chassis carries its own refresh); the completed list is a Portion/Bottom member that self-toggles via $hgsd.toggle. section-target carries the contact past the chassis's block-mode transclusion, mirroring view-body-project. -->

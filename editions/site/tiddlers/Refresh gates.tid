@@ -18,6 +18,8 @@ hgsd-refresh-whitelist: [prefix[$:/state/MyPlugin/due]] [prefix[$:/temp/MyPlugin
 * Panel and modal sections have individual gates. Their declaration replaces the default temporary and popup prefixes for that section. Include every such prefix it needs. The modal’s two working tiddlers remain covered. The outer panel or modal must also admit the change.
 * Panel fragments share their host’s gates. Keep them read-only or use state the host already admits.
 
+A literal list of tag names on `$refresh` does not track membership. The `subfilter` checks the changed titles. A change to the dashboard’s `tag-list` argument rebuilds the enclosing transclusion.
+
 ! List state
 
 The list engine handles item edits, deletions, realm selection, configuration, folding and manual order. Fold and order changes are scoped by host, then by list. Do not add a global prefix for them.

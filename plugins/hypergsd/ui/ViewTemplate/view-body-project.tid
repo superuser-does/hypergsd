@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd/ui/ViewTemplate/view-body-project
 <$let this-list-prefix={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>] }}}
   this-order-host-prefix={{{ [[$:/keepstate/hypergsd/list-order/]addsuffix<currentTiddler>addsuffix[/]] }}}>
 <$let tag-list="$:/tags/hypergsd/ProjectView" strip-hosts-regex={{{ [[$:/tags/hypergsd/ProjectView]] :and[tagging[]] :map[function[hgsd-list-caption],<currentTiddler>!match[]escaperegexp[]] [[·]] +[join[|]addprefix[^(]addsuffix[)$]] }}}>
-<$refresh subfilter={{{ [function[hgsd-view-body-project-whitelist]] }}} subfilter-tag-inputs="$:/tags/hypergsd/ProjectView $:/tags/hypergsd/Fragments/Row/Prefix $:/tags/hypergsd/Fragments/Row/Suffix $:/tags/hypergsd/ListControls">
+<$refresh subfilter={{{ [function[hgsd-view-body-project-whitelist]] }}}>
 <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
 <!-- section-target carries the project into the chassis (currentTiddler is already the project here — the chassis's block-mode transclusion sets thisTiddler, not currentTiddler — but the explicit binding keeps the members' filters independent of that scoping fact). -->
 <$let section-target=<<currentTiddler>> hgsd-new-project=<<currentTiddler>>

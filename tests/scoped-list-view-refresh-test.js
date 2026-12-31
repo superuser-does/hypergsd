@@ -86,4 +86,29 @@ wiki.addTiddler({title: view, "hgsd-group": projectGroup, "hgsd-ungrouped": "no"
 refresh({[view]: {modified: true}});
 t("include ungrouped refreshes only the views sharing that choice", [...recomputed], [view]);
 t("both copies remove the ungrouped row", fixtures.slice(0, 2).map(fixture => rowTitles(fixture).includes("Item E")), [false, false]);
+
+// A tag-list change can replace the members without changing the admission filter.
+const selector = "Dashboard list selector";
+const dashboardText = '<$transclude $variable="hgsd-dashboard-portions" tag-list={{Dashboard list selector}} visibility-base="$:/config/hypergsd/Test/"/>';
+const dashboardMember = (title, tag) => wiki.addTiddler({title, tags: [tag], text: '<span class="test-member">' + title + '</span>'});
+const dashboardMembers = tree => findByClass(tree.c, "test-member");
+dashboardMember("Initial", "First list");
+dashboardMember("Replacement", "Second list");
+wiki.addTiddler({title: selector, text: "First list"});
+wiki.addTiddler({title: "Unrelated note", text: "Original"});
+const mounted = render(null, {text: dashboardText});
+const firstMember = dashboardMembers(mounted)[0];
+t("the first tag list renders", dashboardMembers(mounted).map(textOf), ["Initial"]);
+wiki.setText("Unrelated note", "text", null, "Edited");
+mounted.w.refresh({"Unrelated note": {modified: true}});
+t("an unrelated edit preserves the mounted member", dashboardMembers(mounted)[0] === firstMember, true);
+wiki.setText(selector, "text", null, "Second list");
+mounted.w.refresh({[selector]: {modified: true}});
+t("switching the tag list replaces the displayed member", dashboardMembers(mounted).map(textOf), ["Replacement"]);
+dashboardMember("Added", "Second list");
+mounted.w.refresh({Added: {modified: true}});
+t("new membership reaches the same dashboard", dashboardMembers(mounted).map(textOf), ["Added", "Replacement"]);
+wiki.deleteTiddler("Replacement");
+mounted.w.refresh({Replacement: {deleted: true}});
+t("removed members disappear", dashboardMembers(mounted).map(textOf), ["Added"]);
 finish("SCOPED LIST VIEW REFRESH");
