@@ -105,6 +105,40 @@ for (const method of ["Enter", "Add"]) {
   t(method + " clears the draft", pickOf(DEPTEMP) === undefined);
 }
 
+// A relationship need not be a prerequisite, and the host need not be either endpoint.
+const {click} = require("./lib/picker");
+function createButton(widget) {
+  if (widget.parseTreeNode.tag === "$button" && widget.getAttribute("class") === "hgsd-create-and-add") return widget;
+  return (widget.children || []).map(createButton).find(Boolean);
+}
+const customRelationship = '<$hgsd.pick-append direction="item" tiddler="Host action" id="dependant" field="related" list-filter="[tag[$:/GSD/Action]]" new-type="action"/>';
+for (const method of ["Enter", "Create button"]) {
+  const title = "Related via " + method;
+  const original = wiki.getTiddler("Host action");
+  setPick(DEPTEMP, "  " + title + "  ");
+  const {w} = render(customRelationship, "Other host");
+  if (method === "Enter") fireKey(w);
+  else click(createButton(w));
+  t(method + " writes the custom field on the new item", wiki.getTiddlerList(title, "related"), ["Host action"]);
+  t(method + " creates no implicit dependency", wiki.getTiddler(title).fields.gsd_prerequisites === undefined);
+  t(method + " leaves both the caller and display page alone", wiki.getTiddler("Host action") === original && !wiki.getTiddler("Other host"));
+  t(method + " clears the custom relationship draft", pickOf(DEPTEMP) === undefined);
+  setPick(DEPTEMP, title);
+  fireKey(render(customRelationship, "Other host").w);
+  t(method + " selecting the same item again keeps one link", wiki.getTiddlerList(title, "related"), ["Host action"]);
+}
+wiki.addTiddler({title: "Existing name", related: "Prior", gsd_prerequisites: "Unrelated"});
+const existing = wiki.getTiddler("Existing name");
+setPick(DEPTEMP, "  Existing name  ");
+fireKey(render(customRelationship, "Other host").w);
+t("the numbered title receives the reverse link", wiki.getTiddlerList("Existing name 1", "related"), ["Host action"]);
+t("a trimmed collision leaves the original record untouched", wiki.getTiddler("Existing name") === existing);
+setPick(DEPTEMP, "   ");
+const blankPick = wiki.getTiddler(DEPTEMP);
+fireKey(render(customRelationship, "Other host").w);
+t("blank reverse input is not accepted", wiki.getTiddler(DEPTEMP) === blankPick && !wiki.getTiddler("   "));
+wiki.deleteTiddler(DEPTEMP);
+
 // ---------------------------------------------------------------------------
 // 6. pick-field empty state: typed non-existent pick -> created and SET (modal-style)
 const CONTACTTEMP = "$:/temp/hypergsd/add-contact-Host action";

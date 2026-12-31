@@ -17,11 +17,11 @@ The widget body supplies the search box's accessible name. For example, `Depends
 
 |!Attribute |!Default |!Description |
 |field |— |''Required.'' The list field to append to |
-|tiddler |(blank) |Write target; blank = the current tiddler |
+|tiddler |(blank) |The starting tiddler. Defaults to the current tiddler. |
 |id |— |''Required.'' Unique per control within the tiddler (popup/temp state keys derive from it) |
 |list-filter |— |''Required.'' Candidate filter for the inner picker |
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |Use the current realm selection by default, an empty string for all realms, or a filter giving the required scope. Applies in both directions. |
-|direction |`own` |The one semantic bit: `own` appends the picked title to the target's field; `item` appends the target's title to the ''picked'' tiddler's field (the mirror side — the other action gains the pre-requisite) |
+|direction |`own` |`own` appends the picked title to `field` on `tiddler`. `item` appends the title of `tiddler` to `field` on the picked item. Both use the same field for existing items, inline creation and modal creation. |
 |group-by |(blank) |Field to group the picker's candidates by |
 |search-mode |`extended` |The inner picker's search mode |
 |new-type |(blank) |Registered type name, e.g. `action`. Leave blank to disable creation. |

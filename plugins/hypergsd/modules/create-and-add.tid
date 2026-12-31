@@ -3,7 +3,7 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 
 \whitespace trim
 
-<!-- Shared "create «typed» and add" cluster, split 2026-09-27 into a creation core plus the button shell so the pick family's keyboard-commit dispatcher (hgsd-pick-save, in hgsd-pick.tid) can run the SAME creation from a keyboard actions string. hgsd-create-and-add-actions is the core: creates the tiddler immediately (type tag via the tag-list mapping, realm tags inherited from currentTiddler so scoped pickers list it), writes the created title to target-tiddler/target-field, clears pick-tiddler/close-state when passed. The dependants shape passes target-field blank with new-prereq instead: nothing is written to a target; the created action's gsd_prerequisites gains new-prereq, and target-tiddler still names the caller for the AfterCreation rules. Every dynamic attribute in the core is a filtered transclusion: through the actions-string hop (the keyboard caller) a macro-style <<param>> attribute never fires the action widget, while filter expressions resolve the parameters reliably — the hgsd-pick-commit discovery; the button path is indifferent to the form. The shell keeps the label as a SLOT (default English) so fills render in the caller's scope where typed-pick is already computed. Callers gate on [<typed-pick>!match[]] :and[!is[tiddler]] — the variable run keeps multi-word titles whole (enlist<> splits them on spaces and would wrongly offer create for existing multi-word titles). Since 2026-10-26 the core also navigates after the hook: actions/projects honour the new-action-navigate / new-project-navigate toggles (same fallbacks as the modal), every other type keeps the picker's stay-in-place default. The kind-mapped contextual writes live in hgsd-link-created, shared with the AfterCreation panel-link rule so the picker and modal paths cannot drift. -->
+<!-- Keyboard actions and the Create button share the same field and link direction. The caller remains the same even when the new item receives the link. -->
 <!-- The two derivations every creation path shares live here (the modal's create-gsd-tiddler calls both): the type-tag lookup and the core-field seeding gate — only action and project types carry gsd_status/gsd_complete at creation. -->
 \function hgsd-type-tag(type) [all[shadows+tiddlers]tag[$:/tags/hypergsd/Types]] :filter[get[hgsd-type]match<type>] +[first[]]
 
@@ -27,7 +27,7 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 <%endif%>
 \end
 
-\procedure hgsd-create-and-add-actions(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", new-project:"", target-mode:"set", new-prereq:"")
+\procedure hgsd-create-and-add-actions(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", new-project:"", target-mode:"set")
 <$let base-title={{{ [<typed-pick>trim[]] }}}>
 <%if [<base-title>!match[]] %>
 <$let type-tag={{{ [function[hgsd-type-tag],<new-type>] }}} >
@@ -40,15 +40,11 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
   <%if [<new-project>!match[]] %>
     <$action-setfield $tiddler={{{ [<createTiddler-title>] }}} gsd_project={{{ [<new-project>] }}}/>
   <%endif%>
-  <%if [<new-prereq>!match[]] %>
-    <!-- Dependants pickers: the created action depends on this title -->
-    <$transclude $variable="hgsd-link-created" created-title={{{ [<createTiddler-title>] }}} link-target={{{ [<new-prereq>] }}} link-field="gsd_prerequisites" link-kind="item"/>
-  <%endif%>
   <%if [<target-mode>match[tag]] %>
     <!-- The pill links to the full title, but the list stores the short name, including any suffix assigned during creation. -->
     <$action-listops $tiddler=<<target-tiddler>> $field=<<target-field>> $subfilter="[<createTiddler-title>removeprefix<tag-prefix>else<createTiddler-title>]"/>
   <%elseif [<target-field>!match[]] %>
-    <$transclude $variable="hgsd-link-created" created-title={{{ [<createTiddler-title>] }}} link-target={{{ [<target-tiddler>] }}} link-field={{{ [<target-field>] }}} link-kind={{{ [<target-mode>match[append]then[own]else[field]] }}} />
+    <$transclude $variable="hgsd-link-created" created-title={{{ [<createTiddler-title>] }}} link-target={{{ [<target-tiddler>] }}} link-field={{{ [<target-field>] }}} link-kind={{{ [<target-mode>match[append]then[own]] :else[<target-mode>match[set]then[field]else<target-mode>] }}} />
   <%endif%>
   <%if [<pick-tiddler>!match[]] %>
     <$action-deletefield $tiddler={{{ [<pick-tiddler>] }}} $field={{{ [<pick-field>] }}}/>
@@ -75,14 +71,14 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 </$let>
 \end
 
-\procedure hgsd-create-and-add(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", tooltip:"", new-project:"", target-mode:"set", new-prereq:"")
+\procedure hgsd-create-and-add(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", tooltip:"", new-project:"", target-mode:"set")
 <$let hint-a-text={{{ [<target-mode>match[set]then<close-state>!match[]then[$:/language/hypergsd/Widgets/CreateChange/HintA]else[$:/language/hypergsd/Widgets/CreateAdd/HintA]] :map[get[text]] }}}
   hint-b-text={{{ [<target-mode>match[set]then<close-state>!match[]then[$:/language/hypergsd/Widgets/CreateChange/HintB]else[$:/language/hypergsd/Widgets/CreateAdd/HintB]] :map[get[text]] }}}>
 <!-- The editing state passes close-state, and its commit REPLACES the field's value, so the button reads "create «typed» and change"; the empty state and list rows keep "and add". The fallback branch's else operand is the VARIABLE TITLE RUN, never enlist<> — enlist splits the unquoted prose sandwich into words and in attribute position only the first word survives the filtered transclusion (every shipped caller passes tooltip, so the fallback path rode unexercised until a caller relied on it). -->
 <$let fallback-tooltip={{{ [<hint-a-text>] +[addsuffix[ ]] +[addsuffix<typed-pick>] +[addsuffix[ ]] +[addsuffix<hint-b-text>] }}}
   btn-tooltip={{{ [<tooltip>!match[]] :else[<fallback-tooltip>] }}}>
 <$button tooltip=<<btn-tooltip>> class="hgsd-create-and-add">
-  <$transclude $variable="hgsd-create-and-add-actions" typed-pick=<<typed-pick>> new-type=<<new-type>> new-status=<<new-status>> target-tiddler=<<target-tiddler>> target-field=<<target-field>> pick-tiddler=<<pick-tiddler>> pick-field=<<pick-field>> close-state=<<close-state>> new-project=<<new-project>> target-mode=<<target-mode>> new-prereq=<<new-prereq>>/>
+  <$transclude $variable="hgsd-create-and-add-actions" typed-pick=<<typed-pick>> new-type=<<new-type>> new-status=<<new-status>> target-tiddler=<<target-tiddler>> target-field=<<target-field>> pick-tiddler=<<pick-tiddler>> pick-field=<<pick-field>> close-state=<<close-state>> new-project=<<new-project>> target-mode=<<target-mode>>/>
   <%if [<target-mode>match[set]then<close-state>!match[]] %>
   <$slot $name="label">{{$:/language/hypergsd/Widgets/CreateChange/LabelA}}<q><$text text=<<typed-pick>>/></q>{{$:/language/hypergsd/Widgets/CreateChange/LabelB}}</$slot>
   <%else%>

@@ -12,9 +12,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
   new-status={{{ [<new-status>] }}}
   new-project={{{ [<new-project>] }}}
   target-tiddler={{{ [<target>] }}}
-  target-field={{{ [<kind>match[item]then[]else<new-link-field>] }}}
-  target-mode={{{ [<kind>match[own]then[append]else[set]] }}}
-  new-prereq={{{ [<kind>match[item]then<target>] }}}
+  target-field={{{ [<new-link-field>] }}}
+  target-mode={{{ [<kind>match[field]then[set]else<kind>] }}}
   pick-tiddler={{{ [<pick-tiddler-title>] }}}
   pick-field="hgsd-pick"
   close-state={{{ [<close-state>] }}}/>

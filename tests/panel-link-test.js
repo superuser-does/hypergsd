@@ -142,6 +142,15 @@ t("prereq-of row: created gains the calling action", JSON.stringify($tw.wiki.get
 t("prereq-of row: calling action's own list untouched", JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")), JSON.stringify(["Old dep"]));
 wiki.deleteTiddler("Fresh Dependant"); cleanTemps(); resetHost();
 
+const custom = '<$hgsd.pick-append field="related" direction="item" tiddler="Host action" id="related" new-type="action" list-filter="[tag[$:/GSD/Action]]"/>';
+params = fireFallback(custom, "Other page");
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Related action"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
+submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"]);
+t("custom reverse modal writes the explicit caller to the chosen field", wiki.getTiddlerList("Related action", "related"), ["Host action"]);
+t("custom reverse modal does not introduce a prerequisite", wiki.getTiddlerList("Related action", "gsd_prerequisites"), []);
+wiki.deleteTiddler("Related action"); cleanTemps(); resetHost();
+
 // 5. Contact field (rule retired): the created contact lands on the action and the caller flips to waiting
 const contactSrc = '<$hgsd.pick-field field="gsd_contact" list-filter="[all[tiddlers]tag[$:/GSD/Contact]]" id="contact" new-type="contact" new-status="next" gsd-status-update="yes" />';
 params = fireFallback(contactSrc, "Host action");

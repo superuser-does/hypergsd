@@ -1280,6 +1280,17 @@
       "test": "tests/naming-contract-test.js"
     },
     {
+      "id": "reverse-picker-field",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "new-prereq",
+      "target": "target-tiddler, target-field, target-mode",
+      "scope": "hgsd-create-and-add and hgsd-create-and-add-actions",
+      "handling": "review",
+      "note": "For a reverse link use target-mode=item, the caller as target-tiddler and the relationship field as target-field. For prerequisites this is gsd_prerequisites. No existing records change.",
+      "test": "tests/pick-keyboard-commit-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

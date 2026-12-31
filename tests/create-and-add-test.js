@@ -208,7 +208,7 @@ if (addBtn) {
   t("dependants: viewing tiddler's own prereqs untouched",
     JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Old dep", "Fresh Dependency"]));
 }
-// create: new action back-links the viewing title (target-field blank, new-prereq set)
+// The dependants panel supplies gsd_prerequisites as the reverse relationship field.
 wiki.addTiddler({title: DEPTEMP, "hgsd-pick": "Fresh Dependant"});
 const r10 = render(depSrc, "Host action");
 t("dependants: create button shown for typed new pick", !!r10.createBtnWidget, JSON.stringify(r10.buttons));
