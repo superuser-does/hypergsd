@@ -50,13 +50,13 @@ const collect = (c) => {
       row = decodeURIComponent((n.attributes.href || "").replace(/^#\/?/, ""));
       rows[row] = {ctxButton: false, marks: []};
     }
-    if (n.tag === "select" && (n.attributes || {}).size === "8") {
+    if ((n.attributes || {}).class === "tc-drop-down hgsd-pick-results") {
       const opts = [];
       (function g(m) {
         if (!m || typeof m !== "object") return;
         if (Array.isArray(m)) return m.forEach(g);
         if (m.isTiddlyWikiFakeDom) {
-          if (m.tag === "option") opts.push(m.attributes.value);
+          if (m.tag === "button") opts.push(m.attributes["data-pick"]);
           (m.children || []).forEach(g);
         }
       })(n);
@@ -142,7 +142,7 @@ const renderOpen = (host, listFilter, heading) => {
     typeof n.set === "string" && n.set.indexOf("$:/state/hypergsd/contextualise") === 0);
   t("rows do not share a state title", new Set(toggles.map(b => b.set)).size === toggles.length, true);
   t("reveal opened through gate", collect(c).selects.length >= 1, true);
-  t("options = both contexts + none-label", collect(c).selects[0], ["", "@out and about", "@Phone"]); // sort[] is case-insensitive
+  t("only available contexts are offered", collect(c).selects[0], ["@out and about", "@Phone"]); // sort[] is case-insensitive
 }
 
 // --- 2b. the reveal opens through the DASHBOARD CHASSIS gate as well ---
@@ -237,18 +237,16 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   // fresh row (section 3 left @Phone/@out and about on it), fresh temp, fresh states
   wiki.deleteTiddler("B open"); wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
   let {w, state, pop, temp} = renderOpen("GSD/Test");
-  const sw = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$select" && String(n.getAttribute("size")) === "8").pop();
-  sw.domNodes[0].value = "@Phone";
-  sw.handleChangeEvent({});
+  const sw = require("./lib/picker").results(w);
+  require("./lib/picker").pick(sw, "@Phone");
   t("instant commit: option pick appends the tag", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
-  t("instant commit: pick temp cleared for the next pick (append-kind semantics)", wiki.getTiddler(temp).fields["hgsd-pick"], "");
+  t("instant commit: draft removed as for Add and Enter", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
   // fine setting off: option pick is temp-only again (the Add button remains the commit path)
   wiki.addTiddler({title: "$:/config/hypergsd/picker-instant-commit/fine", text: "false"});
   wiki.deleteTiddler("B open"); wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
   ({w, state, pop, temp} = renderOpen("GSD/Test"));
-  const sw4 = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$select" && String(n.getAttribute("size")) === "8").pop();
-  sw4.domNodes[0].value = "@Phone";
-  sw4.handleChangeEvent({});
+  const sw4 = require("./lib/picker").results(w);
+  require("./lib/picker").pick(sw4, "@Phone");
   t("setting off: option pick leaves tags untouched", wiki.getTiddler("B open").fields.tags.indexOf("@Phone"), -1);
   t("setting off: pick still written for the buttons", wiki.getTiddler(temp).fields["hgsd-pick"], "@Phone");
   wiki.deleteTiddler("$:/config/hypergsd/picker-instant-commit/fine"); // shadow default true returns
@@ -261,7 +259,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
 {
   const {w, c, state, pop, temp} = renderOpen("GSD/Test");
   const {selects} = collect(c);
-  t("own contexts excluded from options", selects[0], [""]);
+  t("no menu when all contexts are assigned", selects, []);
   // typed unknown name -> create button appears; firing it creates + registers + applies
   wiki.addTiddler({title: temp, "hgsd-pick": "  Brand new ctx  "});
   w.refresh({[temp]: {modified: true}});
@@ -324,6 +322,7 @@ const pills = (vars) => {
 // permanently and the reveal could never open — contextualise buttons looked
 // dead on project pages while the same rows worked on dashboards.) ---
 {
+  wiki.addTiddler({title: "@Workshop", tags: ["GSD/Contexts"]});
   const body = '<$list filter="[[B open]]"><$transclude $variable="hgsd-item" /></$list>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"),
     {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
@@ -339,10 +338,9 @@ const pills = (vars) => {
     n.getAttribute("tiddler").indexOf("$:/temp/hypergsd/add-context-") === 0).pop();
   wiki.addTiddler({title: et.getAttribute("focusPopup"), text: "(0,0,1,1)"});
   w.refresh({[et.getAttribute("focusPopup")]: {modified: true}});
-  let selects = 0;
-  (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
-    if(n.isTiddlyWikiFakeDom) { if(n.tag === "select") selects++; (n.children||[]).forEach(f); } })(c);
-  t("alias-path row unfreezes on its state change (project-page rows)", selects >= 1, true);
+  t("alias-path row unfreezes on its state change (project-page rows)",
+    require("./lib/picker").results(w).map(button => button.getAttribute("data-pick")), ["@Workshop"]);
+  wiki.deleteTiddler("@Workshop");
   wiki.deleteTiddler(toggle.set);
   wiki.deleteTiddler(et.getAttribute("focusPopup"));
   wiki.deleteTiddler(et.getAttribute("tiddler"));

@@ -67,14 +67,14 @@ const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { v
   t("modal: box appears live on keystroke refresh", boxes(m.c).length, 1);
 }
 
-// 5. Realm pill: the small icon beside the pill, live through the modal gate (the gsd-new-realm-name prefix run)
+// 5. The realm name is a pick-append draft, not a stored realm tiddler.
 {
   resetFixtures(wiki);
-  wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
   const m = renderModal();
-  t("realm: pill flow open, no warning yet", icons(m.c).length, 0);
-  wiki.addTiddler({title: "$:/temp/hypergsd/creation/realm-name", text: "Half [time"});
-  m.w.refresh({"$:/temp/hypergsd/creation/realm-name": {title: "$:/temp/hypergsd/creation/realm-name"}});
+  const draft = "$:/temp/hypergsd/add-realm-$:/temp/hypergsd/creation/state";
+  t("realm: no warning before typing", icons(m.c).length, 0);
+  wiki.addTiddler({title: draft, "hgsd-pick": "Half [time"});
+  m.w.refresh({[draft]: {modified: true}});
   t("realm: icon appears through the gate on refresh", [icons(m.c).length, boxes(m.c).length], [1, 0]);
   t("realm: icon tooltip carries the substituted message", (icons(m.c)[0].attributes || {}).title, MESSAGE);
 }

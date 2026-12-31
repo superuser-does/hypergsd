@@ -3,13 +3,13 @@ title: Capture sidebar hooks
 tags: Documentation [[HyperGSD API]]
 
 ! Summary
-Add an entry to the capture sidebar: a "new (thing)" button, a defaults control (a labelled line such as //Default context://), or any other line.
+Add an entry to the capture sidebar: a "new (thing)" button, a defaults control (a labelled line such as //Default contexts://), or any other line.
 
 ! Detail
 The capture sidebar renders its entries — the members of `$:/tags/hypergsd/Capture` — grouped into numbered portions, one line per member; a member's `Portion/<n>` tag names its portion (numbers only; an untagged member lands in Portion/1). The shipped portions:
 
 ;Portion/1
-:Capture defaults — the shipped members are the //Default realm:// picker (core) and the //Default context:// select, each member owning both its label and its control.
+:Default realms (core) and Default contexts (Contexts plugin) both use [[$hgsd.pick-tags|hgsd.pick-tags widget]]. Select + to open and focus the input. Select × beside a pill to remove that default. Both pickers offer candidates independently of the Review selection.
 ;Portion/2
 :The common new-item buttons: new action, new project, new reference.
 ;Portion/3
@@ -22,4 +22,4 @@ A button is usually a single `<$hgsd.new-button>` invocation with its own `lingo
 Within-portion order is the engine's tag-list order — the tag list's `list` field first, then member `list-before`/`list-after` pins (the new-reference button pins itself after the core new-project button), then engine order; a user-level `list` field (written by the drag list below) overrides the pins. Order and visibility are configured in Settings → Sidebar: one drag list for the whole tab, a numeric Portion picker on every row (pick a number in use, or the next-free number it offers to start a fresh portion), and the checkbox hides an entry — `$:/config/hypergsd/Capture/visibility/<title>`, default show. The review sidebar works the same way over `$:/tags/hypergsd/Review`.
 
 ! Best Practice
-Give a new-item button a `gsd-type` matching a `$:/tags/hypergsd/Types` tag-list member, and inherit the defaults by passing no `gsd-project`/`gsd-realm` — the capture sidebar's effective context/realm flow through `$hgsd.new-button`'s inheritance. Pick the portion that matches how common the item is, or claim any free number of your own.
+Capture stores the defaults in [[Fields and State]]. The new-item modal shows them as pills. Removing a pill there changes only that draft. On submission, [[Inheritance|Inheritance (API)]] also collects tags from the caller. Give a new-item button a `gsd-type` matching a `$:/tags/hypergsd/Types` member and omit `gsd-realm` to leave realm selection to Capture.

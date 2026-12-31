@@ -99,24 +99,23 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
   & .hgsd-capture {
     padding-inline: 0.75em;
   }
-  & fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-  }
 }
 
-.hgsd-modal-attributes {
+.hgsd-panel-fieldset fieldset,
+.hgsd-modal-attributes,
+.hgsd-modal-attributes fieldset,
+.hgsd-plain-fieldset {
   border: 0;
   padding: 0;
   margin: 0;
   min-width: 0;
-  & fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
+}
+
+.hgsd-modal-attributes .hgsd-capture {
+  row-gap: 0.6rem;
+  /* Section gaps already separate the controls, including those wrapped in paragraphs. */
+  & > div > p {
+    margin-block: 0;
   }
 }
 
@@ -148,13 +147,6 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
   }
 }
 
-/* Naked fieldset: strips the browser's default border box. Two surfaces group
-   controls this way — the field editors' edit state (fills the flex row) and
-   the Fragments tab's per-row configuration strip (stacks its lines). */
 .hgsd-plain-fieldset {
-  border: none;
-  padding: 0;
-  margin: 0;
   flex: 1 1 0;
-  min-width: 0;
 }

@@ -26,8 +26,8 @@ const picker = render(null, {text: '<$hgsd.pick id="test" tiddler="Host" field="
 
 function check(label, expected) {
   t(label + ": list order", findByClass(list.c, "gsd-list-item-title").map(textOf), expected);
-  const options = findByTag(picker.c, "option").map(option => option.attributes.value);
-  t(label + ": picker order", options, ["", ...expected.slice().sort()]);
+  const options = findByTag(picker.c, "button").map(button => button.attributes["data-pick"]).filter(value => value !== undefined);
+  t(label + ": picker order", options, expected.slice().sort());
 }
 function select(label, realms, expected) {
   if (realms === undefined) wiki.deleteTiddler(selection);

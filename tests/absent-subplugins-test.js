@@ -33,7 +33,7 @@ t("type tag list has no contact member", wiki.filterTiddlers("[all[shadows+tiddl
 wiki.addTiddler({title: "Host", text: "x"});
 const cap = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/capture-sidebar" />');
 t("capture sidebar hides the new-contact entry", cap.text.indexOf("new contact") === -1, cap.text.slice(0, 80));
-t("capture sidebar keeps the main entries", ["new action", "new project", "Default realm:"]
+t("capture sidebar keeps the main entries", ["new action", "new project", "Default realms:"]
   .every(s => cap.text.indexOf(s) !== -1));
 
 // 3. modal: no contact section; creation of an action works without it
@@ -84,7 +84,7 @@ t("type tag list has no context member", wiki.filterTiddlers("[all[shadows+tiddl
 t("GSD/Contexts page absent", !wiki.getTiddler("GSD/Contexts"));
 const capCtx = render('<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/sidebar/capture-sidebar" />');
 t("capture sidebar hides the new-context entry", capCtx.text.indexOf("new context") === -1);
-t("capture sidebar has no Default context line", ["Default context:", "Default realm:", "new action", "new project"]
+t("capture sidebar has no Default context line", ["Default contexts:", "Default realms:", "new action", "new project"]
   .map(x => capCtx.text.indexOf(x) !== -1), [false, true, true, true]);
 t("modal sections have no context", wiki.filterTiddlers("[all[shadows+tiddlers]tag[$:/tags/hypergsd/ModalTemplate]]")
   .every(x => x.indexOf("modal/context") === -1));

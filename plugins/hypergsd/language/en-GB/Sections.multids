@@ -41,9 +41,9 @@ Status/next: next
 Status/waiting: waiting
 Status/future: future
 Status/active: active
-Realm/Caption: Realm
-Realm/Description: Set the item's realm
-Realm/Label: Realm:
+Realm/Caption: Realms
+Realm/Description: Choose the item's realms
+Realm/Label: Realms:
 Realm/None: -- no realm --
 Realm/New: -- new realm --
 Type/Caption: Type

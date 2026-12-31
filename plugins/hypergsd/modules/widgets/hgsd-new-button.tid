@@ -44,7 +44,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-new-button
     <%endif%>
     <!-- Inherit realm from parent tiddler only if user hasn't explicitly set one -->
     <%if [<gsd-realm>!is[blank]] %>
-      <%if [[$:/state/hypergsd/creation/default-realm]!has[text]] %>
+      <%if [[$:/state/hypergsd/creation/default-realm]!has[text]!has[list]] %>
         <%if [[$:/temp/hypergsd/creation/state]!has:field[hgsd-realm]] %>
           <$action-setfield $tiddler="$:/temp/hypergsd/creation/state" hgsd-realm=<<gsd-realm>> />
         <%endif%>

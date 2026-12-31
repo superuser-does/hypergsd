@@ -935,13 +935,13 @@ wiki.deleteTiddler("A delegated");
   // unlisted sub-plugin members in engine registration order)
   check("settings: capture drag list = all eight entries (caption -- description) in tag-list order",
     rowsOf("new action").map(s => s.replace(/[0-9]+$/, "")), [
-    "Default realm – The realm inherited by new items created in the capture sidebar",
+    "Default realms – The realms inherited by new items created in the capture sidebar",
     "new action – Add a new action",
     "new project – Add a new project",
     "new reference – Add new reference",
     "Realm note – The small-print hint about creating new realms",
     "new contact – Add a new contact",
-    "Default context – The context inherited by new items created in the capture sidebar",
+    "Default contexts – The contexts inherited by new items created in the capture sidebar",
     "new context – Add new context"
   ]);
   check("settings: every capture row carries the numeric Portion picker (options 1-5, no band labels)",

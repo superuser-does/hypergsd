@@ -3,6 +3,12 @@ description: {{$:/language/hypergsd/Sidebar/Capture/DefaultRealm/Hint}}
 tags: $:/tags/hypergsd/Capture $:/tags/hypergsd/Capture/Portion/1
 title: $:/plugins/yan/hypergsd/ui/sidebar/capture/default-realm
 
-\procedure lingo-base() $:/language/hypergsd/Sidebar/
-
-<<lingo Capture/DefaultRealm/Label>><$hgsd.realm-picker state-tiddler="$:/state/hypergsd/creation/default-realm" />
+\whitespace trim
+<!-- Keep an existing text default intact, including names containing spaces. -->
+<$let defaults="$:/state/hypergsd/creation/default-realm">
+  <$hgsd.pick-tags tiddler=<<defaults>> field="list" id="default-realm"
+    editor-state="$:/temp/hypergsd/edit-default-realms"
+    label={{$:/language/hypergsd/Sidebar/Capture/DefaultRealm/Label}}
+    tag-filter=<<hgsd-realm-names>> tag-prefix="$:/GSD/Realm/" search-mode="title" realm-scope=""
+    initial-tags={{{ [<defaults>get[text]!match[NoRealm]!match[none]format:titlelist[]] }}} initial-field="text"/>
+</$let>

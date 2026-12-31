@@ -3,13 +3,11 @@ description: {{$:/language/hypergsd/Sidebar/Capture/DefaultContext/Hint}}
 tags: $:/tags/hypergsd/Capture $:/tags/hypergsd/Capture/Portion/1
 title: $:/plugins/yan/hypergsd-contexts/ui/sidebar/capture/default-context
 
-\procedure lingo-base() $:/language/hypergsd/Sidebar/
-
-<label>
-<<lingo Capture/DefaultContext/Label>><$select tiddler="$:/state/hypergsd/creation/default-context" default="">
-  <option value=""><<lingo Capture/NoContext>></option>
-  <$list filter="[tag[GSD/Contexts]!is[draft]]">
-    <option value=<<currentTiddler>>><$view field="title" /></option>
-  </$list>
-</$select>
-</label>
+\whitespace trim
+<$let defaults="$:/state/hypergsd/creation/default-context">
+  <$hgsd.pick-tags tiddler=<<defaults>> field="list" id="default-context"
+    editor-state="$:/temp/hypergsd/edit-default-contexts"
+    label={{$:/language/hypergsd/Sidebar/Capture/DefaultContext/Label}}
+    tag-filter="[tag[GSD/Contexts]]" new-type="context" realm-scope=""
+    initial-tags={{{ [<defaults>get[text]tag[GSD/Contexts]format:titlelist[]] }}} initial-field="text"/>
+</$let>

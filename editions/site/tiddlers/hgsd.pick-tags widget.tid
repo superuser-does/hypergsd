@@ -1,0 +1,53 @@
+caption: $hgsd.pick-tags
+title: hgsd.pick-tags widget
+tags: Documentation [[HyperGSD API]]
+
+Use `$hgsd.pick-tags` to edit a list of names as removable tag pills. Select a pill to see the items carrying that tag. Select its × to remove it from the list. Neither action deletes a tiddler.
+
+This widget shares its input row with [[$hgsd.pick-append|hgsd.pick-append widget]]. It excludes those selections from the results. It writes to the field you specify, not directly to the item's `tags` unless you choose that field.
+
+! Attributes
+
+|!Attribute |!Default |!Description |
+|tiddler |— |Tiddler holding the list. Pass the target explicitly. |
+|field |— |Title-list field. A name containing spaces is one entry. |
+|id |— |Unique picker identifier on this host. |
+|label |— |Visible caption and accessible name of the input. |
+|tag-filter |— |Filter returning candidate names in the same form as the stored list. |
+|tag-prefix |(blank) |Prefix for the full tag title. The list, pills and `tag-filter` use short names. A prefix does not decide whether to create a tiddler. |
+|new-type |(blank) |Leave blank to add names without creating tiddlers. Supply a registered type to create missing tiddlers under the full tag title. |
+|search-mode |`extended` |Use `title` to search names alone. |
+|realm-scope |`[subfilter<hgsd-realm-selection>]` |Scope candidates as in [[$hgsd.pick|hgsd.pick widget]]. Pass `""` for all realms. |
+|editor-state |(blank) |Leave blank for an always-visible input. Otherwise supply a state tiddler. The + button sets its `text` to `open` and focuses the input. Adding a selection closes it. |
+|initial-tags |(blank) |Title list to show alongside the entries in `field`, without first writing them to the target. |
+|initial-field |(blank) |Field on `tiddler` to blank when an initial pill is removed. The remaining selections are written to `field`. See below. |
+
+With `new-type` set, an existing title must match `tag-filter` and must not be a draft. For example, typing the title of an ordinary note into either context box leaves the text available to edit. Neither Add nor Enter can turn that note into a context.
+
+! Realm names
+
+This example stores `Work` and `[[Shared space]]` in a temporary list. The `Work` pill opens the items tagged `$:/GSD/Realm/Work`, not those tagged `Work`. Adding a name does not create a realm tiddler.
+
+```
+<$hgsd.pick-tags tiddler="$:/temp/example/realms" field="list"
+  id="example-realms" label="Realms:"
+  tag-filter="[all[tags]removeprefix[$:/GSD/Realm/]]"
+  tag-prefix="$:/GSD/Realm/" search-mode="title" realm-scope=""/>
+```
+
+! Context titles
+
+With [[HyperGSD Contexts|$:/plugins/yan/hypergsd-contexts]] installed, this example starts with a + button. Accepting a new name creates a context tiddler and adds its title to the list.
+
+```
+<$hgsd.pick-tags tiddler="$:/temp/example/contexts" field="list"
+  id="example-contexts" label="Contexts:"
+  tag-filter="[tag[GSD/Contexts]]" new-type="context"
+  editor-state="$:/temp/example/edit-contexts"/>
+```
+
+! Initial selections
+
+Supply `initial-tags` and `initial-field` together. Derive the initial list so that it stops supplying defaults once `initial-field` is present but blank. Otherwise the removed pill will reappear on refresh.
+
+For example, the modal shows the [[Capture defaults|Capture sidebar hooks]] without copying them into every draft. Removing one default keeps the others on the draft and leaves Capture unchanged. [[Inheritance|Inheritance (API)]] can still add tags from the caller on submission.

@@ -18,7 +18,7 @@ A context describes where or how an action happens. Unlike the other types, cont
 !! Field Variables
 
 | !Field | !Values | !Note |
-|gsd_context |''Title list of context tiddlers'' |The modal's selected contexts, stored on `$:/temp/hypergsd/creation/state`. Created items carry the context titles as tags, not as a `gsd_context` field. |
+|gsd_context |''Title list of context tiddlers'' |Context choices on `$:/temp/hypergsd/creation/state`. The modal also shows applicable [[Capture defaults|Capture sidebar hooks]]. [[Inheritance|Inheritance (API)]] writes tags to the new item, not a `gsd_context` field. |
 
 !! UI Controls
 

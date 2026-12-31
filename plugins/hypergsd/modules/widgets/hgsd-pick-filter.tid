@@ -22,17 +22,15 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-filter
       </$button>
     </span>
   </$list>
-  <$keyboard class="hgsd-print-hide" key="((input-accept))" actions="""<$transclude $variable="hgsd-add-filter-selection"/>""">
+  <span class="hgsd-print-hide">
     <$hgsd.pick
       tiddler=<<pick-tiddler>>
       id=<<id>>
       list-filter=<<list-filter>>
-      none-label={{{ [<language-base>addsuffix[/Choose]get[text]] }}}
-      search-mode="extended"
-      commit-kind="append"
-      commit-tiddler=<<selection-title>>
-      commit-field="list"/>
-  </$keyboard>
+      search-mode="extended">
+      <<hgsd-add-filter-selection>>
+    </$hgsd.pick>
+  </span>
   <$button class="hgsd-print-hide" actions="""<$transclude $variable="hgsd-add-filter-selection"/>""">
     <$text text={{{ [<language-base>addsuffix[/Add]get[text]] }}}/>
   </$button>

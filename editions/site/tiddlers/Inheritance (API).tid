@@ -26,8 +26,10 @@ Field values are the attribute sections' responsibility at pick time.
 !! Shipped members
 
 * `HyperGSD` — ''tag inheritance'': the caller's tags flow onto the new item, except `$:/`-prefixed system tags and registered [[type tags|Type tag list]]. For example, the non-system type tag `GSD/Contexts` is not copied from a context tiddler. A blank caller contributes nothing. Users can turn this off in Settings → Behaviour (`$:/config/hypergsd/creation/inherit-informal-tags`); realm and context rules are unaffected.
-* `HyperGSD` — ''realm tags'': the modal's effective-realm state (NoRealm/none guards; a typed new-realm name wins) plus the caller's realm tags, unique.
-* `HyperGSD-Contexts` — ''context tags'': the modal's selected contexts, the effective-context state and the caller's context tags, validated as contexts, for types that take contexts.
+* `HyperGSD` — ''realm tags'': combine the modal's realm names with any applicable Capture defaults, prefix them with `$:/GSD/Realm/` and include the caller's realm tags once each.
+* `HyperGSD-Contexts` — ''context tags'': combine the selected contexts, applicable defaults and caller's contexts. Only titles tagged `GSD/Contexts` qualify. This rule skips contexts, references and contacts.
+
+[[Capture defaults|Capture sidebar hooks]] are starting choices, not mandatory tags. Removing an initial pill in the modal suppresses that default for the current draft only. The caller's tags are collected independently, so an item can still inherit the same tag from its caller.
 
 [[List creation buttons|Procedures and Globals]] can supply editable defaults when the modal opens. The inheritance rules are separate and run only on submit.
 

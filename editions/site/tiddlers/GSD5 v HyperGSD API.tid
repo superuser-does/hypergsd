@@ -21,7 +21,7 @@ A side-by-side of the two plugins' extension surfaces, for content migrating fro
 |GSD5 |~HyperGSD |h
 |`<$complete>` (JS) |row checkboxes + `hgsd-handle-click` (delegated; stamps `gsd_comp_date`, clears on un-check, promotes dependants) |
 |`<$convert>` |`<$hgsd.convert>` (tag swap; clears `gsd_prerequisites`) |
-|— |`<$hgsd.realm-picker>` (bound realm select for sub-plugins) |
+|— |[[$hgsd.pick-tags|hgsd.pick-tags widget]] for realm names and contexts |
 |`<$gsdtiddler>` new-item button |`<$hgsd.new-button>` (adds `gsd-context`, `gsd-realm`) |
 |`<$prereq>` JS select |`<$hgsd.pick-append>` popup pickers on the `gsd_prerequisites` list field |
 |— |`<$refresh>` freeze gate (performance architecture absent in GSD5) |

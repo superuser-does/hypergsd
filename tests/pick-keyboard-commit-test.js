@@ -1,7 +1,6 @@
 // pick-keyboard-commit: the keyboard create-vs-commit fork of the pick family
 // ($hgsd.pick-append both directions, $hgsd.pick-field empty and editing states).
-// Fires the keyboard widget's actions string directly (invokeActionString), the
-// canonical fakeDOM equivalent of pressing the bound key (Enter by default).
+// The core keyboard widget supplies the shortcut descriptor to its action dispatcher.
 const $tw = require("/home/yan/tiddlywiki/tw5source/boot/boot.js").TiddlyWiki();
 $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw.boot.startup();
 global.$tw = $tw;
@@ -26,7 +25,7 @@ const fireKey = (w) => {
   (function f(n){ if(!n||keyboardWidget) return; if(Array.isArray(n)) return n.forEach(f);
     const p = n.parseTreeNode; if(p && p.tag === "$keyboard") { keyboardWidget = n; return; } if(n.children) n.children.forEach(f); })(w.children);
   if (!keyboardWidget) throw new Error("no $keyboard found");
-  keyboardWidget.invokeActionString(keyboardWidget.getAttribute("actions"), keyboardWidget, {type: "keydown"});
+  require("./lib/picker").accept(keyboardWidget);
 };
 
 const pickOf = (tmp) => (wiki.getTiddler(tmp) || {fields: {}}).fields["hgsd-pick"];
@@ -88,6 +87,23 @@ setPick(DEPTEMP, "Plain target");
 fireKey(render(depSrc, "Host action").w);
 t("item/existing: picked tiddler gained the viewing title", list("Plain target", "gsd_prerequisites") === JSON.stringify(["Host action"]), list("Plain target", "gsd_prerequisites"));
 t("item/existing: pick cleared", pickOf(DEPTEMP) === undefined);
+
+// A picker can be displayed on a different tiddler from the target it links.
+const indirect = '<$hgsd.pick-append direction="item" tiddler="Host action" id="dependant" field="gsd_prerequisites" list-filter="[tag[$:/GSD/Action]]"/>';
+for (const method of ["Enter", "Add"]) {
+  const title = "Indirect " + method;
+  wiki.addTiddler({title, tags: ["$:/GSD/Action"]});
+  setPick(DEPTEMP, title);
+  const {w} = render(indirect, "Other host");
+  if (method === "Enter") {
+    fireKey(w);
+  } else {
+    const {click, addButton} = require("./lib/picker");
+    click(addButton(w));
+  }
+  t(method + " links the explicit target", wiki.getTiddlerList(title, "gsd_prerequisites"), ["Host action"]);
+  t(method + " clears the draft", pickOf(DEPTEMP) === undefined);
+}
 
 // ---------------------------------------------------------------------------
 // 6. pick-field empty state: typed non-existent pick -> created and SET (modal-style)

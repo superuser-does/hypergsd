@@ -1,9 +1,8 @@
 title: $:/language/hypergsd/Widgets/
 
 # Cross-area lingo
-NoneOption: -- none --
 PickNoGroup: (none)
-EditPlaceholder: type to change / leave blank to clear
+EditPlaceholder: press Enter to clear
 Change: change
 New/Hint: new
 AddNewPrefix: Add new
@@ -16,5 +15,4 @@ CreateChange/HintB: and change it
 CreateChange/LabelA: create&#x20;
 CreateChange/LabelB: &#x20;and change
 NewButtonDefault: New ~HyperGSD Tiddler
-RealmPickerNone: -- no realm --
 RealmWarning/Hint: Outside your realm selection

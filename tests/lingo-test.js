@@ -79,7 +79,7 @@ const fams = {
   "$:/language/hypergsd/Convert/": 5, "$:/language/hypergsd/Lists/": 92,
   "$:/language/hypergsd/Dashboards/": 28, "$:/language/hypergsd/Toolbar/": 12,
   "$:/language/hypergsd/Sidebar/": 42, "$:/language/hypergsd/NewItem/": 5,
-  "$:/language/hypergsd/Widgets/": 17,
+  "$:/language/hypergsd/Widgets/": 15,
 };
 for (const fam in fams) check("family count " + fam.split("/")[3].toLowerCase(), famCount(fam), fams[fam]);
 
@@ -92,7 +92,7 @@ check("sub Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capt
 check("ticklers Sections keys", wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Label"), "Reminder date:");
 check("ticklers Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/Ticklers/Upcoming"), "Upcoming ticklers");
 check("ticklers shift lingo pairs", [wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Shift/Week/Short"), wiki.getTiddlerText("$:/language/hypergsd/Sections/Tickler/Shift/Week/Hint")], ["+w", "Add 7 days"]);
-check("sub Context Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/DefaultContext/Label"), "Default context:&#x2004;");
+check("sub Context Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/DefaultContext/Label"), "Default contexts:");
 check("sub Context Sections keys", wiki.getTiddlerText("$:/language/hypergsd/Sections/Context/Label"), "Context:");
 check("references Settings keys", wiki.getTiddlerText("$:/language/hypergsd/Settings/References/Placement/Caption"), "Reference tiddlers");
 check("references Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/Add/Reference"), "add new reference");
@@ -113,7 +113,7 @@ check("own-prereq warning text resolves", /pre-requisites/.test(wiki.getTiddlerT
 const review = render("$:/plugins/yan/hypergsd/ui/sidebar/review-sidebar");
 check("review sidebar renders", [review.includes("Select realms:"), review.includes("Actions waiting"), review.includes("Cleanup")], [true, true, true]);
 const capture = render("$:/plugins/yan/hypergsd/ui/sidebar/capture-sidebar");
-check("capture sidebar renders", [capture.includes("Default context:"), capture.includes("Default realm:"), capture.includes("new action"), capture.includes("new contact"), capture.includes("create a new realm")], [true, true, true, true, true]);
+check("capture sidebar renders", [capture.includes("Default contexts:"), capture.includes("Default realms:"), capture.includes("new action"), capture.includes("new contact"), capture.includes("add a new realm")], [true, true, true, true, true]);
 
 // 9. Global-tagged widget defaults: full-path transclusions resolve (create-and-add label, convert button)
 wiki.addTiddler({title: "Lingo host", tags: ["$:/GSD/Action"], gsd_complete: "false", gsd_status: "next"});

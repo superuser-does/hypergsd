@@ -19,7 +19,7 @@ Content becomes the button label.
 |gsd-project |Project title to preselect |
 |gsd-contact |Contact title to preselect |
 |gsd-context |One context tiddler title to add to the modal's selected contexts |
-|gsd-realm |Realm name without `$:/GSD/Realm/`; seeds the effective realm only when it is unset |
+|gsd-realm |One unprefixed realm name. Seeds `hgsd-realm` only if Capture has neither a `text` nor a `list` default and the draft lacks that field. Caller tags are inherited separately. |
 |gsd-status-update |`yes` sets a calling action to `waiting` or a calling project to `future` on modal creation. Default: `no`. |
 |gsd-calling-tiddler |Title of the invoking tiddler; blank = the tiddler the button renders in. Resolves the Inheritance rules' caller harvest (realms, informal tags) and the AfterCreation rules |
 |class, style, role, tooltip |Forwarded to the button. |

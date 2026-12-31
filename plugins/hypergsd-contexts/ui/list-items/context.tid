@@ -6,7 +6,7 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
 
 \whitespace trim
 \procedure hgsd-contextualise-add()
-<!-- Read at click time by the Add button only (Enter rides the keyboard transclusion below). tm-add-tag with an empty param would add an empty tag, so the guard is required (unlike the prereq picker's self-guarding listops). -->
+<!-- tm-add-tag with an empty param would add an empty tag, so the guard is required (unlike the prereq picker's self-guarding listops). -->
 <$let picked-context={{{ [<pick-temp>get[hgsd-pick]trim[]] }}}>
 <%if [<picked-context>!match[]] %>
 <$fieldmangler tiddler=<<currentTiddler>>>
@@ -45,20 +45,15 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
     <div class="hgsd-sizer-droplist">
       <div>
         <!-- Option-click appends the tag instantly (the picker-instant-commit setting gates it; coarse pointers default off and fall back to the buttons). Duplicate-safe by the candidate filter: a context drops out of the list the moment it lands on the row, so the append never re-adds. Enter in the picker input adds the picked context (prereq picker pattern); the transcluded procedure carries the guard — control flow inside a bare actions string is silently ignored. -->
-        <$keyboard key="enter" actions="""<$transclude $variable="hgsd-contextualise-add" $fillignore="yes" />""">
           <$hgsd.pick
             tiddler=<<pick-temp>>
             field="hgsd-pick"
             list-filter="[tag[GSD/Contexts]] -[all[current]tags[]]"
-            none-label={{$:/language/hypergsd/Lists/Contextualise/Choose}}
             id={{{ [[contextualise-]addsuffix<current-group>addsuffix[-]addsuffix<list-scope>] }}}
             search-mode="title"
-            focus="yes"
-            realm-scope=""
-            commit-kind="append"
-            commit-tiddler=<<currentTiddler>>
-            commit-field="tags"/>
-        </$keyboard>
+            realm-scope="" editor-state=<<state>>>
+            <<hgsd-contextualise-add>>
+          </$hgsd.pick>
       </div>
       <div>
         <$button tooltip={{$:/language/hypergsd/Lists/Contextualise/Hint}}>
