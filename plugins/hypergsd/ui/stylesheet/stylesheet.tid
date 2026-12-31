@@ -64,7 +64,7 @@ type: text/css
 
 .tc-drop-down.hgsd-pick-results {
   min-inline-size: min(16rem, 80vw);
-  max-inline-size: min(28rem, 80vw);
+  max-inline-size: min(80ch, 80vw);
   & .hgsd-pick-pane {
     max-block-size: min(20rem, 45vh);
   }
@@ -89,7 +89,9 @@ type: text/css
 
 .hgsd-sizer-select {
   flex: 1 1 0;
-  min-width: 0;
+  field-sizing: content;
+  min-inline-size: min(24ch, 55vw);
+  max-inline-size: min(80ch, 55vw);
 }
 
 .hgsd-tag-entries,
