@@ -1291,6 +1291,28 @@
       "test": "tests/pick-keyboard-commit-test.js"
     },
     {
+      "id": "picker-ungrouped-heading",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "none-group-label",
+      "target": "ungrouped-heading",
+      "scope": "$hgsd.pick and $hgsd.pick-field",
+      "handling": "review",
+      "note": "The heading for results without a group still defaults to the translated (none).",
+      "test": "tests/pick-select-test.js"
+    },
+    {
+      "id": "filter-picker-inputs",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "selection-title, language-base",
+      "target": "selection-tiddler, lingo-base",
+      "scope": "$hgsd.pick-filter",
+      "handling": "review",
+      "note": "Keep the selection tiddler title. Include the trailing slash in the Lingo prefix. The selection stays in list and the draft stays on pick-tiddler.",
+      "test": "tests/pick-select-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

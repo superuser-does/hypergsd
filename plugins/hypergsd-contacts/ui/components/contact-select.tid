@@ -7,6 +7,6 @@ hgsd-refresh-whitelist: [prefix[$:/state/popup/pick-contact-filter]] [prefix[$:/
 <$hgsd.pick-filter
   id="contact-filter"
   list-filter="[tag[$:/GSD/Contact]]"
-  selection-title="$:/config/hypergsd/filters/contacts"
+  selection-tiddler="$:/config/hypergsd/filters/contacts"
   pick-tiddler="$:/temp/hypergsd/contact-filter/pick"
-  language-base="$:/language/hypergsd/Lists/ContactFilter"/>
+  lingo-base="$:/language/hypergsd/Lists/ContactFilter/"/>

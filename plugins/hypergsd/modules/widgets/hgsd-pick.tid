@@ -101,7 +101,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
     <%if [<group-by>!match[]] %>
       <$let group={{{ [<result>get<group-by>] }}} previous={{{ [(results)before<result>get<group-by>] }}}>
         <%if [<position-first>match[yes]] [<group>!match<previous>] %>
-          <div class="tc-prompt"><small><$text text={{{ [<group>!match[]else<none-group-label>] }}}/></small></div>
+          <div class="tc-prompt"><small><$text text={{{ [<group>!match[]else<ungrouped-heading>] }}}/></small></div>
         <%endif%>
       </$let>
     <%endif%>
@@ -137,9 +137,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 </$let>
 \end
 
-\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", group-by:"", none-group-label:"", id:"", search-mode:"title", realm-scope:"[subfilter<hgsd-realm-selection>]", editor-state:"")
+\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", group-by:"", ungrouped-heading:"", id:"", search-mode:"title", realm-scope:"[subfilter<hgsd-realm-selection>]", editor-state:"")
 <!-- Siblings share a qualification chain. The popup gate needs the picker id and host, independently of the write target. -->
-<$let none-group-label={{{ [<none-group-label>!match[]else{$:/language/hypergsd/Widgets/PickNoGroup}] }}}>
+<$let ungrouped-heading={{{ [<ungrouped-heading>!match[]else{$:/language/hypergsd/Widgets/PickNoGroup}] }}}>
 <$let pop={{{ [[$:/state/popup/pick-]addsuffix<id>addsuffix[-]addsuffix<currentTiddler>] }}}>
 <$set name="realm-scope-filter" value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
   <$transclude $variable="hgsd-pick-ui" $fillignore="yes"/>

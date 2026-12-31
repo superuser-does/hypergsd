@@ -57,7 +57,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
         tiddler=<<pick-tiddler-title>>
         list-filter=<<list-filter>>
         group-by=<<group-by>>
-        none-group-label=<<none-group-label>>
+        ungrouped-heading=<<ungrouped-heading>>
         search-mode=<<search-mode>>
         placeholder={{{ [<edit-placeholder>!match[]else{$:/language/hypergsd/Widgets/EditPlaceholder}] }}}
         realm-scope=<<realm-scope>>
@@ -83,7 +83,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     tiddler=<<pick-tiddler-title>>
     list-filter=<<list-filter>>
     group-by=<<group-by>>
-    none-group-label=<<none-group-label>>
+    ungrouped-heading=<<ungrouped-heading>>
     search-mode=<<search-mode>>
     placeholder=<<placeholder>>
     realm-scope=<<realm-scope>>
@@ -103,7 +103,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
 </div>
 \end
 
-\widget $hgsd.pick-field(field, tiddler:"", new-button:"show", clear-button:"show", list-filter, id, label:"", group-by:"", none-group-label:"", new-type:"", new-status:"next", gsd-status-update:"no", search-mode:"title", placeholder:"", edit-placeholder:"", realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show")
+\widget $hgsd.pick-field(field, tiddler:"", new-button:"show", clear-button:"show", list-filter, id, label:"", group-by:"", ungrouped-heading:"", new-type:"", new-status:"next", gsd-status-update:"no", search-mode:"title", placeholder:"", edit-placeholder:"", realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show")
 <!-- Only the editing state accepts empty Enter as a clear. Keep the empty-state label around the input alone: wrapping the set state would make a caption click activate its clear button. -->
 <$let target={{{ [<tiddler>!match[]else<currentTiddler>] }}}>
 <$let edit-state-title={{{ [[$:/state/hypergsd/edit-]addsuffix<field>addsuffix[-]addsuffix<target>] }}}

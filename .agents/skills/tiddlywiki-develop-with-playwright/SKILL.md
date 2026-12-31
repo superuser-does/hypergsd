@@ -22,7 +22,7 @@ Compare failing assertions with intended behaviour before changing expectations.
 - In fakeDOM use `findByTag`, `findByClass`, `textOf` and `.attributes`. Element text is not aggregated; SVG fallbacks can add letters. Match by state, class or data attribute. Avoid serialising circular widget trees. `action-navigate` needs browser geometry: first verify whether navigation should occur.
 - Use `String.raw` or JSON encoding for probes. Keep pragmas first, strip `.tid` headers, include the real imports, modal variables and block mode. A pragma body is stored unparsed: render an actual invocation and run `tests/stray-markup-test.js`.
 - Pass a widget with bound variables to `wiki.filterTiddlers`; argument three is the source iterator. Inspect filter results or use `$text` for diagnostics, never render the filter string as markup. See [engine rules](../tiddlywiki-mechanics/SKILL.md) for title lists, actions and scope.
-- Lingo counts cover merged namespaces across plugins. Trace direct keys and keys built from `language-base`, suffixes and `lingo` before updating counts.
+- Lingo counts cover merged namespaces across plugins. Trace direct keys, `<<lingo …>>` calls and dynamic suffixes before updating counts. Check the visible label and the accessible name under the same local `lingo-base`, including the trailing slash. For a tooltip assembled from translated fragments, test a title equal to a fragment: ordinary filter runs drop duplicate words; `:all` preserves them.
 
 ### Picker checks
 

@@ -25,7 +25,7 @@ The `input-label` fill names the search box. The picker puts the label around th
 |list-filter |— |''Required.'' Filter producing the candidate titles; drafts are always excluded (an inline `!is[draft]` on the funnel — they inherit the base tiddler's fields and would otherwise appear mid-edit) |
 |placeholder |(blank) |Handle placeholder text |
 |group-by |(blank) |Group results by this field. The host’s group comes first and ungrouped results come last. |
-|none-group-label |`(none)` |Heading for results without a group. |
+|ungrouped-heading |`(none)` |Heading for results without a group. |
 |id |— |''Required for multi-instance correctness.'' Deterministic popup-state key; two pickers on one tiddler must differ |
 |search-mode |`title` |`title` or `extended` (adds body text and `gsd_project` to the search) |
 |editor-state |(blank) |Supply an editor state tiddler to focus the input on opening and clear the state on Escape. |
@@ -67,7 +67,7 @@ This input writes only to a temporary field. Choosing a result or typing a query
 ```
 <$hgsd.pick tiddler="$:/temp/example/project" id="example-project"
   list-filter="[tag[$:/GSD/Project]gsd_complete[false]]"
-  group-by="gsd_project" none-group-label="No group">
+  group-by="gsd_project" ungrouped-heading="No group">
   <$fill $name="input-label">Find a project:</$fill>
 </$hgsd.pick>
 ```

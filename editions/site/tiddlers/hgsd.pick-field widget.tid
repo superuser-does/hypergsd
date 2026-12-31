@@ -16,7 +16,8 @@ tags: Documentation [[HyperGSD API]]
 |list-filter |— |''Required.'' Candidate filter for the inner picker |
 |id |— |''Required.'' Unique per field within the tiddler (popup/temp state keys derive from it) |
 |label |(blank) |Label rendered above the row |
-|group-by, none-group-label |(blank) |Grouping field and heading for ungrouped results. |
+|group-by |(blank) |Field used to group results. |
+|ungrouped-heading |`(none)` |Heading for results without a group. |
 |search-mode |`title` |Use `extended` to include body text and `gsd_project`. |
 |placeholder |(blank) |Hint for the empty state, before a value has been set. |
 |edit-placeholder |`press Enter to clear` |Hint shown when the change input is empty. Pressing Enter clears the current value. |

@@ -31,7 +31,7 @@ title: Widgets
 :Edit a list as removable pills. Use short names for prefixed tags such as realms, or ordinary tiddler titles for contexts.
 
 ;[[$hgsd.pick-filter|$:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-filter]]
-:Add or remove titles in the `list` field of `selection-title`. Supply `id`, `list-filter`, `pick-tiddler` and `language-base`. A typed title must match `list-filter` and cannot be a draft. Rejected text stays in the search box for correction. The host list applies the selection.
+:The `list` field of `selection-tiddler` holds the selected titles. `pick-tiddler` holds the draft input and `id` identifies the picker. The [[Lingo base]] includes the trailing slash, for example `lingo-base="$:/language/hypergsd/Lists/ContactFilter/"`. The keys are `Filter`, `Add`, `Remove/HintA` and `Remove/HintB`. A typed title must match `list-filter` and cannot be a draft. Rejected text stays in the search box for correction. The host list applies the selection.
 
 ;[[$hgsd.tickler-shift|Ticklers]]
 :Move a reminder date by a number of days. Requires the Ticklers plugin.
