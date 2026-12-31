@@ -32,4 +32,4 @@ Tag a button `$:/tags/hypergsd/Ticklers/Shifts/Panel` for the panel or `$:/tags/
 
 Settings → ~HyperGSD → Ticklers controls the two lists independently under `$:/config/hypergsd/Ticklers/Shifts/Panel/visibility/` and `$:/config/hypergsd/Ticklers/Shifts/Alert/visibility/` followed by the member title.
 
-To render a button directly, pass `target-tiddler`, `base-date`, `days`, `label` and `tooltip` to `$hgsd.tickler-shift`. Optional parameters are `class`, `after-shift-actions` and `lingo-base` (default `$:/language/hypergsd/Sections/`).
+`$hgsd.tickler-shift` takes `target-tiddler`, `base-date`, `days`, `label` and `tooltip`. Optional parameters are `class`, `after-shift-actions` and `lingo-base` (default `$:/language/hypergsd/Sections/`). The button runs `after-shift-actions` after writing the new date and its history. If the date cannot be calculated, neither write takes place and the alert remains visible.

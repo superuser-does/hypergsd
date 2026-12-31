@@ -292,14 +292,18 @@ if (widgetButtons.length === 1) {
   t("widget shifts the date by its days parameter", fields("TK widget-target").gsd_tickler_date === midnight(13));
   t("widget records the history", JSON.stringify(historyOf("TK widget-target")) === JSON.stringify([midnight(13)]));
 }
-const badRender = render(`<$hgsd.tickler-shift target-tiddler="TK widget-target" base-date="garbage" days="3" label="x" />`);
+wiki.addTiddler({title: "TK pending alert"});
+const badRender = render(`<$hgsd.tickler-shift target-tiddler="TK widget-target" base-date="garbage" days="3" label="x" after-shift-actions="""<$action-deletetiddler $tiddler="TK pending alert"/>"""/>`);
 const badButtons = shiftButtonsOf(badRender);
 if (badButtons.length === 1) {
-  badButtons[0].invokeActions(badButtons[0], {type: "tm-generic"});
+  require("./lib/picker").click(badButtons[0]);
+  t("an invalid shift does not dismiss the alert", wiki.tiddlerExists("TK pending alert"));
+  t("an invalid shift leaves history intact", JSON.stringify(historyOf("TK widget-target")) === JSON.stringify([midnight(13)]));
   t("widget writes nothing on an unparseable base-date", fields("TK widget-target").gsd_tickler_date === midnight(13));
 } else {
   t("widget renders on an unparseable base-date", false);
 }
+wiki.deleteTiddler("TK pending alert");
 wiki.deleteTiddler("TK widget-target");
 
 const suffixSrc = x => `<$tiddler tiddler="${x}"><$transclude $tiddler="$:/plugins/yan/hypergsd-ticklers/ui/list-items/tickler" $mode="block" /></$tiddler>`;

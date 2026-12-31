@@ -1188,7 +1188,7 @@ Wikitext widgets are Global unless marked View (`$:/tags/Global/View`). The Java
 | `$hgsd.pick-filter` (View) | `id`, `list-filter`, `selection-tiddler`, `pick-tiddler`, `lingo-base` | Maintains the `list` on `selection-tiddler`; `pick-tiddler` holds the draft. The host applies the selection. Core `lingo` resolves `Filter` and `Add` under `lingo-base` (trailing slash). The removal tooltip joins `Remove/HintA`, the selected title and `Remove/HintB` as text. |
 | `$hgsd.pick-tags` | `tiddler`, `field`, `id`, `label`, `tag-filter`, `tag-prefix`, `initial-tags`, `initial-field`, `editor-state`, `new-type`, `search-mode`, `realm-scope` | Adds and removes tag names. The prefix identifies the full tag; `new-type` enables creation. |
 | `$hgsd.convert` (View) | `current-status`, `class`, `style`, `role`, `tooltip` | Confirm, clear prerequisites, retag action as project. `next` becomes `active`, otherwise `future`. |
-| `$hgsd.tickler-shift` (Ticklers) | `target-tiddler`, `base-date`, `days`, `label`, `tooltip`, `class`, `after-shift-actions`, `lingo-base` | Shift from the panel date or from today on an alert. |
+| `$hgsd.tickler-shift` (Ticklers) | `target-tiddler`, `base-date`, `days`, `label`, `tooltip`, `class`, `after-shift-actions`, `lingo-base` | Shift from the panel date or from today on an alert. An invalid date skips the writes and the callback. |
 | `$refresh` (JS) | `subfilter`, buster attributes | A match passes the entire change set to children. Changed attributes rebuild the region. |
 
 Procedures: `hgsd-handle-click` (the dispatcher), `hgsd-render-inner(hgsd-titles)`,
