@@ -1059,7 +1059,7 @@ body includes the file's trailing newline (`get[text]` on
 is EXACT string equality (core `filters/match.js`), so any comparison of a
 shadow-read value MUST append `trim[]` after `get[text]…else[...]` — e.g.
 `get[text]else[hide]trim[]match[hide]`. Same applies to values arriving via
-`{{shadow}}` attribute transclusion (`group-state`) — trim at the comparison
+`{{shadow}}` attribute transclusion — trim at the comparison
 site. State tiddlers written by checkboxes/radios/buttons carry clean values.
 **`<%if%>` has no balance validation**: an orphan `<%endif%>` or
 mismatched chain renders as literal text in the page — check
@@ -1181,7 +1181,7 @@ Wikitext widgets are Global unless marked View (`$:/tags/Global/View`). The Java
 | Widget | Params | Role |
 |---|---|---|
 | `$hgsd.list` (View) | `definition`, `refinement-filter`, `group-default`, `sort-default`, `group-enabled`, `sort-enabled`, `sort-control`, `group-control`, `organisation-options`, `add-button`, `filter-by-parent-status`, `realm-scope` | Start with the registered `hgsd-type` tag. Apply `hgsd-filter` then `refinement-filter`. Resolved `caption` keys shared defaults. `group-default` overrides the author’s `hgsd-group-default` key, not saved preferences. Hiding controls leaves organisation active. |
-| `$hgsd.list` inline (View) | `list-heading`, `list-filter`, `group-by`, `group-state`, `group-enabled`, `group-default`, `group-members`, `sort-enabled`, `sort-default` | Selectors default off inline and on for definitions. Both use option keys for author defaults. Saved choices use full member titles. |
+| `$hgsd.list` inline (View) | `list-heading`, `list-filter`, `group-by`, `group-enabled`, `group-default`, `group-members`, `sort-enabled`, `sort-default` | Selectors default off inline and on for definitions. Both use option keys for author defaults. Saved choices use full member titles. |
 | `$hgsd.toggle` (View) | `show-text`, `hide-text`, `state`, `state-prefix`, `class`, `unwrap-tag-lists` | Blank `hide-text` reuses `show-text`. State defaults to `$:/state/hypergsd/show-completed/<host>`. |
 | `$hgsd.new-button` | `gsd-type`, `gsd-status`, `gsd-complete`, `gsd-project`, `gsd-contact`, `gsd-context`, `gsd-realm`, `gsd-status-update`, `gsd-calling-tiddler`, `class`, `style`, `role`, `tooltip` | Seed and open the modal. |
 | `$hgsd.pick` | `tiddler`, `field` (default `hgsd-pick`), `list-filter`, `placeholder`, `group-by`, `ungrouped-heading`, `id`, `search-mode`, `realm-scope`, `editor-state` | Search by title by default. The `input-label` fill names the input. Child actions handle Enter and instant clicks. |

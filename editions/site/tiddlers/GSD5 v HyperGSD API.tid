@@ -14,7 +14,7 @@ A side-by-side of the two plugins' extension surfaces, for content migrating fro
 ! Lists
 
 |GSD5 |~HyperGSD |h
-|`<<gsd5-list>>` macro — fixed questionnaire (`gsd_type`, `gsd_status`, `gsd_complete`, `realmAware`, `sort`, `order`, `groupBy`, `customFilter`, `dateTemplate`, `ownerField/owner`, `hideFutureProj`) assembled by the `list-composer` JS macro |`<$hgsd.list list-filter="…">` — any filter; `group-by`/`group-state`, `filter-by-parent-status` (≈`hideFutureProj`, actually enforced); `ownerField/owner` and `dateTemplate` have no equivalent |
+|`<<gsd5-list>>` macro — fixed questionnaire (`gsd_type`, `gsd_status`, `gsd_complete`, `realmAware`, `sort`, `order`, `groupBy`, `customFilter`, `dateTemplate`, `ownerField/owner`, `hideFutureProj`) assembled by the `list-composer` JS macro |`<$hgsd.list list-filter="…">` — any filter; `group-by`, `filter-by-parent-status` (≈`hideFutureProj`, actually enforced); `ownerField/owner` and `dateTemplate` have no equivalent |
 
 ! Widgets
 

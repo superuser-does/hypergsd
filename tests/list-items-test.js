@@ -14,7 +14,7 @@ wiki.addTiddler({title: "$:/state/hypergsd/current-realm", text: "NoRealm"});
 const G = '<$importvariables filter="[[\$:/core/ui/PageMacros]] [all[shadows+tiddlers]tag[\$:/tags/Macro]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global]!is[draft]] [all[shadows+tiddlers]tag[\$:/tags/Global/View]!is[draft]]">';
 const LF = "[all[tiddlers]tag[$:/GSD/Action]] +[sort[title]]";
 const render = () => {
-  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" group-state="false" />';
+  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" />';
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>");
   const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const c = doc.createElement("div"); w.render(c);
@@ -140,7 +140,7 @@ wiki.addTiddler({title: "$:/tags/hypergsd/Fragments/Row/Suffix"});
 // identity survives); the row's own item edit must reach it (node replaced)
 {
   wiki.addTiddler({title: "A other", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
-  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" group-state="false" />';
+  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" />';
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>");
   const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const c = doc.createElement("div"); w.render(c);
@@ -186,7 +186,7 @@ wiki.addTiddler({title: "$:/tags/hypergsd/Fragments/Row/Suffix"});
 // row gate's subfilter (tag list-driven extensibility, not main-plugin edits)
 {
   wiki.addTiddler({title: "ZZ wl test", tags: ["$:/tags/hypergsd/Fragments/Row/Suffix"], text: "EXT-W", "hgsd-refresh-whitelist": "[prefix[$:/state/hypergsd/ext-feature]]"});
-  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" group-state="false" />';
+  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" />';
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>");
   const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const c = doc.createElement("div"); w.render(c);
@@ -224,19 +224,19 @@ wiki.addTiddler({title: "J act", tags: ["$:/GSD/Action"], gsd_status: "next", gs
 wiki.addTiddler({title: "J both", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one", gsd_contact: "C one"});
 wiki.addTiddler({title: "J ref", tags: ["$:/GSD/Reference"], gsd_project: "P one"});
 const JF = "[all[tiddlers]prefix[J ]] +[sort[title]]";
-const flatJ = jumpRender(JF, 'group-state="false"');
+const flatJ = jumpRender(JF);
 t("flat rows: jump links on all three rows, tooltips are target titles",
   [flatJ.project, flatJ.contact, flatJ.tooltips], [["P one","P one","P one"], ["C one"], ["C one","P one","P one","P one"]]);
-const onProject = jumpRender(JF, 'group-state="false"', {storyTiddler: "P one"});
+const onProject = jumpRender(JF, "", {storyTiddler: "P one"});
 t("inside the project's page: project links suppressed, contact links kept",
   [onProject.project, onProject.contact], [[], ["C one"]]);
-const onContact = jumpRender(JF, 'group-state="false"', {storyTiddler: "C one"});
+const onContact = jumpRender(JF, "", {storyTiddler: "C one"});
 t("inside the contact's page: contact links suppressed, project links kept",
   [onContact.project, onContact.contact], [["P one","P one","P one"], []]);
-const byProject = jumpRender(JF, 'group-state="true" group-by="gsd_project"');
+const byProject = jumpRender(JF, 'group-by="gsd_project"');
 t("grouped by project: hidden under own heading, contact link kept",
   [byProject.project, byProject.contact], [[], ["C one"]]);
-const byContact = jumpRender(JF, 'group-state="true" group-by="gsd_contact"');
+const byContact = jumpRender(JF, 'group-by="gsd_contact"');
 t("grouped by contact: contact hidden under own heading, project links kept",
   [byContact.project, byContact.contact], [["P one","P one","P one"], []]);
 console.log(fails === 0 ? "ALL LIST-ITEM CASES PASS" : fails + " FAILURE(S)");

@@ -38,7 +38,7 @@ const findButtons = w => { const acc = [];
 const clickBox = (cb, checked) => { cb.inputDomNode.checked = checked; cb.handleChangeEvent({type: "change"}); };
 const boxStates = () => { const {w} = renderWidget('<$transclude $tiddler="' + COMPONENT + '" $mode="block" />');
   return findCheckboxes(w).map(cb => wiki.filterTiddlers(cb.getAttribute("filter"), cb).length > 0); };
-const ROWS_BODY = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" group-state="false" />';
+const ROWS_BODY = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" />';
 const rowTotal = () => findAll(renderWidget(ROWS_BODY).c, n => n.tag === "a" && hasClass(n, "gsd-list-item-title")).length;
 
 // P1 pristine presentation: every box ticked (sentinel + five realms).

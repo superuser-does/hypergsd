@@ -21,7 +21,7 @@ action("Echo", [other]);
 action("Outside base", [work], "waiting");
 
 wiki.addTiddler({title: "$:/state/popup/pick-test-GSD/Test", text: "(0,0,0,0)"});
-const list = render(null, {text: '<$hgsd.list list-heading="Actions" list-filter="' + filter + '" group-state="false"/>'});
+const list = render(null, {text: '<$hgsd.list list-heading="Actions" list-filter="' + filter + '"/>'});
 const picker = render(null, {text: '<$hgsd.pick id="test" tiddler="Host" field="pick" list-filter="' + filter + '"/>'});
 
 function check(label, expected) {

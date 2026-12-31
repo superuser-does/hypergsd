@@ -15,8 +15,7 @@ A default does not enable grouping or sorting. Use `group-enabled="yes"` or `sor
 |group-control |`show` |Set to `hide` to hide the live grouping picker without disabling grouping or its Settings default. |
 |list-heading |— |Inline heading ''declaration'': a `$:/`-prefixed language title (resolved to that tiddler's text) or any other string, taken literally as the heading — a hardcoded heading needs no language tiddler. A missing language tiddler renders the raw title instead of an empty heading, and an older caller's pre-resolved `{{...}}` transclusion passes through the same rule unchanged. The resolved text is the list's identity: it keys the view state, the fold state and the list default, and binds strip members. |
 |list-filter |— |For inline lists. Any filter over tiddler titles; the widget applies realm scoping to its output. Drafts never list — the widget excludes them from the filter output (they inherit the base tiddler's fields and would otherwise appear mid-edit). |
-|group-by |(blank) |Field to group rows by (e.g. `gsd_project`). Blank renders a flat list. |
-|group-state |(blank) |For fixed grouping, set `group-by` to a field. `false` disables it. `group-enabled="yes"` takes precedence. |
+|group-by |(blank) |Field for fixed grouping (e.g. `gsd_project`). A blank field gives a flat list. With `group-enabled="yes"`, the grouping selector takes precedence. |
 |group-default |(blank) |An option key such as `project` or `none`. Overrides `hgsd-group-default` on a definition. Saved choices still win. |
 |group-enabled |`yes` for definitions, `no` inline |`yes` offers [[Grouping dimensions]] as radio buttons, with ''None'' for a flat list. If no dimensions qualify, the whole grouping control disappears. |
 |organisation-options |(blank) |Choose which options appear under ''Sort by'' and ''Group by'' on this list. For example, `-[priority]` hides Priority from both. |

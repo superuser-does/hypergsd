@@ -29,7 +29,7 @@ const SEL = "$:/config/hypergsd/filters/realms";
 const COMPONENT = "$:/plugins/yan/hypergsd/ui/components/realm-selection";
 
 const SIDE = '<$transclude $tiddler="' + COMPONENT + '" $mode="block" />';
-const LIST = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" group-state="false" />';
+const LIST = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" />';
 
 const STATES = {
   pristine: undefined,

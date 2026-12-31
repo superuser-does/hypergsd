@@ -168,7 +168,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
     <!-- Changes to the row titles rebuild this list. Fragment and control declarations keep unrelated state changes outside the gate. -->
     <$refresh
       subfilter={{{ [function[hgsd-list-inner-whitelist]] }}}
-      hgsd-group-buster=<<group-state>>
       hgsd-filter-buster=<<hgsd-titles>> >
     <!-- The delegated handler serves raw row controls; status buttons invoke their own actions. -->
     <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> $change=<<hgsd-handle-click>> >
@@ -255,8 +254,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
       <%else%>
         <<hgsd-render-flat>>
       <%endif%>
-    <%elseif [<group-state>match[false]] %> <!-- match[] is exact -->
-      <<hgsd-render-flat>>
     <%elseif [<group-by>!match[]] %>
       <$let group-filter="[all[current]get<group-by>]"
         member-label-filter=""
@@ -293,7 +290,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 <$parameters
   list-heading=<<declared-caption>>
   list-filter={{{ [<definition>!match[]then<source-run>] :all[<declared-refinement>!match[]then<refinement-run>] :all[<refinement-filter>!match[]then<context-run>] +[join[ ]] }}}
-  group-by="" group-state=""
+  group-by=""
   group-enabled={{{ [<definition>!match[]then[yes]else[no]] }}}
   group-members=""
   sort-enabled={{{ [<definition>!match[]then[yes]else[no]] }}}

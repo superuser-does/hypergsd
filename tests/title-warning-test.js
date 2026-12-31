@@ -123,7 +123,7 @@ const renderModal = () => render("$:/plugins/yan/hypergsd/ui/new-gsd-modal", { v
   resetFixtures(wiki);
   wiki.addTiddler({title: "@Phone", tags: ["GSD/Contexts"]});
   wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
-  const page = render("GSD/Test", { text: '<$hgsd.list list-heading="T" list-filter="[all[tiddlers]tag[$:/GSD/Action]]" group-state="false" />' });
+  const page = render("GSD/Test", { text: '<$hgsd.list list-heading="T" list-filter="[all[tiddlers]tag[$:/GSD/Action]]" />' });
   // open the row's contextualise reveal (state title extracted from the toggle button's resolved set — the per-copy scheme forbids hardcoding)
   const toggle = findWidgets(page.w, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" && typeof n.set === "string" && n.set.indexOf("$:/state/hypergsd/contextualise") === 0).pop();
   wiki.addTiddler({title: toggle.set, text: "open"});

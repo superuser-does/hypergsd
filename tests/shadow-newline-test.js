@@ -43,11 +43,11 @@ const t = (name, got, exp) => {
 // match[hide] — the shipped .tid carries no trailing newline, so the shadow's
 // clean text is load-bearing here (a dirty text field would flip the gate).
 t("shadow sweep hides future-parented (dashboard case)",
-  render({"filter-by-parent-status": "yes", "group-state": "false"}).items,
+  render({"filter-by-parent-status": "yes"}).items,
   ["A under active", "C no project"]);
 wiki.addTiddler({title: "$:/config/hypergsd/filters/items-under-non-active-projects", text: "show"});
 t("sweep config override show reveals future-parented",
-  render({"filter-by-parent-status": "yes", "group-state": "false"}).items,
+  render({"filter-by-parent-status": "yes"}).items,
   ["A under active", "B under future", "C no project"]);
 wiki.deleteTiddler("$:/config/hypergsd/filters/items-under-non-active-projects");
 // Lint: with the trim[] guards gone, exact-match config reads depend on
@@ -72,9 +72,6 @@ for (const dir of configDirs) {
 }
 t("shipped config shadows: no trailing newline in text fields", dirty, []);
 
-// The trailing-newline group-state guard was removed 2026-09-05: config is
-// dashboard-written (clean values) and shipped .tid files carry no trailing
-// newlines (battery-linted), so exact matches need no trim[].
 wiki.addTiddler({title: "P done", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "true"});
 wiki.addTiddler({title: "D old under done", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true", gsd_project: "P done", gsd_comp_date: "20260101000000000"});
 wiki.addTiddler({title: "E old under active", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "true", gsd_project: "P active", gsd_comp_date: "20260101000000000"});

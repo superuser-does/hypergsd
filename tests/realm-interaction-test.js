@@ -56,7 +56,7 @@ const boxStates = () => { const {w} = renderWidget('<$transclude $tiddler="' + C
   return findCheckboxes(w).map(cb => wiki.filterTiddlers(cb.getAttribute("filter"), cb).length > 0); };
 
 // Row counts per title prefix through the real list engine (realm-scope default).
-const ROWS_BODY = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" group-state="false" />';
+const ROWS_BODY = '<$hgsd.list list-heading="T" list-filter="[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]]" />';
 const rows = () => {
   const {c} = renderWidget(ROWS_BODY);
   const counts = {};

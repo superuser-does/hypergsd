@@ -1346,6 +1346,17 @@
       "test": "tests/list-settings-test.js"
     },
     {
+      "id": "fixed-grouping",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "group-state",
+      "target": "group-by",
+      "scope": "$hgsd.list with fixed grouping",
+      "handling": "review",
+      "note": "Remove group-state. Omit group-by for flat rows or supply the field name for fixed grouping. Selectable grouping still takes precedence.",
+      "test": "tests/list-items-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

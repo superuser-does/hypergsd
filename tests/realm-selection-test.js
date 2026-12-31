@@ -18,7 +18,7 @@ const LF = "[tag[$:/GSD/Action]gsd_status[next]gsd_complete[false]] +[sort[title
 const setSel = (list) => list === undefined ? wiki.deleteTiddler(SEL)
   : wiki.addTiddler({title: SEL, list: list.map(t => t === "no-realm" ? t : "$:/GSD/Realm/" + t)});
 const render = () => {
-  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" group-state="false" />';
+  const body = '<$hgsd.list list-heading="T" list-filter="' + LF + '" />';
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>");
   const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
   const c = doc.createElement("div"); w.render(c);
