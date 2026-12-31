@@ -2,11 +2,7 @@ title: $:/plugins/yan/hypergsd/licence-apache-2.0
 caption: Apache License, Version 2.0
 
 <p style="text-align:center">
-
-''Apache License<br>Version 2.0, January 2004<br>''
-
-http://www.apache.org/licenses/
-
+''Apache License<br>Version 2.0, January 2004<br>''http://www.apache.org/licenses/
 </p>
 
 TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
@@ -124,6 +120,7 @@ the NOTICE text from the Work, provided that such additional attribution
 notices cannot be construed as modifying the License.
 </li>
 </ol>
+
 You may add Your own copyright statement to Your modifications and may
 provide additional or different license terms and conditions for use,
 reproduction, or distribution of Your modifications, or for any such
