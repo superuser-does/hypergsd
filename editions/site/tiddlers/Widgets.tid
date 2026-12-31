@@ -10,7 +10,8 @@ title: Widgets
 :Realm-aware list engine used by dashboards. See its own page for the parameter table and examples, or [[list creation buttons|Procedures and Globals]] for the standard + buttons.
 
 ;[[$hgsd.toggle|$:/plugins/yan/hypergsd/modules/widgets/hgsd-toggle]]
-:Disclosure wrapper: children render behind a show/hide button pair over the standard reveal idiom. Default state is per hosting page (`$:/state/hypergsd/show-completed/<page>`, shared by members using the default together); `state`/`state-prefix`/`class` override, and `unwrap-tag-lists` renders children bare when the member is a tag's whole content (the dedicated Completed pages). Used by the dashboard completed lists (the pair passing explicit `…/actions@<page>` / `…/projects@<page>` states so the two toggle independently) and the project view's completed member.
+:The button displays `show-text` while the content is hidden and `hide-text` while it is visible. An omitted or empty `hide-text` reuses `show-text`. For example, the completed actions list uses “show completed actions…” and “hide completed actions”. `class` applies to the button.
+:The default state title is `$:/state/hypergsd/show-completed/<page>`. An explicit `state` overrides `state-prefix` and the page title. `unwrap-tag-lists` identifies tag-lists where the content appears without a button, as on the dedicated Completed pages.
 
 ;[[$hgsd.convert|hgsd.convert widget]]
 :Convert the current Action tiddler into a Project tiddler.

@@ -403,15 +403,15 @@ check("references page", render("GSD/References"), ["References"]);
         (n.children||[]).forEach(f);} })(c);
     return btns;
   };
-  const b1 = runT('<$hgsd.toggle text="TT" class="cc">KIDS</$hgsd.toggle>');
+  const b1 = runT('<$hgsd.toggle show-text="TT" class="cc">KIDS</$hgsd.toggle>');
   check("toggle collapsed: one button, class passthrough + state hooks",
     [b1.length, b1[0].cls, b1[0].text], [1, "cc hgsd-toggle hgsd-toggle-closed", "TT"]);
   wiki.addTiddler({title: "$:/state/hypergsd/show-completed/Unit page", text: "show"});
-  const b2 = runT('<$hgsd.toggle text="TT" class="cc">KIDS</$hgsd.toggle>');
-  check("toggle open: hide-text defaults to text, open hook",
+  const b2 = runT('<$hgsd.toggle show-text="TT" class="cc">KIDS</$hgsd.toggle>');
+  check("toggle open: hide-text defaults to show-text, open hook",
     [b2.length, b2[0].cls, b2[0].text], [1, "cc hgsd-toggle hgsd-toggle-open", "TT"]);
   wiki.addTiddler({title: "$:/state/mine2", text: "show"});
-  const b3 = runT('<$hgsd.toggle text="TT" hide-text="HH" state="$:/state/mine2">KIDS</$hgsd.toggle>');
+  const b3 = runT('<$hgsd.toggle show-text="TT" hide-text="HH" state="$:/state/mine2">KIDS</$hgsd.toggle>');
   check("toggle explicit state + hide-text", [b3[0].cls, b3[0].text], ["hgsd-toggle hgsd-toggle-open", "HH"]);
   wiki.deleteTiddler("$:/state/hypergsd/show-completed/Unit page");
   wiki.deleteTiddler("$:/state/mine2");

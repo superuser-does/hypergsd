@@ -1313,6 +1313,17 @@
       "test": "tests/pick-select-test.js"
     },
     {
+      "id": "toggle-show-text",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "text",
+      "target": "show-text",
+      "scope": "$hgsd.toggle",
+      "handling": "review",
+      "note": "The collapsed button displays show-text. A missing or empty hide-text reuses it. Keep the same state tiddler.",
+      "test": "tests/dashboard-list-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

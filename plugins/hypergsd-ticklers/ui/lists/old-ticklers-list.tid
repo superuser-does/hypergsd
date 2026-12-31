@@ -13,7 +13,7 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/lists/old-ticklers-list
   tickler-member=<<thisTiddler>>
   runtime-filter="[all[]] :filter[get[gsd_tickler_date]compare:string:lteq<today>] +[!nsort[gsd_comp_date]]">
 <$hgsd.toggle
-  text={{$:/language/hypergsd/Lists/Ticklers/Old/Show}}
+  show-text={{$:/language/hypergsd/Lists/Ticklers/Old/Show}}
   hide-text={{$:/language/hypergsd/Lists/Ticklers/Old/Hide}}
   class="hgsd-completed-toggle">
 <$hgsd.list definition=<<tickler-member>> sort-control="hide"

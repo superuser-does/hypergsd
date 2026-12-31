@@ -10,7 +10,7 @@ title: $:/plugins/yan/hypergsd/ui/project-view/completed-actions
 <$set name="currentTiddler" value=<<section-target>>>
 <$let list-definition=<<thisTiddler>>>
 <$hgsd.toggle
-  text={{$:/language/hypergsd/Lists/ShowCompletedActions}}
+  show-text={{$:/language/hypergsd/Lists/ShowCompletedActions}}
   hide-text={{$:/language/hypergsd/Lists/HideCompletedActions}}
   class="hgsd-completed-toggle tc-btn-invisible tc-tiddlylink">
   <$hgsd.list definition=<<list-definition>> filter="[gsd_project<currentTiddler>]" group-control="hide"
