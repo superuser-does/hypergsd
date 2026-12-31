@@ -506,59 +506,24 @@ plugins/hypergsd/
 │   suppression, the project picker's section-type gate, body-text-
 │   fragment suppression, GroupBy project typing, ViewPlacement
 │   membership). plugins/hypergsd-priorities ships the gsd_priority field
-│   (A/B/C, absent = not set): modules/priority-sets holds the vocabulary
-│   (\function hgsd-priority-rank, the status-sets pattern) AND the shared
-│   write \procedure hgsd-priority-set(item-title, priority-value) — the
-│   set path for every action-driven surface (the panel's Not set row); the
-│   panel's Portion/0 section (ui/panel/
-│   priority — the first portion claim below Portion/1) is three raw
-│   radios behind the section's OWN eventcatcher (the status-pill
-│   architecture: the catcher receives the label-forwarded click, whose
-│   preventDefault suppresses the change cascade, plus the $change binding
-│   for arrow-key selection, and hgsd-priority-click
-│   commits through hgsd-priority-set) inside hairline option blocks, each
-│   row carries its letter as a hook class and the stylesheet's generated
-│   rules hang the --priority-* custom properties on it (fill / ink / line
-│   keys per letter from the colours dictionary — deep red / bright orange /
-│   grey-blue, deliberately unlike the pastel status pills; the dot hidden),
-│   the selected one filling via :has(input:checked) — text and icons keep the ink in every media, the line ink is the print-only outline; the
-│   clear ✕ drops into a reserved end slot on the selected row only
-│   (every block carries the slot padding, so widths never change and
-│   translated labels cannot collide; its ink rides the same
-│   --priority-ink variable — core pins button icons to the page foreground;
-│   logical properties throughout, RTL mirrors for free) — a generated-block
-│   stylesheet, no JS,
-│   no state of its own (the write re-renders the panel through the type
-│   gate); the three stops are written out literally (no loop) and the panel
-│   decides its own fold response from the host's core fold state
-│   ($:/state/folded/<title>, read fresh — the view-body gate admits the
-│   prefix): folded, only the selected block stays (checked, ✕ withheld —
-│   the folded view reads but does not edit) and a tiddler with no priority
-│   folds the section away entirely (an outer gate renders nothing, the
-│   chassis collapse guard drops the empty column; the modal's hosts never
-│   carry a fold state, so the panel stays open there); plus the SortBy priority member (:sort[get[gsd_priority]
-│   else[zz]] — A,B,C, unset last) and the GroupBy priority member
-│   (synthetic keys — plain headings from the Name/ language strings;
-│   A/B/C alphabetical = High→Low for free; not-set items land in the
-│   engine's keyless No group) — both typed action+project; a list-row
-│   select (ui/list-items/priority, a Row/Prefix member pinned after
-│   the status pills via its own list-after member pin — native $select,
-│   the closed box painted by the letter hook class, dropdown options
-│   coloured by generated rules straight from the colours dict, Short/
-│   language strings with Name/ fallback, commits through
-│   hgsd-priority-set); a Settings → HyperGSD → Priorities tab (a native
-│   select binding $:/config/hypergsd/priorities/default — None/A/B/C —
-│   plus a configuration table — bare letter, fill/ink/line (the core
-│   palette-manager inputs on the colours dict), full and short names
-│   (edit-text on the Name/ and Short/ language strings; edits create
-│   standard lingo overrides); the hgsd-priority-config class keeps its
-│   natural width and centres the letter column past core's control-panel
-│   table alignment) and an AfterCreation rule (modules/after-create/
-│   default-priority: a created item linked to a project inherits its
-│   priority, else the configured default; valid A/B/C only, never over
-│   an existing value — all reads ride action attributes, invoke-time,
-│   because the calling tree renders before the item exists). No
-│   whitelist edits anywhere.
+│   (registered upper-case key, absent = not set). Priorities are members
+│   of $:/tags/hypergsd/Priorities. modules/priorities.js caches the first
+│   non-draft member per hgsd-priority-key in tag order until any write.
+│   hgsd-priorities[] gives alphabetical keys; hgsd-priority[] validates
+│   them, or projects caption, short, fill, ink, line or rank. The shipped
+│   priorities/A, B and C use language transclusions; custom members can
+│   use literal caption and hgsd-priority-short-name. Settings writes
+│   Name/ and Short/ language overrides and the ui/config/colours dictionary
+│   (key, key-ink, key-line), not the member. Its defaults are the member's
+│   hgsd-priority-{fill,ink,line}-colour fields, then neutral greys.
+│   modules/priority-sets supplies the rank, seed and shared set procedure.
+│   The Portion/1 panel loops over keys, showing only the selection when
+│   folded. The row select and panel use generated --priority-* properties.
+│   SortBy and GroupBy order keys alphabetically; unset items come last.
+│   Row and section refresh whitelists admit member and preference edits.
+│   AfterCreation (modules/after-create/default-priority) reads at invocation
+│   because the new item does not exist at render time. A linked project's
+│   registered key precedes the default; neither replaces an explicit value.
 │
 │   DEFINITION SCOPES: $:/tags/Global = everywhere (the PageTemplate imports
 │   GlobalImportFilter at its root — page chrome, sidebar, modals,
@@ -1165,7 +1130,7 @@ Persisted fields (set by modal/panel fragments/handler):
 | `gsd_project` | parent project title | project picker, modal |
 | `gsd_contact` | **single** contact title (design decision) | contact picker, delegation |
 | `gsd_prerequisites` | title **list** of actions this one depends on | prereq picker `listops`, panel-link stamp |
-| `gsd_priority` | `A`, `B`, `C` or unset | Priorities panel, row and AfterCreation rule |
+| `gsd_priority` | Registered letter (`A`, `B`, `C` by default) or unset | Priorities panel, row and AfterCreation rule |
 | `gsd_tickler_date`, `gsd_tickler_repeat_days`, `gsd_tickler_date_history` | UTC midnight, repeat interval in days, date list | Ticklers input, shift buttons and rollover |
 
 Modal state lives on `$:/temp/hypergsd/creation/state`: `hgsd-type`, `gsd_status`,

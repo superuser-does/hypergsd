@@ -1,10 +1,10 @@
 title: $:/plugins/yan/hypergsd-priorities/readme
 type: text/vnd.tiddlywiki
 
-A set of three priorities you can apply to ~HyperGSD actions and projects.
+Apply priorities to ~HyperGSD actions and projects. Each priority is a tiddler tagged `$:/tags/hypergsd/Priorities` with a unique upper-case letter in `hgsd-priority-key`. See [[Adding a priority level|https://superuser-does.github.io/hypergsd/#Adding%20a%20priority%20level]].
 
 | Field | Meaning |h
-| `gsd_priority` | `A` (high), `B` (medium) or `C` (low). Empty is treated as not set. |
+| `gsd_priority` | A registered key. The built-in choices are `A` (high), `B` (medium) and `C` (low). Empty is treated as not set. |
 
 You can configure the appearance of these priorities and set the default priority in the [[Priorities settings|$:/plugins/yan/hypergsd-priorities/ui/control-panel/priorities]].
 

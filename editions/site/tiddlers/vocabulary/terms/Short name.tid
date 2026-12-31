@@ -2,4 +2,4 @@ tags: Vocabulary
 title: Short name
 type: text/vnd.tiddlywiki
 
-A compact form of a name. For example, `Lists/Priorities/Short/A` gives the short name of priority `A`.
+A compact form of a name. For example, a [[priority|Priority]] can have the caption “Very low” and the short name “VL”.

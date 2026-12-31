@@ -1,0 +1,19 @@
+caption: Adding a priority level
+tags: Documentation Guides
+title: Adding a priority level
+
+To add a fourth [[priority|Priority]], clone the Low priority supplied by the Priorities plugin.
+
+# Open [[Low|$:/plugins/yan/hypergsd-priorities/priorities/C]] and choose ''More actions'' → ''clone''.
+# Give the copy a title such as `My fourth priority`. Keep the tag `$:/tags/hypergsd/Priorities`.
+# Edit the fields below the text editor. Replace both language references with plain text: `Very low` and `VL`.
+
+|!Field |!Example |!What it does |
+|`hgsd-priority-key` |`D` |Identifies the priority on actions and projects. Choose an unused upper-case letter from A to Z. Priorities appear in alphabetical order by key. |
+|`caption` |Very low |Names the priority in panels, group headings and Settings. |
+|`hgsd-priority-short-name` |VL |Shows a shorter name in list rows. |
+|`hgsd-priority-fill-colour` |`#B3C5D7` |Sets the background of the selected priority. |
+|`hgsd-priority-ink-colour` |`#203040` |Sets the colour of the text and icons. |
+|`hgsd-priority-line-colour` |`#405970` |Sets the outline colour when printing. |
+
+Save the copy and open an action or project. Select ''Very low'' below ''Low'' and check that the list row shows ''VL''.

@@ -138,7 +138,8 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
       <fieldset class="hgsd-modal-attributes">
         <legend><h3><<lingo Attributes>></h3></legend>
         <!-- Match changed titles by prefix. Both field and tag drafts use add-; the title stays outside this gate. -->
-        <$refresh subfilter="[prefix[$:/temp/hypergsd/add-]] [tag[$:/tags/hypergsd/ModalTemplate]] [prefix[$:/tags/hypergsd/ModalTemplate]] [tag[$:/tags/hypergsd/Types]] [prefix[$:/temp/hypergsd/creation/data]] [prefix[$:/temp/hypergsd/creation/state]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd]] [prefix[$:/GSD/Realm/]] -[is[draft]]">
+        <$let section-feature-runs={{{ [[$:/tags/hypergsd/ModalTemplate]tagging[]get[hgsd-refresh-whitelist]split[ ]unique[]join[ ]] }}}>
+        <$refresh subfilter="[prefix[$:/temp/hypergsd/add-]] [tag[$:/tags/hypergsd/ModalTemplate]] [prefix[$:/tags/hypergsd/ModalTemplate]] [tag[$:/tags/hypergsd/Types]] [prefix[$:/temp/hypergsd/creation/data]] [prefix[$:/temp/hypergsd/creation/state]] [prefix[$:/state/popup/pick-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd]] [prefix[$:/GSD/Realm/]] [subfilter<section-feature-runs>] -[is[draft]]">
         <!-- SECTION CONTEXT: the same names view-body sets — dual-context sections (ui/attributes) read these. section-target is the DATA temp (submit copies it onto the created tiddler); gsd_status is deliberately NOT seeded (the pass-through would overwrite the per-type status resolution at submit — status flows through new-state instead). member-gate-base is the blanket per-section admission for undeclared modal members: every hypergsd temp plus the modal's own gsd-new- temps and popup states, everything the modal gate above already let through. member-gate-common is admitted for EVERY member, declared or not: the data and state temps the host writes directly — a section's clear button, instant commits and the type select write these, and a declared section would otherwise starve on its own host's writes. -->
         <!-- Status buttons write their draft directly; the delegated handler serves raw controls. -->
         <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> $change=<<hgsd-handle-click>> >
@@ -152,6 +153,7 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
         </$let>
         </$eventcatcher>
         </$refresh>
+        </$let>
       </fieldset>
     </$let>
   </$keyboard>

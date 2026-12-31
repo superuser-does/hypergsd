@@ -1,0 +1,8 @@
+title: $:/plugins/yan/hypergsd-priorities/priorities/B
+tags: $:/tags/hypergsd/Priorities
+hgsd-priority-key: B
+caption: {{$:/language/hypergsd/Lists/Priorities/Name/B}}
+hgsd-priority-short-name: {{$:/language/hypergsd/Lists/Priorities/Short/B}}
+hgsd-priority-fill-colour: #E39A4A
+hgsd-priority-ink-colour: #38220B
+hgsd-priority-line-colour: #8A5A14

@@ -249,6 +249,13 @@ t("a pre-set priority is never overwritten", (() => {
 	return (wiki.getTiddler(title) || {fields: {}}).fields.gsd_priority === "A";
 })());
 
+wiki.addTiddler({ title: "ZZ fourth", tags: ["$:/tags/hypergsd/Priorities"], "hgsd-priority-key": "D" });
+wiki.addTiddler({ title: cfg, text: "D" });
+t("registered D seeds a new project", createViaHook("ZZ fourth project", "project") === "D");
+wiki.addTiddler({ title: cfg, text: "A" });
+t("D inherited before default A", createViaHook("ZZ fourth action", "action", "ZZ fourth project") === "D");
+for (const title of ["ZZ fourth", "ZZ fourth project", "ZZ fourth action", cfg]) wiki.deleteTiddler(title);
+
 // 8. the list-row select: render shape, gating, and the change flow
 {
 	const GV = '<$importvariables filter="[[$:/core/ui/PageMacros]] [all[shadows+tiddlers]tag[$:/tags/Macro]!is[draft]] [all[shadows+tiddlers]tag[$:/tags/Global]!is[draft]] [all[shadows+tiddlers]tag[$:/tags/Global/View]!is[draft]]">';

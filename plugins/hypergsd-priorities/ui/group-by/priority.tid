@@ -1,11 +1,11 @@
 caption: {{$:/language/hypergsd/Lists/GroupBy/priority}}
 hgsd-group-filter: [all[current]get[gsd_priority]]
 hgsd-organisation-key: priority
-hgsd-group-label-filter: [[$:/language/hypergsd/Lists/Priorities/Name/]addsuffix<currentTiddler>get[text]trim[]minlength[1]] [<currentTiddler>] +[limit[1]]
+hgsd-group-label-filter: [<currentTiddler>hgsd-priority[caption]else<currentTiddler>]
 hgsd-group-heading-mode: plain
 hgsd-types: action project
 list-before: $:/plugins/yan/hypergsd/ui/group-by/status
 tags: $:/tags/hypergsd/GroupBy
 title: $:/plugins/yan/hypergsd-priorities/ui/group-by/priority
 
-<!-- Synthetic keys (A/B/C are not tiddlers — headings must stay plain, not create-links), and no rank prefix is needed: sort[title] orders A,B,C exactly High→Medium→Low; items without the field fall to the engine's keyless "No group", always last. -->
+<!-- Synthetic keys (keys need not be titles — headings must stay plain, not create-links), and no rank prefix is needed: sort[title] orders the registered letters alphabetically; items without the field fall to the engine's keyless "No group", always last. -->

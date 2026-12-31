@@ -15,7 +15,7 @@ hgsd-refresh-whitelist: [prefix[$:/state/MyPlugin/due]] [prefix[$:/temp/MyPlugin
 ```
 
 * [[Row fragments|Fragments]], dashboard list members, list controls and [[ViewPlacement]] bodies contribute their declarations to the gates that host them. For a Strip member, `hgsd-host-list-heading` must match the resolved list caption.
-* Panel and modal sections have individual gates. Their declaration replaces the default temporary and popup prefixes for that section. Include every such prefix it needs. The modal’s two working tiddlers remain covered. The outer panel or modal must also admit the change.
+* Panel and modal sections have individual gates. Their declaration replaces the default temporary and popup prefixes for that section. Include every such prefix it needs. The modal’s two working tiddlers remain covered. The outer panel and modal gates collect the declarations from their own section members. Temporary add fields on a panel remain scoped to the host.
 * Panel fragments share their host’s gates. Keep them read-only or use state the host already admits.
 
 A literal list of tag names on `$refresh` does not track membership. The `subfilter` checks the changed titles. A change to the dashboard’s `tag-list` argument rebuilds the enclosing transclusion.

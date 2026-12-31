@@ -69,27 +69,23 @@ title: $:/plugins/yan/hypergsd-priorities/ui/stylesheet/priorities
   background-color: transparent;
 }
 
-/* The stylesheet generates dropdown colours and letter hooks from the same dictionary because the select widget rebuilds options without their custom attributes. */
-<$list variable="priority-colour-letter" filter="[enlist[A B C]]">
-<$let priority-ink-index={{{ [<priority-colour-letter>addsuffix[-ink]] }}}
-  priority-line-index={{{ [<priority-colour-letter>addsuffix[-line]] }}}>
-.hgsd-priority-select option[value="{{{ [<priority-colour-letter>] }}}"] {
-  background-color: {{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-colour-letter>else[#d9d9d9]] }}};
-  color: {{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-ink-index>else[#5c5c5c]] }}};
+<$list variable="priority-key" filter="[hgsd-priorities[]]">
+<$let fill={{{ [<priority-key>hgsd-priority[fill]] }}}
+  ink={{{ [<priority-key>hgsd-priority[ink]] }}}
+  line={{{ [<priority-key>hgsd-priority[line]] }}}>
+.hgsd-priority-select option[value="<$text text=<<priority-key>>/>"] {
+  background-color: <$text text=<<fill>>/>;
+  color: <$text text=<<ink>>/>;
 }
-.hgsd-priority-<$text text=<<priority-colour-letter>>/>&#x20;{--priority-fill:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-colour-letter>else[#d9d9d9]] }}};--priority-ink:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-ink-index>else[#5c5c5c]] }}};--priority-line:{{{ [[$:/plugins/yan/hypergsd-priorities/ui/config/colours]getindex<priority-line-index>else[#5c5c5c]] }}};
+.hgsd-priority-<$text text=<<priority-key>>/>&#x20;{--priority-fill:<$text text=<<fill>>/>;--priority-ink:<$text text=<<ink>>/>;--priority-line:<$text text=<<line>>/>;
 }
 </$let>
 </$list>
 
-/* The configuration table keeps its natural width: theme rules that stretch
-   tables to their container would balloon every column in the settings tab.
-   The class rides the table's class row. */
 table.hgsd-priority-config {
   width: auto;
 }
 
-/* The align attribute the parser emits for "| A |" cells loses to core's control-panel td rule inside Settings — the class rule carries the centring in every context */
 table.hgsd-priority-config td:first-child {
   text-align: center;
 }
