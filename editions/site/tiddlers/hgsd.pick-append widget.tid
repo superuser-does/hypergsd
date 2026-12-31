@@ -13,6 +13,8 @@ For example, suppose the picker targets `Plan exhibition` and you pick `Book hal
 
 ! Content and Attributes
 
+The widget body supplies the search box's accessible name. For example, `Depends on:` can be plain text or the result of a `lingo` call. The picker reads the text, not the formatting. The `caption` attribute labels the new button, not the search box.
+
 |!Attribute |!Default |!Description |
 |field |— |''Required.'' The list field to append to |
 |tiddler |(blank) |Write target; blank = the current tiddler |
@@ -43,5 +45,7 @@ Add a prerequisite to the current action. Set `direction="item"` to make the cur
 ```
 <$hgsd.pick-append id="example-prerequisite" field="gsd_prerequisites"
   list-filter="[tag[$:/GSD/Action]gsd_complete[false]] -[all[current]]"
-  group-by="gsd_project" new-type="action"/>
+  group-by="gsd_project" new-type="action">
+  Depends on:
+</$hgsd.pick-append>
 ```

@@ -39,7 +39,6 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 |`$:/temp/hypergsd/creation/state` |Modal state: `hgsd-type`, `gsd_action_status`, `gsd_project_status`, `hgsd-realms` (unprefixed names), `gsd_context` (context titles) and picker link details. Removing an initial pill sets `hgsd-realm` or `hgsd-context-defaults` to blank and keeps the remaining choices in the corresponding list. |
 |`$:/keepstate/hypergsd/list-order/<host>/<member>` |Manual row order (`list` field). The member is the full portion member title, or a qualified `inline/<list-heading>` for inline lists. |
 |`$:/temp/hypergsd/creation/title` |Modal title input, kept outside refresh gates |
-|`$:/temp/hypergsd/creation/realm-name` |Compatibility input read when the single `hgsd-realm` value is `new`. The realm picker in the modal uses the list instead. |
 |`$:/temp/hypergsd/list-fold/<host>…` |Per-list collapse states |
 |`$:/temp/hypergsd/add-<id>-<target>` |The field and append editors store the input in `hgsd-pick` on this temporary tiddler. |
 |`$:/temp/hypergsd/pick/<field>/<tiddler>` |Query saved for keyboard preview. The `/selection` and `/refresh` suffixes hold the keyboard input state. |

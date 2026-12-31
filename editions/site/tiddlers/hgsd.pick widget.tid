@@ -17,6 +17,8 @@ There is no empty result. A group heading is not a result either.
 
 ! Content and Attributes
 
+The `input-label` fill names the search box. The picker puts the label around the input only, so opening the dropdown does not add result titles to the name a screen reader receives. Put action widgets alongside the fill, not inside it.
+
 |!Attribute |!Default |!Description |
 |tiddler |— |Tiddler holding the field |
 |field |`hgsd-pick` |Input field on `tiddler`. Typing and previewing results update this field. |
@@ -65,14 +67,17 @@ This input writes only to a temporary field. Choosing a result or typing a query
 ```
 <$hgsd.pick tiddler="$:/temp/example/project" id="example-project"
   list-filter="[tag[$:/GSD/Project]gsd_complete[false]]"
-  group-by="gsd_project" none-group-label="No group"/>
+  group-by="gsd_project" none-group-label="No group">
+  <$fill $name="input-label">Find a project:</$fill>
+</$hgsd.pick>
 ```
 
-To save a choice, put the action inside the picker. This example copies the draft to a separate state tiddler on Enter or an instant result click. Typing and arrow keys only change the draft.
+This example copies the draft to a separate state tiddler on Enter or an instant result click. Typing and arrow keys only change the draft. The action accepts any text. If only existing projects are valid, the action must check the typed title as well as filtering the suggestions.
 
 ```
 <$hgsd.pick tiddler="$:/temp/example/draft" id="example-save"
   list-filter="[tag[$:/GSD/Project]]">
+  <$fill $name="input-label">Choose a project:</$fill>
   <$action-setfield $tiddler="$:/state/example/choice"
     text={{$:/temp/example/draft!!hgsd-pick}}/>
 </$hgsd.pick>

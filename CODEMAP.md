@@ -91,7 +91,7 @@ plugins/hypergsd/
 │   │                            else operand must be the variable title run,
 │   │                            never enlist<>, which word-splits the prose
 │   │                            sandwich) and
-│   │                            hgsd-pick-keyboard-commit (the keyboard fork);
+│   │                            hgsd-pick-save (accepting a choice);
 │   │                            target-mode=append maps to the own-kind
 │   │                            listops write so list fields (gsd_prerequisites)
 │   │                            gain the title rather than being replaced, and
@@ -295,89 +295,18 @@ plugins/hypergsd/
 │       │                        new-kind/new-link-field a pick-row fallback
 │       │                        binds — blank for every non-pick caller, the
 │       │                        same reset principle as the hgsd-type write
-│       ├── hgsd-pick.tid        $hgsd.pick searchable picker (generic group-by,
-│       │                        realm scoping; 6 internal procedures — the fifth,
-│       │                        hgsd-pick-commit, runs from the select's actions
-│       │                        for INSTANT COMMITS: commit-kind
-│       │                        field/append/append-to-picked, gated at pick time
-│       │                        on the picker-instant-commit setting for the active
-│       │                        pointer class (fine defaults on, coarse off — both
-│       │                        ui/config shadows; class from core MediaQueryTracker
-│       │                        via ui/config/pointer-coarse-tracker writing
-│       │                        $:/info/browser/pointer-coarse); the sixth,
-│       │                        hgsd-pick-keyboard-commit, is the pick family's
-│       │                        keyboard-commit dispatcher (the caller's
-│       │                        $keyboard binding, Enter by default): a non-blank
-│       │                        pick naming no existing tiddler routes through the
-│       │                        creation core (ambient direction playing
-│       │                        new-options' kind bit), else commits as the row's
-│       │                        own Add/Save button — the existence check
-│       │                        evaluates ONLY at keypress (the dispatcher lives
-│       │                        inside the keyboard's actions string);
-│       │                        every dynamic attribute in both is a {{{ }}}
-│       │                        filtered transclusion — macro-style <<param>>
-│       │                        attributes never fire inside a procedure called
-│       │                        from an actions string. An off setting keeps the
-│       │                        Add step; the buttons always remain. Display-
-│       │                        neutral: no root wrapper — the handle input is a
-│       │                        native inline element carrying hgsd-sizer-select
-│       │                        (flex hosts stretch it); the popup's inner
-│       │                        dropdown div stays block.
-│       ├── hgsd-pick-field.tid  $hgsd.pick-field 3-state field editor widget
-│       │                        (both $hgsd.pick invocations pass commit-kind
-│       │                        "field" — picking drafts the target directly in
-│       │                        the modal and writes it live in the panel; the
-│       │                        editing state also commit-clears edit-state-title). label=
-│       │                        renders the caption as plain text above the row in
-│       │                        every state; the empty state alone wraps its picker
-│       │                        in a class-free label (sr-only caption names the
-│       │                        input, no sibling button caption trailing it) inside
-│       │                        a plain div carrying the hgsd-print-hide-blank hook —
-│       │                        the set states need no hook (a set field always
-│       │                        renders a link) and no label (their first labelable
-│       │                        element is the clear ✕). Both
-│       │                        keyboard-commit sites route through
-│       │                        hgsd-pick-keyboard-commit (create-if-missing at
-│       │                        keypress; the editing state passes edit-state-title as
-│       │                        close-state). Affordance matrix: both Save
-│       │                        buttons render only for a pick commitable without
-│       │                        creation (elseif on the dispatcher's create gate
-│       │                        — non-existent picks leave create-and-add as the
-│       │                        only commit step), the set state gains an
-│       │                        icon-only clear button between the link and
-│       │                        change (tooltip core Buttons/Clear/Caption;
-│       │                        clear-button="hide" opts out) removing the field
-│       │                        and the pick temp together (a cleared field is
-│       │                        absent, not empty; the empty state opens with
-│       │                        an empty box), and hgsd-new-options dials blank->new /
-│       │                        typed-existing->nothing (Add is the step) /
-│       │                        typed-new->create-and-add, each declared in row
-│       │                        order through one elseif on the create gate —
-│       │                        hgsd-new-options (create button, kind-mapped,
-│       │                        ungated-by-contract: called inside the gate's
-│       │                        then-branch) in the commit slot,
-│       │                        hgsd-new-fallback (plain new button, self-gated)
-│       │                        last; riding the per-keystroke pick-tiddler-title refresh
-│       │                        the create gate always used. Also hosts
-│       │                        hgsd-new-options (the kind-mapped create-and-add
-│       │                        button, rendered inside the caller's create
-│       │                        gate) and hgsd-new-fallback (the self-gated
-│       │                        plain new button for a blank box; never renders
-│       │                        in a modal host — its own ambient section-mode
-│       │                        gate, so modal sections pass nothing), shared by
-│       │                        pick-field's two set states and pick-append;
-│       │                        new-*/tooltip/caption remain ambient-guarded
-│       │                        passthroughs
-│       ├── hgsd-pick-append.tid   $hgsd.pick-append one-row list adder — the pick
-│       │                        family's list member: direction "own" (picked
-│       │                        title appended to target's field) vs "item"
-│       │                        (target's title appended to the PICKED tiddler's
-│       │                        field); the keyboard commit routes through
-│       │                        hgsd-pick-keyboard-commit (create-if-missing fork
-│       │                        at keypress), Add (commitable pick only — the
-│       │                        elseif create gate) keeps the direct append and
-│       │                        the picker's commit-kind stays append/
-│       │                        append-to-picked
+│       ├── hgsd-pick.tid        $hgsd.pick handles input, search, keyboard preview
+│       │                        and the popup. Enter and instant clicks invoke
+│       │                        the caller's actions; no child means input only.
+│       ├── hgsd-pick-field.tid  $hgsd.pick-field edits a single field. Empty,
+│       │                        set and editing states; Clear removes the field.
+│       ├── hgsd-pick-append.tid $hgsd.pick-append adds the selected title to the
+│       │                        target's list (own) or the target title to the
+│       │                        selected item's list (item). Provides the shared
+│       │                        hgsd-append-row procedure.
+│       ├── hgsd-pick-tags.tid   $hgsd.pick-tags edits removable tag names. Uses
+│       │                        hgsd-append-row with hgsd-tag-options rather
+│       │                        than calling the relationship editor.
 │       ├── hgsd-toggle.tid      $hgsd.toggle disclosure wrapper (Global/View):
 │       │                        children render behind a text/hide-text button
 │       │                        pair over the standard reveal idiom; default
@@ -395,11 +324,8 @@ plugins/hypergsd/
 │       │                        blocks need an explicit \end, and $(var)$
 │       │                        substitution is \define-era only — compute
 │       │                        attribute strings via filtered transclusion
-│       ├── hgsd-realm-picker.tid $hgsd.realm-picker(state-tiddler) — plain realm
-│       │                        select bound to a state tiddler; PUBLIC sub-plugin
-│       │                        surface (documented widgets are extension
-│       │                        surface); internal caller:
-│       │                        ui/sidebar/capture/default-realm
+│       ├── hgsd-realm-picker.tid hgsd.initial-realms and hgsd-realm-names supply
+│       │                        initial selections and available realm names.
 │       └── hgsd-convert.tid     $hgsd.convert (Global/View — panel only;
 │                                action→project; every convert
 │                                passes <$action-confirm>). Message = base +
@@ -461,17 +387,12 @@ plugins/hypergsd/
 │   view template (the dashboard chassis over the ContextAction list blocks
 │   — next/waiting/future actions plus the Portion/Bottom projects member —
 │   their tag tiddler, visibility multids and Settings tab), modal context
-│   section (a multi-pick: $hgsd.pick-append appends into new-state's
-│   gsd_context LIST, candidates riding the pick's default realm selection;
-│   the append row shares the single-value picker's flex layout with separate
-│   controls, and create-and-add labels reuse the list title wrapping rule;
-│   picked contexts render as core <<tag>> pills whose × strips the list;
+│   section ($hgsd.pick-tags edits new-state’s gsd_context list;
 │   the Inheritance rule enlists it at submit), capture
 │   default + entry button, and the contextualise Row/Suffix row
 │   fragment (ui/list-items/context: contexts-icon toggle opens an inline
-│   reveal holding an unmodified $hgsd.pick + the Add button and the shared
-│   create-«typed»-and-add button (hgsd-create-and-add, target field tags
-│   via the own-kind append) on
+│   reveal holding $hgsd.pick and hgsd-tag-options. Validation and creation
+│   match Capture and the modal, but the row stays open for more tags on
 │   incomplete action and project rows; the pick temp is deterministic per row title,
 │   and through the shared core a typed unknown name creates the tiddler
 │   tagged GSD/Contexts (inheriting the row's realm tags) and
@@ -771,20 +692,15 @@ plugins/hypergsd/
     │                            hgsd-create-and-add shell (not per call site), so
     │                            every button-path typed creation inherits it with
     │                            zero wiring — pick-field both states, pick-append
-    │                            rows, the contextualise fragment (a direct shell
-    │                            caller), the modal's pickers, and any future
+    │                            rows, the shared tag options and any future
     │                            surface transcluding the shell; the keyboard fork
     │                            (hgsd-create-and-add-actions) is action-time and
     │                            never renders it; the titled rows with vertical
     │                            room take core's own box (warning-style="box":
     │                            modal title row, contexts add-row) — every other
     │                            surface renders the default icon form, the
-    │                            realm-warning shape, including the realm pill
-    │                            beside the pill (a one-line control takes a
-    │                            one-line warning), live-updating through a
-    │                            dedicated
-    │                            [prefix[$:/temp/hypergsd/creation/realm-name]] run in the
-    │                            modal gate); the tooltip carries the substituted
+    │                            realm-warning shape. Realm typing uses the shared
+    │                            add- draft gate; the tooltip carries the substituted
     │                            message via search-replace (attribute values never
     │                            re-parse macrocalls); advisory only, never blocks
     │                            creation), list-item-template (the per-list
@@ -856,9 +772,7 @@ plugins/hypergsd/
     │                            thin callers of the shared twins:
     │                            hgsd-prereq-row draws each row and
     │                            $hgsd.pick-append adds, both keyed by one
-    │                            direction bit ("own" vs "item") — commit-kind
-    │                            append/append-to-picked rides inside
-    │                            pick-append; both wrap the add-row in a
+    │                            direction ("own" vs "item"); both wrap the add-row in a
     │                            caller-side label naming its picker (sr-only
     │                            caption duplicating the visible one — the
     │                            label cannot start at the caption, the rows
@@ -887,8 +801,8 @@ plugins/hypergsd/
     ├── shortcuts/               2 KeyboardShortcut triggers (modal openers)
     ├── sidebar/                 Capture + Review tabs ($:/tags/SideBar). capture/
     │                            holds the tab chassis + $:/tags/hypergsd/Capture
-    │                            members: default-realm (the <$hgsd.realm-picker> call,
-    │                            "Default realm:" label), new-action/new-project
+    │                            members: default-realm ($hgsd.pick-tags),
+    │                            new-action/new-project
     │                            buttons, realm-note (new-contact ships from
     │                            Contacts, new-reference from References,
     │                            new-context + default-context from Contexts).
@@ -1013,7 +927,7 @@ replaces it, so a second scoped chain mid-list starves every earlier run —
 the modal's add- run is ONE unscoped prefix instead: refresh.js evaluates the
 subfilter over the CHANGED titles, and while the modal is open nothing behind
 the mask can write add- temps, so the one run admits this modal's pick-field
-drafts (data-temp suffix) and pick-append drafts (state-temp suffix) alike)
+drafts (data-temp suffix) and pick-tags drafts (state-temp suffix) alike)
 plus a `$:/state/popup/tag` run admitting core tag-pill dropdowns, and the
 title input writes to
 `$:/temp/hypergsd/creation/title`, outside the whitelist, so title keystrokes never
@@ -1028,10 +942,23 @@ action — no render path).
 
 Picker path: `$hgsd.pick` handles search, popup state and optional instant commits.
 `$hgsd.pick-field` edits one value, using the modal data temp or the viewed item.
-Its editor state is `$:/state/hypergsd/edit-<field>-<target>`. `$hgsd.pick-append`
-adds a title to a list on the host or the picked item. Both use
-`$:/temp/hypergsd/add-<id>-<target>` and share keyboard and creation actions.
+The relationship and tag editors share `hgsd-append-row` and its draft
+`$:/temp/hypergsd/add-<id>-<target>`. `$hgsd.pick-append` uses `hgsd-append-options`
+for either direction. `$hgsd.pick-tags` validates with `hgsd-tag-options` and
+supports removal. Neither public widget is a specialisation of the other.
 `$hgsd.pick-filter` edits a separate selection list for Contacts and References.
+`hgsd-add-filter-selection` checks typed titles against `list-filter` and excludes
+drafts. A rejected title stays in the input. Ordinary relationship pickers use
+their candidate filter for suggestions, not as a restriction on all typed titles.
+
+Input labels: in `hgsd-pick.tid` the `$eventcatcher` renders as a `label` around
+the `input-label` slot and core's `keyboard-driven-input`. The results sit outside
+so opening the popup does not add result titles to the input's accessible name.
+`$hgsd.pick-append` uses `$wikify` to read its own `ts-raw` content as plain text
+before calling `hgsd-append-row`. `$hgsd.pick-tags` already has a `label` variable.
+The row reads `label` and fills `input-label`; it need not count transclusions to
+reach the caller. The inner picker's `ts-raw` supplies the acceptance actions.
+`tests/pick-navigation-browser.js` checks the exact name with the popup open.
 
 Refresh guards (whitelists passed as `subfilter` to `<$refresh>`):
 the panel, placement, dashboard and list gates
@@ -1255,18 +1182,18 @@ Wikitext widgets are Global unless marked View (`$:/tags/Global/View`). The Java
 | `$hgsd.list` inline (View) | `list-heading`, `list-filter`, `group-by`, `group-state`, `group-enabled`, `group-default`, `group-members`, `sort-enabled`, `sort-default` | Selectors default off inline and on for definitions. Both use option keys for author defaults. Saved choices use full member titles. |
 | `$hgsd.toggle` (View) | `text`, `hide-text`, `state`, `state-prefix`, `class`, `unwrap-tag-lists` | Lazy disclosure; defaults to `$:/state/hypergsd/show-completed/<host>`. |
 | `$hgsd.new-button` | `gsd-type`, `gsd-status`, `gsd-complete`, `gsd-project`, `gsd-contact`, `gsd-context`, `gsd-realm`, `gsd-status-update`, `gsd-calling-tiddler`, `class`, `style`, `role`, `tooltip` | Seed and open the modal. |
-| `$hgsd.pick` | `tiddler`, `field` (default `hgsd-pick`), `list-filter`, `placeholder`, `none-label`, `none-value`, `group-by`, `none-group-label`, `initial`, `id`, `search-mode`, `focus`, `realm-scope`, `commit-kind`, `commit-tiddler`, `commit-field`, `commit-value`, `commit-clear` | Search by title by default. Instant commits support `field`, `append` and `append-to-picked`. |
-| `$hgsd.pick-field` | `field`, `tiddler`, `new-button`, `clear-button`, `list-filter`, `id`, `label`, `group-by`, `none-label`, `none-group-label`, `new-type`, `new-status`, `gsd-status-update`, `search-mode`, `placeholder`, `edit-placeholder`, `realm-scope`, `panel-items` | Empty, set and editing states. Blank target means current tiddler. Clear deletes the field. |
-| `$hgsd.pick-append` | `field`, `tiddler`, `id`, `list-filter`, `direction`, `group-by`, `none-label`, `search-mode`, `new-type`, `new-status`, `gsd-status-update`, `new-project`, `new-complete`, `tooltip`, `caption`, `realm-scope` | Extended search by default. `own` writes the target list; `item` writes the picked item’s list. |
+| `$hgsd.pick` | `tiddler`, `field` (default `hgsd-pick`), `list-filter`, `placeholder`, `group-by`, `none-group-label`, `id`, `search-mode`, `realm-scope`, `editor-state` | Search by title by default. The `input-label` fill names the input. Child actions handle Enter and instant clicks. |
+| `$hgsd.pick-field` | `field`, `tiddler`, `new-button`, `clear-button`, `list-filter`, `id`, `label`, `group-by`, `none-group-label`, `new-type`, `new-status`, `gsd-status-update`, `search-mode`, `placeholder`, `edit-placeholder`, `realm-scope`, `panel-items` | Empty, set and editing states. Blank target means current tiddler. Clear deletes the field. |
+| `$hgsd.pick-append` | `field`, `tiddler`, `id`, `list-filter`, `direction`, `group-by`, `search-mode`, `new-type`, `new-status`, `gsd-status-update`, `new-project`, `new-complete`, `tooltip`, `caption`, `realm-scope` | The body names the input. Extended search by default. `own` writes the target list; `item` writes the picked item’s list. |
 | `$hgsd.pick-filter` (View) | `id`, `list-filter`, `selection-title`, `pick-tiddler`, `language-base` | Maintains the selection’s `list` field. The host applies it. |
-| `$hgsd.realm-picker` | `state-tiddler` (default `$:/state/hypergsd/creation/default-realm`) | Select one creation default. |
+| `$hgsd.pick-tags` | `tiddler`, `field`, `id`, `label`, `tag-filter`, `tag-prefix`, `initial-tags`, `initial-field`, `editor-state`, `new-type`, `search-mode`, `realm-scope` | Adds and removes tag names. The prefix identifies the full tag; `new-type` enables creation. |
 | `$hgsd.convert` (View) | `current-status`, `class`, `style`, `role`, `tooltip` | Confirm, clear prerequisites, retag action as project. `next` becomes `active`, otherwise `future`. |
 | `$hgsd.tickler-shift` (Ticklers) | `target-tiddler`, `base-date`, `days`, `label`, `tooltip`, `class`, `after-shift-actions`, `lingo-base` | Shift from the panel date or from today on an alert. |
 | `$refresh` (JS) | `subfilter`, buster attributes | A match passes the entire change set to children. Changed attributes rebuild the region. |
 
 Procedures: `hgsd-handle-click` (the dispatcher), `hgsd-render-inner(hgsd-titles)`,
-`hgsd-pick-list`/`hgsd-pick-select`/`hgsd-pick-scoped`/`hgsd-pick-ui`/`hgsd-pick-commit`/`hgsd-pick-keyboard-commit`
-(popup list, scope and commits), `hgsd-item()` (row composer),
+`hgsd-pick-list`/`hgsd-pick-click`/`hgsd-pick-accept` (results and input actions),
+`hgsd-item()` (row composer),
 `hgsd-row-whitelist-expression` (row admission), `hgsd-strip-radio`,
 `hgsd-render-grouped` and `hgsd-render-flat`. `modules/list-declarations.tid`
 shares caption and option resolution with Settings. Settings uses `hgsd-type`
@@ -1420,11 +1347,7 @@ separate vocabulary); UI state —
 popups; prefix whitelisted by refresh guards); temps — `$:/temp/hypergsd/creation/data`
 (modal working tiddler), `$:/temp/hypergsd/creation/title` (modal title; separate tiddler
 so keystrokes stay outside the modal refresh gate; deleted on submit, kept on
-cancel like the main temp), `$:/temp/hypergsd/creation/realm-name` (modal "new realm"
-typed name; outside every OTHER refresh-gate prefix — the modal's own gate
-carries a `[prefix[$:/temp/hypergsd/creation/realm-name]]` run so the pill's title-warning
-box live-updates per keystroke at the same chassis re-render the unscoped add-
-run already costs on picker typing), `$:/temp/hypergsd/add-<id>-<title>` (per-tiddler
+cancel like the main temp), `$:/temp/hypergsd/add-<id>-<title>` (per-tiddler
 picker state), `$:/temp/hypergsd/creation/context-name`, `$:/temp/hypergsd/list-fold/<host>-<heading>`
 (`$qualify`d collapse state).
 
@@ -1744,7 +1667,7 @@ tiddlers plus both codebases.
 | Item-row hooks | `$:/tags/GSD5ListItemPrefix/Suffix` | `$:/tags/hypergsd/Fragments/Row/Prefix` and `/Suffix` surround the title. `Fragment/Panel` follows a linked value. Visibility is per placement; type suppression uses the row or link target. The realm globe is called directly, not a fragment. |
 | Panel | two columns (GSD5PanelCore + GSD5PanelPlugin hook) | Portion/N + Top/Bottom bands, one shared chassis (modules/section-portions) across panel/modal/dashboards; placement toggle above/below per type; orientation toggle stacked/flowing via stylesheet-transcluded `$:/config/hypergsd/section-layout`; Settings Portion picker; prereq/dependants sections |
 | New-item flow | modal with type+title (status side-effects) | modal + type/status/project/contact/context/realm pickers, per-type status memory, keyboard submit/cancel, cancel-preserves-temp; inheritance = `$:/tags/hypergsd/Inheritance` rules at creation (informal-tags default, realm, contexts' context-tags; field values are the sections' — the temp pass-through copies render-time fields, mid-submit mutation never reaches it) |
-| Pickers | flat `<$select>` dropdowns | `$hgsd.pick` supports optgroups, extended search and instant commits. The current grouping value sorts first. |
+| Pickers | flat `<$select>` dropdowns | `$hgsd.pick` supports grouped results, keyboard preview, extended search and child actions. |
 | Deletion | core delete + refresh | List gates admit deleted titles via `[!is[tiddler]]`; the row disappears on refresh. |
 | Ticklers | sub-plugin (`gsd_tickdate`) | Ticklers checks once per local day or session for alerts, advances repeating dates on every check and records the next date in `gsd_tickler_date_history` (§2). |
 | Namespace | `$:/config/gsd5/*`, `$:/tags/GSD5*` | `$:/config/hypergsd/*`, `$:/tags/hypergsd*`, `$:/state/hypergsd/*`; stragglers: CamelCase state titles (see §7) |
