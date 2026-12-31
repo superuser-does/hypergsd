@@ -132,6 +132,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
     <%endif%>
     <$button class={{{ [[tc-btn-invisible]] [<result>addsuffix[-primaryList]match<selected>then[tc-list-item-selected]] +[join[ ]] }}} tabindex="-1" data-pick=<<result>> actions=<<hgsd-pick-click>>><$text text=<<result>>/></$button>
   </$list>
+  <!-- Refresh after the result buttons so the selected class already reflects this keystroke. -->
+  <$hgsd-pick-scroll selection=<<selected>>/>
 </div>
 <%endif%>
 </$let>
