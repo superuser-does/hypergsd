@@ -4,9 +4,9 @@ tags: Documentation [[HyperGSD API]]
 
 [[$hgsd.pick|hgsd.pick widget]] edits one field on `tiddler` (default: the current tiddler).
 
-* Empty: pick a value or create one.
+* Empty: pick a value or create one. Pressing Enter with no value leaves the field untouched.
 * Set: follow the link, clear the field or open the editor.
-* Editing: Enter commits, a blank Enter clears the field and Escape cancels.
+* Editing: Enter commits, Enter in an empty box clears the field and Escape cancels.
 
 ! Content and Attributes
 

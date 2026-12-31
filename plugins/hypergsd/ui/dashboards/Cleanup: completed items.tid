@@ -2,8 +2,8 @@ title: GSD/Cleanup: completed items
 
 \whitespace trim
 \procedure lingo-base() $:/language/hypergsd/Dashboards/
-\procedure cleanup-projects-filter() [tag[$:/GSD/Project]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]]
-\procedure cleanup-actions-filter() [tag[$:/GSD/Action]gsd_complete[true]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]
+\procedure cleanup-projects-filter() [tag[$:/GSD/Project]!is[draft]gsd_complete[true]regexp:gsd_comp_date[^\d{17}$]!days:gsd_comp_date<age-in-days>!is[system]]
+\procedure cleanup-actions-filter() [tag[$:/GSD/Action]!is[draft]gsd_complete[true]regexp:gsd_comp_date[^\d{17}$]!days:gsd_comp_date<age-in-days>!is[system]] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]
 \procedure hgsd-cleanup-archive-item()
 <!-- Refresh the title lookup just before each rename so unusedtitle sees destinations claimed earlier in the batch. Trim the base before checking it because unusedtitle trims its result. -->
 <$let tv-action-refresh-policy="always" archive-base={{{ [<archive-item>addprefix[$:/GSD/]trim[]] }}}>
@@ -16,7 +16,7 @@ title: GSD/Cleanup: completed items
         <$action-setfield $tiddler={{{ [<child-item>] }}} gsd_project={{{ [<archive-title>] }}}/>
       </$list>
       <%endif%>
-      <$list filter="[tag[$:/GSD/Action]!is[draft]] :filter[get[gsd_prerequisites]enlist-input[]match<archive-item>limit[1]]" variable="dependant">
+      <$list filter="[tag[$:/GSD/Action]!is[draft]contains:gsd_prerequisites<archive-item>]" variable="dependant">
         <$action-listops $tiddler={{{ [<dependant>] }}} $field="gsd_prerequisites" $subfilter="-[<archive-item>] [<archive-title>]"/>
       </$list>
     </$let>
@@ -69,8 +69,9 @@ title: GSD/Cleanup: completed items
   autoHeight="no"
   rows="1"/>
 
-<!-- age-in-days feeds the lists' !days:gsd_comp_date<age-in-days> minimum-age threshold (negative offset: items appear once older than N days). show-uncompleted-parent-items is derived once here so the buttons' loops and the actions list share one source. archived-exclude-prefix is the lists' conditional exclusion: $:/GSD/ hides archived rows (the default), a never-matching sentinel shows them — the sentinel run form because a static filter attribute cannot carry conditional runs. -->
-<$let age-in-days={{{ [[-]addsuffix{$:/config/hypergsd/cleanup/minimum-days-since-completion}] }}}
+<!-- Core !days at zero admits every day except today, including future dates. The previous day keeps the same past completions without admitting future ones. -->
+<%if [[$:/config/hypergsd/cleanup/minimum-days-since-completion]get[text]regexp[^\d+$]compare:number:lteq[100000000]] %>
+<$let age-in-days={{{ [{$:/config/hypergsd/cleanup/minimum-days-since-completion}max[1]addprefix[-]] }}}
   show-uncompleted-parent-items={{{ [[$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects]get[text]match[show]then[true]else[false]] }}}
   archived-exclude-prefix={{{ [[$:/config/hypergsd/cleanup/include-archived-items]get[text]match[show]then[zz-no-archived-exclusion]else[$:/GSD/]] }}}>
 
@@ -104,3 +105,6 @@ title: GSD/Cleanup: completed items
     <%endif%>
   </$list>
 </$let>
+<%else%>
+<<lingo Cleanup/InvalidDays>>
+<%endif%>

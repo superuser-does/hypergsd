@@ -6,6 +6,8 @@ tags: Documentation [[HyperGSD API]]
 
 A one-row list adder wrapping `<$hgsd.pick>` — the pick family's list member, sibling of `<$hgsd.pick-field>` (the three-state single-value editor). Picking appends one title to a list field; the Add button appears only once a commitable pick is typed — existing title, or any title on hosts without creation (a blank box shows the "new" button alone, and a typed non-existent title leaves create-and-add as the only commit affordance) — and the keyboard shortcut (Enter by default) on a typed non-existent title creates that tiddler and adds it. Used by the DependsOn (`direction="own"`) and Pre-requisite-of (`direction="item"`) panels.
 
+Pressing Enter with an empty box or only spaces leaves the list and its modification date untouched.
+
 ! Content and Attributes
 
 |!Attribute |!Default |!Description |

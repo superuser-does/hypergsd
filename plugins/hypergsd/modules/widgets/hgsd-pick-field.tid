@@ -22,7 +22,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
 \procedure hgsd-new-fallback()
 <!-- The plain new-button for a blank box — the fallback half of the former create/new fork, self-gated (new-type set; pick blank or the temp absent, via the ELSE of the typed fork because a bare [get…match[]] run stays empty over a missing temp). Never renders in a MODAL host: the ambient section-mode every modal section receives gates it out (modals do not stack), so modal sections need no new-button pass; new-button="hide" stays the explicit override for other hosts. Parameterless beyond its ambient reads, like hgsd-pick-commit. -->
 <%if [<new-type>!match[]] %>
-<%if [<pick-tiddler-title>get[hgsd-pick]!match[]] %>
+<%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <!-- typed: the commit slot owns the row -->
 <%else%><%if [<new-button>match[hide]] [<section-mode>match[modal]] %>
   <!-- suppressed: explicit hide or a modal host -->
@@ -89,9 +89,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
         commit-clear=<<edit-state-title>>/>
       </$keyboard>
       </$keyboard>
-      <%if [<pick-tiddler-title>get[hgsd-pick]!match[]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+      <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
         <$transclude $variable="hgsd-new-options" close-state=<<edit-state-title>>/>
-      <%elseif [<pick-tiddler-title>get[hgsd-pick]!match[]] %>
+      <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
       <$button>
         <$action-setfield $tiddler=<<target>> $field=<<field>> $value={{{ [<pick-tiddler-title>get[hgsd-pick]] }}}/>
         <$action-setfield $tiddler=<<edit-state-title>> $field="text" $value=""/>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>
@@ -123,9 +123,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     commit-field=<<field>>/>
   </$keyboard>
   </label>
-  <%if [<pick-tiddler-title>get[hgsd-pick]!match[]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+  <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
     <$transclude $variable="hgsd-new-options" />
-  <%elseif [<pick-tiddler-title>get[hgsd-pick]!match[]] %>
+  <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <$button>
     <$action-setfield $tiddler=<<target>> $field=<<field>> $value={{{ [<pick-tiddler-title>get[hgsd-pick]] }}}/>
     {{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>

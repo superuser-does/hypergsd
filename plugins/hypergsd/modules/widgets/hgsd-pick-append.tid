@@ -26,9 +26,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
     commit-field=<<field>>
     commit-value=<<target>>/>
   </$keyboard>
-  <%if [<pick-tiddler-title>get[hgsd-pick]!match[]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+  <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
     <$transclude $variable="hgsd-new-options" kind=<<direction>>/>
-  <%elseif [<pick-tiddler-title>get[hgsd-pick]!match[]] %>
+  <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <%if [<direction>match[item]] %>
   <$button>
     <$action-listops $tiddler={{{ [<pick-tiddler-title>get[hgsd-pick]] }}} $field=<<field>> $subfilter="[<currentTiddler>]" />

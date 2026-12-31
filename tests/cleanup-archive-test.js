@@ -291,4 +291,79 @@ if (referenceButton) {
   t("filed notes remain visible on their project", rows(projectPanel.c).includes("$:/GSD/Old notes"), true);
 }
 
+resetFixtures(wiki);
+const prerequisite = "Plan A";
+wiki.addTiddler({title: prerequisite, tags: ["$:/GSD/Action"], gsd_complete: "false"});
+const dependants = [
+  ["Exact", "Other [[Plan A]] [[Plan A]] Last"], ["Stored list", $tw.utils.stringifyList(["Plan A", "Last"])],
+  ["Near", "[[Plan AB]] [[My Plan A]] [[plan A]]"], ["Separate", "Plan A"],
+  ["Missing", undefined], ["Blank", ""], ["Spaces", "   "],
+  ["Draft", "[[Plan A]]", {"draft.of": "Exact"}], ["Wrong type", "[[Plan A]]", {tags: ["$:/GSD/Project"]}],
+  ["Waiting", "[[Plan A]]", {gsd_status: "waiting"}]
+];
+for (const [title, gsd_prerequisites, fields] of dependants) {
+  wiki.addTiddler({title, tags: ["$:/GSD/Action"], gsd_status: "future", modified: OLD, gsd_prerequisites, ...fields});
+}
+const changed = action => {
+  const originals = dependants.map(([title]) => wiki.getTiddler(title));
+  action();
+  return originals.filter(item => wiki.getTiddler(item.fields.title) !== item).map(item => item.fields.title);
+};
+const toggle = () => {
+  const tree = render(null, {text: '<<hgsd-do-complete "Plan A">>'}).w;
+  tree.invokeActions(tree, {type: "click"});
+};
+t("only exact future dependants promoted", changed(toggle), ["Exact", "Stored list"]);
+t("completion stamps the date", /^\d{17}$/.test(wiki.getTiddler(prerequisite).fields.gsd_comp_date), true);
+t("reopening does not rewrite dependants", changed(toggle), []);
+t("reopening clears the date", wiki.getTiddler(prerequisite).fields.gsd_comp_date, "");
+wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler(prerequisite), {gsd_complete: "true", gsd_comp_date: OLD}));
+const archive = findButton(render(PAGE, {mode: "block"}).w, ARCH_A);
+t("only exact action dependants relinked regardless of status", changed(() => fire(archive)), ["Exact", "Stored list", "Waiting"]);
+t("repeated membership becomes one archive link after other entries", wiki.getTiddlerList("Exact", "gsd_prerequisites"), ["Other", "Last", "$:/GSD/Plan A"]);
+t("stored list retains the other title", wiki.getTiddlerList("Stored list", "gsd_prerequisites"), ["Last", "$:/GSD/Plan A"]);
+t("future becomes next", wiki.getTiddler("Exact").fields.gsd_status, "next");
+t("relink preserves the waiting action's timestamp", iso("Waiting", "modified"), "2020-01-01T00:00:00.000Z");
+
+resetFixtures(wiki);
+const minimumDays = "$:/config/hypergsd/cleanup/minimum-days-since-completion";
+const daysAgo = days => $tw.utils.stringifyDate(new Date(Date.now() - days * 86400000));
+for (const type of ["Action", "Project"]) {
+  for (const [name, fields] of [
+    ["Boundary", {gsd_comp_date: daysAgo(14)}], ["Recent", {gsd_comp_date: daysAgo(1)}],
+    ["Undated", {}], ["Empty", {gsd_comp_date: ""}], ["Open", {gsd_comp_date: OLD, gsd_complete: "false"}],
+    ["Spaces", {gsd_comp_date: "   "}], ["Malformed", {gsd_comp_date: "bad"}],
+    ["Long", {gsd_comp_date: OLD + "1"}], ["Future", {gsd_comp_date: RECENT}], ["Today", {gsd_comp_date: daysAgo(0)}],
+    ["Draft", {gsd_comp_date: OLD, "draft.of": "Boundary " + type}]
+  ]) wiki.addTiddler({title: name + " " + type, tags: ["$:/GSD/" + type], gsd_complete: "true", ...fields});
+}
+wiki.addTiddler({title: "Linked", tags: ["$:/GSD/Reference"], gsd_project: "Boundary Project"});
+wiki.addTiddler({title: "Keep link", tags: ["$:/GSD/Reference"], gsd_project: "Malformed Project"});
+r = render(PAGE, {mode: "block"});
+const buttons = () => [ARCH_A, ARCH_P, DEL_A, DEL_P, referenceCaption].filter(label => findButton(r.w, label));
+const initialRows = rows(r.c);
+t("default includes the boundary only", initialRows.slice().sort(), ["Boundary Action", "Boundary Project"]);
+for (const text of ["", "   ", "-1", "1.5", "1e2", "7days", "9999999999999999999", undefined]) {
+  wiki.addTiddler({title: minimumDays, text});
+  r.w.refresh({[minimumDays]: {modified: true}});
+  t(`invalid age ${JSON.stringify(text)} pauses lists and batches`, [...rows(r.c), ...buttons()], []);
+  t("invalid age explains how to resume", textOf(r.c).includes("resume Cleanup"), true);
+}
+wiki.addTiddler({title: minimumDays, text: "0"});
+r.w.refresh({[minimumDays]: {modified: true}});
+t("explicit zero restores all operations", buttons().length, 5);
+t("zero admits recent completions but not drafts or undated items", rows(r.c).slice().sort(),
+  ["Boundary Action", "Boundary Project", "Recent Action", "Recent Project"]);
+wiki.deleteTiddler(minimumDays);
+r.w.refresh({[minimumDays]: {deleted: true}});
+t("removing the override restores the shipped threshold", rows(r.c), initialRows);
+fire(findButton(r.w, referenceCaption));
+t("only the reference with a dated parent moves", [wiki.tiddlerExists("Linked"), wiki.tiddlerExists("Keep link")], [false, true]);
+for (const [caption, type] of [[ARCH_A, "Action"], [DEL_P, "Project"]]) {
+  const protectedItems = ["Draft", "Open", "Undated", "Empty", "Recent", "Spaces", "Malformed", "Long", "Future", "Today"].map(name => wiki.getTiddler(name + " " + type));
+  fire(findButton(r.w, caption));
+  t(caption + " acts on the boundary", wiki.tiddlerExists("Boundary " + type), false);
+  t(caption + " leaves excluded records untouched", protectedItems.every(item => wiki.getTiddler(item.fields.title) === item), true);
+}
+
 finish("CLEANUP-ARCHIVE");

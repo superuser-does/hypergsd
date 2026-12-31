@@ -10,8 +10,7 @@ title: $:/plugins/yan/hypergsd/modules/event-handler
     gsd_complete={{{ [<currentStatus>match[true]then[false]else[true]] }}}
     gsd_comp_date={{{ [<currentStatus>match[true]then[]else<now [UTC]YYYY0MM0DD0hh0mm0ssXXX>] }}} />
   <%if [<currentStatus>!match[true]] %>
-    <!-- Exact prerequisite membership: match<item-title> on the enlisted field, not a substring search, so only true dependants are promoted -->
-    <$list filter="[tag[$:/GSD/Action]!is[draft]gsd_status[future]] :filter[get[gsd_prerequisites]enlist-input[]match<item-title>]" variable="dependant">
+    <$list filter="[tag[$:/GSD/Action]!is[draft]gsd_status[future]contains:gsd_prerequisites<item-title>]" variable="dependant">
       <$action-setfield $tiddler=<<dependant>> gsd_status="next"/>
     </$list>
   <%endif%>

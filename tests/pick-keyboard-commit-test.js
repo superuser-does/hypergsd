@@ -137,6 +137,27 @@ wiki.deleteTiddler(EDITPOP);
 const BARETEMP = "$:/temp/hypergsd/add-bare-Host action";
 const bareSrc = '<$hgsd.pick-append field="gsd_refs" id="bare" list-filter="[all[tiddlers]tag[$:/GSD/Action]]" />';
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false"});
+for (const [source, temporary] of [[prereqSrc, PREREQTEMP], [depSrc, DEPTEMP], [bareSrc, BARETEMP], [fieldSrc, CONTACTTEMP]]) {
+  for (const value of [undefined, null, "", "   "]) {
+    wiki.deleteTiddler(temporary);
+    if (value === null) wiki.addTiddler({title: temporary, text: "keep"});
+    else if (value !== undefined) setPick(temporary, value);
+    const mounted = render(source, "Host action");
+    const snapshot = () => ["Host action", temporary, "", "   "].map(title => wiki.getTiddler(title));
+    const originals = snapshot();
+    const count = wiki.getChangeCount("Host action");
+    fireKey(mounted.w);
+    t(`${temporary} ${JSON.stringify(value)}: no record or timestamp changes`,
+      snapshot().every((record, index) => record === originals[index]) && wiki.getChangeCount("Host action") === count);
+  }
+}
+for (const gsd_prerequisites of ["", "   ", "[[Old dep]] [[Fresh Dependency]]"]) {
+  wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("Host action"), {gsd_prerequisites, modified: "20200101000000000"}));
+  const original = wiki.getTiddler("Host action");
+  setPick(PREREQTEMP, "");
+  fireKey(render(prereqSrc, "Host action").w);
+  t(`empty Enter preserves raw prerequisites ${JSON.stringify(gsd_prerequisites)} and timestamp`, wiki.getTiddler("Host action") === original);
+}
 setPick(BARETEMP, "Phantom title");
 fireKey(render(bareSrc, "Host action").w);
 t("bare/no new-type: plain append preserved, nothing created",

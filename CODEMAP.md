@@ -1430,13 +1430,15 @@ picker state), `$:/temp/hypergsd/creation/context-name`, `$:/temp/hypergsd/list-
 
 **Global definitions**: the widget/procedure families above (§5).
 
+Cleanup pauses the lists and all batch operations while the minimum age is blank or invalid. The default is 14 days. Zero and one both admit completions through yesterday. Actions and projects must be complete, not drafts, with a 17-digit `gsd_comp_date`; references use their direct project's completion and date. Completion promotion and archive relinking use `contains:gsd_prerequisites` for exact title-list membership.
+
 **Ambient transclusion variable**: `age-in-days` — set by `Cleanup: completed items.tid`
-(`$let age-in-days=-<N> days`) and read inside the transcluded `cleanup-actions` /
+(`age-in-days` is the negative of at least one day) and read inside the transcluded `cleanup-actions` /
 `cleanup-projects` lists (`!days:gsd_comp_date<age-in-days>`). The page also derives
 `show-uncompleted-parent-items` (the config read hoisted out of cleanup-actions so
 the archive button's loops share one source) and `archived-exclude-prefix` (`$:/GSD/`
-or a never-matching sentinel from cleanup-archived-items — the cleanup lists' trailing
-`:filter[!prefix<archived-exclude-prefix>]` is the sole gatekeeper for archived rows,
+or a never-matching sentinel from cleanup-archived-items — the cleanup lists'
+`!prefix<archived-exclude-prefix>` is the sole gatekeeper for archived rows,
 so their leading runs carry NO !is[system]). The cleanup lists break if transcluded
 anywhere else. Also `listState` ($qualify name, scoped per
 list), and tv-config-toolbar-{class,icons,text} in PageControls buttons.

@@ -7,7 +7,7 @@ tags: $:/tags/hypergsd/Lists/Cleanup
 title: $:/plugins/yan/hypergsd/ui/lists/cleanup-projects
 
 <!-- The page supplies a non-matching prefix when archived rows are visible, so !is[system] would hide too much. -->
-<$let runtime-filter="[!days:gsd_comp_date<age-in-days>!prefix<archived-exclude-prefix>]">
+<$let runtime-filter="[regexp:gsd_comp_date[^\d{17}$]!days:gsd_comp_date<age-in-days>!prefix<archived-exclude-prefix>]">
   <$hgsd.list definition=<<thisTiddler>>
     filter=<<runtime-filter>> />
 </$let>

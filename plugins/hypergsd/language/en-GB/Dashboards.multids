@@ -1,6 +1,7 @@
 title: $:/language/hypergsd/Dashboards/
 
 Cleanup/DaysLabel: Days before actions and projects appear here:&#x2004;
+Cleanup/InvalidDays: Enter zero or a positive whole number of days to resume Cleanup.
 Cleanup/UncompletedProjectActions: Show completed actions of uncompleted projects
 Cleanup/ArchivedItems: Show archived items
 Cleanup/Archive/Actions: Archive completed actions
