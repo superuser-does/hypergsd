@@ -1,6 +1,6 @@
 "use strict";
 
-const { boot, makeRender, resetFixtures, t, finish } = require("./lib/harness");
+const { boot, makeRender, resetFixtures, findByTag, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
 const render = makeRender(wiki, doc, $tw);
 const titleDraft = "$:/temp/hypergsd/creation/title";
@@ -47,6 +47,16 @@ function submit(value) {
   click(button(renderModal(), "gsd-new-modal-btn"));
 }
 
+function checkAlert(source, existing, created) {
+  const alerts = wiki.getTiddlersWithTag("$:/tags/Alert");
+  t(source + " shows one temporary alert", alerts.map(title => title.startsWith("$:/temp/")), [true]);
+  if (!alerts.length) return;
+  const { c } = render("$:/core/ui/AlertTemplate", {mode: "block", variables: {currentTiddler: alerts[0]}});
+  const targets = findByTag(c, "a").map(link => decodeURIComponent(link.attributes.href.slice(1)));
+  t(source + " links both titles in order", targets, [existing, created]);
+  wiki.deleteTiddler(alerts[0]);
+}
+
 function reset() {
   resetFixtures(wiki);
   wiki.addTiddler({title: "$:/config/hypergsd/creation/navigate-after/action", text: "no"});
@@ -58,6 +68,7 @@ wiki.addTiddler({title: "Team  call", text: "keep me"});
 submit("\tTeam  call  ");
 t("modal trims before numbering an existing title", wiki.tiddlerExists("Team  call 1"), true);
 t("modal preserves the existing tiddler", wiki.getTiddlerText("Team  call"), "keep me");
+checkAlert("modal", "Team  call", "Team  call 1");
 t("modal does not store the padded title", wiki.tiddlerExists("\tTeam  call  "), false);
 
 const beforeBlank = wiki.filterTiddlers("[tag[$:/GSD/Action]sort[title]]");
@@ -103,6 +114,7 @@ for (const title of ["First default", "Second default"]) {
   t(title + " inherits both Capture defaults", tags.includes("$:/GSD/Realm/Home") && tags.includes("Office"), true);
 }
 
+t("blank and unique modal titles need no alert", wiki.getTiddlersWithTag("$:/tags/Alert"), []);
 reset();
 const renderField = () => render(null, {text: fieldPicker, variables: {currentTiddler: "Host"}}).w;
 const renderAppend = () => render(null, {text: appendPicker, variables: {currentTiddler: "Host"}}).w;
@@ -119,6 +131,7 @@ wiki.addTiddler({title: "Existing action", tags: ["$:/GSD/Action"]});
 setPick(prerequisiteDraft, "  Existing action ");
 pressEnter(renderAppend());
 t("picker creation trims before numbering a collision", wiki.tiddlerExists("Existing action 1"), true);
+checkAlert("picker", "Existing action", "Existing action 1");
 t("picker Enter links to the newly created title", wiki.getTiddlerList("Host", "gsd_prerequisites"), ["Existing action 1"]);
 t("picker Enter did not create the padded title", wiki.tiddlerExists("  Existing action "), false);
 
@@ -137,4 +150,5 @@ setPick(prerequisiteDraft, " Legacy action ");
 pressEnter(renderAppend());
 t("picker preserves an exact match to a legacy padded title", wiki.getTiddlerList("Host", "gsd_prerequisites"), ["Existing action 1", "New dependency", " Legacy action "]);
 
+t("unique titles and exact selections need no alert", wiki.getTiddlersWithTag("$:/tags/Alert"), []);
 finish("NEW TITLE WHITESPACE");

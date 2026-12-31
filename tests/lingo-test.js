@@ -78,7 +78,7 @@ const fams = {
   "$:/language/hypergsd/Settings/": 166, "$:/language/hypergsd/Sections/": 69,
   "$:/language/hypergsd/Convert/": 5, "$:/language/hypergsd/Lists/": 87,
   "$:/language/hypergsd/Dashboards/": 28, "$:/language/hypergsd/Toolbar/": 12,
-  "$:/language/hypergsd/Sidebar/": 42, "$:/language/hypergsd/NewItem/": 5,
+  "$:/language/hypergsd/Sidebar/": 42, "$:/language/hypergsd/NewItem/": 6,
   "$:/language/hypergsd/Widgets/": 15,
 };
 for (const fam in fams) check("family count " + fam.split("/")[3].toLowerCase(), famCount(fam), fams[fam]);

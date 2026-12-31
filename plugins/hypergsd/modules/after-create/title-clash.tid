@@ -1,0 +1,10 @@
+tags: $:/tags/hypergsd/AfterCreation
+title: $:/plugins/yan/hypergsd/modules/after-create/title-clash
+
+\whitespace trim
+<!-- Both creation paths bind the trimmed base-title outside the hook, so the rule needs no extra runner parameter. -->
+<%if [<base-title>!match[]!match<hgsd-new-title>] %>
+  <$action-createtiddler $basetitle="$:/temp/alerts/alert" tags="$:/tags/Alert" component="HyperGSD"
+    hgsd-existing-title=<<base-title>> hgsd-created-title=<<hgsd-new-title>>
+    text={{$:/language/hypergsd/NewItem/TitleClash}} />
+<%endif%>

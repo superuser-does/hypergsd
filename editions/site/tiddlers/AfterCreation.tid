@@ -29,6 +29,7 @@ The shipped rules:
 
 | !Rule | !Behaviour |
 |`$:/plugins/yan/hypergsd/modules/after-create/panel-link` |A tiddler created from a pick row's plain "new" button gets linked to the calling tiddler exactly as the row's create-and-add would (single field set, or either side of a list relation) |
+|`$:/plugins/yan/hypergsd/modules/after-create/title-clash` |If ~TiddlyWiki numbers the new title, an alert links to the existing tiddler and the new one. |
 |`$:/plugins/yan/hypergsd-priorities/modules/after-create/default-priority` |A new action or project inherits its linked project's priority, else the configured default; writes only valid values, never over an existing one (all reads ride action attributes — the reference implementation of the render-time trap) |
 
 ! Best Practice

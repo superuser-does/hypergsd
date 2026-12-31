@@ -40,4 +40,6 @@ When this button is rendered by a pick row (the plain "new" fallback of [[$hgsd.
 
 ! Relation to create-and-add
 
+If the title is already in use, ~TiddlyWiki adds a number to the new title. Both the modal and create-and-add show an alert linking to the existing tiddler and the new one.
+
 Next to this button, picker surfaces also use the shared `hgsd-create-and-add` module: when the picker's typed value names a non-existent tiddler, it offers immediate creation plus linking (`create "«typed»" and add`). This button opens the full modal instead.

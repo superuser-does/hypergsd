@@ -12,9 +12,9 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
 <%endif%>
 \end
 
-\procedure create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,gsd-status-update,gsd-calling-tiddler,new-title)
+\procedure create-gsd-tiddler(gsd-type,gsd-status,gsd-complete,gsd-status-update,gsd-calling-tiddler,base-title)
   <$action-createtiddler
-    $basetitle=<<new-title>>
+    $basetitle=<<base-title>>
     tags="">
     <$fieldmangler tiddler=<<createTiddler-title>>>
     <$action-sendmessage $message="tm-add-tag" $param={{{ [function[hgsd-type-tag],<gsd-type>] }}} />
@@ -85,7 +85,7 @@ title: $:/plugins/yan/hypergsd/ui/new-gsd-modal
     <%else%>
       <$action-setfield $tiddler=<<new-data-title>> gsd_status=<<raw-status>>/>
     <%endif%>
-    <$transclude $variable="create-gsd-tiddler" gsd-type=<<final-type>> gsd-status={{{ [<new-data-title>get[gsd_status]] }}} gsd-complete=<<gsd-complete>> gsd-status-update=<<gsd-status-update>> gsd-calling-tiddler=<<gsd-calling-tiddler>> new-title=<<final-title>>/>
+    <$transclude $variable="create-gsd-tiddler" gsd-type=<<final-type>> gsd-status={{{ [<new-data-title>get[gsd_status]] }}} gsd-complete=<<gsd-complete>> gsd-status-update=<<gsd-status-update>> gsd-calling-tiddler=<<gsd-calling-tiddler>> base-title=<<final-title>>/>
     </$let>
   </$let>
   <!-- Create another: the modal's whole context (type, status memory, project, contact, contexts) lives on the two temps below, so keeping them and re-sending tm-modal reopens with every attribute retained and only the title wiped. create-gsd-tiddler has already closed the modal by here. The title temp is CLEARED, not deleted: a deletion forces the modal's change listener to rebuild the edit-text and drop focus; a blank field syncs the input value in place. -->

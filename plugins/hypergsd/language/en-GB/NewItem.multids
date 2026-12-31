@@ -5,4 +5,5 @@ Subtitle: New ~HyperGSD Tiddler
 TitlePlaceholder: new
 Create: create
 CreateAnother: create another
+TitleClash: <$link to={{!!hgsd-existing-title}}/> already exists. Tiddler created with title <$link to={{!!hgsd-created-title}}/>.
 Attributes: Attributes

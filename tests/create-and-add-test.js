@@ -310,12 +310,12 @@ t("navigate: hook never dispatches (creation paths own it)",
   [runHook("action", "modal"), runHook("project", "modal"), runHook("reference", "modal"), runHook("action", "picker"), runHook("contact", "picker")],
   [0, 0, 0, 0, 0]);
 
-// hook membership: the navigate rule is gone; the contacts delegation rule is
-// retired (the contact field's own panel-link write covers both creation
-// paths) and the generic panel-link rule takes its place; the priorities
-// default remains (list field empty; order-insensitive compare).
-t("AfterCreation members are panel-link + priorities default",
-  JSON.stringify(wiki.filterTiddlers("[[$:/tags/hypergsd/AfterCreation]] :and[tagging[]]").sort()) === JSON.stringify(["$:/plugins/yan/hypergsd/modules/after-create/panel-link", "$:/plugins/yan/hypergsd-priorities/modules/after-create/default-priority"].sort()), true);
+t("AfterCreation members are independent of tag order",
+  wiki.filterTiddlers("[[$:/tags/hypergsd/AfterCreation]] :and[tagging[]]").sort(), [
+    "$:/plugins/yan/hypergsd/modules/after-create/panel-link",
+    "$:/plugins/yan/hypergsd/modules/after-create/title-clash",
+    "$:/plugins/yan/hypergsd-priorities/modules/after-create/default-priority"
+  ].sort());
 
 // end-to-end picker creation dispatches no navigation
 wiki.deleteTiddler(ADDTEMP);
@@ -335,7 +335,7 @@ const createVia = (title, type, tempFields) => {
   wiki.deleteTiddler("$:/temp/hypergsd/creation/data");
   if (tempFields) wiki.addTiddler(Object.assign({title: "$:/temp/hypergsd/creation/data"}, tempFields));
   // create-gsd-tiddler is modal-file-local (not Global-tagged) — import the file explicitly
-  const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]"><$button><$transclude $variable="create-gsd-tiddler" gsd-type="' + type + '" gsd-status="next" gsd-complete="false" gsd-status-update="no" gsd-calling-tiddler="" new-title="' + title + '" gsd-realm-tags="" gsd-context-tags="" /></$button></$importvariables>';
+  const body = '<$importvariables filter="[[$:/plugins/yan/hypergsd/ui/new-gsd-modal]]"><$button><$transclude $variable="create-gsd-tiddler" gsd-type="' + type + '" gsd-status="next" gsd-complete="false" gsd-status-update="no" gsd-calling-tiddler="" base-title="' + title + '" gsd-realm-tags="" gsd-context-tags="" /></$button></$importvariables>';
   const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + body + "\n\n</$importvariables>"), {document: doc, parentWidget: $tw.rootWidget});
   const c = doc.createElement("div"); w.render(c);
   let btn = null;
