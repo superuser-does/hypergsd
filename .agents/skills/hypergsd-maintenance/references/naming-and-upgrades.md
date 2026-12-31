@@ -21,7 +21,9 @@ Use [Vocabulary](../../../../editions/site/tiddlers/vocabulary/Vocabulary.tid) t
 
 Give the definition the plain title. Where it conflicts with an API page, disambiguate the latter with ` (API)` and retarget incoming links according to intent. `[[Project]]` and `[[Project|Project (API)]]` display alike but lead to different pages. Check the API contents and examples as well as backlinks: a link can resolve to the wrong page. A physical folder or the index’s display fallback is not a namespace.
 
-Keep the introduction and one compact `<dl>`. The list widget iterates `[tag[Vocabulary]!is[draft]]`, with a linked `<dt>` and a transcluding `<dd>` per member. Follow the index’s line breaks; blank lines can create paragraph margins. In a disposable build compare the direct children with the live filter result, not a fixed count. Expect alternating `DT`/`DD`, one pair per term, non-empty definitions, no paragraph wrappers or missing links. Add and remove the tag in memory and check refresh. Follow a term through to its API page.
+Keep the introduction and one compact `<dl>`. Search the titles and text of `[tag[Vocabulary]!is[draft]]`. Group each linked `<dt>` and transcluding `<dd>` in one full-column inline-block `<div>` so a column break cannot separate them. Avoid blank lines inside the list.
+
+In a disposable build compare `dl > div > dt` with the live filter result, not a fixed count. Check for non-empty definitions, no paragraph wrappers or missing links, and intact pairs at several widths, including a single search result. Check that Escape restores the full list. Add and remove the tag in memory and check refresh. Follow a term through to its API page.
 
 ## Upgrading from v0.15.0
 

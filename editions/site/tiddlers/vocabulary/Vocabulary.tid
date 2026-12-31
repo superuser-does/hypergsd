@@ -2,12 +2,24 @@ tags: Documentation
 title: Vocabulary
 type: text/vnd.tiddlywiki
 
+\procedure clear-vocabulary-search()
+<$action-deletetiddler $tiddler="$:/temp/hypergsd/vocabulary/search"/>
+<$action-deletetiddler $tiddler="$:/temp/hypergsd/vocabulary/search/input"/>
+\end
 We use these terms when developing ~HyperGSD and designing its data model. You can also follow the links to see how things fit together. For example, start with [[Project]] to see how it relates to an [[Action]] or a [[Sub-project]].
 
 See [[Naming principles]] for how we use these terms in the code.
 
-<dl>
-<$list filter="[tag[Vocabulary]!is[draft]]">
-<dt><$link><$text text={{{ [<currentTiddler>removeprefix[Vocabulary/]] ~[<currentTiddler>] }}}/></$link></dt>
-<dd><$transclude/></dd></$list>
+<label>Search terms and definitions <$transclude $variable="keyboard-driven-input"
+  type="search"
+  tiddler="$:/temp/hypergsd/vocabulary/search"
+  storeTitle="$:/temp/hypergsd/vocabulary/search/input"
+  inputCancelActions=<<clear-vocabulary-search>> /></label>
+
+<dl style="columns: 18em 2; column-gap: 2em;">
+<$list filter="[tag[Vocabulary]!is[draft]search:title,text{$:/temp/hypergsd/vocabulary/search}]" emptyMessage="No matching terms.">
+<div style="display: inline-block; width: 100%; vertical-align: top;">
+  <dt><$link><$text text={{{ [<currentTiddler>removeprefix[Vocabulary/]] ~[<currentTiddler>] }}}/></$link></dt>
+  <dd style="max-inline-size: 80ch;"><$transclude/></dd>
+</div></$list>
 </dl>
