@@ -1,0 +1,9 @@
+tags: Documentation
+title: Development
+type: text/vnd.tiddlywiki
+
+These notes are for people working on ~HyperGSD itself. They cover why the plugins are designed as they are, the conventions we follow and how we build and test changes.
+
+The [[Vocabulary]] explains the terms we use when discussing the design of ~HyperGSD and its data model.
+
+<<list-links "[tag[Development]!is[draft]sort[title]]">>
