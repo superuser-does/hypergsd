@@ -1,0 +1,44 @@
+caption: 0.16.0
+created: 20261231174903834
+modified: 20261231180235783
+released: 20261231180235783
+tags: [[Version history]]
+title: Version 0.16.0
+type: text/vnd.tiddlywiki
+
+If you're upgrading from the [[Version 0.15.0]], please drag [[Migrating from HyperGSD 0.15.0]] into your wiki, import it and expand //Changes to make// to preview the proposed changes, before upgrading to this version.
+
+---
+
+!! Major changes
+
+* Based on [[user feedback|https://talk.tiddlywiki.org/t/hypergsd-account-for-wide-titles-on-mobile-narrow-screens/16080]], I have tweaked the breakpoints so that on narrow screens, the title (almost) always gets a line to itself. Contexts will wrap onto the next line when they need more room.
+* Most pickers now use [[keyboard-driven-input|https://tiddlywiki.com/#keyboard-driven-input%20Macro]], just like the ~TiddlyWiki search box.<br />Use the <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> arrow keys to browse the results and press <kbd>Enter</kbd> to choose one. The results scroll with you and the focus stays in the input.
+* You can now set several default realms and contexts in the Capture sidebar. If one doesn't apply to the item you're creating, click the {{$:/core/images/close-button|1em}} beside it in the form. Your Capture defaults stay as they were.
+* Creating an action or project from a list of completed items now records its completion date (`gsd_comp_date`).
+* You can now sort the lists in a project view.<br>Choose //Default order// to restore the order supplied by the list filter. For example, a project's completed actions appear newest first.
+* Each priority level now has its own tiddler, making it easy to [[add your own priority level|Adding a priority level]].
+* Complete rework of the data model and [[HyperGSD API]] outside of the fields on GSD items themselves. Hopefully the last! It was major enough that I introduced the upgrade tiddler at the top.
+
+!! Other changes
+
+* Completion dates now follow ~TiddlyWiki’s timestamp setting. You can change this in the main plugin's Behaviour Settings.
+* If the title you've chosen is already in use, ~TiddlyWiki adds a number to the new title as usual. In this event, there is now an alert that links to both tiddlers. This is useful as it was sometimes hidden under the "Recent" tab if you don't immediately open the tiddler and could easily be lost.
+* Overdue repeating [[Ticklers]] now advance straight to the first occurrence after today, even if they've missed more than 2,000 intervals.
+* Renamed the "Tickler date" field to "Reminder date", which is more true to the original idea of GTD without the odd expression.
+* Filtering by realm is faster thanks to `:intersection`. I've also removed a redundant sort so that //Default order// leaves the filter results alone.
+* You can now use the same `organisation-options` filter to hide sorting and grouping options in a [[list|hgsd.list widget]]. I normally would not touch on a "backend" item like this while [[the API|HyperGSD API]] is unstable but it is a big simplification for customising ~HyperGSD.
+* Clarified the tooltips in Settings.
+
+!! Bug fixes
+
+* Cleanup now checks for invalid completion dates.
+* Fixed a problem where the project, contacts and realms from the previous item could still be selected even though the form looked empty. The form now clears those selections unless you choose "☑ create another".
+* Fixed an issue where popups remained open when using a keyboard shortcut to open the new action or project modal.
+* Typing the title of an ordinary tiddler into a context picker no longer lets you add it as a context. The text stays in the box so you can correct it.
+* The tickler alert now stays open if ~HyperGSD can't calculate a new reminder date.
+
+!! Beyond the plugin
+
+* Introduced a searchable [[Vocabulary]] of ~HyperGSD terms.
+* Added two indexes: [[Guides]] and [[Development]].
