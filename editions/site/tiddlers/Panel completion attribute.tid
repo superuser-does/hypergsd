@@ -1,13 +1,13 @@
 title: Panel completion attribute
 tags: Documentation [[HyperGSD API]]
 
-The HyperGSD view panel exposes the viewed tiddler's own `gsd_complete` field on its `.hgsd-panel-fieldset` element:
+The ~HyperGSD view panel exposes the viewed tiddler's own `gsd_complete` field on its `.hgsd-panel-fieldset` element:
 
 ```
 data-hgsd-complete={{!!gsd_complete}}
 ```
 
-`{{!!gsd_complete}}` is a TiddlyWiki field reference for the current tiddler. It sets the HTML attribute; CSS reads the attribute, not the tiddler field directly.
+`{{!!gsd_complete}}` is a ~TiddlyWiki field reference for the current tiddler. It sets the HTML attribute; CSS reads the attribute, not the tiddler field directly.
 
 !! Styling completed panels
 

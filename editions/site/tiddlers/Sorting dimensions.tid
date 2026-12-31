@@ -2,13 +2,13 @@ caption: Sorting dimensions
 tags: Documentation [[HyperGSD API]]
 title: Sorting dimensions
 
-Use ''Sort by'' to order a flat list or the items within each group. Sorting doesn't move the group headings. HyperGSD remembers your choice separately for each list on each page, including each [[project|Project (API)]].
+Use ''Sort by'' to order a flat list or the items within each group. Sorting doesn't move the group headings. ~HyperGSD remembers your choice separately for each list on each page, including each [[project|Project (API)]].
 
 !! Default order or Title A–Z?
 
 ''Default order'' keeps the order returned by the list filter without adding a sort. Hover over the dropdown with ''Default order'' selected to see the filter. For example, a project's completed actions appear in completion date order, newest first.
 
-A filter starting with `tag[]` normally returns titles in alphabetical order, but TiddlyWiki also honours the tag's `list` field and the items' `list-before` and `list-after` fields. Choose ''Title A–Z'' to sort alphabetically regardless of those instructions or a sort in the filter.
+A filter starting with `tag[]` normally returns titles in alphabetical order, but ~TiddlyWiki also honours the tag's `list` field and the items' `list-before` and `list-after` fields. Choose ''Title A–Z'' to sort alphabetically regardless of those instructions or a sort in the filter.
 
 Both choices respect items you've arranged by dragging. Use ''reset to automatic sort'' to remove the manual order without changing your selection.
 

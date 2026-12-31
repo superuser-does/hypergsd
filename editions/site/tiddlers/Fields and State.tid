@@ -58,7 +58,7 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 |`$:/config/hypergsd/section-layout` |vertical |`horizontal` flattens panel/modal section groups into one wrapping flow |
 |`$:/config/hypergsd/Lists/defaults/<heading>` |— |Per-list default Group by / Sort by (the list's Settings page pickers; one default serves every host sharing the heading) |
 |`$:/config/hypergsd/Lists/views/<host>/<heading>` |— |Per-instance view state (`hgsd-group`, `hgsd-ungrouped`, `hgsd-sort`) — the strip's writes |
-|`$:/config/hypergsd/<Tag list>/visibility/<member>` |— |Withdraws a GroupBy/SortBy member from every strip and picker (Settings → Dashboards) |
+|`$:/config/hypergsd/<Tag list>/visibility/<member>` |— |Withdraws a ~GroupBy/~SortBy member from every strip and picker (Settings → Dashboards) |
 |`$:/config/hypergsd/PanelTemplate/visibility/<section>` / `$:/config/hypergsd/ModalTemplate/visibility/<section>` |show |Per-section show/hide (Settings → Panel and modal) |
 |`$:/config/hypergsd/PanelTemplate/visibility-when-folded/<section>` |hide |Per-section visibility while the tiddler is folded: `show` keeps the section beside Status and Complete, `hide` (the default) folds it away with the body (Settings → Panel and modal → Panel sections; the modal never folds) |
 |`$:/config/hypergsd/creation/navigate-after/action` / `new-project-navigate` |yes |Navigate to the tiddler after creating it, from the modal or via create-and-add (each creation path's own post-hook step, not an AfterCreation member) |

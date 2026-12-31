@@ -4,7 +4,7 @@ title: ViewPlacement
 
 ! Summary
 
-Register a view placement entry for a tiddler type — the entry joins the ''View placement'' settings tab, and the two core ViewTemplate hooks start rendering your panel for that type.
+Register a view placement entry for a tiddler type — the entry joins the ''View placement'' settings tab, and the two core ~ViewTemplate hooks start rendering your panel for that type.
 
 ! Detail
 
@@ -20,7 +20,7 @@ hgsd-type-tag: $:/GSD/Note
 list: $:/plugins/your-plugin/ui/ViewTemplate/view-body-note
 ```
 
-* `caption` — the row label in the settings (a lingo transclusion, the core PageControls convention).
+* `caption` — the row label in the settings (a lingo transclusion, the core ~PageControls convention).
 * `hgsd-placement-key` — the leaf name under `$:/config/hypergsd/ViewPlacement/` holding the saved side (`top` or `bottom`).
 * `hgsd-placement-default` — the side assumed while that config is unset; the default-side radio shows as selected.
 * `hgsd-type-tag` — the GSD type tag your view renders on; the hooks only render the member when the viewed tiddler carries this tag.

@@ -2,7 +2,7 @@ caption: Widgets
 tags: Documentation [[HyperGSD API]]
 title: Widgets
 
-`$hgsd.list`, `$hgsd.toggle`, `$hgsd.convert` and `$hgsd.pick-filter` require `$:/tags/Global/View`. The other wikitext widgets below are global. `$refresh` is a JavaScript widget.
+`$hgsd.list`, `$hgsd.toggle`, `$hgsd.convert` and `$hgsd.pick-filter` require `$:/tags/Global/View`. The other wikitext widgets below are global. `$refresh` is a ~JavaScript widget.
 
 ! ~HyperGSD Widgets
 

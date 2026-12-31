@@ -66,11 +66,11 @@ To hide ''Priority'' from both ''Sort by'' and ''Group by'', add the field `hgsd
 
 * `-[priority] -[status]` hides Priority and Status, leaving the other choices alone.
 * `[default] [project] [priority]` offers only Default order, Projects and Priority where available.
-* `[prefix[title-]]` uses a TiddlyWiki filter to keep only the title sorts. With no grouping options left, ''Group by'' disappears.
+* `[prefix[title-]]` uses a ~TiddlyWiki filter to keep only the title sorts. With no grouping options left, ''Group by'' disappears.
 
 Use the option key, not the caption or category heading. The built-in grouping keys are `project`, `realm`, `status`, `contact`, `context` and `priority`. The sorting keys are `default`, `title-asc`, `title-desc`, `created-asc`, `created-desc`, `modified-asc`, `modified-desc`, `completed-asc`, `completed-desc` and `priority`. Some options require a plugin.
 
-The single brackets around a key are shorthand for this attribute. Alternatively, supply a TiddlyWiki filter over the available keys. A leading `-` or `+` starts with all available keys. The list checks sorting and grouping separately and keeps the existing order. It can't add an option hidden in Settings or unsuitable for the list's item types.
+The single brackets around a key are shorthand for this attribute. Alternatively, supply a ~TiddlyWiki filter over the available keys. A leading `-` or `+` starts with all available keys. The list checks sorting and grouping separately and keeps the existing order. It can't add an option hidden in Settings or unsuitable for the list's item types.
 
 An empty control disappears. The list skips unavailable saved choices and defaults without deleting them. If no declared sort preference applies, the rows retain their natural order. Include `default` to offer ''Default order'' explicitly. With no sort options the list keeps its filter order; with no grouping options it stays flat.
 
