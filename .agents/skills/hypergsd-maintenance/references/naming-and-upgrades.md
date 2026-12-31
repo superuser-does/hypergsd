@@ -11,13 +11,13 @@ Start at the consumer, not a spelling match. Read the declaration, its callers, 
 
 ## Vocabulary and API pages
 
-For new identifiers follow [Choose names from the Vocabulary](../SKILL.md#choose-names-from-the-vocabulary). For public changes verify the supported names and examples against the API page, not just a private helper with a similar name.
+For new identifiers follow [Naming principles](../../../../editions/site/tiddlers/vocabulary/Naming%20principles.tid). This guide lives beside the index and carries `Documentation` and `Development`, not `Vocabulary`. Select definitions by tag, not by directory. For public changes verify the supported names and examples against the API page, not just a private helper with a similar name.
 
 For an API audit, follow links from `HyperGSD API` as well as tag membership. Read headers only before the first blank line: fenced examples have their own headers. Check example tags against the consuming code. Verify defaults and scope against the widget declaration and its tags, then trace the actual writes. Quick creation and modal submission can set different fields even when launched from the same picker.
 
 After `npm run build:site:dev`, compare the actual titles returned by `$tw.wiki.getTiddlersWithTag('HyperGSD API')` in `output/dev/index.html` with that inventory. Render each page with its own `currentTiddler` and the imports from `tests/lib/harness.js`. Check missing links, ignore literal code when scanning for leaked markup, and count table widths with `rowSpan` and `colSpan`. Exercise runnable examples separately with in-memory data.
 
-Use [Vocabulary](../../../../editions/site/tiddlers/Vocabulary.tid) to explain the data model and relationships. Write one short, linked definition per `vocabulary/<term>.tid`, with `title: <term>` and `tags: Vocabulary`. Name the concept, not the implementation. Put literal fields and variables in backticks. Link to TiddlyWiki’s own documentation for procedures, functions, macros and widgets rather than maintaining parallel definitions.
+Use [Vocabulary](../../../../editions/site/tiddlers/vocabulary/Vocabulary.tid) to explain the data model and relationships. Write one short, linked definition per `vocabulary/terms/<term>.tid`, with `title: <term>` and `tags: Vocabulary`. Name the concept, not the implementation. Put literal fields and variables in backticks. Link to TiddlyWiki’s own documentation for procedures, functions, macros and widgets rather than maintaining parallel definitions.
 
 Give the definition the plain title. Where it conflicts with an API page, disambiguate the latter with ` (API)` and retarget incoming links according to intent. `[[Project]]` and `[[Project|Project (API)]]` display alike but lead to different pages. Check the API contents and examples as well as backlinks: a link can resolve to the wrong page. A physical folder or the index’s display fallback is not a namespace.
 

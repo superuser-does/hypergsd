@@ -36,7 +36,7 @@ title: $:/plugins/yan/hypergsd-contexts/ui/ViewTemplate/view-body-context
     </$checkbox>
   </div>
 
-  <!-- The shared dashboard chassis over the ContextAction blocks (the contact view's shape): the three action blocks are untagged, so they stack in Portion/1 exactly as before; the projects block claims Portion/Bottom, the band below the actions. Member visibility, drag-reorder and Portion claims are the chassis's own. section-target carries the context past the chassis's block-mode transclusion. -->
+  <!-- The shared dashboard chassis over the ContextAction blocks (the contact view's shape): the three action blocks are untagged, so they stack in Portion/1 exactly as before; the projects block claims Portion/Bottom, the full-width portion below the actions. Member visibility, drag-reorder and Portion claims are the chassis's own. section-target carries the context past the chassis's block-mode transclusion. -->
   <$eventcatcher selector=".hgsd-interactive input, .hgsd-interactive button" $click=<<hgsd-handle-click>> >
     <$let section-target=<<currentTiddler>> hgsd-new-context=<<currentTiddler>> >
       <$transclude $variable="hgsd-dashboard-portions" tag-list=<<tag-list>> visibility-base="$:/config/hypergsd/Lists/ContextAction/visibility/"/>

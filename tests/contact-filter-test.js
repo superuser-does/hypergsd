@@ -1,7 +1,7 @@
 // Multi-contact search (hypergsd-contacts 0.2.1): the picker strip member
 // (Strip tag list, bound to the "Actions by contact" heading) rendered inside
 // the host list's view strip ahead of Sort by, plus the always-grouped
-// combined member in Portion/1 and the roster's Portion/Bottom band. Covers
+// combined member in Portion/1 and the roster's bottom portion. Covers
 // strip placement, no placeholder, Group by withdrawn on the combined list,
 // popup and typing THROUGH the chassis and row gates (the freeze
 // regressions), instant commit with the coarse-pointer Add fallback and the
@@ -49,11 +49,11 @@ const groupTitles = (c) => byClass(c, "hgsd-group-title").map(textOf);
 const inputsIn = (node) => { const out = []; (function f(n) { if (!n || typeof n !== "object") return; if (Array.isArray(n)) return n.forEach(f); if (!n.isTiddlyWikiFakeDom) return; if (n.tag === "input") out.push((n.attributes || {})); (n.children || []).forEach(f); })(node.children || node); return out; };
 
 // 1. Page composition: the combined list claims Portion/1, the roster the
-//    trailing Full band (Actions first in the DOM), always grouped by contact.
+//    bottom portion (Actions first in the DOM), always grouped by contact.
 setSelection(null);
 {
   const {c} = renderPage();
-  t("headings (Portion/1 before Full band)", headings(c), ["Actions by contact", "Contact list"]);
+  t("headings (Portion/1 before Portion/Bottom)", headings(c), ["Actions by contact", "Contact list"]);
   t("empty selection rows", actionRows(c), ["ZZ act future Bob", "ZZ act next Alice", "ZZ act next Bob", "ZZ act wait Alice"]);
   t("always grouped by contact (no selection)", groupTitles(c), ["ZZ Alice", "ZZ Bob Comp"]);
   t("no filter error", textOf(c).indexOf("Filter error") !== -1, false);

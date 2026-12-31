@@ -110,7 +110,7 @@ t("hidden entry drops from its portion", hidden[2].links, ["Actions waiting", "A
 wiki.deleteTiddler("$:/config/hypergsd/Review/visibility/$:/plugins/yan/hypergsd/ui/sidebar/review/action-dashboard");
 
 // 9. The Sidebar settings tab: one draggable per sidebar, tag-basis note with the numbered
-// portion sentence, a Portion picker on every row (numbers only — no band labels)
+// portion sentence, a Portion picker on every row (numbers only — no full-width labels)
 const sw = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki",
   G + '\n\n<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/control-panel/sidebar" $mode="block" />\n\n</$importvariables>'),
   {document: doc, parentWidget: $tw.rootWidget});

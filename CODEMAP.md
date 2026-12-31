@@ -27,7 +27,7 @@ Item types and realms are tags. Dashboard membership, layout and extension point
 | Core requirement | >= 5.4.0 |
 | Source inventory | `git ls-files plugins` lists tracked members by plugin. |
 | Docs | `readme.tid` is the stub entry point; the API documentation set lives as flat-titled content tiddlers in the site edition's `editions/site/tiddlers/` (tagged `Documentation`/`HyperGSD API`, indexed from `HyperGSD API`) |
-| Vocabulary | `editions/site/tiddlers/Vocabulary.tid` lists the definitions tagged `Vocabulary`. Each file in `vocabulary/` uses the term as its title. Where a term also has API documentation, the API page has the suffix ` (API)`. |
+| Vocabulary | `editions/site/tiddlers/vocabulary/` contains `Vocabulary.tid` and `Naming principles.tid`. The index lists definitions tagged `Vocabulary` in the `terms/` subfolder. Each definition uses the term as its title. Where a term also has API documentation, the API page has the suffix ` (API)`. |
 | Versions | `editions/site/tiddlers/versions/` holds the release notes tagged `Version history` and the standalone migration from 0.15.0. |
 | Language | English (en-GB) |
 
@@ -112,7 +112,7 @@ plugins/hypergsd/
 │   │                            and hgsd-dashboard-portions (every dashboard
 │   │                            page is a one-line call; only it carries the
 │   │                            refresh gate) — the shared Portion/N +
-│   │                            Top/Bottom band layout engine (see §7);
+│   │                            Top/Bottom portion layout engine (see §7);
 │   │                            hgsd-transclude-member is the ONE member
 │   │                            transclusion point — with fold params it
 │   │                            wraps fold-configured sections in a reveal
@@ -476,13 +476,13 @@ plugins/hypergsd/
 │   $:/tags/hypergsd/Lists/Ticklers tag list — three date-split
 │   member lists: requiring-action/upcoming/old-ticklers, the last
 │   self-lazily collapsed inside its member; requiring-action claims
-│   each page's Portion/Top band, full width above the columns, and
+│   each page's Portion/Top, full width above the columns, and
 │   joins the main dashboard's Lists/Dashboard tag list pinned first
 │   via the empty list-before form — position zero in sortByList's
 │   pin pass, ahead of every list-field anchor, so a later-installed
 │   sub-plugin tops the dashboard without touching the core tag
 │   tiddler; a Settings drag deletes the field and a portion-picker
-│   move leaves the band, together handing placement to the user),
+│   move changes the portion, together handing placement to the user),
 │   and lingo in the shared namespaces. The ticklers plugin
 │   also ships its own review-sidebar entry (a Portion/7 member of the
 │   $:/tags/hypergsd/Review tag list), so core keeps no tickler branch
@@ -637,16 +637,16 @@ plugins/hypergsd/
     │                            inline display:grid — legend row 1, one label per
     │                            row, no stylesheet rule), visibility-list
     │                            (Global — hgsd-visibility-list(tag-list,
-    │                            visibility-base, item-template, portions,
-    │                            fold-visibility-base, bands): core's
+    │                            visibility-base, item-template, portion-options,
+    │                            fold-visibility-base, note): core's
     │                            list-tagged-draggable + ItemTemplate behind the
     │                            $set config-base the ItemTemplate reads; every
     │                            settings draggable — the list tabs, Panel and
     │                            modal, Fragments, the sidebar tabs — calls it;
     │                            renders the tag-basis note above each list —
     │                            lingo Settings/TagBasis/*, the tag pill via core's
-    │                            tag macro; portions="no" (the sidebar blocks,
-    │                            Group by / Sort by) drops the portion clause;
+    │                            tag macro; portion-options controls the picker
+    │                            and portion text, note="no" hides the entire note;
     │                            Global because the control panel renders at page
     │                            level), panel-items (Global — the ONE Panel
     │                            placement of the Fragments root:
@@ -707,11 +707,11 @@ plugins/hypergsd/
     │                            Settings row: core row + portion-picker + a
     │                            Group by / Sort by pair binding list-default
     │                            config natively; the member's resolved caption
-    │                            names the key), portion-item-template (core row
-    │                            + portion-picker — every other draggable's
-    │                            row), portion-picker (the Portion select that
-    │                            retags the member) and view-option-item-template
-    │                            (the GroupBy/SortBy Settings rows), view-label
+    │                            names the key), portion-item-template (core row,
+    │                            optional portion picker and folded visibility),
+    │                            portion-picker (retags the member),
+    │                            view-option-item-template (Group by, Sort by
+    │                            and Tickler shifts), view-label
     │                            (shared caption and key fallback in both scopes)
     ├── config/                  visibility defaults and scalar settings
     │                            (new-action-navigate, new-project-navigate,
@@ -878,7 +878,7 @@ before/after core body, looping the `$:/tags/hypergsd/ViewPlacement` tag list:
 per member, the type-tag match + `hgsd-placement-key`/`hgsd-placement-default` side pick the
 hook, the `list` field orders the bodies) → shared
 `view-body` panel (styled `<fieldset>` chassis; `data-hgsd-complete` reflects the viewed tiddler's own `gsd_complete` field, so only `true` dims the panel, even if the Complete section is hidden; sections from two tag loops over
-``$:/tags/hypergsd/PanelTemplate` portioned via modules/section-portions (Portion/N + the Top/Bottom bands), visibility-guarded; the chassis passes the
+``$:/tags/hypergsd/PanelTemplate` portioned via modules/section-portions (Portion/N + the full-width portions), visibility-guarded; the chassis passes the
 core fold state so sections configured Hidden fold with the tiddler —
 see hgsd-transclude-member; both this gate and the slot gate admit
 `[prefix[$:/state/folded/]]` so the built-in fold toggle reaches the reveals) +
@@ -1291,7 +1291,7 @@ input; elsewhere Enter activates the focused control. `((hgsd-modal-close))`
 | `ui/panel/dependants` mirror picker | the "Prerequisite of" section carries the full DependsOn interaction writing the OTHER side: picker over incomplete actions minus self (the literal filter carries a `-[<currentTiddler>]` run — variable operands resolve at evaluation, so self-exclusion needs no dynamic composition), add/remove write the PICKED action's `gsd_prerequisites` (both sections' rows sort `gsd_complete` — incomplete first, stable within groups — and every add path clears the per-action pick afterwards), typed new picks go through `hgsd-create-and-add` with `new-prereq` (blank `target-field` skips the target write; `target-tiddler` still names the caller for AfterCreation rules) |
 | `$:/tags/hypergsd/AfterCreation` | post-create extension point — tagged rules transcluded by the shared runner `hgsd-run-after-create` (modules/run-after-create.tid, $:/tags/Global) after EVERY creation: the modal (new-source=modal) AND create-and-add pickers (new-source=picker, calling-tiddler = the tiddler whose field receives the item). Contract vars `hgsd-new-title`/`hgsd-new-type`/`hgsd-calling-tiddler`/`hgsd-new-source` are `$let` into scope (plain tiddler transclusion inherits caller scope but DROPS extra <$transclude> attributes — those only reach procedures/widgets). No list-field pinning: navigation is not a member — each creation path navigates itself after the hook honouring new-action-navigate / new-project-navigate (the modal always for other types; pickers stay in place for them), so members are order-independent and no rule invalidates the invoking tree mid-chain. Members must read created-item data through ACTION attributes (invoke-time) — the calling tree renders before the item exists; the priorities default-priority rule is the reference. Shipped rules: panel-link + priorities default-priority — panel-link (main plugin) consumes the new-button's state stamp (hgsd-link-kind/-field/-type on $:/temp/hypergsd/creation/state) and runs the shared hgsd-link-created write for modal creations, gated on source=modal (a cancelled modal leaves a stale stamp the picker path must ignore), a non-blank field and a type match; the contacts delegation rule it generalises is retired |
 | `$:/tags/hypergsd/Ticklers/Shifts/Panel` + `$:/tags/hypergsd/Ticklers/Shifts/Alert` + members | shift-button tag lists (sub-plugin) — Panel is the set beside the reminder date, Alert the banner set; each member carries `hgsd-shift-days` + `caption` + `tooltip` (+optional `class`), rendered by the shared `$hgsd.tickler-shift` widget (the Alert list's `list` field pins day → week; per-member visibility knobs under `$:/config/hypergsd/Ticklers/Shifts/Panel\|Alert/visibility/`, the year member ships withdrawn) |
-| `$:/tags/hypergsd/Capture` / `$:/tags/hypergsd/Review` + members | **sidebar tag lists** — members own the capture/review sidebars outright, rendered through hgsd-portions-core grouped by their numeric `Portion/<n>` tag (numbers only, no Top/Bottom bands; untagged members land in Portion/1; the review list ships 1-4 then 7-9 deliberately — 7 references/ticklers, 8 contexts/contacts, 9 the cleanup pair — leaving 5-6 free for later additions; portion numbers order numerically past 9). Capture: 1 the two defaults selects, 2 the common new-item buttons (action/project/reference — new-reference pins list-after new-project), 3 the rarer pair (contact/context), 4 the realm note. Review: 1 realm selection, 2 the dashboard link, 3 the action links, 4 the project links. Within-portion order is the engine's sortByList (the tag list's core-only `list` field first, member list-before/list-after pins, then engine registration order — the sub-plugin pairs in 7 and 8 ride engine order, no pin and no core anchor lives there); the Settings → Sidebar tab renders one `hgsd-visibility-list` draggable per tab (`bands="no"` — numeric Portion picker per row, no band options); hide writes `$:/config/hypergsd/Capture\|Review/visibility/<title>` (default show), gated per entry by the renderer. Buttons are single `<$hgsd.new-button>` invocations; members ship from whichever plugin owns the type, so an absent sub-plugin is a missing entry (a portion whose members are all absent never exists; an all-hidden one renders an empty div collapsed by `:empty`) |
+| `$:/tags/hypergsd/Capture` / `$:/tags/hypergsd/Review` + members | **sidebar tag lists** — members own the capture/review sidebars outright, rendered through hgsd-portions-core grouped by their numeric `Portion/<n>` tag (numbers only, no full-width portions; untagged members land in Portion/1; the review list ships 1-4 then 7-9 deliberately — 7 references/ticklers, 8 contexts/contacts, 9 the cleanup pair — leaving 5-6 free for later additions; portion numbers order numerically past 9). Capture: 1 the two defaults selects, 2 the common new-item buttons (action/project/reference — new-reference pins list-after new-project), 3 the rarer pair (contact/context), 4 the realm note. Review: 1 realm selection, 2 the dashboard link, 3 the action links, 4 the project links. Within-portion order is the engine's sortByList (the tag list's core-only `list` field first, member list-before/list-after pins, then engine registration order — the sub-plugin pairs in 7 and 8 ride engine order, no pin and no core anchor lives there); the Settings → Sidebar tab renders one `hgsd-visibility-list` draggable per tab (`portion-options="numbered"` — numbered portions only); hide writes `$:/config/hypergsd/Capture\|Review/visibility/<title>` (default show), gated per entry by the renderer. Buttons are single `<$hgsd.new-button>` invocations; members ship from whichever plugin owns the type, so an absent sub-plugin is a missing entry (a portion whose members are all absent never exists; an all-hidden one renders an empty div collapsed by `:empty`) |
 | `$:/config/hypergsd/Lists/<family>/visibility/*` (`defaults.multids` in each owning plugin) | per-dashboard list visibility + drag-order seeds — live, consumed by the dashboard tag loops (see §7) |
 
 Control panel (`$:/tags/ControlPanel/SettingsTab` → HyperGSD): General
@@ -1299,7 +1299,7 @@ checkboxes + cleanup timeout; View placement radios; Lists groups Project view,
 Contact view, Context view, Dashboards and Fragments. Dashboards has nine core
 tabs plus one each for Contacts, References and Ticklers. Every draggable surface (list tabs, Panel and modal, Fragments,
 the Sidebar tab) calls the one shared procedure `hgsd-visibility-list(tag-list,
-visibility-base, item-template, portions, fold-visibility-base, bands)` (ui/components/visibility-list,
+visibility-base, item-template, portion-options, fold-visibility-base, note)` (ui/components/visibility-list,
 $:/tags/Global — Global because the control panel renders outside the ViewTemplate
 chain): it wraps
 core's `list-tagged-draggable` + `$:/core/ui/ControlPanel/Toolbars/ItemTemplate`
@@ -1536,8 +1536,8 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   passing an explicit state — …/actions@<page> and …/projects@<page> —
   so they open independently), so no page-level markup or
   literal `-[[title]]` exclusions exist — their Settings drag position is
-  inert (the Bottom band renders after every portion; only the in-band
-  order follows the tag list). The waiting list is the sole Portion/2
+  inert (Bottom follows the numbered portions; only the order
+  within that portion follows the tag list). The waiting list is the sole Portion/2
   member (renders after Portion/1's members regardless of tag-list
   position). Every by-contact list is seeded hidden on the main dashboard
   (available in its Settings drag rows). The Actions waiting page shows
@@ -1552,33 +1552,23 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   Portion/Bottom members that SELF-toggle via $hgsd.toggle, and the chassis
   gate carries scoped show-completed runs to admit the in-member toggle
   writes); the two sidebar tabs call hgsd-portions-core directly (numbers
-  only — no member carries a band tag, so the band gates render nothing;
-  .hgsd-sidebar-portions stacks one div per portion). Portion/N slots sit
-  side by side (.hgsd-capture row for panels/modal, full-width
-  .hgsd-portion-columns for dashboards); the two band slots bracket the row
-  as plain block siblings — Portion/Top spans before it, Portion/Bottom after
-  it (band gates chain the limit INSIDE the :and run — `:and[tag<X>limit[1]]`;
-  a `:and[tag<X>]limit[1]]` shape closes the run early, leaving limit[1] to
-  parse as orphan titles that union in — band divs render empty-but-present
-  on unclaimed tag lists); a portion exists the moment a member claims it;
-  untagged members land in Portion/1 (routed by a separate untagged loop —
-  else[<variable>] does not parse); order numeric — nsort on the stripped
-  portion numbers. Settings: the visibility-list
-  draggable's item template (ui/components/portion-item-template wraps the
-  core row + the shared ui/components/portion-picker) retags the member
-  (drops its other portion tags, adds the choice; options = the two bands
-  bracketing every number from 1 through next-free, including unused portions — numeric
-  only where the host passes bands="no" (the sidebar tabs), which also
-  swaps the picker tooltip and the tag-basis sentence to the numbered
-  wording; next-free
-  is MAX-BASED — one past the highest number in use, seeded with the
-  implicit Portion/1 as a plain run AFTER the :and enumeration (a seed
-  before it is wiped — :and replaces the accumulator; a count-based form
-  ignores the implicit 1, so an all-untagged tag list offers no number past
-  1, and a gapped tag's next-free duplicates an in-use number and vanishes))
-  so a fresh portion is always one pick away; the append run is deliberately
-  UNPREFIXED — a + run replaces the accumulator with its own output, and a
-  +[list[...]] strips every tag from the member instead of appending.
+  only; .hgsd-sidebar-portions stacks one div per portion). On other hosts
+  the full-width portions surround the numbered columns: Portion/Top above
+  and Portion/Bottom below. Each wrapper is conditional on membership;
+  `:and[tag<X>limit[1]]` keeps the limit inside the run. Numbered portions
+  sort numerically. Members with no portion tag share Portion/1 and its
+  tag-list order with members explicitly assigned there.
+  Settings: `hgsd-visibility-list` passes `portion-options` through the item
+  template to `ui/components/portion-picker`. The picker, its hint and the
+  explanation above the list use the same mode. `all` (default) offers Top,
+  numbered portions and Bottom. Capture and Review use `numbered`. Group by,
+  Sort by, both Tickler shift lists and Fragments use `none`, which omits
+  the picker and its explanation. Fragments also passes `note="no"` because
+  it displays one shared tag note. The picker offers every number from 1
+  through one past the highest number, including gaps.
+  The implicit 1 is added after `:and` so it survives even for an untagged
+  list. The retag action drops only the current family’s portion tags;
+  the unprefixed `list` run appends the choice without replacing other tags.
 - Section visibility/order is tag-driven and live: panel and modal render
   `tagging[$:/tags/hypergsd/{Panel,Modal}Template]` in two portion loops
   (one loop per distinct Portion/N tag in use — a portion exists the moment a
@@ -1665,7 +1655,7 @@ tiddlers plus both codebases.
 | Completed items | always rendered | lazy "show completed" toggles (Dashboard, project/contact view templates) |
 | Comments | terse What-one-liners | fully rewritten; Why-only convention (engine gotchas and design decisions survive, narration and change-log residue are gone — history lives in this map) |
 | Item-row hooks | `$:/tags/GSD5ListItemPrefix/Suffix` | `$:/tags/hypergsd/Fragments/Row/Prefix` and `/Suffix` surround the title. `Fragment/Panel` follows a linked value. Visibility is per placement; type suppression uses the row or link target. The realm globe is called directly, not a fragment. |
-| Panel | two columns (GSD5PanelCore + GSD5PanelPlugin hook) | Portion/N + Top/Bottom bands, one shared chassis (modules/section-portions) across panel/modal/dashboards; placement toggle above/below per type; orientation toggle stacked/flowing via stylesheet-transcluded `$:/config/hypergsd/section-layout`; Settings Portion picker; prereq/dependants sections |
+| Panel | two columns (GSD5PanelCore + GSD5PanelPlugin hook) | numbered and full-width portions, one shared chassis (modules/section-portions) across panel/modal/dashboards; placement toggle above/below per type; orientation toggle stacked/flowing via stylesheet-transcluded `$:/config/hypergsd/section-layout`; Settings Portion picker; prereq/dependants sections |
 | New-item flow | modal with type+title (status side-effects) | modal + type/status/project/contact/context/realm pickers, per-type status memory, keyboard submit/cancel, cancel-preserves-temp; inheritance = `$:/tags/hypergsd/Inheritance` rules at creation (informal-tags default, realm, contexts' context-tags; field values are the sections' — the temp pass-through copies render-time fields, mid-submit mutation never reaches it) |
 | Pickers | flat `<$select>` dropdowns | `$hgsd.pick` supports grouped results, keyboard preview, extended search and child actions. |
 | Deletion | core delete + refresh | List gates admit deleted titles via `[!is[tiddler]]`; the row disappears on refresh. |

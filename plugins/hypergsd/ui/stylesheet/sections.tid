@@ -44,7 +44,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
 
 /* Portion regions (modules/section-portions): the dashboard columns row —
    one track per Portion/N in use (panels and the modal keep .hgsd-capture's
-   fit-content row, sandwiched between the bands). The two band slots
+   fit-content row). The two full-width portions
    bracket the row as plain block siblings, so each spans the full width:
    Portion/Top above (its margin-bottom replaces the row's gap),
    Portion/Bottom below (margin-top likewise).
@@ -55,7 +55,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
    line equally, wrap when the host cannot seat two (a tiddler squeezed
    beside the open sidebar) and admit future portions on wall-sized hosts
    with zero retuning. Tracks hug their content height; the row gap spaces
-   wrapped tracks like the bands do. */
+   wrapped tracks like the full-width portions. */
 .hgsd-portion-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr));
@@ -73,7 +73,7 @@ title: $:/plugins/yan/hypergsd/ui/stylesheet/sections
    foldable section renders inside .hgsd-fold-slot, a reveal keyed on the
    tiddler's core fold state. Two collapse guards keep folded layout hugging
    its content: a slot whose section rendered nothing (sections gate their
-   own content by type) still leaves an empty wrapper, and a group or band
+   own content by type) still leaves an empty wrapper, and a portion
    whose children are all hidden-or-empty must not linger as a gap-bearing
    flex item. `:not()` with a selector list is the modern form; `:has` is
    already in use by the status pills. */

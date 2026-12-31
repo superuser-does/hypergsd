@@ -1231,7 +1231,7 @@
       "target": "$:/language/hypergsd/Settings/Portions/Bottom/Caption",
       "scope": "translation override",
       "handling": "copy",
-      "note": "Both bands are full width; Bottom is a position.",
+      "note": "Top and Bottom are both full-width portions; Bottom specifies the position.",
       "test": "tests/naming-contract-test.js"
     },
     {
@@ -1265,7 +1265,7 @@
       "target": "$:/language/hypergsd/Settings/Portions/Hint",
       "scope": "translation override",
       "handling": "copy",
-      "note": "The same hint is used across hosts that allow full-width bands.",
+      "note": "The same hint is used across hosts that allow full-width portions.",
       "test": "tests/settings-upgrade-test.js"
     },
     {
@@ -1277,6 +1277,17 @@
       "scope": "numeric-only portion pickers",
       "handling": "source-only",
       "note": "No separate numbered hint shipped in 0.15.0. Do not create a translation override.",
+      "test": "tests/naming-contract-test.js"
+    },
+    {
+      "id": "visibility-list-portion-options",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "portions, bands, portion-bands",
+      "target": "portion-options",
+      "scope": "hgsd-visibility-list and its row templates",
+      "handling": "review",
+      "note": "The default is all. Use numbered for bands=no and none for lists without a picker (portions=no). The picker and its explanation now use the same value. No data migration.",
       "test": "tests/naming-contract-test.js"
     }
   ],

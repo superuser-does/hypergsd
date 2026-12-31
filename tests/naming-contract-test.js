@@ -15,7 +15,26 @@ t("the contact dashboard keeps its caption", captions("Settings/Lists/Dashboard"
 t("no singular settings tag", members("Settings/List"), []);
 t("dashboard tabs stay nested", members("Settings/Lists/Dashboard").length, 12);
 t("all hosts share portion hints", ["Hint", "Hint/Numbered"].map(key => !!wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/" + key)), [true, true]);
-t("shared band captions", ["Top", "Bottom"].map(position => wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/" + position + "/Caption")), ["Top, full-width", "Bottom, full-width"]);
+t("shared full-width portion captions", ["Top", "Bottom"].map(position => wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/" + position + "/Caption")), ["Top, full-width", "Bottom, full-width"]);
+for (const mode of ["default", "all", "numbered", "none"]) {
+  const argument = mode === "default" ? "" : `portion-options="${mode}"`;
+  const {c} = render(null, {text: `<$transclude $variable="hgsd-visibility-list" tag-list="$:/tags/hypergsd/PanelTemplate" visibility-base="$:/config/hypergsd/PanelTemplate/visibility/" fold-visibility-base="$:/config/hypergsd/PanelTemplate/visibility-when-folded/" ${argument}/>`});
+  const label = argument || "default portion options";
+  const all = mode === "default" || mode === "all";
+  const pickers = findByClass(c, "hgsd-portion-picker");
+  t(label + " keeps the tag note", textOf(c).includes(wiki.getTiddlerText("$:/language/hypergsd/Settings/TagBasis/Prompt")), true);
+  t(label + " explains numbered portions", textOf(c).includes("/Portion/1"), mode !== "none");
+  t(label + " explains full-width portions", textOf(c).includes("/Portion/Top"), all);
+  t(label + " preserves fold controls", findByClass(c, "hgsd-fold-picker").length > 0, true);
+  t(label + " controls picker visibility", pickers.length > 0, mode !== "none");
+  if (mode === "none") continue;
+  const picker = pickers[0];
+  const positions = findByTag(picker, "option").map(option => option.attributes.value.split("/").pop());
+  t(label + " controls both positions", positions.filter(position => !/^\d+$/.test(position)), all ? ["Top", "Bottom"] : []);
+  t(label + " keeps numbered portions", positions.includes("1"), true);
+  const hint = "$:/language/hypergsd/Settings/Portions/Hint" + (all ? "" : "/Numbered");
+  t(label + " selects the matching hint", picker.attributes.title.startsWith(wiki.getTiddlerText(hint)), true);
+}
 t("project lists at the bottom", members("ProjectView/Portion/Bottom").length, 2);
 t("controls match the resolved list heading", members("ListControls").map(title => fields(title)["hgsd-host-list-heading"]).sort(), ["Actions by contact", "References"]);
 t("type keys stay singular", members("Types").map(title => fields(title)["hgsd-type"]).sort(), ["action", "contact", "context", "project", "reference"]);

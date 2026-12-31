@@ -1,5 +1,5 @@
 // Portion chassis benchmark: construct+render cost of the three surfaces the
-// Top band touches (dashboard chassis, panel chassis, Settings sections page
+// Top portion affects (dashboard chassis, panel chassis, Settings sections page
 // with its picker rows), plus a membership-edit refresh cycle. Run before AND
 // after a chassis change; compare medians. Labels are read live from the wiki
 // so the report self-describes which vocabulary was active.

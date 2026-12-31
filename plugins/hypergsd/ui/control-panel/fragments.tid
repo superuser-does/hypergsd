@@ -18,5 +18,6 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/fragments
     tag-list=<<placement-tag>>
     visibility-base={{{ [<placement-tag>removeprefix[$:/tags/hypergsd/]addprefix[$:/config/hypergsd/]addsuffix[/visibility/]] }}}
     item-template="$:/plugins/yan/hypergsd/ui/components/fragment-item-template"
+    portion-options="none"
     note="no"/>
 </$list>

@@ -13,7 +13,7 @@ description: Use when naming, changing or testing HyperGSD features.
 
 ## Choose names from the Vocabulary
 
-**Before naming a variable, parameter, field, procedure, function, widget, tag, setting or Lingo key, consult [Vocabulary](../../../editions/site/tiddlers/Vocabulary.tid).** The index is generated: read the [individual definitions](../../../editions/site/tiddlers/vocabulary/) and follow related terms. Pick the term for what the value represents or what the operation does, then check how neighbouring code spells it.
+**Before naming a variable, parameter, field, procedure, function, widget, tag, setting or Lingo key, read [Naming principles](../../../editions/site/tiddlers/vocabulary/Naming%20principles.tid) and consult [Vocabulary](../../../editions/site/tiddlers/vocabulary/Vocabulary.tid).** Read the [relevant definitions](../../../editions/site/tiddlers/vocabulary/terms/) and check how neighbouring code spells the term.
 
 - Distinguish the **host** displaying a list, the **caller** starting an operation and the **target** it changes. They may happen to be the same tiddler. Name the role, not that coincidence.
 - Distinguish an **option key** from a **member title**, and a **list heading** from a **group heading**. For example, `hgsd-host-list-heading` identifies the displayed heading used to match a control, not a host title or a group label.

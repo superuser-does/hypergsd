@@ -41,7 +41,7 @@ Each section's folded visibility is set per section in Settings → Panel and mo
 
 ! Lists fold too
 
-Folding is generic at the lists chassis: `hgsd-dashboard-portions` wraps its whole output (bands, portions, lists) in a reveal keyed on the host's core fold state, so ''every'' host folds with its tiddler — dashboard pages, the project view (a folded project tiddler shows its panel card and nothing else), the contact view, and the hand-rolled context view. No configuration and no per-host wiring: a new dashboard page or view host gets folding by rendering through the chassis.
+Folding is generic at the lists chassis: `hgsd-dashboard-portions` wraps its whole output (all portions and their lists) in a reveal keyed on the host's core fold state, so ''every'' host folds with its tiddler — dashboard pages, the project view (a folded project tiddler shows its panel card and nothing else), the contact view, and the hand-rolled context view. No configuration and no per-host wiring: a new dashboard page or view host gets folding by rendering through the chassis.
 
 ! Folding for section authors
 

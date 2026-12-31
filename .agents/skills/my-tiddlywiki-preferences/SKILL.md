@@ -5,6 +5,7 @@ description: Use when writing TiddlyWiki code or documentation.
 # Language and naming
 
 - British English everywhere — docs, UI strings, comments, commit messages.
+- Technical reference pages describe conventions and behaviour in declarative prose, with short examples. Imperatives belong in instructions, not in reference material. Avoid rhetorical questions and feature-article openings.
 - UI strings short and in sentence case.
 - Name the mechanism, never a metaphor — "outer derivation gate", not "the bouncer".
 - **No abbreviations** in variables, parameters, procedures and widget attributes — `effective-realm` not `eff`, `realm-source-tiddler` not `rt`, `base-list-titles` not `lf-titles`. Exception: well-known plugin/domain terms (e.g. `gsd`).
@@ -39,7 +40,7 @@ description: Use when writing TiddlyWiki code or documentation.
 - **Explicit ends**: every `\procedure`/`\widget` ends with an explicit `\end` — a single `\` breaks global registration.
 - **Indentation in code blocks is 2 spaces**: one nesting level = +2; attribute continuation lines sit at their governing tag's indent + 2 (never aligned to the first attribute). Only already-indented code — never create indents or linebreaks for style, and never re-indent triple-quoted content where whitespace is literal output. Comment interiors keep their prose alignment.
 - **Filename matching**: filenames for `.tid` files match their `title:` field exactly. Standard tiddlers use the title (`My Tiddler.tid`); system/override tiddlers in a wiki's `tiddlers/` folder replace `/` and `:` with `_` (`$__plugins_Foo_ui_bar.tid`); plugin source files' relative path matches the title suffix (`plugins/Foo/ui/bar.tid`). Move the source with a renamed plugin title, following the owning tree’s convention for config and registration paths. Check tests and scripts that read files by path as well as links by title.
-- **Site folders are not title prefixes.** Keep definitions under `editions/site/tiddlers/vocabulary/` and release notes and migration guides under `versions/`. Use plain titles, including `Project` and `Migrating from HyperGSD 0.15.0`. Keep the `Vocabulary` and `Version history` indices at the site tiddler root. See [Vocabulary and API pages](../hypergsd-maintenance/references/naming-and-upgrades.md#vocabulary-and-api-pages).
+- **Site folders are not title prefixes.** Under `editions/site/tiddlers/`, keep `Vocabulary.tid` and `Naming principles.tid` in `vocabulary/` and individual definitions in `vocabulary/terms/`. Release notes and migration guides belong in `versions/`; `Version history.tid` stays at the site tiddler root. Use plain titles such as `Project` and `Migrating from HyperGSD 0.15.0`. See [Vocabulary and API pages](../hypergsd-maintenance/references/naming-and-upgrades.md#vocabulary-and-api-pages).
 - **Header separation**: exactly one blank line between the tiddler headers (title, tags) and the first pragma.
 - **Pragma blocks**: all pragmas (`\whitespace trim`, `\procedure`, `\widget`) on consecutive lines — NEVER a blank line within the block (it terminates global registration).
 - **Trailing newlines**: files without a final newline are stripped deliberately — never restore, flag or "clean up" one.

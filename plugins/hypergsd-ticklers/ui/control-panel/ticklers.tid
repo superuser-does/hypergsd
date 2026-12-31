@@ -17,7 +17,7 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/control-panel/ticklers
   tag-list="$:/tags/hypergsd/Ticklers/Shifts/Panel"
   visibility-base="$:/config/hypergsd/Ticklers/Shifts/Panel/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
-  portions="no"/>
+  portion-options="none"/>
 
 !! <<lingo Ticklers/Alert/Heading>>
 
@@ -26,4 +26,4 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/control-panel/ticklers
   tag-list="$:/tags/hypergsd/Ticklers/Shifts/Alert"
   visibility-base="$:/config/hypergsd/Ticklers/Shifts/Alert/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
-  portions="no"/>
+  portion-options="none"/>

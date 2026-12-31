@@ -56,7 +56,7 @@ type: text/css
   pointer-events: none;
 }
 
-/* Rows: gap is the sole spacing between members — invisible buttons carry no padding and flex never renders inter-widget whitespace, so nothing else separates the controls; the panel chassis is excluded because its children are the portion bands, which space themselves by margin. */
+/* Rows: gap is the sole spacing between members — invisible buttons carry no padding and flex never renders inter-widget whitespace, so nothing else separates the controls; the panel chassis is excluded because its children are the portion wrappers, which space themselves by margin. */
 .gsd-list-item:not(.gsd-panel) {
   display: flex;
   align-items: center;

@@ -37,6 +37,9 @@ The older button procedure names still work. For custom button content, sidebar 
 
 ! Globals
 
+;`hgsd-visibility-list(tag-list, visibility-base, item-template, portion-options, fold-visibility-base, note)`
+:In Settings, `portion-options` controls the [[portion|Portion]] picker and the explanation above the list. `all` (the default) offers Top, numbered portions and Bottom. `numbered` offers only numbered portions, as in Capture and Review. `none` omits the picker and its explanation. The tag name remains visible unless `note="no"` hides the entire note.
+
 ;`hgsd-item()`
 :Row composer used by every list row: Row/Prefix fragments → title link → Row/Suffix fragments. See [[the Row placements|Fragments]].
 

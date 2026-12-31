@@ -98,7 +98,7 @@ check("references Settings keys", wiki.getTiddlerText("$:/language/hypergsd/Sett
 check("references Lists keys", wiki.getTiddlerText("$:/language/hypergsd/Lists/Add/Reference"), "add new reference");
 check("contacts Lists add key", wiki.getTiddlerText("$:/language/hypergsd/Lists/Add/Contact"), "add new contact");
 check("references Sidebar keys", wiki.getTiddlerText("$:/language/hypergsd/Sidebar/Capture/NewReference/Label"), "new reference");
-check("portion band labels", [wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Top/Caption"), wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Bottom/Caption")], ["Top, full-width", "Bottom, full-width"]);
+check("full-width portion labels", [wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Top/Caption"), wiki.getTiddlerText("$:/language/hypergsd/Settings/Portions/Bottom/Caption")], ["Top, full-width", "Bottom, full-width"]);
 check("tag-basis note lingo", [wiki.getTiddlerText("$:/language/hypergsd/Settings/TagBasis/Prompt"), wiki.getTiddlerText("$:/language/hypergsd/Settings/TagBasis/Portions")], ["Tiddlers tagged with", "Portions are the layout slots an entry renders in. Each portion is a tag named by adding a suffix -- such as `/Portion/1` or `/Portion/Top`, to this tag"]);
 check("picker instant-commit labels present", [/instantly/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit") || ""), /fine pointers/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit/Fine") || ""), /coarse pointers/i.test(wiki.getTiddlerText("$:/language/hypergsd/Settings/Behaviour/PickerInstantCommit/Coarse") || "")], [true, true, true]);
 

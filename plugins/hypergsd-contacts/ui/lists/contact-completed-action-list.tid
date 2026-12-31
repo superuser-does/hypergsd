@@ -7,7 +7,7 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-completed-action-list
 
 \whitespace trim
 
-<!-- Portion/Bottom member: renders in the contact view's trailing band behind its own disclosure ($hgsd.toggle; the state namespace is the one the view's refresh gate admits). -->
+<!-- Portion/Bottom member: renders in the contact view's bottom portion behind its own disclosure ($hgsd.toggle; the state namespace is the one the view's refresh gate admits). -->
 <$let list-definition=<<thisTiddler>>>
 <$hgsd.toggle
   text={{$:/language/hypergsd/Lists/ShowCompletedActions}}

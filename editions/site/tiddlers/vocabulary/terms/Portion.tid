@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Portion
+type: text/vnd.tiddlywiki
+
+A layout slot within a [[tag-list|Tag-list]]. Several members can share one portion. Portions may be [[numbered|Numbered portion]] or full-width ([[Top]] and [[Bottom]]). In [[Project view]], References and Sub-projects share the bottom portion.

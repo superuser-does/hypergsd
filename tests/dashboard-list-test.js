@@ -106,7 +106,7 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Dashboard", "$:/plugins/yan/hypergsd-cont
 // 4. List-field write omitting the ticklers member: the shipped empty
 // list-before pin wins over the field (sortByList's pin pass runs last; the
 // by-contact pins stay inert here because those lists are seeded hidden;
-// waiting keeps its explicit Portion/2 tag, completed stay in the Full band)
+// waiting keeps its explicit Portion/2 tag, completed stay in the bottom portion)
 wiki.addTiddler({title: "$:/tags/hypergsd/Lists/Dashboard", list: [
   "$:/plugins/yan/hypergsd/ui/lists/future-project-list",
   "$:/plugins/yan/hypergsd/ui/lists/next-action-list",
@@ -121,7 +121,7 @@ check("shipped pin beats a list field that omits the member",
 
 // 4a. A drag strips member pins (core's drop actions delete
 // list-before/list-after) and enlists every member into the written order —
-// but the Portion/Top claim survives a drag, so the band still owns
+// but the Portion/Top claim survives a drag, so the portion tag still determines
 // placement: the ticklers member stays above the columns mid-field-write
 wiki.addTiddler((() => {  // the drag's field strip copies every shadow field except the pin
   const shadowFields = wiki.getTiddler("$:/plugins/yan/hypergsd-ticklers/ui/lists/requiring-action-list").fields;
@@ -142,8 +142,8 @@ check("Top claim keeps the member above a list-field drag",
   render("GSD/Dashboard").filter(t => !t.includes("items")),
   ["Ticklers requiring action", "Future projects", "Next actions", "Active projects", "Future actions", "Waiting actions"]);
 
-// 4b. A portion-picker move out of the band completes the override: pin gone,
-// band gone, the written order finally governs
+// 4b. A portion-picker move out of the top portion completes the override: pin gone,
+// Top tag gone, the written order finally governs
 wiki.addTiddler((() => {
   const shadowFields = wiki.getTiddler("$:/plugins/yan/hypergsd-ticklers/ui/lists/requiring-action-list").fields;
   const moved = Object.assign({}, shadowFields);
@@ -151,7 +151,7 @@ wiki.addTiddler((() => {
   moved.tags = ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Ticklers"];
   return moved;
 })());
-check("dragged placement honored once pin and band are gone",
+check("dragged placement honored once pin and Top tag are gone",
   render("GSD/Dashboard").filter(t => !t.includes("items")),
   ["Future projects", "Next actions", "Ticklers requiring action", "Active projects", "Future actions", "Waiting actions"]);
 wiki.deleteTiddler("$:/plugins/yan/hypergsd-ticklers/ui/lists/requiring-action-list"); // back to the shipped shadow (pin + Top restored)
@@ -287,8 +287,8 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
   check("contacts page: portion claims make two columns",
     columns(), [["Contact list"], ["Actions by contact"]]);
   wiki.deleteTiddler(CL); wiki.deleteTiddler(FA);
-  // shipped claims: the combined list owns Portion/1; the roster rides the trailing Full band
-  const fullBand = () => {
+  // shipped claims: the combined list owns Portion/1; the roster rides the bottom portion
+  const bottomPortion = () => {
     const body = G + '\n\n<$transclude $tiddler="GSD/Contacts" />\n\n</$importvariables>';
     const w2 = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", body), {document: doc, parentWidget: $tw.rootWidget, variables: {currentTiddler: "GSD/Test"}});
     const c2 = doc.createElement("div"); w2.render(c2);
@@ -314,8 +314,8 @@ wiki.deleteTiddler(vis("hypergsd/Lists/Contact", "$:/plugins/yan/hypergsd-contac
   };
   check("contacts page: shipped portions — combined in Portion/1",
     columns(), [["Actions by contact"]]);
-  check("contacts page: shipped portions — roster in the Full band",
-    fullBand(), ["Contact list"]);
+  check("contacts page: shipped portions — roster in the bottom portion",
+    bottomPortion(), ["Contact list"]);
 }
 
 // by-contact trio available-but-hidden on the main Dashboard: the Dashboards
@@ -948,9 +948,9 @@ wiki.deleteTiddler("A delegated");
     "Default contexts – The contexts inherited by new items created in the capture sidebar",
     "new context – Add new context"
   ]);
-  check("settings: every capture row carries the numeric Portion picker (options 1-5, no band labels)",
+  check("settings: every capture row carries the numeric Portion picker (options 1-5, no full-width labels)",
     [rowsOf("new action").length, rowsOf("new action").every(s => /[0-9]+$/.test(s)), String(c.textContent).indexOf("full-width")], [8, true, -1]);
-  check("settings: review rows offer every number through 10 with no bands",
+  check("settings: review rows offer every number through 10 with no full-width portions",
     rowsOf("Project dashboard").some(s => /12345678910$/.test(s)), true);
   check("settings: the old block captions are gone", String(c.textContent || "").indexOf("Capture defaults"), -1);
 }
@@ -1053,16 +1053,16 @@ check("context view: future block titled", ctxText.indexOf("Future") !== -1, tru
 check("context view: projects render, open before completed", [ctxText.indexOf("CP open") !== -1, ctxText.indexOf("CP open") < ctxText.indexOf("CP done")], [true, true]);
 check("context view: projects block titled", ctxText.indexOf("Projects") !== -1, true);
 check("context view: projects below the actions", ctxText.indexOf("CP open") > ctxText.indexOf("CA waiting"), true);
-// structural: the projects member renders in the chassis's Portion/Bottom band, after the columns row holding the action lists
+// structural: the projects member renders in the chassis's bottom portion, after the columns row holding the action lists
 {
   const ctxDivText = d => { let s = ""; (function g(x){ if(!x||typeof x!=="object")return; if(Array.isArray(x))return x.forEach(g); if(x.isTiddlyWikiFakeDom)return (x.children||[]).forEach(g); s += (x.textContent||""); })(d); return s; };
   const parser = wiki.parseText("text/vnd.tiddlywiki", G + "\n\n" + ctxSrc + "\n\n</$importvariables>");
   const w = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget});
   const cc = doc.createElement("div"); w.render(cc);
-  let fullBand = null, columnsSeen = false;
+  let bottomPortion = null, columnsSeen = false;
   (function f(n){ if(!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
-    if(n.isTiddlyWikiFakeDom){ const cls = (n.attributes||{}).class||""; if(cls.includes("hgsd-portion-columns")) columnsSeen = true; if(cls.includes("hgsd-portion-full")) fullBand = n; (n.children||[]).forEach(f); } })(cc);
-  check("context view: projects sit in the Portion/Bottom band below the columns", [!!fullBand, fullBand ? ctxDivText(fullBand).includes("CP open") : false, fullBand ? !ctxDivText(fullBand).includes("CA next") : false, columnsSeen], [true, true, true, true]);
+    if(n.isTiddlyWikiFakeDom){ const cls = (n.attributes||{}).class||""; if(cls.includes("hgsd-portion-columns")) columnsSeen = true; if(cls.includes("hgsd-portion-full")) bottomPortion = n; (n.children||[]).forEach(f); } })(cc);
+  check("context view: projects sit in the bottom portion below the columns", [!!bottomPortion, bottomPortion ? ctxDivText(bottomPortion).includes("CP open") : false, bottomPortion ? !ctxDivText(bottomPortion).includes("CA next") : false, columnsSeen], [true, true, true, true]);
 }
 wiki.addTiddler({title: "$:/config/hypergsd/Lists/ContextAction/visibility/$:/plugins/yan/hypergsd-contexts/ui/lists/context-waiting-action-list", text: "hide"});
 check("context view: visibility hides the waiting block", ctxRender().indexOf("CA waiting") === -1, true);
@@ -1072,8 +1072,8 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
 // portion routing (modules/section-portions): Portion/2 members land in the
 // second column div; Portion/Bottom members render only in the Bottom region
-// (GSD/Dashboard skips it — its Full slot is the completed reveal); Portion/Top
-// members render only in a band BEFORE the columns; the picker's retag effect
+// (GSD/Dashboard skips it — its Bottom slot is the completed reveal); Portion/Top
+// members render only in the top portion before the columns; the picker's retag effect
 // is simulated by the tag changes themselves
 {
   wiki.addTiddler({title: "ZZ portion two", tags: ["$:/tags/hypergsd/Lists/Dashboard", "$:/tags/hypergsd/Lists/Dashboard/Portion/2"], text: "EXT-P2"});
@@ -1099,21 +1099,21 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   const dashCols = colsOf(containerOf("GSD/Dashboard"));
   check("portions: second column renders the Portion/2 member only",
     [dashCols.length >= 2, divText(dashCols[1]).includes("EXT-P2"), !divText(dashCols[0]).includes("EXT-P2")], [true, true, true]);
-  check("portions: Full member skipped on GSD/Dashboard (reveal owns it)",
+  check("portions: Bottom member skipped on GSD/Dashboard (reveal owns it)",
     dashCols.some(d => divText(d).includes("EXT-PF")), false);
   check("portions: Top member skipped by the columns on GSD/Dashboard",
     dashCols.some(d => divText(d).includes("EXT-PT")), false);
-  check("portions: region order is Top band, columns, Full band",
+  check("portions: region order is Top, columns, Bottom",
     regionOrder(containerOf("GSD/Dashboard")), ["hgsd-portion-top", "hgsd-portion-columns", "hgsd-portion-full"]);
   let topRegion = null;
   (function f(n){ if(topRegion||!n||typeof n!=="object")return; if(Array.isArray(n))return n.forEach(f);
     if(n.isTiddlyWikiFakeDom){ if((((n.attributes||{}).class||"")).split(" ").includes("hgsd-portion-top")) topRegion = n; else (n.children||[]).forEach(f); } })(containerOf("GSD/Dashboard"));
-  check("portions: Top band renders its member above the columns",
+  check("portions: Top renders its member above the columns",
     [!!topRegion, topRegion ? divText(topRegion).includes("EXT-PT") : false, topRegion ? !divText(topRegion).includes("EXT-P2") : false], [true, true, true]);
   wiki.deleteTiddler("ZZ portion top");
-  check("portions: Top band absent when no member claims it",
+  check("portions: Top absent when no member claims it",
     regionOrder(containerOf("GSD/Action dashboard")), ["hgsd-portion-columns", "hgsd-portion-full"]);
-  check("portions: Full band absent when no member claims it (References tag list)",
+  check("portions: Bottom absent when no member claims it (References tag list)",
     regionOrder(containerOf("GSD/References")), ["hgsd-portion-columns"]);
   wiki.addTiddler({title: "ZZ portion full", tags: ["$:/tags/hypergsd/Lists/Action", "$:/tags/hypergsd/Lists/Action/Portion/Bottom"], text: "EXT-PF"});
   let fullRegion = null, columnsSeen = false;
@@ -1124,9 +1124,9 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   wiki.deleteTiddler("ZZ portion two"); wiki.deleteTiddler("ZZ portion full");
 }
 
-// Portion/Top on the PANEL chassis (hgsd-section-portions): the band must
+// Portion/Top on the PANEL chassis (hgsd-section-portions): the top portion must
 // precede the .hgsd-capture row there too, and a Top claim must not affect
-// the picker's next-free derivation (bands are excluded from the count)
+// the picker's next-free derivation (full-width portions are excluded from the count)
 {
   wiki.addTiddler({title: "ZZ panel top", tags: ["$:/tags/hypergsd/PanelTemplate", "$:/tags/hypergsd/PanelTemplate/Portion/Top"], text: "PANEL-TOP-MARK"});
   wiki.addTiddler({title: "ZZ panel full", tags: ["$:/tags/hypergsd/PanelTemplate", "$:/tags/hypergsd/PanelTemplate/Portion/Bottom"], text: "PANEL-FULL-MARK"});
@@ -1138,7 +1138,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     if(n.isTiddlyWikiFakeDom){ const cls = ((n.attributes||{}).class||"").split(" ");
       for (const k of ["hgsd-portion-top", "hgsd-capture", "hgsd-portion-full"]) if (cls.includes(k) && !order.includes(k)) order.push(k);
       (n.children||[]).forEach(f); } })(c);
-  check("panel portions: Top band precedes the capture row (Full trails it)",
+  check("panel portions: Top precedes the capture row (Bottom trails it)",
     order, ["hgsd-portion-top", "hgsd-capture", "hgsd-portion-full"]);
   wiki.deleteTiddler("ZZ panel top"); wiki.deleteTiddler("ZZ panel full");
 }
@@ -1186,7 +1186,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
 
   check("picker: initial display shows the member's current portion (default=, else Portion/1)",
     pickers[COMPLETE].domNodes[0].value, P(1));
-  check("picker: the two bands bracket the numbered range through next-free",
+  check("picker: Top and Bottom bracket the numbered range through next-free",
     (pickers[COMPLETE].domNodes[0].children || []).filter(ch => ch.tag === "option").map(ch => ch.attributes.value),
     [PANEL + "/Portion/Top", P(1), P(2), P(3), P(4), P(5), PANEL + "/Portion/Bottom"]);
 
@@ -1195,16 +1195,16 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
   check("picker: member still in the tag list after a pick",
     wiki.filterTiddlers("[[" + COMPLETE + "]tag[" + PANEL + "]]").length, 1);
   pick(pickers[COMPLETE], PANEL + "/Portion/Bottom");
-  check("picker: pick Full swaps to the Full tag", tags(COMPLETE), [PANEL, PANEL + "/Portion/Bottom"].sort());
+  check("picker: pick Bottom swaps to the Bottom tag", tags(COMPLETE), [PANEL, PANEL + "/Portion/Bottom"].sort());
   pick(pickers[COMPLETE], P(1));
-  check("picker: re-pick a number returns from Full", tags(COMPLETE), [PANEL, P(1)].sort());
+  check("picker: re-pick a number returns from Bottom", tags(COMPLETE), [PANEL, P(1)].sort());
   const modifiedBefore = wiki.getTiddler(COMPLETE).fields.modified;
   pick(pickers[COMPLETE], P(1));
   check("picker: same-value pick writes nothing (no modified bump)",
     String(wiki.getTiddler(COMPLETE).fields.modified), String(modifiedBefore));
 
   pick(pickers[COMPLETE], PANEL + "/Portion/Top");
-  check("picker: pick Top retags to the band (tag list kept)",
+  check("picker: pick Top sets the top portion (tag list kept)",
     tags(COMPLETE), [PANEL, PANEL + "/Portion/Top"].sort());
   // a Top claim must not open a fresh numbered column: fresh page render, options unchanged
   {
@@ -1284,7 +1284,7 @@ wiki.deleteTiddler("CA next"); wiki.deleteTiddler("CA waiting"); wiki.deleteTidd
     [0, 1].map(i => wiki.getTiddler(rows(i)).fields.tags.slice().sort()), [[REG, V(3)], [REG, V(9)]]);
 
   reset([[V("Bottom")], []]);
-  check("next-free: a Full claim never suppresses the fresh number",
+  check("next-free: a Bottom claim never suppresses the fresh number",
     optionsOf(renderScratch(), rows(1)), [V("Top"), V(1), V(2), V("Bottom")]);
 
   reset([]);

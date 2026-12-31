@@ -32,7 +32,7 @@ Before joining anything, decide:
 
 * The type tag itself arrives on created items from the Type tag list — `create-gsd-tiddler` resolves it from `hgsd-type`.
 * The modal, conversion and the list widget are type-agnostic; they read the joins above.
-* Every Settings drag list names its own tag basis automatically: the note "Tiddlers tagged with ⟪pill⟫" (plus the portions sentence where the rows carry a Portion picker) comes from `hgsd-visibility-list` — nothing to register, and third-party lists get it too.
+* In Settings, the `hgsd-visibility-list` [[procedure|Procedures and Globals]] displays the list’s tag and explains the available portions. The `portion-options` parameter defaults to `all`. Capture and Review use `numbered`. Lists without a portion picker use `none`.
 * Docs are plain tiddlers; nothing registers them.
 
 !! Removal semantics for everything you ship

@@ -21,7 +21,7 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/dashboards
   tag-list="$:/tags/hypergsd/GroupBy"
   visibility-base="$:/config/hypergsd/GroupBy/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
-  portions="no"/>
+  portion-options="none"/>
 
 ! <<lingo Dashboards/Sorting/Heading>>
 
@@ -30,7 +30,7 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/dashboards
   tag-list="$:/tags/hypergsd/SortBy"
   visibility-base="$:/config/hypergsd/SortBy/visibility/"
   item-template="$:/plugins/yan/hypergsd/ui/components/view-option-item-template"
-  portions="no"/>
+  portion-options="none"/>
 
 ! <<lingo Dashboards/Lists>>
 
