@@ -27,7 +27,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
 \end
 
 \procedure hgsd-pick-field-ui()
-<!-- The state row, extracted so the label wrapper can open and close around the whole row inside one <%if%> branch (an element opened in one branch auto-closes at the branch boundary and cannot span the states). -->
 <div class="gsd-list-item hgsd-sizer-droplist">
   <!-- State 2: field set, not editing: link + change button on one line (separate reveals keep them side-by-side flex items; both hide while editing). The link's reveal is NOT a sizer: display rows must not stretch, or the clear/change buttons land at the host's right edge far from the value (the picker input alone owns the stretch); the stylesheet's title rule reaches links inside their reveal, so long values shrink and wrap. The change button's hgsd-change-button is print-ONLY: the print stylesheet hides it on paper, nothing styles it on screen (same contract as the clear button's hgsd-clear-button). -->
   <%if [<current-value>!match[]] %>
@@ -79,9 +78,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
   </$reveal>
   <%endif%>
 
-  <!-- State 1: field empty: picker row with keyboard-to-save, new button below. The class-free label names the input through its sr-only caption (the visible caption renders above, outside) and shrink-wraps like the bare keyboard span it wraps — a label's content displaces the placeholder in the accessible-name cascade, so the caption span is the whole name and the commit buttons stay outside it. -->
   <%if [<current-value>match[]] %>
-  <label><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span>
   <$hgsd.pick
     tiddler=<<pick-tiddler-title>>
     list-filter=<<list-filter>>
@@ -91,9 +88,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     placeholder=<<placeholder>>
     realm-scope=<<realm-scope>>
     id=<<id>>>
+    <$fill $name="input-label"><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span></$fill>
     <<hgsd-pick-save>>
   </$hgsd.pick>
-  </label>
   <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
     <$transclude $variable="hgsd-new-options" />
   <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>

@@ -4,7 +4,7 @@ const { boot, makeRender, resetFixtures, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
 const render = makeRender(wiki, doc, $tw);
 const titleDraft = "$:/temp/hypergsd/creation/title";
-const realmDraft = "$:/temp/hypergsd/creation/realm-name";
+const realmDraft = "$:/temp/hypergsd/add-realm-$:/temp/hypergsd/creation/state";
 const realmState = "$:/state/hypergsd/creation/default-realm";
 const modal = "$:/plugins/yan/hypergsd/ui/new-gsd-modal";
 const fieldPicker = '<$hgsd.pick-field field="gsd_contact" list-filter="[tag[$:/GSD/Contact]]" id="contact" new-type="contact" />';
@@ -36,12 +36,15 @@ function pressEnter(widget) {
   require("./lib/picker").accept(keyboard);
 }
 
+function renderModal() {
+  return render(modal, { mode: "block", variables: {
+    currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false"
+  }}).w;
+}
+
 function submit(value) {
   wiki.addTiddler({title: titleDraft, "hgsd-title": value});
-  const { w } = render(modal, { mode: "block", variables: {
-    currentTiddler: "$:/temp/hypergsd/creation/state", "gsd-type": "action", "gsd-status": "next", "gsd-complete": "false"
-  }});
-  click(button(w, "gsd-new-modal-btn"));
+  click(button(renderModal(), "gsd-new-modal-btn"));
 }
 
 function reset() {
@@ -73,8 +76,9 @@ t("blank modal submission creates nothing", wiki.filterTiddlers("[tag[$:/GSD/Act
 t("blank modal submission retains its draft", wiki.getTiddler(titleDraft)?.fields["hgsd-title"], " \t ");
 
 wiki.addTiddler({title: realmState, text: "Home"});
-wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
-wiki.addTiddler({title: realmDraft, text: "  Shared  realm\t"});
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": ""});
+setPick(realmDraft, "  Shared  realm\t");
+require("./lib/picker").accept(findWidget(renderModal(), "$keyboard", widget => widget.getVariable("tiddler") === realmDraft));
 submit("With realm");
 t("successful creation clears modal drafts", modalDrafts.filter(title => wiki.tiddlerExists(title)), []);
 t("panel input survives modal creation", wiki.getTiddler(contactDraft)?.fields["hgsd-pick"], "Panel draft");
@@ -82,7 +86,10 @@ t("new realm uses one trimmed tag with internal spaces intact", wiki.getTiddler(
 submit("With default");
 t("next creation uses the Capture realm", wiki.getTiddler("With default")?.fields.tags, ["$:/GSD/Action", "$:/GSD/Realm/Home"]);
 wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": "new"});
-wiki.addTiddler({title: realmDraft, text: "   "});
+submit("Literal realm");
+t("new is a realm name, not a picker command", wiki.getTiddler("Literal realm").fields.tags, ["$:/GSD/Action", "$:/GSD/Realm/new"]);
+wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": ""});
+setPick(realmDraft, "   ");
 submit("Without realm");
 t("blank new realm adds no tag", wiki.getTiddler("Without realm")?.fields.tags, ["$:/GSD/Action"]);
 wiki.addTiddler({title: "$:/temp/hypergsd/creation/state", "hgsd-realm": ""});

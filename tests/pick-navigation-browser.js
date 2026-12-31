@@ -18,10 +18,11 @@ async function run(browser, shortcut) {
     $tw.wiki.setText("$:/StoryList", "list", null, [host]);
   }, host);
   const frame = page.locator(`.tc-tiddler-frame[data-tiddler-title="${host}"]`);
-  const input = frame.locator("input.hgsd-sizer-select").first();
+  const input = frame.getByRole("textbox", {name: "Depends on:", exact: true});
   await input.fill("Test result");
   const menu = frame.locator(".hgsd-pick-results");
   await menu.waitFor();
+  assert.equal(await input.count(), 1, "results do not become part of the input name");
   const results = await menu.locator("[data-pick]").allTextContents();
   assert.equal(results.length, 30);
   const originalMenu = await menu.elementHandle();

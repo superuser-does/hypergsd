@@ -22,12 +22,10 @@ PrereqOf/Caption: Pre-requisite of
 PrereqOf/Description: Add actions that wait on this one
 PrereqOf/Label: Pre-requisite of:
 PrereqOf/Add/Hint: Add new dependent action
-PrereqOf/Choose: -- choose --
 PrereqOf/Add/Caption: new
 DependsOn/Caption: Depends on
 DependsOn/Description: Link the actions this action depends on
 DependsOn/Label: Depends on:
-DependsOn/Choose: -- choose --
 DependsOn/Add/Hint: Add new action
 DependsOn/Add/Caption: new
 Project/Caption: Project
@@ -44,8 +42,6 @@ Status/active: active
 Realm/Caption: Realms
 Realm/Description: Choose the item's realms
 Realm/Label: Realms:
-Realm/None: -- no realm --
-Realm/New: -- new realm --
 Type/Caption: Type
 Type/Description: Choose what kind of item to create
 Type/Label: Type:

@@ -204,16 +204,30 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   for (const title of [toggle.set, popup, temp, action, project]) wiki.deleteTiddler(title);
 }
 
+{
+  const {w, state, temp} = renderOpen("GSD/Test");
+  const keyboard = findWidgets(w, widget => widget.parseTreeNode.tag === "$keyboard" && widget.getVariable("tiddler") === temp)[0];
+  wiki.addTiddler({title: temp, "hgsd-pick": "P one"});
+  w.refresh({[temp]: {modified: true}});
+  require("./lib/picker").accept(keyboard);
+  t("Enter rejects an unrelated project as a context", wiki.getTiddlerList("B open", "tags").includes("P one"), false);
+  t("rejected context stays editable", wiki.getTiddler(temp).fields["hgsd-pick"], "P one");
+  keyboard.handleChangeEvent({type: "keydown", key: "Escape", code: "Escape", keyCode: 27,
+    ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, preventDefault() {}, stopPropagation() {}});
+  t("Escape closes the correct row editor", wiki.getTiddlerText(state), "");
+  wiki.deleteTiddler(temp);
+}
+
 // --- 3. add flow: pick an existing context, fire the Add button ---
 {
   const {w, state, pop, temp} = renderOpen("GSD/Test");
   wiki.addTiddler({title: temp, "hgsd-pick": "@Phone"});
   w.refresh({[temp]: {modified: true}});
-  const addBtns = findButtonByTooltip(w, "Add a context");
-  t("add button present", addBtns.length >= 1, true);
-  t("add button uses the core caption", addBtns[addBtns.length - 1].domNodes[0].textContent,
-    wiki.getTiddlerText("$:/language/EditTemplate/Fields/Add/Button"));
-  addBtns[addBtns.length - 1].invokeActions(addBtns[addBtns.length - 1], {type: "click"});
+  const {addButton, click} = require("./lib/picker");
+  const add = addButton(w);
+  t("add button uses the core caption", add.domNodes[0].textContent, wiki.getTiddlerText("$:/language/EditTemplate/Fields/Add/Button"));
+  click(add);
+  t("row editor stays open after adding", wiki.getTiddlerText(state), "open");
   t("add tags the row", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
   t("add removes the pick field", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
   // multi-word tag
@@ -221,14 +235,12 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   const {w: w2, temp: temp2} = renderOpen("GSD/Test");
   wiki.addTiddler({title: temp2, "hgsd-pick": "@out and about"});
   w2.refresh({[temp2]: {modified: true}});
-  const add2 = findButtonByTooltip(w2, "Add a context");
-  add2[add2.length - 1].invokeActions(add2[add2.length - 1], {type: "click"});
+  click(addButton(w2));
   t("multi-word tag added whole", wiki.getTiddler("B open").fields.tags.indexOf("@out and about") !== -1, true);
   // empty pick is a no-op (no empty tag)
   wiki.addTiddler({title: temp2, "hgsd-pick": ""});
   w2.refresh({[temp2]: {modified: true}});
-  const add3 = findButtonByTooltip(w2, "Add a context");
-  add3[add3.length - 1].invokeActions(add3[add3.length - 1], {type: "click"});
+  t("empty pick offers no Add", !!addButton(w2), false);
   t("empty pick adds nothing", wiki.getTiddler("B open").fields.tags.indexOf(""), -1);
 }
 
@@ -263,9 +275,9 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   // typed unknown name -> create button appears; firing it creates + registers + applies
   wiki.addTiddler({title: temp, "hgsd-pick": "  Brand new ctx  "});
   w.refresh({[temp]: {modified: true}});
-  const createBtns = findButtonByTooltip(w, "Create tiddler   Brand new ctx   and add it");
+  const createBtns = findButtonByTooltip(w, "Create tiddler Brand new ctx and add it");
   t("combined create-and-add button offered for unknown name", createBtns.length >= 1, true);
-  t("combined label sandwiches the typed name", createBtns[createBtns.length - 1].domNodes[0].textContent, "create   Brand new ctx   and add");
+  t("combined label sandwiches the typed name", createBtns[createBtns.length - 1].domNodes[0].textContent, "create Brand new ctx and add");
   createBtns[createBtns.length - 1].invokeActions(createBtns[createBtns.length - 1], {type: "click"});
   t("context tiddler created", wiki.tiddlerExists("Brand new ctx"), true);
   t("context registered", (wiki.getTiddler("Brand new ctx").fields.tags || []).indexOf("GSD/Contexts") !== -1, true);

@@ -5,19 +5,7 @@ tags: $:/tags/hypergsd/Fragments/Row/Suffix
 title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
 
 \whitespace trim
-\procedure hgsd-contextualise-add()
-<!-- tm-add-tag with an empty param would add an empty tag, so the guard is required (unlike the prereq picker's self-guarding listops). -->
-<$let picked-context={{{ [<pick-temp>get[hgsd-pick]trim[]] }}}>
-<%if [<picked-context>!match[]] %>
-<$fieldmangler tiddler=<<currentTiddler>>>
-  <$action-sendmessage $message="tm-add-tag" $param=<<picked-context>>/>
-</$fieldmangler>
-<$action-deletefield $tiddler=<<pick-temp>> $field="hgsd-pick"/>
-<%endif%>
-</$let>
-\end
-
-<!-- Incomplete actions and projects only (contexts describe where work happens; completed rows are history). The cluster sits OUTSIDE hgsd-interactive: the central eventcatcher would starve this fragment's own buttons (trashbin fragment precedent). Applied contexts render as linked pills before the button (a pill for the tiddler whose view we are inside is redundant — storyTiddler suppression, unset outside the story river), hidden via $:/config/hypergsd/contexts/visibility/row-links (Settings → Dashboards → Context page; absent = show — the config prefix is admitted by every gate's base run, so no whitelist entry is needed). The three state/temp/popup titles are per-COPY, built as row-group-scope: the row title first (per-row alone was the 2026-09-05 dead-toggle fix — qualify cannot supply it, its transclusion-chain hash is identical for every row of a list, and a shared title leaves every row's button holding a render-time setTo that re-writes "open" onto an already-open state, no change event, a dead-looking button); then current-group (ambient from the grouped renderer, as project-link/contact-link read it — an action grouped under two contexts renders two copies that must not open each other's picker; unset in flat lists, where it appends nothing); then the list scope (listState, the ambient qualified collapse-state title both row hosts derive once per list, stripped of its $:/temp/hypergsd/list-fold/ prefix — separates the same row's copies across list instances; where no host derives it, it degrades to row-only). A copy that appears later — the context just added — has no state tiddler and renders closed, so the picker input's focus="yes" never scrolls a newly-appeared copy into view. The picker id carries group and scope too, keeping its popup state per-copy. The reveal is inline, not popup-tracked — the picker input's cancelPopups cannot close it. All three state/temp prefixes must stay within the chassis-gate runs added for this fragment. -->
+<!-- Each copy needs separate state: an action can appear in several groups and lists at once. -->
 <%if [all[current]tag[$:/GSD/Action]gsd_complete[false]] [all[current]tag[$:/GSD/Project]gsd_complete[false]] %>
 <$let list-scope={{{ [<listState>removeprefix[$:/temp/hypergsd/list-fold/]] }}} >
 <$let contextualise-state={{{ [[$:/state/hypergsd/contextualise-]addsuffix<currentTiddler>addsuffix[-]addsuffix<current-group>addsuffix[-]addsuffix<list-scope>] }}}
@@ -42,38 +30,20 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
     <$transclude $tiddler="$:/plugins/yan/hypergsd-contexts/images/context" size="1em" />
   </$button>
   <$reveal state=<<contextualise-state>> type="match" text="open">
-    <div class="hgsd-sizer-droplist">
-      <div>
-        <!-- Option-click appends the tag instantly (the picker-instant-commit setting gates it; coarse pointers default off and fall back to the buttons). Duplicate-safe by the candidate filter: a context drops out of the list the moment it lands on the row, so the append never re-adds. Enter in the picker input adds the picked context (prereq picker pattern); the transcluded procedure carries the guard — control flow inside a bare actions string is silently ignored. -->
-          <$hgsd.pick
-            tiddler=<<pick-temp>>
-            field="hgsd-pick"
-            list-filter="[tag[GSD/Contexts]] -[all[current]tags[]]"
+    <!-- Keep the editor open for further picks; Escape closes only this copy. -->
+    <$let target=<<currentTiddler>> new-link-field="tags" pick-tiddler-title=<<pick-temp>>
+      new-type="context" tag-prefix="" close-on-add="" picked-tags={{!!tags}}
+      list-filter="[tag[GSD/Contexts]] -[enlist<picked-tags>]">
+      <div class="hgsd-sizer-droplist">
+          <$hgsd.pick tiddler=<<pick-temp>> list-filter=<<list-filter>>
             id={{{ [[contextualise-]addsuffix<current-group>addsuffix[-]addsuffix<list-scope>] }}}
-            search-mode="title"
-            realm-scope="" editor-state=<<state>>>
-            <<hgsd-contextualise-add>>
+            realm-scope="" editor-state=<<contextualise-state>>>
+            <$fill $name="input-label"><span class="hgsd-screen-reader-only">{{$:/language/hypergsd/Lists/Contextualise/Hint}}</span></$fill>
+            <$transclude $variable="hgsd-tag-options" accept="yes"/>
           </$hgsd.pick>
+        <<hgsd-tag-options>>
       </div>
-      <div>
-        <$button tooltip={{$:/language/hypergsd/Lists/Contextualise/Hint}}>
-          <$transclude $variable="hgsd-contextualise-add" />
-          {{$:/language/EditTemplate/Fields/Add/Button}}
-        </$button>
-        <%if [<pick-temp>get[hgsd-pick]!match[]] :and[!is[tiddler]] %>
-          <!-- The combined create-«typed»-and-add button (the shared shell, upstream CreateAdd lingo): the own-kind listops appends the created title to the row's tags, the same write tm-add-tag performs. Riding the shared core, the created context also inherits the row's realm tags and runs the AfterCreation rules (both harmless here — panel-link gates on source=modal, priorities on action types), and context-type creations stay in place, so the reveal stays open for more picks. -->
-          <$transclude $variable="hgsd-create-and-add"
-            typed-pick={{{ [<pick-temp>get[hgsd-pick]] }}}
-            new-type="context"
-            new-status="next"
-            target-tiddler=<<currentTiddler>>
-            target-field="tags"
-            target-mode="append"
-            pick-tiddler=<<pick-temp>>
-            pick-field="hgsd-pick"/>
-        <%endif%>
-      </div>
-    </div>
+    </$let>
   </$reveal>
 </span>
 </$let>

@@ -4,7 +4,4 @@ title: $:/language/hypergsd/Lists/
 Context/Heading: ~HyperGSD context
 Context/Projects: Projects
 Contextualise/Hint: Add a context
-Contextualise/Choose: Choose a context
-Contextualise/Create: Create
-Contextualise/Create/Hint: Create a new context and add it
 GroupBy/context: Contexts

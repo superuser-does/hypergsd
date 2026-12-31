@@ -36,6 +36,13 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   "$:/state/popup/pick-t1-ZZ host", "$:/state/popup/pick-prereq-ZZ host", "$:/state/popup/pick-dependant-ZZ host",
   "$:/state/popup/pick-project-ZZ modal host", "$:/info/browser/pointer-coarse", "$:/config/hypergsd/picker-instant-commit/fine", "$:/config/hypergsd/picker-instant-commit/coarse"];
 
+const {findByTag, textOf} = require("./lib/harness");
+for (const [panel, label] of [["prereq", "Depends on:"], ["dependants", "Pre-requisite of:"]]) {
+  const {c} = render(`<$transclude $tiddler="$:/plugins/yan/hypergsd/ui/panel/${panel}" $mode="block"/>`, "ZZ host");
+  const labels = findByTag(c, "label").filter(node => findByTag(node, "input").length);
+  t(panel + ": one input label without button captions", labels.map(textOf), [label]);
+}
+
 const fieldPicker = `<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1">
   <$action-setfield $tiddler="ZZ host" gsd_project={{$:/temp/hypergsd/add-t1-ZZ host!!hgsd-pick}}/>
 </$hgsd.pick>`;

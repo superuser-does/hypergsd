@@ -1,6 +1,6 @@
 "use strict";
 
-const { boot, makeRender, textOf, findByClass, t, finish } = require("./lib/harness");
+const { boot, makeRender, textOf, findByTag, findByClass, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
 const page = "GSD/References";
 const selection = "$:/config/hypergsd/reference-project-filter/selection";
@@ -38,9 +38,18 @@ const choose = (select, title) => {
   }
 };
 
+const filterLabels = findByTag(findByClass(c, "hgsd-pick-filter")[0], "label");
+t("project input is named independently of Add", filterLabels.map(textOf), ["Filter by project:"]);
 const strip = textOf(findByClass(c, "hgsd-group-strip")[0]);
 t("project filter renders alongside sort and grouping", ["Filter by project:", "Sort by", "Group by"].every(label => strip.includes(label)), true);
 t("no project selection includes unassigned references", rows(), [...references].sort());
+wiki.addTiddler({ title: pick, "hgsd-pick": "ZZ Other contact" });
+refresh(pick);
+require("./lib/picker").accept(findWidget(widget => widget.parseTreeNode.tag === "$keyboard" && widget.getVariable("tiddler") === pick));
+t("typing a contact cannot set the project filter", wiki.getTiddlerList(selection), []);
+t("rejected project query stays editable", wiki.getTiddler(pick).fields["hgsd-pick"], "ZZ Other contact");
+wiki.deleteTiddler(selection);
+refresh(selection, pick);
 openPicker();
 wiki.addTiddler({ title: pick, "hgsd-pick": "Other" });
 refresh(pick);

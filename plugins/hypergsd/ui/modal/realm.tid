@@ -2,7 +2,7 @@ caption: {{$:/language/hypergsd/Sections/Realm/Caption}}
 description: {{$:/language/hypergsd/Sections/Realm/Description}}
 tags: $:/tags/hypergsd/ModalTemplate $:/tags/hypergsd/ModalTemplate/Portion/2
 title: $:/plugins/yan/hypergsd/ui/modal/realm
-hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-realm-]] [prefix[$:/state/popup/pick-realm-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd/creation/default-realm]] [prefix[$:/temp/hypergsd/creation/realm-name]]
+hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-realm-]] [prefix[$:/state/popup/pick-realm-]] [prefix[$:/state/popup/tag]] [prefix[$:/state/hypergsd/creation/default-realm]]
 
 \whitespace trim
 <$hgsd.pick-tags tiddler=<<new-state>> field="hgsd-realms" id="realm"

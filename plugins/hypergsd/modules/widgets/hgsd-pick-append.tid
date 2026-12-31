@@ -14,7 +14,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
 <%endif%>
 \end
 
-\procedure hgsd-append-row(options, label:"", editor-state:"")
+\procedure hgsd-append-row(options, editor-state:"")
 <$let target={{{ [<tiddler>!match[]else<currentTiddler>] }}}>
 <$let pick-tiddler-title={{{ [[$:/temp/hypergsd/add-]addsuffix<id>addsuffix[-]addsuffix<target>] }}}
   new-kind=<<direction>>
@@ -22,7 +22,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
 <!-- The wrapper div exists so hgsd-pick-append-row (print-ONLY: the print stylesheet hides the add-row inside sections whose blank-field hiding is active) sits on an element with no display rule of its own — hiding the row itself would need a compound selector to outrank the base stylesheet's .hgsd-sizer-droplist display rule, which sorts after the print stylesheet in the Stylesheet tag list -->
 <div class="hgsd-pick-append-row">
 <div class="gsd-list-item hgsd-sizer-droplist">
-  <label><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span>
   <$hgsd.pick
     tiddler=<<pick-tiddler-title>>
     list-filter=<<list-filter>>
@@ -31,9 +30,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
     search-mode=<<search-mode>>
     id=<<id>>
     editor-state=<<editor-state>>>
+    <$fill $name="input-label"><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span></$fill>
     <$transclude $variable=<<options>> accept="yes"/>
   </$hgsd.pick>
-  </label>
   <$transclude $variable=<<options>>/>
 </div>
 </div>
@@ -42,5 +41,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
 \end
 
 \widget $hgsd.pick-append(field, tiddler:"", id, list-filter, direction:"own", group-by:"", search-mode:"extended", new-type:"", new-status:"next", gsd-status-update:"no", new-project:"", new-complete:"false", tooltip:"", caption:"", realm-scope:"[subfilter<hgsd-realm-selection>]")
-<<hgsd-append-row hgsd-append-options>>
+<$wikify name="label" text="""<$slot $name="ts-raw"/>""" output="text">
+  <<hgsd-append-row hgsd-append-options>>
+</$wikify>
 \end

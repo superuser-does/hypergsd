@@ -120,11 +120,12 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 <$let storeTitle={{{ [[$:/temp/hypergsd/pick/]addsuffix<field>addsuffix[/]addsuffix<tiddler>] }}}
   selectionStateTitle={{{ [<storeTitle>addsuffix[/selection]] }}}
   refreshTitle={{{ [<storeTitle>addsuffix[/refresh]] }}}>
-<$eventcatcher selector="input" stopPropagation="never"
+<$eventcatcher tag="label" selector="input" stopPropagation="never"
   $focusin="""<$action-deletetiddler $tiddler=<<selectionStateTitle>>/><$action-setfield $tiddler=<<storeTitle>> text={{{ [<tiddler>get<field>] }}}/>"""
   $click=<<hgsd-pick-open>>
   $input="""<<hgsd-pick-open>><$action-deletetiddler $tiddler=<<selectionStateTitle>>/>"""
   $keydown="""<%if [<eventJSON>jsonget[key]match[Tab]] %><<hgsd-pick-close>><%endif%>""">
+  <$slot $name="input-label"/>
   <$transclude $variable="keyboard-driven-input" $fillignore="yes" type="text" tiddler=<<tiddler>> field=<<field>>
     class="tc-popup-handle hgsd-sizer-select" focus={{{ [<editor-state>!match[]then[yes]else[no]] }}} focusPopup=<<pop>> cancelPopups="yes" placeholder=<<placeholder>>
     storeTitle=<<storeTitle>> selectionStateTitle=<<selectionStateTitle>> refreshTitle=<<refreshTitle>>

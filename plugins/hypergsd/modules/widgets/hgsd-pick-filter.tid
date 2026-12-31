@@ -4,7 +4,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-filter
 \whitespace trim
 \procedure hgsd-add-filter-selection()
 <$let picked-title={{{ [<pick-tiddler>get[hgsd-pick]] }}}>
-  <%if [<picked-title>!match[]is[tiddler]] %>
+  <%if [subfilter<list-filter>!is[draft]match<picked-title>] %>
     <$action-listops $tiddler=<<selection-title>> $field="list" $subfilter="[<picked-title>]"/>
     <$action-deletefield $tiddler=<<pick-tiddler>> $field="hgsd-pick"/>
   <%endif%>
@@ -28,6 +28,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-filter
       id=<<id>>
       list-filter=<<list-filter>>
       search-mode="extended">
+      <$fill $name="input-label"><span class="hgsd-screen-reader-only"><$text text={{{ [<language-base>addsuffix[/Filter]get[text]] }}}/></span></$fill>
       <<hgsd-add-filter-selection>>
     </$hgsd.pick>
   </span>

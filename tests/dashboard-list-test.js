@@ -46,6 +46,10 @@ const render = (title) => {
 };
 const vis = (ns, list) => "$:/config/" + ns + "/visibility/" + list;
 
+// Grouping labels wrap a radio or checkbox, not the search input.
+const groupingLabel = node => node.tag === "label" && (node.children || []).some(child =>
+  child.tag === "input" && ["checkbox", "radio"].includes(child.attributes.type));
+
 // Shared strip collector: labels (with optional on/off state via the
 // tc-radio-selected label class / input checked attribute) from every
 // .hgsd-group-strip in a rendered container.
@@ -59,7 +63,7 @@ const collectStrip = (root, withStates) => {
       (function g(m) {
         if (!m || typeof m !== "object") return;
         if (Array.isArray(m)) return m.forEach(g);
-        if (m.isTiddlyWikiFakeDom && m.tag === "label") {
+        if (m.isTiddlyWikiFakeDom && groupingLabel(m)) {
           const text = (m.children || []).map(x => x.textContent || "").join("").trim();
           if (!withStates) { out.push(text); return; }
           const cls = (m.attributes || {}).class || "";
@@ -462,7 +466,7 @@ const renderRefs = (content = '<$transclude $tiddler="GSD/References" />') => {
     if (cls.indexOf("hgsd-strip-gap") !== -1) out.stripGapCount++;
     if (cls.indexOf("hgsd-group-strip") !== -1) {
       const span = (n.children || []).find(x => x.tag === "span");
-      if (span) out.stripPrompt = (span.children || []).map(x => x.textContent || "").join("").replace(/\u00A0/g, " ").trim();
+      if (span) out.stripPrompt = (span.children || []).filter(x => x.tag === "button" || x.attributes?.class === "gsd-muted").map(x => x.textContent || "").join("").replace(/\u00A0/g, " ").trim();
       out.stripChildren = (n.children || []).filter(x => x.isTiddlyWikiFakeDom).map(x => ({tag: x.tag, cls: ((x.attributes || {}).class || "")}));
       out.stripMutedTexts = (n.children || []).filter(x => ((x.attributes || {}).class || "").indexOf("gsd-muted") !== -1).map(x => (x.children || []).map(y => y.textContent || "").join(""));
       const sel = (n.children || []).find(x => x.tag === "select");
@@ -470,7 +474,7 @@ const renderRefs = (content = '<$transclude $tiddler="GSD/References" />') => {
       (function g(m) {
       if (!m || typeof m !== "object") return;
       if (Array.isArray(m)) return m.forEach(g);
-      if (m.isTiddlyWikiFakeDom && m.tag === "label") out.strip.push((m.children || []).map(x => x.textContent || "").join("").trim());
+      if (m.isTiddlyWikiFakeDom && groupingLabel(m)) out.strip.push((m.children || []).map(x => x.textContent || "").join("").trim());
       (m.children || []).forEach(g);
     })(n);
     }
@@ -565,7 +569,7 @@ wiki.addTiddler({title: GST, "hgsd-group": GBT + "project", "hgsd-ungrouped": "y
       if (cls.indexOf("hgsd-group-strip") !== -1) (function g(m) {
         if (!m || typeof m !== "object") return;
         if (Array.isArray(m)) return m.forEach(g);
-        if (m.isTiddlyWikiFakeDom && m.tag === "label") out.strip.push((m.children || []).map(x => x.textContent || "").join("").trim());
+        if (m.isTiddlyWikiFakeDom && groupingLabel(m)) out.strip.push((m.children || []).map(x => x.textContent || "").join("").trim());
         (m.children || []).forEach(g);
       })(n);
       (n.children || []).forEach(f);
@@ -725,7 +729,7 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
       if (((n.attributes || {}).class || "").indexOf("hgsd-group-strip") !== -1) (function g(m) {
         if (!m || typeof m !== "object") return;
         if (Array.isArray(m)) return m.forEach(g);
-        if (m.isTiddlyWikiFakeDom && m.tag === "label") out.push((m.children || []).map(x => x.textContent || "").join("").trim());
+        if (m.isTiddlyWikiFakeDom && groupingLabel(m)) out.push((m.children || []).map(x => x.textContent || "").join("").trim());
         (m.children || []).forEach(g);
       })(n);
       (n.children || []).forEach(f);
@@ -812,7 +816,7 @@ wiki.addTiddler({title: "R one", tags: ["$:/GSD/Reference"]});
       if (((n.attributes || {}).class || "").indexOf("hgsd-group-strip") !== -1) (function g(m) {
         if (!m || typeof m !== "object") return;
         if (Array.isArray(m)) return m.forEach(g);
-        if (m.isTiddlyWikiFakeDom && m.tag === "label") coLabels.push((m.children || []).map(x => x.textContent || "").join("").trim());
+        if (m.isTiddlyWikiFakeDom && groupingLabel(m)) coLabels.push((m.children || []).map(x => x.textContent || "").join("").trim());
         (m.children || []).forEach(g);
       })(n);
       (n.children || []).forEach(f);

@@ -6,7 +6,7 @@ hgsd-refresh-whitelist: [prefix[$:/state/popup/pick-reference-project-filter]] [
 \whitespace trim
 <$hgsd.pick-filter
   id="reference-project-filter"
-  list-filter="[tag[$:/GSD/Project]!is[draft]]"
+  list-filter="[tag[$:/GSD/Project]]"
   selection-title="$:/config/hypergsd/reference-project-filter/selection"
   pick-tiddler="$:/temp/hypergsd/reference-project-filter/pick"
   language-base="$:/language/hypergsd/Lists/ReferenceProjectFilter"/>

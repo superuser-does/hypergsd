@@ -6,8 +6,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-realm-picker
 \function hgsd.initial-realms()
 [<new-state>!has:field[hgsd-realm]then[$:/state/hypergsd/creation/default-realm]get[list]enlist-input[]] =>defaults
 [<new-state>has:field[hgsd-realm]] :map[get[hgsd-realm]else[]] ~[[$:/state/hypergsd/creation/default-realm]get[text]else[]]
-=>realm-name
-[[$:/temp/hypergsd/creation/realm-name]get[text]trim[]else[]] =>typed-realm
-[(realm-name)match[new]then<typed-realm>else<realm-name>!match[NoRealm]!match[none]!match[]] [(defaults)]
++[!match[NoRealm]!match[none]!match[]] [(defaults)]
 \end
 \procedure hgsd-realm-names() [all[tags]removeprefix[$:/GSD/Realm/]]
