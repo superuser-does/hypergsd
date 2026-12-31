@@ -140,7 +140,21 @@ wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: ["$:/plugi
 wiki.addTiddler({title: "Contacted project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false", gsd_contact: "Alice C"});
 fireClick("complete", "Contacted project");
 t("custom member: trips", [wiki.getTiddler("Contacted project").fields.gsd_complete, modalOpened], ["false", "$:/plugins/yan/hypergsd/ui/complete-warning-modal"]);
-const customBody = renderModal("Contacted project").map(x => x.text);
+const condition = wiki.getTiddler("My custom warning").fields["hgsd-conditions"];
+const filterTiddlers = wiki.filterTiddlers;
+let evaluations = 0, customNodes;
+try {
+  wiki.filterTiddlers = function(filter, ...args) {
+    if (filter === condition) evaluations++;
+    return filterTiddlers.call(this, filter, ...args);
+  };
+  customNodes = renderModal("Contacted project");
+} finally {
+  wiki.filterTiddlers = filterTiddlers;
+}
+t("custom member: one evaluation for the bullet and one for the links", evaluations, 2);
+t("inactive warning adds no blank link", customNodes.filter(node => node.tag === "a").map(node => node.text), ["Alice C"]);
+const customBody = customNodes.map(x => x.text);
 t("custom member: fallback label + conditions output linked",
   [customBody.some(l => l.includes("HasContact")), customBody.some(l => l.includes("Alice C"))], [true, true]);
 
@@ -154,4 +168,12 @@ t("conditions-less member: inert", [wiki.getTiddler("Contacted project").fields.
 wiki.deleteTiddler("$:/tags/hypergsd/Warnings/Completion");
 wiki.deleteTiddler("Bare member");
 
+wiki.addTiddler({title: "Missing flag", tags: ["$:/GSD/Action"], gsd_project: "Mixed flags"});
+wiki.addTiddler({title: "Blank flag", tags: ["$:/GSD/Project"], gsd_project: "Mixed flags", gsd_complete: ""});
+const warnings = "$:/plugins/yan/hypergsd/modules/complete-warnings/";
+wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: [warnings + "open-actions", "Bare member", warnings + "open-subprojects", warnings + "open-children"]});
+t("overlapping warnings keep first link order and include unset completion flags",
+  renderModal("Mixed flags").filter(node => node.tag === "a").map(node => node.text), ["Missing flag", "Blank flag"]);
+
 console.log(fails === 0 ? "ALL COMPLETE-WARNING CASES PASS" : fails + " FAILURE(S)");
+if (fails) process.exitCode = 1;

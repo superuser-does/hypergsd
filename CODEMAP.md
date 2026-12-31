@@ -1571,8 +1571,12 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   only (a completed-but-active parent still passes; its own gsd_complete
   filter governs completed items).
 - **Realm filtering**: `hgsd-list-eligible` evaluates the draft-free base once.
-  `hgsd-scope-include` admits realm-less items as well as matches on any selected
-  realm. Without `no-realm`, `hgsd-scope-exclude` admits only the matches.
+  `hgsd-list-scope-include` and `hgsd-list-scope-exclude` intersect selected
+  realm matches with that base using multi-valued variables. The former also
+  admits realm-less items when `no-realm` is selected. `hgsd-scope-include`
+  and `hgsd-scope-exclude` accept serialised title lists from pickers and custom lists.
+  If a local override supplies only these procedures, `hgsd-serialised-realm-scope`
+  adapts the list inputs before calling them.
 - **Event delegation**: completion and deletion use `hgsd-handle-click` (§5).
   Status buttons write directly. In the modal, per-type memory takes precedence
   over a valid inherited status and then `hgsd-status-default`.

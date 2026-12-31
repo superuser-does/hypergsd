@@ -20,7 +20,8 @@ title: $:/plugins/yan/hypergsd/ui/complete-warning-modal
   </$list>
 </ul>
 <p><<lingo Complete/Warning/Relevant>></p>
-<$list filter="[list[$:/tags/hypergsd/Warnings/Completion]] :filter[has[hgsd-conditions]subfilter{!!hgsd-conditions}] :map:flat[subfilter{!!hgsd-conditions}] +[unique[]]" variable="warn-item" counter="warn-idx">
+<!-- :map:flat emits an empty string for a condition with no matches. -->
+<$list filter="[list[$:/tags/hypergsd/Warnings/Completion]has[hgsd-conditions]] :map:flat[subfilter{!!hgsd-conditions}] +[!match[]unique[]]" variable="warn-item" counter="warn-idx">
   <$list filter="[<warn-idx>!match[1]]"><br /></$list>
   <$link to=<<warn-item>>><$text text=<<warn-item>>/></$link>
 </$list>

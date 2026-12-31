@@ -86,4 +86,32 @@ setSel([]);                       t("pick default empty", P(""), {opts: [], span
                                   t("pick direct [[no-realm]]", P('realm-scope="[[no-realm]]"'), {opts: ["N item"], spans: 0, stray: 0});
                                   t("pick explicit realm-all", P('realm-scope="[subfilter<hgsd-realm-all>]"'), {opts: ["H item","N item","W item"], spans: 0, stray: 0});
 wiki.deleteTiddler(SEL);
+const source = "[[W item]] [[N item]] [[H item]]";
+const parser = wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$text text="scope"/>\n\n</$importvariables>');
+const root = wiki.makeWidget(parser, {document: doc, parentWidget: $tw.rootWidget, variables: {
+  "list-filter": source, "realm-scope-filter": "[[no-realm]] [[$:/GSD/Realm/Work]]",
+  refinement: "[[H item]] [[Outside base]] [[W item]]"
+}});
+root.render(doc.createElement("div"));
+let scope = root;
+while (scope.children.length) scope = scope.children[0];
+const parseStringArray = $tw.utils.parseStringArray;
+let baseParses = 0;
+try {
+  $tw.utils.parseStringArray = function(value, ...args) {
+    if (value === source) baseParses++;
+    return parseStringArray.call(this, value, ...args);
+  };
+  t("realm order", wiki.filterTiddlers("[function[hgsd-list-eligible]]", scope), ["N item", "W item"]);
+  t("refinement order stays within the base", wiki.filterTiddlers(source + " +[function[hgsd-list-refine],<refinement>]", scope), ["H item", "W item"]);
+  t("realm and refinement filters never reparse the base", baseParses, 0);
+} finally {
+  $tw.utils.parseStringArray = parseStringArray;
+}
+// A local override may expose only the serialised scope procedures.
+wiki.addTiddler({title: "$:/plugins/yan/hypergsd/modules/realm-scopes", tags: ["$:/tags/Global"], text: String.raw`\procedure hgsd-scope-include() [enlist<scope-base>match[N item]] [enlist<scope-tags>tagging[]] :intersection[enlist<scope-base>]
+\procedure hgsd-scope-exclude() [enlist<scope-tags>tagging[]] :intersection[enlist<scope-base>]`});
+t("serialised scope override with unassigned items", listRender('realm-scope="[[no-realm]] [[$:/GSD/Realm/Work]]"'), ["N item", "W item"]);
+t("serialised scope override without unassigned items", listRender('realm-scope="[[$:/GSD/Realm/Home]]"'), ["H item"]);
 console.log(fails === 0 ? "ALL REALM-SCOPE CASES PASS" : fails + " FAILURE(S)");
+if (fails) process.exitCode = 1;
