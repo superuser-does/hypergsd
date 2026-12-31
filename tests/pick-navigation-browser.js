@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require(process.env.HGS_PLAYWRIGHT || "playwright");
 
-async function run(browser) {
+async function run(browser, shortcut) {
   const page = await browser.newPage();
   await page.goto(pathToFileURL(process.argv[2] || "output/dev/index.html").href);
   await page.waitForFunction(() => window.$tw?.rootWidget);
@@ -40,16 +40,19 @@ async function run(browser) {
   }
   assert.equal(await page.evaluate(() => scrollY), pageTop);
   assert(await input.evaluate(node => node.ownerDocument.activeElement === node));
+  await page.keyboard.press(shortcut);
+  await page.locator(".tc-modal-wrapper").waitFor();
+  await menu.waitFor({state: "detached", timeout: 2000});
   assert.equal(await input.inputValue(), "Test result");
   assert.deepEqual(await page.evaluate(host => $tw.wiki.getTiddlerList(host, "gsd_prerequisites"), host), []);
   await page.close();
-  console.log("Picker navigation passed");
+  console.log(shortcut, "passed");
 }
 
 (async () => {
   const browser = await chromium.launch();
   try {
-    await run(browser);
+    for (const shortcut of ["Alt+a", "Control+Alt+p"]) await run(browser, shortcut);
   } finally {
     await browser.close();
   }
