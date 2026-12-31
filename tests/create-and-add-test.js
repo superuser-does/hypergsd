@@ -142,20 +142,11 @@ t("prereq: pick cleared", (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["
 // plain-add also clears the picker box (create-and-add always did)
 wiki.addTiddler({title: PREREQTEMP, "hgsd-pick": "Old dep"});
 const r7c = render(prereqSrc, "Host action");
-const prereqAddBtn = (() => {
-  let found = null;
-  (function f(n) {
-    if (!n || found || typeof n !== "object") return;
-    if (Array.isArray(n)) return n.forEach(f);
-    const p = n.parseTreeNode;
-    if (p && p.tag === "$button" && (function dig(m) { return (m.children || []).some(ch => (ch.tag === "$action-listops" && String((ch.attributes || {})["$subfilter"] && ch.attributes["$subfilter"].value || "") === "[<pick-tiddler-title>get[hgsd-pick]]") || dig(ch)); })(p)) { found = n; return; }
-    (n.children || []).forEach(f);
-  })(r7c.w ? [r7c.w] : []);
-  return found;
-})();
+const {click, addButton} = require("./lib/picker");
+const prereqAddBtn = addButton(r7c.w);
 t("prereq: plain add button present", !!prereqAddBtn);
 if (prereqAddBtn) {
-  fireActions(prereqAddBtn);
+  click(prereqAddBtn);
   t("prereq: plain add appends and clears the pick",
     JSON.stringify($tw.wiki.getTiddlerList("Host action", "gsd_prerequisites")) === JSON.stringify(["Fresh Dependency", "Old dep"])
       && (wiki.getTiddler(PREREQTEMP) || {fields: {}}).fields["hgsd-pick"] === undefined,
@@ -205,20 +196,10 @@ if (removeBtnWidget.length === 2) {
 const DEPTEMP = "$:/temp/hypergsd/add-dependant-Host action";
 wiki.addTiddler({title: DEPTEMP, "hgsd-pick": "Unrelated action"});
 const r9 = render(depSrc, "Host action");
-const addBtn = (() => {
-  let found = null;
-  (function f(n) {
-    if (!n || found || typeof n !== "object") return;
-    if (Array.isArray(n)) return n.forEach(f);
-    const p = n.parseTreeNode;
-    if (p && p.tag === "$button" && (function dig(m) { return (m.children || []).some(ch => (ch.tag === "$action-listops" && String((ch.attributes || {})["$subfilter"] && ch.attributes["$subfilter"].value || "") === "[<currentTiddler>]") || dig(ch)); })(p)) { found = n; return; }
-    (n.children || []).forEach(f);
-  })(r9.w ? [r9.w] : []);
-  return found;
-})();
+const addBtn = addButton(r9.w);
 t("dependants: add button present", !!addBtn);
 if (addBtn) {
-  fireActions(addBtn);
+  click(addBtn);
   t("dependants: add appends viewing title to the PICKED action's prereqs",
     JSON.stringify($tw.wiki.getTiddlerList("Unrelated action", "gsd_prerequisites")) === JSON.stringify(["Host action"]),
     JSON.stringify($tw.wiki.getTiddler("Unrelated action").fields.gsd_prerequisites));
@@ -298,10 +279,10 @@ wiki.deleteTiddler(EDITPOP);
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false", gsd_contact: "Existing contact"});
 wiki.addTiddler({title: EDITPOP, text: "yes"});
 const editingPh = rawRender(pickFieldSrc, "Host action");
-t("editing-state picker shows the clear hint", editingPh.indexOf("type to change / leave blank to clear") !== -1, JSON.stringify(editingPh));
+t("editing-state picker shows the clear hint", editingPh.indexOf("press Enter to clear") !== -1, JSON.stringify(editingPh));
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false"});
 const emptyPh = rawRender(pickFieldSrc, "Host action");
-t("empty-state picker has no hint", emptyPh.indexOf("type to change / leave blank to clear") === -1, JSON.stringify(emptyPh));
+t("empty-state picker has no hint", emptyPh.indexOf("press Enter to clear") === -1, JSON.stringify(emptyPh));
 
 
 // AfterCreation hook: navigate rule gate matrix + picker suppression + tag order.

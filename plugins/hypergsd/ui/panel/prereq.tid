@@ -27,7 +27,6 @@ hgsd-refresh-whitelist: [prefix[$:/temp/hypergsd/add-prereq-]] [prefix[$:/state/
       direction="own"
       list-filter="[tag[$:/GSD/Action]gsd_complete[false]] -[<currentTiddler>]"
       group-by="gsd_project"
-      none-label={{$:/language/hypergsd/Sections/DependsOn/Choose}}
       new-type="action"
       new-status="next"
       new-project={{!!gsd_project}}

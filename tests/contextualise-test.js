@@ -240,7 +240,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   const sw = require("./lib/picker").results(w);
   require("./lib/picker").pick(sw, "@Phone");
   t("instant commit: option pick appends the tag", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
-  t("instant commit: pick temp cleared for the next pick (append-kind semantics)", wiki.getTiddler(temp).fields["hgsd-pick"], "");
+  t("instant commit: draft removed as for Add and Enter", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
   // fine setting off: option pick is temp-only again (the Add button remains the commit path)
   wiki.addTiddler({title: "$:/config/hypergsd/picker-instant-commit/fine", text: "false"});
   wiki.deleteTiddler("B open"); wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});

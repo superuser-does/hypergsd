@@ -36,9 +36,13 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   "$:/state/popup/pick-t1-ZZ host", "$:/state/popup/pick-prereq-ZZ host", "$:/state/popup/pick-dependant-ZZ host",
   "$:/state/popup/pick-project-ZZ modal host", "$:/info/browser/pointer-coarse", "$:/config/hypergsd/picker-instant-commit/fine", "$:/config/hypergsd/picker-instant-commit/coarse"];
 
-// --- field kind: instant set on pick, pick retained (matches Save), popup closed
+const fieldPicker = `<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1">
+  <$action-setfield $tiddler="ZZ host" gsd_project={{$:/temp/hypergsd/add-t1-ZZ host!!hgsd-pick}}/>
+</$hgsd.pick>`;
+
+// Field actions run after the draft is filled.
 {
-  const sw = openPicker('<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1" commit-kind="field" commit-tiddler="ZZ host" commit-field="gsd_project" />',
+  const sw = openPicker(fieldPicker,
     "ZZ host", "$:/state/popup/pick-t1-ZZ host");
   pick(sw, "ZZ proj one");
   t("field: pick commits the target field immediately", field("ZZ host", "gsd_project"), "ZZ proj one");
@@ -51,7 +55,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
 {
   wiki.addTiddler({title: "$:/info/browser/pointer-coarse", text: "yes"});
   wiki.deleteTiddler("ZZ host"); wiki.addTiddler({title: "ZZ host", tags: ["$:/GSD/Action"], gsd_complete: "false"});
-  const sw = openPicker('<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1" commit-kind="field" commit-tiddler="ZZ host" commit-field="gsd_project" />',
+  const sw = openPicker(fieldPicker,
     "ZZ host", "$:/state/popup/pick-t1-ZZ host");
   pick(sw, "ZZ proj one");
   t("coarse: target untouched", field("ZZ host", "gsd_project"), undefined);
@@ -66,7 +70,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   wiki.addTiddler({title: "$:/config/hypergsd/picker-instant-commit/coarse", text: "true"});
   wiki.deleteTiddler("ZZ host"); wiki.addTiddler({title: "ZZ host", tags: ["$:/GSD/Action"], gsd_complete: "false"});
   wiki.deleteTiddler("$:/temp/hypergsd/add-t1-ZZ host");
-  const sw = openPicker('<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1" commit-kind="field" commit-tiddler="ZZ host" commit-field="gsd_project" />',
+  const sw = openPicker(fieldPicker,
     "ZZ host", "$:/state/popup/pick-t1-ZZ host");
   pick(sw, "ZZ proj one");
   t("coarse + coarse setting on: target committed", field("ZZ host", "gsd_project"), "ZZ proj one");
@@ -80,7 +84,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   wiki.addTiddler({title: "$:/config/hypergsd/picker-instant-commit/fine", text: "false"});
   wiki.deleteTiddler("ZZ host"); wiki.addTiddler({title: "ZZ host", tags: ["$:/GSD/Action"], gsd_complete: "false"});
   wiki.deleteTiddler("$:/temp/hypergsd/add-t1-ZZ host");
-  const sw = openPicker('<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1" commit-kind="field" commit-tiddler="ZZ host" commit-field="gsd_project" />',
+  const sw = openPicker(fieldPicker,
     "ZZ host", "$:/state/popup/pick-t1-ZZ host");
   pick(sw, "ZZ proj one");
   t("setting off: target untouched", field("ZZ host", "gsd_project"), undefined);
@@ -88,7 +92,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   wiki.deleteTiddler("$:/config/hypergsd/picker-instant-commit/fine"); // shadow default true returns
 }
 
-// --- defaults (fine on, coarse off) + raw picker without commit params: no commit machinery at all
+// --- defaults (fine on, coarse off) + raw picker without child actions: fill the draft only
 {
   t("default: fine setting shadow is on", wiki.getTiddlerText("$:/config/hypergsd/picker-instant-commit/fine"), "true");
   t("default: coarse setting shadow is off", wiki.getTiddlerText("$:/config/hypergsd/picker-instant-commit/coarse"), "false");
@@ -97,7 +101,7 @@ const cleanup = ["ZZ host", "ZZ other", "ZZ third", "ZZ proj one", "$:/temp/hype
   const sw = openPicker('<$hgsd.pick tiddler="$:/temp/hypergsd/add-t1-ZZ host" list-filter="[tag[$:/GSD/Project]]" id="t1" />',
     "ZZ host", "$:/state/popup/pick-t1-ZZ host");
   pick(sw, "ZZ proj one");
-  t("raw pick: no commit-kind means infill only", [field("ZZ host", "gsd_project"), field("$:/temp/hypergsd/add-t1-ZZ host", "hgsd-pick")], [undefined, "ZZ proj one"]);
+  t("raw pick: no actions means infill only", [field("ZZ host", "gsd_project"), field("$:/temp/hypergsd/add-t1-ZZ host", "hgsd-pick")], [undefined, "ZZ proj one"]);
 }
 
 // --- append kind: the real prereq section appends and blanks the temp

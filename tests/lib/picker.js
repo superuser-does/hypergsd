@@ -5,10 +5,24 @@ function results(widget) {
   return (widget.children || []).flatMap(results);
 }
 
+function addButton(widget) {
+  if (widget.parseTreeNode.tag === "$button" && widget.domNodes[0]?.textContent === "add") return widget;
+  for (const child of widget.children || []) {
+    const button = addButton(child);
+    if (button) return button;
+  }
+}
+
+function click(button) {
+  const event = {type: "click"};
+  button.invokeActions(button, event);
+  if (button.actions) button.invokeActionString(button.actions, button, event);
+}
+
 function pick(buttons, value) {
   const button = buttons.find(candidate => candidate.getAttribute("data-pick") === value);
   if (!button) throw new Error("Missing picker result: " + value);
-  button.invokeActionString(button.actions, button, {type: "click"});
+  click(button);
 }
 
 function accept(keyboard) {
@@ -17,4 +31,4 @@ function accept(keyboard) {
     preventDefault() {}, stopPropagation() {}});
 }
 
-module.exports = {results, pick, accept};
+module.exports = {results, pick, accept, addButton, click};

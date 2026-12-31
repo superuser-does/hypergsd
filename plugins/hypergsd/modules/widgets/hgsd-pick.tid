@@ -4,63 +4,34 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 
 \whitespace trim
 
-\procedure hgsd-pick-commit()
-<!-- Only result clicks consult the pointer setting. Keyboard acceptance is always explicit. -->
-<%if [<commit-kind>!match[]] %>
-<$let commit-setting-title={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[$:/config/hypergsd/picker-instant-commit/coarse]else[$:/config/hypergsd/picker-instant-commit/fine]] }}}
-  commit-setting-default={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[false]else[true]] }}}>
-<%if [<commit-setting-title>get[text]else<commit-setting-default>match[true]] %>
-<%if [<commit-kind>match[field]] %>
-<$action-setfield $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $value={{{ [<result>] }}}/>
-<%endif%>
-<%if [<commit-kind>match[append]] %>
-<%if [<result>regexp[\S]] %>
-<$action-listops $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<result>]"/>
-<$action-setfield $tiddler={{{ [<tiddler>] }}} $field={{{ [<field>] }}} $value=""/>
-<%endif%>
-<%endif%>
-<%if [<commit-kind>match[append-to-picked]] %>
-<%if [<result>regexp[\S]] %>
-<$action-listops $tiddler={{{ [<result>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<commit-value>]"/>
-<$action-setfield $tiddler={{{ [<tiddler>] }}} $field={{{ [<field>] }}} $value=""/>
-<%endif%>
-<%endif%>
-<%if [<commit-clear>!match[]] %>
-<$action-setfield $tiddler={{{ [<commit-clear>] }}} $field="text" $value=""/>
-<%endif%>
-<%endif%>
-</$let>
-<%endif%>
+<!-- The button and keyboard paths must agree on which side of a relationship receives a newly created title. -->
+\procedure hgsd-new-options(close-state:"", kind:"field", procedure:"hgsd-create-and-add")
+<$transclude $variable=<<procedure>>
+  typed-pick={{{ [<pick-tiddler-title>get[hgsd-pick]] }}}
+  new-type={{{ [<new-type>] }}}
+  new-status={{{ [<new-status>] }}}
+  new-project={{{ [<new-project>] }}}
+  target-tiddler={{{ [<target>] }}}
+  target-field={{{ [<kind>match[item]then[]else<new-link-field>] }}}
+  target-mode={{{ [<kind>match[own]then[append]else[set]] }}}
+  new-prereq={{{ [<kind>match[item]then<target>] }}}
+  pick-tiddler={{{ [<pick-tiddler-title>] }}}
+  pick-field="hgsd-pick"
+  close-state={{{ [<close-state>] }}}/>
 \end
 
-\procedure hgsd-pick-keyboard-commit(close-state:"")
-<!-- Only an open single-value editor passes close-state: empty Enter there means clear, not an empty append. Test for non-whitespace without changing the title used for lookup. -->
-<$let picked-title={{{ [<pick-tiddler-title>get[hgsd-pick]] }}}>
+\procedure hgsd-pick-save(close-state:"")
+<!-- Only a single-value editor may clear on empty Enter. Whitespace is not a title, but a padded existing title must remain exact. -->
+<$let picked-title={{{ [<pick-tiddler-title>get[hgsd-pick]] }}} link-kind=<<new-kind>>>
 <%if [<picked-title>regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
-  <$transclude $variable="hgsd-create-and-add-actions"
-    typed-pick={{{ [<picked-title>] }}}
-    new-type={{{ [<new-type>] }}}
-    new-status={{{ [<new-status>] }}}
-    new-project={{{ [<new-project>] }}}
-    target-tiddler={{{ [<target>] }}}
-    target-field={{{ [<direction>match[item]then[]else<field>] }}}
-    target-mode={{{ [<direction>match[own]then[append]else[set]] }}}
-    new-prereq={{{ [<direction>match[item]then<target>] }}}
-    pick-tiddler={{{ [<pick-tiddler-title>] }}}
-    pick-field="hgsd-pick"
-    close-state={{{ [<close-state>] }}}/>
-<%elseif [<picked-title>regexp[\S]] [<picked-title>match[]then<close-state>!match[]] %>
-  <%if [<direction>match[item]] %>
-    <$action-listops $tiddler={{{ [<picked-title>] }}} $field={{{ [<field>] }}} $subfilter="[<currentTiddler>]"/>
-    <$action-deletefield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick"/>
-  <%elseif [<direction>match[own]] %>
-    <$action-listops $tiddler={{{ [<target>] }}} $field={{{ [<field>] }}} $subfilter="[<picked-title>]"/>
-    <$action-deletefield $tiddler={{{ [<pick-tiddler-title>] }}} $field="hgsd-pick"/>
-  <%else%>
-    <$action-setfield $tiddler={{{ [<target>] }}} $field={{{ [<field>] }}} $value={{{ [<picked-title>] }}}/>
+  <$transclude $variable="hgsd-new-options" kind=<<link-kind>> close-state=<<close-state>> procedure="hgsd-create-and-add-actions"/>
+<%elseif [<picked-title>regexp[\S]] [<picked-title>match[]then<link-kind>match[field]then<close-state>!match[]] %>
+  <$transclude $variable="hgsd-link-created" created-title=<<picked-title>> link-target=<<target>> link-field=<<new-link-field>> link-kind=<<link-kind>>/>
+  <%if [<link-kind>!match[field]] %>
+    <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
   <%endif%>
   <%if [<close-state>!match[]] %>
-    <$action-setfield $tiddler={{{ [<close-state>] }}} $field="text" $value=""/>
+    <$action-setfield $tiddler=<<close-state>> text=""/>
   <%endif%>
 <%endif%>
 </$let>
@@ -83,7 +54,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 [(scope-list)sort[]format:titlelist[]join[ ]match<unrestricted>then<hgsd-pick-all>]
 :else[(scope-list)match[no-realm]then<hgsd-list-scope-include>else<hgsd-list-scope-exclude>] =>scope-filter
 [subfilter<scope-filter>] =>eligible
-[<userInput>match<none-value>then<hgsd-pick-unfiltered>]
+[<userInput>match[]then<hgsd-pick-unfiltered>]
 :else[<search-mode>match[extended]then<hgsd-pick-extended>else<hgsd-pick-title>] =>search-filter
 [subfilter<search-filter>] =>matches
 [all[current]get<group-by>] =>host-group
@@ -97,14 +68,17 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \end
 \procedure hgsd-pick-click()
 <$action-setfield $tiddler=<<tiddler>> $field=<<field>> $value=<<result>>/>
-<$transclude $variable="hgsd-pick-commit"/>
+<$let commit-setting-title={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[$:/config/hypergsd/picker-instant-commit/coarse]else[$:/config/hypergsd/picker-instant-commit/fine]] }}}
+  commit-setting-default={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[false]else[true]] }}}>
+<%if [<commit-setting-title>get[text]else<commit-setting-default>match[true]] %>
+  <!-- The action must see the result just written, not the query at render time. -->
+  <$let tv-action-refresh-policy="always"><$slot $name="ts-raw"/></$let>
+<%endif%>
+</$let>
 <<hgsd-pick-close>>
 \end
 \procedure hgsd-pick-accept()
-<!-- Inside keyboard-driven-input, field is the temporary field, not the relationship field. -->
-<$let field=<<commit-field>>>
-  <$transclude $variable="accept-actions"/>
-</$let>
+<$slot $name="ts-raw"/>
 <%if [<pop>has[text]] %><<hgsd-pick-close>><%endif%>
 \end
 \procedure hgsd-pick-cancel()
@@ -114,7 +88,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
   <$action-deletetiddler $tiddler=<<selectionStateTitle>>/>
 <%else%>
   <<hgsd-pick-close>>
-  <%if [<commit-clear>!match[]] %><$action-setfield $tiddler=<<commit-clear>> text=""/><%endif%>
+  <%if [<editor-state>!match[]] %><$action-setfield $tiddler=<<editor-state>> text=""/><%endif%>
 <%endif%>
 \end
 \procedure hgsd-pick-list()
@@ -151,24 +125,24 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
   $click=<<hgsd-pick-open>>
   $input="""<<hgsd-pick-open>><$action-deletetiddler $tiddler=<<selectionStateTitle>>/>"""
   $keydown="""<%if [<eventJSON>jsonget[key]match[Tab]] %><<hgsd-pick-close>><%endif%>""">
-  <$transclude $variable="keyboard-driven-input" type="text" tiddler=<<tiddler>> field=<<field>>
-    class="tc-popup-handle hgsd-sizer-select" default=<<initial>> focus=<<focus>> focusPopup=<<pop>> cancelPopups="yes" placeholder=<<placeholder>>
+  <$transclude $variable="keyboard-driven-input" $fillignore="yes" type="text" tiddler=<<tiddler>> field=<<field>>
+    class="tc-popup-handle hgsd-sizer-select" focus={{{ [<editor-state>!match[]then[yes]else[no]] }}} focusPopup=<<pop>> cancelPopups="yes" placeholder=<<placeholder>>
     storeTitle=<<storeTitle>> selectionStateTitle=<<selectionStateTitle>> refreshTitle=<<refreshTitle>>
     configTiddlerFilter="[[$:/plugins/yan/hypergsd/modules/widgets/hgsd-pick]]"
     inputAcceptActions=<<hgsd-pick-accept>> inputCancelActions=<<hgsd-pick-cancel>>/>
 </$eventcatcher>
 <$reveal state=<<pop>> type="popup" class="tc-popup-keep">
-  <<hgsd-pick-list>>
+  <$transclude $variable="hgsd-pick-list" $fillignore="yes"/>
 </$reveal>
 </$let>
 \end
 
-\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", none-label:"", none-value:"", group-by:"", none-group-label:"", initial:"", id:"", search-mode:"title", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]", commit-kind:"", commit-tiddler:"", commit-field:"", commit-value:"", commit-clear:"", accept-actions:"")
+\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", group-by:"", none-group-label:"", id:"", search-mode:"title", realm-scope:"[subfilter<hgsd-realm-selection>]", editor-state:"")
 <!-- Siblings share a qualification chain. The popup gate needs the picker id and host, independently of the write target. -->
 <$let none-group-label={{{ [<none-group-label>!match[]else{$:/language/hypergsd/Widgets/PickNoGroup}] }}}>
 <$let pop={{{ [[$:/state/popup/pick-]addsuffix<id>addsuffix[-]addsuffix<currentTiddler>] }}}>
 <$set name="realm-scope-filter" value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
-  <<hgsd-pick-ui>>
+  <$transclude $variable="hgsd-pick-ui" $fillignore="yes"/>
 </$set>
 </$let>
 </$let>

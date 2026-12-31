@@ -88,6 +88,23 @@ fireKey(render(depSrc, "Host action").w);
 t("item/existing: picked tiddler gained the viewing title", list("Plain target", "gsd_prerequisites") === JSON.stringify(["Host action"]), list("Plain target", "gsd_prerequisites"));
 t("item/existing: pick cleared", pickOf(DEPTEMP) === undefined);
 
+// A picker can be displayed on a different tiddler from the target it links.
+const indirect = '<$hgsd.pick-append direction="item" tiddler="Host action" id="dependant" field="gsd_prerequisites" list-filter="[tag[$:/GSD/Action]]"/>';
+for (const method of ["Enter", "Add"]) {
+  const title = "Indirect " + method;
+  wiki.addTiddler({title, tags: ["$:/GSD/Action"]});
+  setPick(DEPTEMP, title);
+  const {w} = render(indirect, "Other host");
+  if (method === "Enter") {
+    fireKey(w);
+  } else {
+    const {click, addButton} = require("./lib/picker");
+    click(addButton(w));
+  }
+  t(method + " links the explicit target", wiki.getTiddlerList(title, "gsd_prerequisites"), ["Host action"]);
+  t(method + " clears the draft", pickOf(DEPTEMP) === undefined);
+}
+
 // ---------------------------------------------------------------------------
 // 6. pick-field empty state: typed non-existent pick -> created and SET (modal-style)
 const CONTACTTEMP = "$:/temp/hypergsd/add-contact-Host action";

@@ -51,7 +51,7 @@ async page => {
   }
   const panel = page.locator('[data-tiddler-title="Completed Action"] .hgsd-panel-fieldset');
   await panel.getByRole('button', {name: 'change', exact: true}).click();
-  await panel.getByRole('textbox', {name: 'type to change / leave blank to clear'}).waitFor();
+  await panel.getByRole('textbox', {name: 'press Enter to clear'}).waitFor();
   await page.mouse.move(0, 0);
   await opacity('Completed Action', '0.76');
   await panel.getByRole('button', {name: 'cancel', exact: true}).click();

@@ -3,7 +3,7 @@ title: $:/language/hypergsd/Widgets/
 # Cross-area lingo
 NoneOption: -- none --
 PickNoGroup: (none)
-EditPlaceholder: type to change / leave blank to clear
+EditPlaceholder: press Enter to clear
 Change: change
 New/Hint: new
 AddNewPrefix: Add new
