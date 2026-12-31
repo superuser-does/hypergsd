@@ -38,7 +38,7 @@ When you need to add tags to a tiddler (especially after creation), use `tm-add-
 </$fieldmangler>
 ```
 
-Avoid constructing tag strings with `join[ ]` in filter pipelines — TW's tag storage splits on spaces, so multi-word tags break unless wrapped in `[[...]]`, and the `format:titlelist` + `join` chain is fragile across TW versions. `tm-add-tag` sidesteps all of this.
+Use `$action-listops` with `$subfilter="[<tag-value>]"` to append one exact title without splitting it. For a list crossing a string boundary use `format:titlelist[]join[ ]`; a bare join loses multi-word boundaries.
 
 ## Widget definitions and helper procedures
 
@@ -137,7 +137,11 @@ Check these cases in the rendered control:
 
 ## Core's `keyboard-driven-input` is the reusable input-commit machinery
 
-The tag editor's engine (also under advanced search): a `$keyboard` over the wiki's CONFIGURED named key descriptors (`((input-accept))` Enter, `((input-cancel))` Escape, `((input-accept-variant))` ctrl-Enter — editable at `$:/config/shortcuts/*`) wrapping a plain `$edit-text` that passes `class`/`size`/`placeholder`/`tag` straight through. Accept/cancel ride caller procedures passed as params and re-transcluded at ACTION time (`<$transclude $variable=inputAcceptActions $fillignore=yes/>` — core's transport for procedures into action strings; params of the receiving procedure resolve, `<<param>>`-style attributes of procedures invoked FROM action strings still don't). Its `storeTitle` mirror is written per keystroke (via `inputActions`) but read only by the arrow-key dropdown machinery — without a dropdown a plain temp title suffices, write-only. Firing in fakeDOM: the keyboard widget invokes its actions with `event-key-descriptor` as an ACTION VARIABLE (keyboard.js), so `kb.invokeActionString(kb.getAttribute("actions"), kb, {type: "keydown"}, {"event-key-descriptor": "((input-accept))"})` reproduces a real Enter — the plain invokeActions-with-keyDescriptor shape fires nothing (the dispatcher gates on the variable).
+- Use core’s configured `((input-accept))`, `((input-accept-variant))`, `((input-cancel))`, `((input-up))` and `((input-down))` descriptors. Pass action procedures to the macro, not a second key listener. The action variable `event-key-descriptor` selects the branch; a property on the event alone does not.
+- Bind an editable draft, not the saved relationship. Keep the query mirror (`storeTitle`), preview (`selectionStateTitle`) and refresh marker separate. Drive arrows and rendering from one ordered result filter. Group headings, clear controls and empty states are not candidates. Escape restores the pre-preview query before cancelling the editor; Tab closes without committing.
+- Use `<$slot $name="ts-raw"/>` to execute caller actions from both paths. Set `$fillignore="yes"` on intervening transclusions that must pass through to the owner, not on the owner itself. If a click first writes the choice, scope `tv-action-refresh-policy="always"` to its action slot so nested conditions see the choice, not the stale query. Capture the destination field before the input rebinds `field`.
+- Keep focus in the input and result buttons out of Tab order. Name the input once; nested labels and sibling Add/Save captions corrupt accessible names. Use `tag="label"` on the input’s `$eventcatcher`, with a named `$fill` for the caption. Keep the results outside it. Check the accessible name with the popup open; closed-only tests miss result titles joining the name.
+- Scroll the selected button after list render/refresh, not before its class changes. Dispatch `tm-scroll` with the DOM target to `$scrollable fallthrough="no"` so the page stays still. Constrain the pane, not its extra wrappers. Scope wrapping and viewport limits to the plugin; check long unbroken titles and individually sized heading dividers.
 
 ## An undefined variable in a `$refresh subfilter` inhibits the row permanently
 
@@ -160,11 +164,10 @@ The pill chain: `tag-pill` (outer wrapper — `tc-tag-list-item` + `data-tag-tit
 - **`tag-pill-inner`'s `actions` render BEFORE the icon and title** — core's wrappers cannot host content AFTER the title (an input following a prefix), which is why such pills hand-assemble the span + `style` instead.
 - **The reuse shape for pills of existing tiddlers** (the contexts row fragment and dashboard list): `<$transclude $variable="tag-pill-body" tag=<<t>> colour={{{ [<t>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerColourFilter]!is[draft]get[text]] }}} icon={{{ …TiddlerIconFilter… }}} palette={{$:/palette}} element-tag="$button" element-attributes="" actions="""<$action-navigate $to=<<t>>/>"""/>` — skipping the outer `tag-pill` hop saves a wrapper and the currentTiddler rebind. A `color` field on the tag tiddler flows through the cascade with contrast ink computed for free (probed: `color:#3f7fbf` → `background-color:#3f7fbf;fill:#ffffff;color:#ffffff`).
 
-# Browser probes and $:/StoryList safety
+## Browser probes and fakeDOM
 
-- **NEVER write, reset, "restore", or otherwise manage `$:/StoryList`** — not during setup, not as cleanup; test cleanup means deleting the scratch tiddlers you created, nothing more (the full rule is the playwright skill's cleanup policy).
-- `localStorage.clear()` in a probe does not isolate state — the story lives in the wiki file server-side; a permalink (`#Title`) PREPENDS to the existing story rather than replacing it.
-- A page's own output can be distinguished from story residue by the fact that residue always appears appended, once per previously-open tiddler (e.g. every open Project tiddler contributes its panel's list titles to `.gsd-list-title` scans).
+For [fixture isolation and navigation](../../tiddlywiki-develop-with-playwright/SKILL.md) use a disposable wiki. Scope assertions to the intended frame: previously open tiddlers can add matching rows.
+
 - **Selection state differs per control in fakeDOM/probes:** radios mark selection via the label class `tc-radio-selected` — the input's `checked` ATTRIBUTE is never set — while checkboxes DO set the `checked` attribute. Collectors must branch on both signals (cost a false-failure debugging cycle).
 - **`{!!field}` is wikitext TEXT substitution — literal inside filter expressions.** In a filter attribute it is not the current tiddler's field value but the literal string `{!!field}`(every sort option rendered empty because a lingo lookup queried a tiddler named `{!!sort-key}`). Use `[all[current]get[field]]`, or bind the value first and use `<var>` operands — and remember a `$list variable="x"` loop does NOT rebind currentTiddler, so `all[current]` is the page, not the item.
 - **Wikitext character formatting renders as `<em>`/`<strong>`, not `<i>`/`<b>`**: `//text//` produces `<em>`, `''text''` produces `<strong>`(a browser check for the italicised "include ungrouped" label queried `querySelector("i")` and reported the working italics as missing). Probes and assertions must query `em`/`strong`. `//…//` around a transclusion (`//{{…}}//`) parses fine — the transclusion is ordinary inline content.
