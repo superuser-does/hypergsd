@@ -342,12 +342,14 @@ wiki.addTiddler({title: "Keep link", tags: ["$:/GSD/Reference"], gsd_project: "M
 r = render(PAGE, {mode: "block"});
 const buttons = () => [ARCH_A, ARCH_P, DEL_A, DEL_P, referenceCaption].filter(label => findButton(r.w, label));
 const initialRows = rows(r.c);
+const daysInput = findAll(r.c, node => node.tag === "input" && node.attributes.type === "number")[0];
+t("days input constraints", [daysInput?.attributes.min, daysInput?.attributes.step, daysInput?.attributes.max], ["0", "1", "100000000"]);
 t("default includes the boundary only", initialRows.slice().sort(), ["Boundary Action", "Boundary Project"]);
 for (const text of ["", "   ", "-1", "1.5", "1e2", "7days", "9999999999999999999", undefined]) {
   wiki.addTiddler({title: minimumDays, text});
   r.w.refresh({[minimumDays]: {modified: true}});
   t(`invalid age ${JSON.stringify(text)} pauses lists and batches`, [...rows(r.c), ...buttons()], []);
-  t("invalid age explains how to resume", textOf(r.c).includes("resume Cleanup"), true);
+  t("invalid saved age keeps the completion date note visible", textOf(r.c).includes("Cleanup skips actions and projects without a completion date."), true);
 }
 wiki.addTiddler({title: minimumDays, text: "0"});
 r.w.refresh({[minimumDays]: {modified: true}});

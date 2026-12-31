@@ -15,7 +15,7 @@ modified: 20261113191135000
 |~|Custom |See [[Action|Action (API)]] for status vocabulary overrides. |
 |gsd_complete |false | |
 |~|true | |
-|gsd_comp_date |''TW date string'' |Stamped on completion, cleared on un-check |
+|gsd_comp_date |''TW date string'' |Recorded on completion when timestamps are on or Behaviour overrides the timestamp setting. Reopening clears the date. |
 |gsd_project |''user-defined'' |Value is an existing project title |
 |gsd_contact |''user-defined'' |Value is an existing contact title |
 |gsd_prerequisites |''titlelist'' |Multiple prerequisite action titles |
@@ -52,6 +52,7 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 |`$:/config/hypergsd/ViewPlacement/Contact` / `/Reference` |top |~ (all four render from the [[ViewPlacement|ViewPlacement]] tag list) |
 |`$:/config/hypergsd/picker-instant-commit/fine` |true |Pickers commit selections instantly on fine pointers (mouse click) |
 |`$:/config/hypergsd/picker-instant-commit/coarse` |false |Pickers commit selections instantly on coarse pointers (touch); off keeps the Add step |
+|`$:/config/hypergsd/completion/always-date` |no |Record completion dates even when ~TiddlyWiki timestamps are off. Cleanup skips undated actions and projects. |
 |`$:/config/hypergsd/cleanup/minimum-days-since-completion` |14 |Minimum age in days before completed items appear on the Cleanup dashboard (the `!days:gsd_comp_date` threshold); edited on the Cleanup dashboard |
 |`$:/config/hypergsd/cleanup/include-archived-items` |hide |Show (`show`) or hide (`hide`) archived items (`$:/GSD/`-prefixed renames from the Cleanup dashboard's archive button) in the cleanup lists, so they can be reviewed or deleted; edited on the Cleanup dashboard |
 |`$:/config/hypergsd/realms/visibility/out-of-scope-warning` |show |The cross-realm globe beside links and rows (Settings → General) |

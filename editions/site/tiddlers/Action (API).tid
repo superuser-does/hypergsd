@@ -16,7 +16,7 @@ Actions are the basic unit of work. An action is any tiddler tagged `$:/GSD/Acti
 |~|future |~ |
 |gsd_complete |false | |
 |~|true | |
-|gsd_comp_date |''TW date string'' |Stamped when complete |
+|gsd_comp_date |''TW date string'' |Optional completion date. See [[Fields and State]]. |
 |gsd_project |''user-defined'' |Parent project title |
 |gsd_contact |''user-defined'' |Delegated-to contact title |
 |gsd_prerequisites |''titlelist'' |Actions that must complete first |

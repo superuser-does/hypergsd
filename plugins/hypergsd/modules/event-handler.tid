@@ -3,12 +3,14 @@ title: $:/plugins/yan/hypergsd/modules/event-handler
 
 \whitespace trim
 
+\function hgsd.completion-date() [{$:/config/TimestampDisable}lowercase[]!match[yes]] [[$:/config/hypergsd/completion/always-date]text[yes]] +[then<now [UTC]YYYY0MM0DD0hh0mm0ssXXX>]
+
 \procedure hgsd-do-complete(item-title)
   <$let currentStatus={{{ [<item-title>get[gsd_complete]] }}}>
   <$action-setfield
     $tiddler=<<item-title>>
     gsd_complete={{{ [<currentStatus>match[true]then[false]else[true]] }}}
-    gsd_comp_date={{{ [<currentStatus>match[true]then[]else<now [UTC]YYYY0MM0DD0hh0mm0ssXXX>] }}} />
+    gsd_comp_date={{{ [<currentStatus>match[true]then[]else<hgsd.completion-date>] }}} />
   <%if [<currentStatus>!match[true]] %>
     <$list filter="[tag[$:/GSD/Action]!is[draft]gsd_status[future]contains:gsd_prerequisites<item-title>]" variable="dependant">
       <$action-setfield $tiddler=<<dependant>> gsd_status="next"/>

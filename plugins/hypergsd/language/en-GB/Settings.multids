@@ -17,6 +17,7 @@ Behaviour/InheritTags/Prompt: Enable to have new items copy the tiddler's non-GS
 Behaviour/PickerInstantCommit: Commit picker dropdown selections instantly:
 Behaviour/PickerInstantCommit/Fine: For fine pointers (mouse clicks)
 Behaviour/PickerInstantCommit/Coarse: For coarse pointers (touch input)
+Behaviour/AlwaysDate: Record completion dates even when ~TiddlyWiki timestamps are off
 Behaviour/CloseOnComplete: Close tiddlers when marked as complete:
 Behaviour/CloseOnComplete/Never: Never
 Behaviour/CloseOnComplete/Itself: Only from the tiddler itself

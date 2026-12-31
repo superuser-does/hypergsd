@@ -11,7 +11,7 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 <%if [<seed-type>match[action]] [<seed-type>match[project]] %>
   <$action-setfield $tiddler={{{ [<create-title>] }}} gsd_status={{{ [<seed-status>] }}} gsd_complete={{{ [<seed-complete>!match[]else[false]] }}} />
   <%if [<seed-complete>match[true]] %>
-    <$action-setfield $tiddler={{{ [<create-title>] }}} gsd_comp_date={{{ [<now [UTC]YYYY0MM0DD0hh0mm0ssXXX>] }}} />
+    <$action-setfield $tiddler={{{ [<create-title>] }}} gsd_comp_date=<<hgsd.completion-date>> />
   <%endif%>
 <%endif%>
 \end

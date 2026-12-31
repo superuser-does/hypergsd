@@ -1161,7 +1161,7 @@ Persisted fields (set by modal/panel fragments/handler):
 |---|---|---|
 | `gsd_status` | `next`/`waiting`/`future` for actions; `active`/`future` for projects (`modules/status-sets`) | status buttons, conversion, creation |
 | `gsd_complete` | `true` or `false` on actions and projects | Creation seeds it. Open lists usually require explicit `false`; completion warnings also treat missing as incomplete. |
-| `gsd_comp_date` | UTC timestamp `YYYY0MM0DD0hh0mm0ssXXX` | completion actions (cleared on uncomplete) |
+| `gsd_comp_date` | UTC timestamp `YYYY0MM0DD0hh0mm0ssXXX` | `hgsd.completion-date` honours `$:/config/TimestampDisable` unless Behaviour sets `$:/config/hypergsd/completion/always-date` to `yes`; reopening clears the date |
 | `gsd_project` | parent project title | project picker, modal |
 | `gsd_contact` | **single** contact title (design decision) | contact picker, delegation |
 | `gsd_prerequisites` | title **list** of actions this one depends on | prereq picker `listops`, panel-link stamp |
@@ -1232,7 +1232,7 @@ shared status buttons invoke their own actions and do not use this contract.
 
 Completion side-effects — ONE mechanism: raw-HTML checkboxes inside `$eventcatcher` regions
 dispatch to `hgsd-handle-click`, whose `hgsd-do-complete` sets
-gsd_complete/gsd_comp_date (date stamp on check, cleared on uncheck), then
+gsd_complete/gsd_comp_date (optional date on check, cleared on uncheck), then
 promotes dependants via exact `enlist-input[]match`. Completing (never
 un-completing) first gates on $:/tags/hypergsd/Warnings/Completion — the list
 field is the membership (delete a title to retire the warning, shipped
@@ -1355,7 +1355,7 @@ picker state), `$:/temp/hypergsd/creation/context-name`, `$:/temp/hypergsd/list-
 
 **Global definitions**: the widget/procedure families above (§5).
 
-Cleanup pauses the lists and all batch operations while the minimum age is blank or invalid. The default is 14 days. Zero and one both admit completions through yesterday. Actions and projects must be complete, not drafts, with a 17-digit `gsd_comp_date`; references use their direct project's completion and date. Completion promotion and archive relinking use `contains:gsd_prerequisites` for exact title-list membership.
+`hgsd-cleanup-days` (`modules/widgets/cleanup-days.js`) validates the minimum age before saving. Blank or invalid input hides the lists and batch operations until corrected or reset on blur. The dashboard also guards against invalid stored values. The default is 14 days. Zero and one both admit completions through yesterday. Actions and projects must be complete, not drafts, with a 17-digit `gsd_comp_date`; references use their direct project's completion and date. Completion promotion and archive relinking use `contains:gsd_prerequisites` for exact title-list membership.
 
 **Ambient transclusion variable**: `age-in-days` — set by `Cleanup: completed items.tid`
 (`age-in-days` is the negative of at least one day) and read inside the transcluded `cleanup-actions` /

@@ -32,6 +32,11 @@ title: $:/plugins/yan/hypergsd/ui/control-panel/behaviour
   class="tc-control-panel-item"
 ><$link to="$:/config/hypergsd/creation/navigate-after/project" class="tc-tiny-gap-left"><<lingo Behaviour/NewProjectNavigate>></$link></$checkbox>
 
+<$checkbox tiddler="$:/config/hypergsd/completion/always-date"
+  field="text" checked="yes" unchecked="no" default="no"
+  class="tc-control-panel-item"
+><$link to="$:/config/hypergsd/completion/always-date" class="tc-tiny-gap-left"><<lingo Behaviour/AlwaysDate>></$link></$checkbox>
+
 <<lingo Behaviour/CloseOnComplete>><br />
 <$radio tiddler="$:/config/hypergsd/close-on-complete" value="always" default="never"><span class="tc-tiny-gap-left"><<lingo Behaviour/CloseOnComplete/Always>></span></$radio><br />
 <$radio tiddler="$:/config/hypergsd/close-on-complete" value="own-page" default="never"><span class="tc-tiny-gap-left"><<lingo Behaviour/CloseOnComplete/Itself>></span></$radio><br />

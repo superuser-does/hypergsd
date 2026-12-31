@@ -41,6 +41,8 @@ check("en list hint", wiki.getTiddlerText(B + "Lists/NextActions/Hint"), "Incomp
 
 // 2. Behaviour settings page renders via <<lingo>> (lingo-base override; renamed Core→Behaviour 2026-09-26)
 let core = render("$:/plugins/yan/hypergsd/ui/control-panel/behaviour");
+const dateNote = "Cleanup skips actions and projects without a completion date.";
+check("completion date note appears only on Cleanup", [core.includes(dateNote), render("GSD/Cleanup: completed items", "block").includes(dateNote)], [false, true]);
 check("behaviour: checkbox labels", [core.includes("Navigate to new actions upon creation"), core.includes("Inherit the tiddler's tags when creating from its panel")], [true, true]);
 const sections = render("$:/plugins/yan/hypergsd/ui/control-panel/sections");
 // placement moved to its own View placement tab (2026-09-26/27 reorganisation; own lingo family ViewPlacement/*)
@@ -75,7 +77,7 @@ check("override removed", render("$:/plugins/yan/hypergsd/ui/control-panel/view-
 // 5. Every family ships its expected shadows (en-GB, main plugin)
 const famCount = (prefix) => wiki.filterTiddlers("[all[shadows]prefix[" + prefix + "]]").length;
 const fams = {
-  "$:/language/hypergsd/Settings/": 166, "$:/language/hypergsd/Sections/": 69,
+  "$:/language/hypergsd/Settings/": 167, "$:/language/hypergsd/Sections/": 69,
   "$:/language/hypergsd/Convert/": 5, "$:/language/hypergsd/Lists/": 87,
   "$:/language/hypergsd/Dashboards/": 28, "$:/language/hypergsd/Toolbar/": 12,
   "$:/language/hypergsd/Sidebar/": 42, "$:/language/hypergsd/NewItem/": 6,
