@@ -1,6 +1,5 @@
 title: $:/plugins/yan/hypergsd-ticklers/readme
 type: text/vnd.tiddlywiki
-modified: 20261116170337000
 
 A ''~HyperGSD tickler'' is a reminder you can attach to a ~HyperGSD action. Set ''Reminder date:'' on the action. When the date arrives, an alert appears with a link to the action. You can also set the tickler to repeat every //n// days.
 
