@@ -56,16 +56,17 @@ type: text/css
   align-items: center;
 }
 
+.tc-drop-down.hgsd-pick-results :is(.tc-prompt, button),
+.tc-drop-down.hgsd-tag-menu a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .tc-drop-down.hgsd-pick-results {
   min-inline-size: min(16rem, 80vw);
   max-inline-size: min(28rem, 80vw);
   & .hgsd-pick-pane {
     max-block-size: min(20rem, 45vh);
-  }
-  & .tc-prompt,
-  & button {
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
   & .tc-prompt {
     font-weight: bold;
@@ -91,7 +92,27 @@ type: text/css
   min-width: 0;
 }
 
-/* An input inside a tag pill (modal "new realm", contexts add-row): the input
+.hgsd-tag-entries,
+.hgsd-tag-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.hgsd-tag-entries:not(:empty) {
+  position: relative;
+  flex-wrap: wrap;
+  margin-block-end: 0.3em;
+}
+
+.tc-drop-down.hgsd-tag-menu {
+  min-inline-size: 0;
+  inline-size: min(17rem, 80vw);
+  max-block-size: 45vh;
+  overflow: auto;
+}
+
+/* An input inside a tag pill (contexts add-row): the input
    carries core's tc-edit-texteditor chrome inside core's own add-name wrapper
    (the add-field row's pattern — the wrapper's width:auto is what keeps a
    framed host's width:100% editor rule from stretching the pill), so framed

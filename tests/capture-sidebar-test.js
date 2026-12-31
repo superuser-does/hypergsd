@@ -1,5 +1,5 @@
 // Capture sidebar portion presentation: $:/tags/hypergsd/Capture members
-// render grouped by their Portion/<n> tag (1 the two defaults selects, 2 the
+// render grouped by their Portion/<n> tag (1 the two default pickers, 2 the
 // common new action/project/reference buttons, 3 the rarer contact/context
 // pair, 4 the realm note) — within-portion order is the engine's sortByList
 // (the tag list's list field first, member list-before/list-after pins, then
@@ -55,8 +55,8 @@ const portions = renderCapture();
 
 t("four portions render", portions.length, 4);
 t("portion 1: both defaults present (realm leads — unlisted sub-plugin members append after the listed core)",
-  [portions[0].text.indexOf("Default context:") !== -1, portions[0].text.indexOf("Default realm:") !== -1,
-   portions[0].text.indexOf("Default realm:") < portions[0].text.indexOf("Default context:")], [true, true, true]);
+  [portions[0].text.indexOf("Default contexts:") !== -1, portions[0].text.indexOf("Default realms:") !== -1,
+   portions[0].text.indexOf("Default realms:") < portions[0].text.indexOf("Default contexts:")], [true, true, true]);
 t("portion 2: the common new buttons (action, project, reference) in list-field order",
   [portions[1].text.indexOf("new action") !== -1, portions[1].text.indexOf("new project") !== -1, portions[1].text.indexOf("new reference") !== -1,
    portions[1].text.indexOf("new action") < portions[1].text.indexOf("new project"),
@@ -65,14 +65,14 @@ t("portion 2: no rarer buttons, no note", [portions[1].text.indexOf("new contact
 t("portion 3: the rarer buttons (contact, context)",
   [portions[2].text.indexOf("new contact") !== -1, portions[2].text.indexOf("new context") !== -1], [true, true]);
 t("portion 4: the realm note",
-  portions[3].text.indexOf("You can create a new realm by creating a new GSD item of any other type.") !== -1, true);
+  portions[3].text.indexOf("To add a new realm, select +, type its name and press Enter or choose Add.") !== -1, true);
 
 // visibility gate: hide new-action -> drops from portion 2; restore
 const VIS = "$:/config/hypergsd/Capture/visibility/$:/plugins/yan/hypergsd/ui/sidebar/capture/new-action";
 wiki.addTiddler({title: VIS, text: "hide"});
 const hidden = renderCapture();
 t("hidden entry drops from its portion", hidden[1].text.indexOf("new action"), -1);
-t("hidden entry leaves other portions intact", [hidden.length, hidden[2].text.indexOf("new contact") !== -1, hidden[3].text.indexOf("You can create a new realm") !== -1], [4, true, true]);
+t("hidden entry leaves other portions intact", [hidden.length, hidden[2].text.indexOf("new contact") !== -1, hidden[3].text.indexOf("To add a new realm") !== -1], [4, true, true]);
 wiki.deleteTiddler(VIS);
 
 // order authority: a Settings drag deletes member pins, then writes the tag list's list field
@@ -103,7 +103,7 @@ wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler(NOTE), {tags: ["$:/tags/hypergsd
 const numbered = renderCapture();
 t("portion 10 renders after 3, not after 1",
   [numbered.length,
-   numbered[3].text.indexOf("You can create a new realm") !== -1,
+   numbered[3].text.indexOf("To add a new realm") !== -1,
    numbered[1].text.indexOf("new action") !== -1],
   [4, true, true]);
 wiki.deleteTiddler(NOTE);

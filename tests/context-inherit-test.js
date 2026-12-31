@@ -81,22 +81,23 @@ t("project field applied", created && created.fields.gsd_project === "ZZ proj");
 // 4. the context section's empty state: the pick-append draft input renders, no pills, no plain new fallback
 m = renderModal();
 t("pick-append drafts on the state-suffixed temp", findAll(m.w, n => n.parseTreeNode && n.parseTreeNode.tag === "$edit-text" && n.getAttribute && n.getAttribute("tiddler") === PICK_TEMP).length === 1);
-t("no pills while nothing is picked", pillNode(m.c).length === 0);
+t("only the default realm pill before picking a context", pillNode(m.c).map(n => n.attributes["data-tag-title"]), ["$:/GSD/Realm/Home"]);
 t("no plain new fallback in the modal host (ambient section-mode gate)", findAll(m.c, n => n.isTiddlyWikiFakeDom && n.attributes && ((n.attributes["class"] || "") + "").indexOf("hgsd-new-hint") !== -1).length === 0);
 
 // 5. Add button appends an existing context
 wiki.addTiddler({title: PICK_TEMP, "hgsd-pick": "ZZ alpha"});
 m = renderModal();
-const addBtn = buttonsWithText(m.w, "add").filter(b => (b.domNodes[0].textContent || "") === "add")[0];
+const {click, addButton} = require("./lib/picker");
+const addBtn = addButton(m.w);
 t("Add button rendered for an existing pick", !!addBtn);
-addBtn.invokeActions(addBtn, {type: "click"});
+click(addBtn);
 t("Add appends into the gsd_context list", picked(), ["ZZ alpha"]);
 t("pick temp blanked after the append", (wiki.getTiddler(PICK_TEMP) || {fields: {}}).fields["hgsd-pick"] === undefined);
 
 // 6. the pill renders and its × strips the list
 m = renderModal();
-t("picked context renders as a tag pill", pillNode(m.c).map(n => n.attributes["data-tag-title"]), ["ZZ alpha"]);
-const clearBtn = findAll(m.w, n => n.parseTreeNode && n.parseTreeNode.tag === "$button" && n.domNodes && ((n.domNodes[0].attributes || {}).class || "").indexOf("hgsd-clear-button") !== -1)[0];
+t("picked context and realm pills retain their full tag identities", pillNode(m.c).map(n => n.attributes["data-tag-title"]), ["$:/GSD/Realm/Home", "ZZ alpha"]);
+const clearBtn = findAll(m.w, n => n.parseTreeNode?.tag === "$button" && n.getAttribute("data-remove-tag") === "ZZ alpha")[0];
 t("removal × rendered on the entry", !!clearBtn);
 clearBtn.invokeActions(clearBtn, {type: "click"});
 t("× strips the context from the list", picked(), []);
@@ -113,7 +114,7 @@ t("created context appended to the list", picked(), ["ZZ fresh context"]);
 // 8. a second context joins the list
 wiki.addTiddler({title: PICK_TEMP, "hgsd-pick": "ZZ alpha"});
 m = renderModal();
-buttonsWithText(m.w, "add").filter(b => (b.domNodes[0].textContent || "") === "add")[0].invokeActions(m.w, {type: "click"});
+click(addButton(m.w));
 t("second context appended", picked(), ["ZZ fresh context", "ZZ alpha"]);
 
 // 10. live refresh: the modal's $refresh gate must admit BOTH picker draft families while typing (a run-level :and intersects the whole accumulated output, so a second scoped add- pair mid-list starves the data-temp drafts — create buttons only appeared after an outside click; the add- run is one unscoped prefix)
