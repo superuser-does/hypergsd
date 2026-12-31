@@ -15,7 +15,7 @@ Exceptions:
 * The main plugin ships with [[refresh.js|$:/plugins/sq/widgets/refresh.js]] (3-clause BSD licence, Saq Imtiaz)
 * The main plugin includes the icon [[sort-variant-off|$:/plugins/yan/hypergsd/images/sort-variant-off]], [[created by Piotr Ładoński and Michael Irigoyen|https://github.com/Templarian/MaterialDesign/issues/6333]] as part of [[Pictogrammers Material Design Icons|https://pictogrammers.com/library/mdi/]] ([[Apache Licence, Version 2.0|$:/plugins/yan/hypergsd/licence-apache-2.0]])
 
-Third-party components, not part of the HyperGSD project:
+Third-party components, not part of the ~HyperGSD project:
 
 * [[HyperGSD Trashbin|$:/plugins/yan/hypergsd-trashbin]] depends on and links parts of the [[Trashbin Plugin|https://kookma.github.io/TW-Trashbin/]] (MIT licence, [[Mohammad Rahmani|https://github.com/kookma]]), which itself ships with this wiki and its complete editions
 * [[Relink|$:/plugins/flibbles/relink]] which ships with this wiki and its editions (3-clause BSD licence, Cameron Fischer)
