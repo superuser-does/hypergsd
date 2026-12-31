@@ -4,11 +4,9 @@ description: Use when writing TiddlyWiki code or documentation.
 ---
 # Language and naming
 
-- British English everywhere — docs, UI strings, comments, commit messages.
+- Follow [Naming principles](../../../editions/site/tiddlers/vocabulary/Naming%20principles.tid) for new or revised identifiers and interface text, including local variables, procedures and widget attributes.
+- Use British English in documentation, comments and commit messages.
 - Technical reference pages describe conventions and behaviour in declarative prose, with short examples. Imperatives belong in instructions, not in reference material. Avoid rhetorical questions and feature-article openings.
-- UI strings short and in sentence case.
-- Name the mechanism, never a metaphor — "outer derivation gate", not "the bouncer".
-- **No abbreviations** in variables, parameters, procedures and widget attributes — `effective-realm` not `eff`, `realm-source-tiddler` not `rt`, `base-list-titles` not `lf-titles`. Exception: well-known plugin/domain terms (e.g. `gsd`).
 
 # Workflow
 

@@ -13,11 +13,9 @@ description: Use when naming, changing or testing HyperGSD features.
 
 ## Choose names from the Vocabulary
 
-**Before naming a variable, parameter, field, procedure, function, widget, tag, setting or Lingo key, read [Naming principles](../../../editions/site/tiddlers/vocabulary/Naming%20principles.tid) and consult [Vocabulary](../../../editions/site/tiddlers/vocabulary/Vocabulary.tid).** Read the [relevant definitions](../../../editions/site/tiddlers/vocabulary/terms/) and check how neighbouring code spells the term.
+**Follow [Naming principles](../../../editions/site/tiddlers/vocabulary/Naming%20principles.tid) whenever naming or renaming a variable, parameter, field, procedure, function, macro, widget, attribute, tag, setting or Lingo key.** This includes private helpers. Consult the [Vocabulary](../../../editions/site/tiddlers/vocabulary/Vocabulary.tid) and [relevant definitions](../../../editions/site/tiddlers/vocabulary/terms/), then check neighbouring code and actual callers.
 
-- Distinguish the **host** displaying a list, the **caller** starting an operation and the **target** it changes. They may happen to be the same tiddler. Name the role, not that coincidence.
-- Distinguish an **option key** from a **member title**, and a **list heading** from a **group heading**. For example, `hgsd-host-list-heading` identifies the displayed heading used to match a control, not a host title or a group label.
-- Use the same domain term across layers, with the syntax appropriate to each. Check [Fields and State](../../../editions/site/tiddlers/Fields%20and%20State.tid), [Procedures and Globals](../../../editions/site/tiddlers/Procedures%20and%20Globals.tid), [Widgets](../../../editions/site/tiddlers/Widgets.tid) and [Localisation](../../../editions/site/tiddlers/Localisation.tid). Preserve established `gsd_` item fields, `hgsd-` extension fields and core names such as `caption`. Use a verb for an operation and spell out its object.
+- Verify the intended role against [Fields and State](../../../editions/site/tiddlers/Fields%20and%20State.tid), [Procedures and Globals](../../../editions/site/tiddlers/Procedures%20and%20Globals.tid), [Widgets](../../../editions/site/tiddlers/Widgets.tid) or [Localisation](../../../editions/site/tiddlers/Localisation.tid). Trace the value to the record it changes, especially when the host differs from the target.
 - If the concept is genuinely new, explain how it differs from the nearest term and add a short linked definition when it belongs in the data model. Do not create a synonym for an existing concept, document every local identifier or redefine TiddlyWiki primitives. A naming choice for new code is not permission to rename a public API or migrate user data.
 
 ## Read the relevant checks

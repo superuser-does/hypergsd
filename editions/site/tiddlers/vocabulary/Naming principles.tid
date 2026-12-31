@@ -31,19 +31,29 @@ The heading in both paths is the displayed text, so a change in translation can 
 
 ! API names
 
+Identifiers use full words and British spelling. This applies to variables, parameters, functions, procedures, macros, widgets and their attributes, including those used only internally. Examples include `effective-realm` rather than `eff`, `realm-source-tiddler` rather than `rt` and `base-list-titles` rather than `lf-titles`. Established project and domain abbreviations such as `gsd` and `hgsd` are exceptions. Names supplied by ~TiddlyWiki retain their original spelling.
+
+The [[Vocabulary]], code, interface and documentation use the same terms for the same concepts. Names describe roles and mechanisms directly, without metaphor. For example, `portion-options` describes the choices available in a picker, not the width of a portion.
+
 An [[author default|Author default]] takes an [[option key|Option key]] such as `project`. The widget argument is `group-default` and the corresponding [[list definition|List definition]] field is `hgsd-group-default`. A saved preference stores the full [[member title|Member title]] in `hgsd-group`.
 
 Related arguments share a prefix. In the [[$hgsd.list widget|hgsd.list widget]], `group-enabled` determines whether grouping is available, `group-control` whether the control is visible and `group-default` which grouping applies in the absence of a saved choice. Hiding the control leaves a saved choice in effect. The equivalent sorting arguments start with `sort-`.
 
-The names of related [[widgets|Widgets]] describe their distinct functions. [[$hgsd.pick|hgsd.pick widget]] provides a searchable input. [[$hgsd.pick-field|hgsd.pick-field widget]] edits a single value. [[$hgsd.pick-append|hgsd.pick-append widget]] adds a title to a list on either the target or the selected item, depending on the direction of the relationship. [[$hgsd.pick-tags|hgsd.pick-tags widget]] edits a set of tag names, including removal. The last two share an input row.
+Related [[widgets|Widgets]] share a prefix. Their names describe the control or the operation, independently of the procedures they share.
+
+* [[$hgsd.pick|hgsd.pick widget]] provides a searchable input.
+* [[$hgsd.pick-field|hgsd.pick-field widget]] edits a single field value.
+* [[$hgsd.pick-append|hgsd.pick-append widget]] adds a title to a list. The direction of the relationship determines which item holds the list.
+* [[$hgsd.pick-tags|hgsd.pick-tags widget]] adds and removes tag names.
+* [[$hgsd.pick-filter|Widgets]] edits a [[selection|Selection]]. The host list uses that selection in its [[filter|Filter]].
 
 ! Language keys
 
-A [[Lingo key]] describes the function of the text. A [[Caption]] names a choice, a [[Description]] explains it and a [[Hint]] provides help. A [[Label]] identifies a field, for example “Reminder date:”. Several fields may use the same key.
+Interface text is short and uses sentence case. A [[Lingo key]] describes the function of the text. A [[Caption]] names a choice, a [[Description]] explains it and a [[Hint]] provides help. A [[Label]] identifies a field, for example “Reminder date:”. Several fields may use the same key.
 
 ! Variables, functions and procedures
 
-Names follow the [[Vocabulary]] and generally use full words in British English. A variable or parameter describes a value in its particular role. A project can be both the [[host|Host]] displaying a list and the [[caller|Caller]] requesting a new action. The [[target|Target]] is the item or field affected by a change.
+A variable or parameter describes a value in its particular role. A project can be both the [[host|Host]] displaying a list and the [[caller|Caller]] requesting a new action. The [[target|Target]] is the item or field affected by a change.
 
 * The //list host// is the page displaying a list. The //host list// is the list displaying a [[control|List control]]. The control’s `hgsd-host-list-heading` field refers to the heading of that list, not the page title.
 * In a list grouped by project, `list-heading` and `group-heading` distinguish the [[list heading|List heading]] (“Next actions”) from a [[group heading|Group heading]] (“Organise the workshop”). Where only one is in scope, `heading` may suffice.
