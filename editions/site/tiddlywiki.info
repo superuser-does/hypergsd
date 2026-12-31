@@ -25,5 +25,8 @@
             "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",
             "text/plain"
         ]
+    },
+    "config": {
+        "retain-original-tiddler-path": true
     }
 }
