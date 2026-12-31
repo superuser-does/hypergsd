@@ -8,7 +8,7 @@ The tool does not inspect or rewrite tiddler bodies. If an override contains old
 
 ## What changes
 
-The complete, scoped change record is [hypergsd-naming.json](hypergsd-naming.json). `in-source` describes the implementation, not permission to migrate data. A file move without a title change needs no migration. No intermediate development version is required.
+A file move without a title change needs no migration. No intermediate development version is required.
 
 - **Items:** keep the item tags, `gsd_` fields, relationships, dates and completion state. The upgrade does not promote actions or change the meaning of a reminder.
 - **Lists:** Contact view and Context view join Project view, Dashboards and Fragments under Lists. Dashboard settings stay nested. A list's resolved heading identifies its defaults; a host and heading identify a particular view. Preferences move from `list-default/` and `list-view/` to `Lists/defaults/` and `Lists/views/` under `$:/config/hypergsd/`. Saved `hgsd-group` and `hgsd-sort` values are still member titles. Do not rewrite them as option keys. Manual order stays separate.
@@ -27,8 +27,8 @@ The complete, scoped change record is [hypergsd-naming.json](hypergsd-naming.jso
 - **Capture:** reselect default realms and contexts after upgrading. Replace `$hgsd.realm-picker` with `$hgsd.pick-tags` and follow the Capture members, which store multiple values in `list`. The modal no longer uses a separate temporary name for a new realm.
 - **Cleanup:** if the copied minimum age is invalid, set a whole number of days from 0 to 100,000,000. Drafts and items without a 17-digit completion date are excluded.
 - **Refresh gates:** remove `subfilter-tag-inputs` from `$refresh` calls. Check the changed titles against `subfilter` instead.
-- **Preferences:** realm and contact selections move under `filters/`. Review filters do not become creation defaults. Keep empty selections distinct from missing ones. The ledger lists exact creation, cleanup, print, visibility and translated-title moves. Tab selections, draft inputs, popups and other session state are not copied.
+- **Preferences:** realm and contact selections move under `filters/`. Review filters do not become creation defaults. Keep empty selections distinct from missing ones. The [upgrade test](../tests/upgrade-from-0.15.0-test.js) lists the source and destination titles for copied settings and translations. Tab selections, draft inputs, popups and other session state are not copied.
 
 ## Verification
 
-Run `npm test`, `npm run build:all:dev` and `node tests/settings-upgrade-browser.js`. Set `HGS_PLAYWRIGHT` to the installed Playwright module if needed. The browser test drags the tiddler into both downloads and checks cancellation, an existing destination, save and reload, reset and a separate project window. The ledger documents the changes; the tiddler does not load it at runtime.
+Run `npm test`, `npm run build:all:dev` and `node tests/upgrade-from-0.15.0-browser.js`. Set `HGS_PLAYWRIGHT` to the installed Playwright module if needed. The browser test drags the tiddler into both downloads and checks cancellation, an existing destination, save and reload, reset and a separate project window.

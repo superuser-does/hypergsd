@@ -11,13 +11,43 @@ const config = "$:/config/hypergsd/", tags = "$:/tags/hypergsd/";
 const add = fields => wiki.addTiddler(new $tw.Tiddler(fields));
 const fields = key => wiki.getTiddler(key)?.fields;
 const real = key => wiki.tiddlerExists(key);
-const ledger = require("../migrations/hypergsd-naming.json");
-const data = ledger.changes.filter(rule => rule.handling === "copy");
-const expected = data.map(rule => {
-  const suffix = rule.id === "fragment-placement" ? "Row/Prefix/visibility/Member/more" : rule.kind === "prefix" ? "Some/Member title" : "";
-  const record = {title: rule.source + suffix, text: "", custom: rule.id, list: ["Two members", "One"], "list-before": "", modified: "20220501000000000"};
+const language = "$:/language/hypergsd/";
+const copies = [
+  [language + "Lists/SortBy/modified", language + "Lists/SortBy/modified-desc"],
+  [config + "panel-layout", config + "section-layout"],
+  [config + "new-action-navigate", config + "creation/navigate-after/action"],
+  [config + "new-project-navigate", config + "creation/navigate-after/project"],
+  [config + "inherit-tags", config + "creation/inherit-informal-tags"],
+  [config + "realm-selection", config + "filters/realms"],
+  [config + "contact-filter/selection", config + "filters/contacts"],
+  [config + "dashboard-future-project-items", config + "filters/items-under-non-active-projects"],
+  [config + "Contexts/show-contexts", config + "contexts/visibility/row-links"],
+  [config + "print-blank-fields", config + "print/visibility/blank-fields"],
+  [config + "realm-warning", config + "realms/visibility/out-of-scope-warning"],
+  [config + "cleanup-age-in-days", config + "cleanup/minimum-days-since-completion"],
+  [config + "cleanup-archived-items", config + "cleanup/include-archived-items"],
+  [config + "cleanup-uncompleted-project-actions", config + "cleanup/include-completed-actions-under-open-projects"],
+  ["$:/config/hypergsdPanel/visibility/Some/Member title", config + "PanelTemplate/visibility/Some/Member title"],
+  ["$:/config/hypergsdPanel/folded/Some/Member title", config + "PanelTemplate/visibility-when-folded/Some/Member title"],
+  ["$:/config/hypergsdModal/visibility/Some/Member title", config + "ModalTemplate/visibility/Some/Member title"],
+  [config + "GroupBy/hidden/Some/Member title", config + "GroupBy/visibility/Some/Member title"],
+  [config + "SortBy/hidden/Some/Member title", config + "SortBy/visibility/Some/Member title"],
+  [config + "Placement/Some/Member title", config + "ViewPlacement/Some/Member title"],
+  [config + "list-default/Some/Member title", config + "Lists/defaults/Some/Member title"],
+  [config + "list-view/Some/Member title", config + "Lists/views/Some/Member title"],
+  [config + "Fragment/type-hide/Some/Member title", config + "Fragments/visibility-by-type/Some/Member title"],
+  [config + "Fragment/Row/Prefix/visibility/Member/more", config + "Fragments/Row/Prefix/visibility/Member/more"],
+  [config + "Ticklers/Shift/visibility/Some/Member title", config + "Ticklers/Shifts/Panel/visibility/Some/Member title"],
+  [config + "Ticklers/Alert/visibility/Some/Member title", config + "Ticklers/Shifts/Alert/visibility/Some/Member title"],
+  [language + "Settings/PanelModal/PortionTop", language + "Settings/Portions/Top/Caption"],
+  [language + "Settings/PanelModal/PortionFull", language + "Settings/Portions/Bottom/Caption"],
+  [language + "Settings/Pages/Contexts/Caption", language + "Settings/ContextView/Caption"],
+  [language + "Settings/PanelModal/Portion/Hint", language + "Settings/Portions/Hint"]
+];
+const expected = copies.map(([from, to]) => {
+  const record = {title: from, text: "", custom: from, list: ["Two members", "One"], "list-before": "", modified: "20220501000000000"};
   add(record);
-  return {...record, title: rule.target + suffix};
+  return {...record, title: to};
 });
 const saved = config + "list-view/Host/Next/actions";
 const next = config + "Lists/views/Host/Next/actions";

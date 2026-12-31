@@ -39,8 +39,8 @@ Scope locators to the intended frame or modal. Use `getByRole("tab", …)` for S
 
 ### Verify a draggable migration
 
-1. Run `node tests/run-all.js settings-upgrade`. Invoke the actual button in scope, not a reimplementation of its action string. Check for no writes on opening or previewing, cancellation, independent skips, an unmodified shadow, a real override and a blank destination. Verify timestamps and retained sources.
-2. After building the site, run `node tests/settings-upgrade-browser.js`. If `playwright` is not locally resolvable, set `HGS_PLAYWRIGHT` to an installed Playwright or Playwright Core module with a compatible Chromium. Check the module resolves; avoid paths tied to a particular Node version.
+1. Run `node tests/run-all.js upgrade-from-0.15.0`. Invoke the actual button in scope, not a reimplementation of its action string. Check for no writes on opening or previewing, cancellation, independent skips, an unmodified shadow, a real override and a blank destination. Verify timestamps and retained sources.
+2. After building the site, run `node tests/upgrade-from-0.15.0-browser.js`. If `playwright` is not locally resolvable, set `HGS_PLAYWRIGHT` to an installed Playwright or Playwright Core module with a compatible Chromium. Check the module resolves; avoid paths tied to a particular Node version.
 3. Use the rendered link’s `dragstart` payload (`text/vnd.tiddler`) and dispatch `dragenter`, `dragover` and `drop` in each actual downloaded edition. Click **Import**, then operate the button **before reloading**. Injecting a tiddler object alone misses packaging and import defects.
 4. Change a destination after preview and before confirmation. Check the stored records after cancellation and confirmation. Save the result, open that file in a fresh context, rerun, reset a copied preference and verify the reset survives a further run. Check a separate project window for scope regressions.
 
