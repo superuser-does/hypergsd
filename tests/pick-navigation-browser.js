@@ -24,15 +24,18 @@ async function run(browser, shortcut) {
   await menu.waitFor();
   const results = await menu.locator("[data-pick]").allTextContents();
   assert.equal(results.length, 30);
+  const originalMenu = await menu.elementHandle();
   const pageTop = await page.evaluate(() => scrollY);
   for (const key of ["ArrowDown", "ArrowUp"]) {
     for (const title of key === "ArrowDown" ? results : [...results].reverse()) {
       await page.keyboard.press(key);
       await page.waitForFunction(title => document.querySelector(".hgsd-pick-results .tc-list-item-selected")?.textContent === title, title);
-      assert(await menu.evaluate(node => {
+      assert(await originalMenu.evaluate(node => node.isConnected), "Arrow navigation must not rebuild the menu");
+      assert(await menu.locator(".hgsd-pick-pane").evaluate(node => {
         const bounds = node.getBoundingClientRect();
         const selected = node.querySelector(".tc-list-item-selected").getBoundingClientRect();
-        return selected.top >= bounds.top && selected.bottom <= bounds.bottom;
+        // The browser can round scrollTop to a whole pixel even with fractional line heights.
+        return Math.round(selected.top - bounds.top) >= 0 && Math.round(bounds.bottom - selected.bottom) >= 0;
       }), key + ": " + title);
     }
     await page.keyboard.press(key);

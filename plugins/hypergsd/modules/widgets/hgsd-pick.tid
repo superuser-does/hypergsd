@@ -118,11 +118,13 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 <%endif%>
 \end
 \procedure hgsd-pick-list()
-<$let userInput={{{ [<selected>suffix[-primaryList]then[text]else<field>] =>input-field [<selected>suffix[-primaryList]then<storeTitle>else<tiddler>get<input-field>] }}}
+\function pick.selection() [<selectionStateTitle>get[text]else[]]
+<$let userInput={{{ [<pick.selection>suffix[-primaryList]then[text]else<field>] =>input-field [<pick.selection>suffix[-primaryList]then<storeTitle>else<tiddler>get<input-field>] }}}
   results={{{ [function[hgsd-pick-results]] }}}>
 <%if [(results)!match[]] %>
 <div class="tc-drop-down hgsd-pick-results">
-  <$list filter="[(results)]" variable="result" counter="position">
+<$scrollable class="hgsd-pick-pane" fallthrough="no">
+  <$list filter="[(results)]" variable="result" counter="position" storyview="hgsd-pick-scroll">
     <%if [<group-by>!match[]] %>
       <$let group={{{ [<result>get<group-by>] }}} previous={{{ [(results)before<result>get<group-by>] }}}>
         <%if [<position-first>match[yes]] [<group>!match<previous>] %>
@@ -130,10 +132,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
         <%endif%>
       </$let>
     <%endif%>
-    <$button class={{{ [[tc-btn-invisible]] [<result>addsuffix[-primaryList]match<selected>then[tc-list-item-selected]] +[join[ ]] }}} tabindex="-1" data-pick=<<result>> actions=<<hgsd-pick-click>>><$text text=<<result>>/></$button>
+    <$button class={{{ [[tc-btn-invisible]] [<result>addsuffix[-primaryList]match<pick.selection>then[tc-list-item-selected]] +[join[ ]] }}} tabindex="-1" data-pick=<<result>> actions=<<hgsd-pick-click>>><$text text=<<result>>/></$button>
   </$list>
-  <!-- Refresh after the result buttons so the selected class already reflects this keystroke. -->
-  <$hgsd-pick-scroll selection=<<selected>>/>
+</$scrollable>
 </div>
 <%endif%>
 </$let>
@@ -157,9 +158,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
     inputAcceptActions=<<hgsd-pick-accept>> inputCancelActions=<<hgsd-pick-cancel>>/>
 </$eventcatcher>
 <$reveal state=<<pop>> type="popup" class="tc-popup-keep">
-  <$let selected={{{ [<selectionStateTitle>get[text]] }}}>
-    <<hgsd-pick-list>>
-  </$let>
+  <<hgsd-pick-list>>
 </$reveal>
 </$let>
 \end
