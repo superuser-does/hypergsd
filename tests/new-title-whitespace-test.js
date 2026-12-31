@@ -32,8 +32,8 @@ function click(widget) {
 }
 
 function pressEnter(widget) {
-  const keyboard = findWidget(widget, "$keyboard", candidate => candidate.getAttribute("key") === "enter");
-  keyboard.invokeActionString(keyboard.getAttribute("actions"), keyboard, {type: "keydown"});
+  const keyboard = findWidget(widget, "$keyboard", candidate => candidate.getAttribute("key").includes("((input-accept))"));
+  require("./lib/picker").accept(keyboard);
 }
 
 function submit(value) {

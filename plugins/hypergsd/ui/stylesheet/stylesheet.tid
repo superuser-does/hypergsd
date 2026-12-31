@@ -56,6 +56,36 @@ type: text/css
   align-items: center;
 }
 
+.tc-drop-down.hgsd-pick-results {
+  min-inline-size: min(16rem, 80vw);
+  max-inline-size: min(28rem, 80vw);
+  max-block-size: min(20rem, 45vh);
+  overflow: auto;
+  & > .tc-prompt {
+    font-weight: bold;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    & > small {
+      display: block;
+      inline-size: fit-content;
+      padding-block-end: 0.3em;
+      border-block-end: 1px solid var(--tpc-tab-divider);
+      margin-block-end: 0.3em;
+    }
+    &:not(:first-child) {
+      margin-block-start: 0.5em;
+    }
+  }
+  & button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & button.tc-list-item-selected {
+    background-color: var(--tpc-primary);
+    color: var(--tpc-tiddler-background);
+  }
+}
+
 .hgsd-sizer-select {
   flex: 1 1 0;
   min-width: 0;

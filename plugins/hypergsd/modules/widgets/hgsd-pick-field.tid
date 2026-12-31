@@ -70,9 +70,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     <fieldset class="hgsd-plain-fieldset">
       <legend><$link to={{{ [<target>get<field>] }}}><$view tiddler=<<target>> field=<<field>>/></$link></legend>
       <div class="gsd-list-item">
-      <$keyboard key="enter" actions="""<$transclude $variable="hgsd-pick-keyboard-commit" close-state={{{ [<edit-state-title>] }}}/>""">
-      <$keyboard key="escape" actions="""<$action-setfield $tiddler=<<edit-state-title>> $field="text" $value=""/>""">
       <$hgsd.pick
+        accept-actions="""<$transclude $variable="hgsd-pick-keyboard-commit" close-state=<<commit-clear>>/>"""
         tiddler=<<pick-tiddler-title>>
         list-filter=<<list-filter>>
         group-by=<<group-by>>
@@ -87,8 +86,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
         commit-tiddler=<<target>>
         commit-field=<<field>>
         commit-clear=<<edit-state-title>>/>
-      </$keyboard>
-      </$keyboard>
       <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
         <$transclude $variable="hgsd-new-options" close-state=<<edit-state-title>>/>
       <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
@@ -107,8 +104,8 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
   <!-- State 1: field empty: picker row with keyboard-to-save, new button below. The class-free label names the input through its sr-only caption (the visible caption renders above, outside) and shrink-wraps like the bare keyboard span it wraps — a label's content displaces the placeholder in the accessible-name cascade, so the caption span is the whole name and the commit buttons stay outside it. -->
   <%if [<current-value>match[]] %>
   <label><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span>
-  <$keyboard key="enter" actions="""<$transclude $variable="hgsd-pick-keyboard-commit" />""">
   <$hgsd.pick
+    accept-actions="""<$transclude $variable="hgsd-pick-keyboard-commit" close-state=<<commit-clear>>/>"""
     tiddler=<<pick-tiddler-title>>
     list-filter=<<list-filter>>
     group-by=<<group-by>>
@@ -121,7 +118,6 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     commit-kind="field"
     commit-tiddler=<<target>>
     commit-field=<<field>>/>
-  </$keyboard>
   </label>
   <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
     <$transclude $variable="hgsd-new-options" />

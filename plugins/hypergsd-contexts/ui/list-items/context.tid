@@ -45,8 +45,8 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
     <div class="hgsd-sizer-droplist">
       <div>
         <!-- Option-click appends the tag instantly (the picker-instant-commit setting gates it; coarse pointers default off and fall back to the buttons). Duplicate-safe by the candidate filter: a context drops out of the list the moment it lands on the row, so the append never re-adds. Enter in the picker input adds the picked context (prereq picker pattern); the transcluded procedure carries the guard — control flow inside a bare actions string is silently ignored. -->
-        <$keyboard key="enter" actions="""<$transclude $variable="hgsd-contextualise-add" $fillignore="yes" />""">
           <$hgsd.pick
+            accept-actions="""<$transclude $variable="hgsd-contextualise-add"/>"""
             tiddler=<<pick-temp>>
             field="hgsd-pick"
             list-filter="[tag[GSD/Contexts]] -[all[current]tags[]]"
@@ -58,7 +58,6 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
             commit-kind="append"
             commit-tiddler=<<currentTiddler>>
             commit-field="tags"/>
-        </$keyboard>
       </div>
       <div>
         <$button tooltip={{$:/language/hypergsd/Lists/Contextualise/Hint}}>

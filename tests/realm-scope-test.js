@@ -44,10 +44,10 @@ const pickRender = (attrs) => {
   let spans = 0, stray = 0;
   (function f(n){ if(!n||typeof n!=="object") return; if(Array.isArray(n)) return n.forEach(f);
     if(n.isTiddlyWikiFakeDom) {
-      if(n.tag === "select" && (n.attributes||{}).size === "8") {
+      if((n.attributes||{}).class === "tc-drop-down hgsd-pick-results") {
         (n.children || []).forEach(ch => { if (ch.tag === "span") spans++; });
         (function g(m){ if(!m||typeof m!=="object") return; if(Array.isArray(m)) return m.forEach(g);
-          if(m.tag === "option" && m.attributes && "value" in m.attributes) opts.push(String(m.attributes.value));
+          if(m.tag === "button" && "data-pick" in m.attributes) opts.push(String(m.attributes["data-pick"]));
           (m.children||[]).forEach(g); })(n);
       }
       (n.children||[]).forEach(f);
@@ -76,8 +76,8 @@ setSel(["Work"]);                 t("list explicit subfilter", listRender('realm
 // blank = unscoped
                                   t("list blank = everything", listRender('realm-scope=""'), ["H item","N item","W item"]);
 
-// ── picker: same matrix (options minus the none-option; assert no span inside select) ──
-const P = (a) => { const r = pickRender(a); return {opts: r.opts.filter(o => o !== ""), spans: r.spans, stray: r.stray}; };
+// ── picker: same matrix (assert no stray wrappers) ──
+const P = (a) => { const r = pickRender(a); return {opts: r.opts, spans: r.spans, stray: r.stray}; };
 setSel(undefined);                t("pick default pristine", P(""), {opts: ["H item","N item","W item"], spans: 0, stray: 0});
 setSel(["Work"]);                 t("pick default {Work}", P(""), {opts: ["W item"], spans: 0, stray: 0});
 setSel(["Work","no-realm"]);      t("pick default {Work}+sent", P(""), {opts: ["N item","W item"], spans: 0, stray: 0});

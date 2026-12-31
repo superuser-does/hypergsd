@@ -1,53 +1,27 @@
+first-search-filter: [function[hgsd-pick-results]]
 tags: $:/tags/Global
 title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 
 \whitespace trim
 
-\procedure hgsd-pick-list()
-<%if [<group-by>!match[]] %>
-  <$let current-group-value={{{ [all[current]get<group-by>] }}}>
-  <$list filter="[enlist<candidates>get<group-by>unique[]sort[title]] :sort:number[<current-group-value>match<currentTiddler>then[0]else[1]]" variable="group-item">
-    <optgroup label=<<group-item>>>
-      <$let current-group=<<group-item>>>
-      <$list filter="[enlist<candidates>] :filter[get<group-by>match<current-group>] +[sort[title]]" variable="list-item">
-        <option value=<<list-item>>><$view tiddler=<<list-item>> field="title"/></option>
-      </$list>
-      </$let>
-    </optgroup>
-  </$list>
-  <%if [enlist<candidates>!has<group-by>limit[1]] %>
-    <optgroup label=<<none-group-label>>>
-      <$list filter="[enlist<candidates>!has<group-by>sort[title]]" variable="list-item">
-        <option value=<<list-item>>><$view tiddler=<<list-item>> field="title"/></option>
-      </$list>
-    </optgroup>
-  <%endif%>
-  </$let>
-<%else%>
-  <$list filter="[enlist<candidates>sort[title]]" variable="list-item">
-    <option value=<<list-item>>><$view tiddler=<<list-item>> field="title"/></option>
-  </$list>
-<%endif%>
-\end
-
 \procedure hgsd-pick-commit()
-<!-- Instant-commit dispatcher, run from the select's actions AFTER the pick is written, so the value rides the pick temp exactly as it does for the call site's own Add/Save buttons. Gates evaluate at pick time only (never at render): the call site must pass a commit-kind, and the picker-instant-commit setting for the active pointer class must be on — fine (mouse) defaults on, coarse (touch) defaults off, each ticked independently in Settings; the let pair derives the applicable title and default from the media-query state (the get[else] operands materialise a value because a negated match over an absent tiddler's empty output stays empty). Every dynamic attribute is a filtered transclusion over the parameters: inside this procedure a macro-style <<param>> attribute never fires the action widget, while filter expressions resolve the parameters reliably. A blank pick commits through for the field kind (pick-field deliberately clears the field on blank) but is a no-op for the list kinds, matching their buttons. -->
+<!-- Only result clicks consult the pointer setting. Keyboard acceptance is always explicit. -->
 <%if [<commit-kind>!match[]] %>
 <$let commit-setting-title={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[$:/config/hypergsd/picker-instant-commit/coarse]else[$:/config/hypergsd/picker-instant-commit/fine]] }}}
   commit-setting-default={{{ [[$:/info/browser/pointer-coarse]get[text]match[yes]then[false]else[true]] }}}>
 <%if [<commit-setting-title>get[text]else<commit-setting-default>match[true]] %>
 <%if [<commit-kind>match[field]] %>
-<$action-setfield $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $value={{{ [<tiddler>get<field>] }}}/>
+<$action-setfield $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $value={{{ [<result>] }}}/>
 <%endif%>
 <%if [<commit-kind>match[append]] %>
-<%if [<tiddler>get<field>regexp[\S]] %>
-<$action-listops $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<tiddler>get<field>]"/>
+<%if [<result>regexp[\S]] %>
+<$action-listops $tiddler={{{ [<commit-tiddler>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<result>]"/>
 <$action-setfield $tiddler={{{ [<tiddler>] }}} $field={{{ [<field>] }}} $value=""/>
 <%endif%>
 <%endif%>
 <%if [<commit-kind>match[append-to-picked]] %>
-<%if [<tiddler>get<field>regexp[\S]] %>
-<$action-listops $tiddler={{{ [<tiddler>get<field>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<commit-value>]"/>
+<%if [<result>regexp[\S]] %>
+<$action-listops $tiddler={{{ [<result>] }}} $field={{{ [<commit-field>] }}} $subfilter="[<commit-value>]"/>
 <$action-setfield $tiddler={{{ [<tiddler>] }}} $field={{{ [<field>] }}} $value=""/>
 <%endif%>
 <%endif%>
@@ -92,74 +66,109 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 </$let>
 \end
 
-\procedure hgsd-pick-select()
-<!-- The search runs INPUT-SCOPED: enlist the candidates first, then :and[search:...] so the operator iterates only the scoped list — a fresh search: run would scan every tiddler in the wiki on every keystroke. SELECT CONTENT MODEL: nothing that renders a DOM element may sit between <$select> and its options — <$reveal> wraps its content in a span, and modern engines render only option/optgroup DIRECT children (span-wrapped options exist in the DOM but never display). Branch selection uses the <%if%> shortcut (compiles to $list, no element). The actions string runs hgsd-pick-commit (a no-op for raw pickers: it needs a commit-kind plus the setting/pointer gates) before closing the popup. -->
-<$let typed={{{ [<tiddler>get<field>] }}}>
-<$select tiddler=<<tiddler>> field=<<field>> default=<<none-value>> size="8" actions="""<$transclude $variable="hgsd-pick-commit" /><$action-setfield $tiddler=<<pop>> text=""/>""">
-  <option value=<<none-value>>><<none-label>></option>
-  <%if [<typed>match<none-value>] %>
-    <$let candidates=<<scoped-titles>>>
-      <<hgsd-pick-list>>
-    </$let>
-  <%elseif [<search-mode>match[extended]] %>
-    <$let candidates={{{ [enlist<scoped-titles>] :and[search:title,text,gsd_project<typed>] +[format:titlelist[]join[ ]] }}}>
-      <<hgsd-pick-list>>
-    </$let>
-  <%else%>
-    <$let candidates={{{ [enlist<scoped-titles>] :and[search:title<typed>] +[format:titlelist[]join[ ]] }}}>
-      <<hgsd-pick-list>>
-    </$let>
-  <%endif%>
-</$select>
-</$let>
+\procedure hgsd-pick-grouped()
+[(matches)sort[title]] :sort[get<group-by>] :sort:number[get<group-by>match<host-group>then[0]else[1]] :sort:number[has<group-by>then[0]else[1]]
+\end
+\procedure hgsd-pick-flat() [(matches)sort[title]]
+\procedure hgsd-pick-all() [(scope-base)]
+\procedure hgsd-pick-unfiltered() [(eligible)]
+\procedure hgsd-pick-extended() [(eligible)] :and[search:title,text,gsd_project<userInput>]
+\procedure hgsd-pick-title() [(eligible)] :and[search:title<userInput>]
+<!-- One ordered sequence for the popup and core's arrow keys. Headings and the explicit clear button are not candidates. -->
+\function hgsd-pick-results()
+[subfilter<list-filter>!is[draft]] =>scope-base
+[subfilter<realm-scope-filter>] =>scope-list
+[(scope-list)!match[no-realm]] =>scope-tags
+[subfilter<hgsd-realm-all>sort[]format:titlelist[]join[ ]] =>unrestricted
+[(scope-list)sort[]format:titlelist[]join[ ]match<unrestricted>then<hgsd-pick-all>]
+:else[(scope-list)match[no-realm]then<hgsd-list-scope-include>else<hgsd-list-scope-exclude>] =>scope-filter
+[subfilter<scope-filter>] =>eligible
+[<userInput>match<none-value>then<hgsd-pick-unfiltered>]
+:else[<search-mode>match[extended]then<hgsd-pick-extended>else<hgsd-pick-title>] =>search-filter
+[subfilter<search-filter>] =>matches
+[all[current]get<group-by>] =>host-group
+[<group-by>match[]then<hgsd-pick-flat>else<hgsd-pick-grouped>] =>order-filter
+[subfilter<order-filter>]
 \end
 
-\procedure hgsd-pick-scoped()
-<!-- The ambient <scope-list> (realm tags + optional no-realm sentinel) is split into <scope-tags>/<scope-base> by the caller; the sentinel chooses the arithmetic from modules/realm-scopes.tid. Fast path first: a scope equal to the unrestricted vocabulary (every realm plus the sentinel) makes the arithmetic the identity, so the base list passes through untouched — both sides canonicalised (sort, titlelist) so an explicitly selected everything takes the same branch and the comparison is order-free; any other selection, or a custom realm-scope filter producing a different list, pays the arithmetic. The comparison cost is one tag-map walk over the realm tags — the arithmetic it replaces enumerates every realm member twice. -->
-<$let scope-unrestricted={{{ [subfilter<hgsd-realm-all>] +[sort[]format:titlelist[]join[ ]] }}} >
-<%if [<scope-list>enlist-input[]sort[]format:titlelist[]join[ ]match<scope-unrestricted>] %>
-  <$let scoped-titles=<<scope-base>>>
-    <<hgsd-pick-select>>
-  </$let>
+\procedure hgsd-pick-close()
+<$action-setfield $tiddler=<<pop>> text=""/>
+<$action-deletetiddler $filter="[<selectionStateTitle>] [<storeTitle>] [<refreshTitle>]"/>
+\end
+\procedure hgsd-pick-click()
+<$action-setfield $tiddler=<<tiddler>> $field=<<field>> $value=<<result>>/>
+<$transclude $variable="hgsd-pick-commit"/>
+<<hgsd-pick-close>>
+\end
+\procedure hgsd-pick-accept()
+<!-- Inside keyboard-driven-input, field is the temporary field, not the relationship field. -->
+<$let field=<<commit-field>>>
+  <$transclude $variable="accept-actions"/>
+</$let>
+<%if [<pop>has[text]] %><<hgsd-pick-close>><%endif%>
+\end
+\procedure hgsd-pick-cancel()
+<%if [<selectionStateTitle>get[text]suffix[-primaryList]] %>
+  <$action-setfield $tiddler=<<tiddler>> $field=<<field>> $value={{{ [<storeTitle>get[text]] }}}/>
+  <$action-setfield $tiddler=<<refreshTitle>> text="yes"/>
+  <$action-deletetiddler $tiddler=<<selectionStateTitle>>/>
 <%else%>
-<%if [enlist<scope-list>match[no-realm]] %>
-  <$let scoped-titles={{{ [subfilter<hgsd-scope-include>] +[format:titlelist[]join[ ]] }}}>
-    <<hgsd-pick-select>>
-  </$let>
-<%else%>
-  <$let scoped-titles={{{ [subfilter<hgsd-scope-exclude>] +[format:titlelist[]join[ ]] }}}>
-    <<hgsd-pick-select>>
-  </$let>
+  <<hgsd-pick-close>>
+  <%if [<commit-clear>!match[]] %><$action-setfield $tiddler=<<commit-clear>> text=""/><%endif%>
 <%endif%>
+\end
+\procedure hgsd-pick-list()
+<$let userInput={{{ [<selected>suffix[-primaryList]then[text]else<field>] =>input-field [<selected>suffix[-primaryList]then<storeTitle>else<tiddler>get<input-field>] }}}
+  results={{{ [function[hgsd-pick-results]] }}}>
+<%if [(results)!match[]] %>
+<div class="tc-drop-down hgsd-pick-results">
+  <$list filter="[(results)]" variable="result" counter="position">
+    <%if [<group-by>!match[]] %>
+      <$let group={{{ [<result>get<group-by>] }}} previous={{{ [(results)before<result>get<group-by>] }}}>
+        <%if [<position-first>match[yes]] [<group>!match<previous>] %>
+          <div class="tc-prompt"><small><$text text={{{ [<group>!match[]else<none-group-label>] }}}/></small></div>
+        <%endif%>
+      </$let>
+    <%endif%>
+    <$button class={{{ [[tc-btn-invisible]] [<result>addsuffix[-primaryList]match<selected>then[tc-list-item-selected]] +[join[ ]] }}} tabindex="-1" data-pick=<<result>> actions=<<hgsd-pick-click>>><$text text=<<result>>/></$button>
+  </$list>
+</div>
 <%endif%>
 </$let>
 \end
-
+\procedure hgsd-pick-open()
+<%if [<pop>!has[text]] %><$action-setfield $tiddler=<<pop>> text=<<tv-popup-coords>>/><%endif%>
+\end
 \procedure hgsd-pick-ui()
-<!-- The reveal constructs children only while open, so a closed picker evaluates no candidate filters at all. No root wrapper: flex hosts (.hgsd-sizer-droplist rows) make the input itself the flex item via hgsd-sizer-select so it stretches to fill the row. -->
-<$edit-text class="tc-popup-handle hgsd-sizer-select" tiddler=<<tiddler>> field=<<field>> default=<<initial>> focus=<<focus>> focusPopup=<<pop>> cancelPopups="yes" placeholder=<<placeholder>>/>
+<$let storeTitle={{{ [[$:/temp/hypergsd/pick/]addsuffix<field>addsuffix[/]addsuffix<tiddler>] }}}
+  selectionStateTitle={{{ [<storeTitle>addsuffix[/selection]] }}}
+  refreshTitle={{{ [<storeTitle>addsuffix[/refresh]] }}}>
+<$eventcatcher selector="input" stopPropagation="never"
+  $focusin="""<$action-deletetiddler $tiddler=<<selectionStateTitle>>/><$action-setfield $tiddler=<<storeTitle>> text={{{ [<tiddler>get<field>] }}}/>"""
+  $click=<<hgsd-pick-open>>
+  $input="""<<hgsd-pick-open>><$action-deletetiddler $tiddler=<<selectionStateTitle>>/>"""
+  $keydown="""<%if [<eventJSON>jsonget[key]match[Tab]] %><<hgsd-pick-close>><%endif%>""">
+  <$transclude $variable="keyboard-driven-input" type="text" tiddler=<<tiddler>> field=<<field>>
+    class="tc-popup-handle hgsd-sizer-select" default=<<initial>> focus=<<focus>> focusPopup=<<pop>> cancelPopups="yes" placeholder=<<placeholder>>
+    storeTitle=<<storeTitle>> selectionStateTitle=<<selectionStateTitle>> refreshTitle=<<refreshTitle>>
+    configTiddlerFilter="[[$:/plugins/yan/hypergsd/modules/widgets/hgsd-pick]]"
+    inputAcceptActions=<<hgsd-pick-accept>> inputCancelActions=<<hgsd-pick-cancel>>/>
+</$eventcatcher>
 <$reveal state=<<pop>> type="popup" class="tc-popup-keep">
-  <div class="hgsd-sizer-select">
-  <!-- base-list-titles is the picker's draft gate, matching $hgsd.list's all-titles: drafts inherit the base tiddler's fields and tags, so candidates would show mid-edit duplicates otherwise. Inline on the candidates only — never a -[is[draft]] run over the whole wiki. -->
-  <$let base-list-titles={{{ [subfilter<list-filter>!is[draft]] +[format:titlelist[]join[ ]] }}}>
-  <$set name=realm-scope-filter value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
-  <$let scope-list={{{ [subfilter<realm-scope-filter>] +[format:titlelist[]join[ ]] }}}
-    scope-base=<<base-list-titles>>
-    scope-tags={{{ [enlist<scope-list>!match[no-realm]format:titlelist[]join[ ]] }}}>
-    <<hgsd-pick-scoped>>
+  <$let selected={{{ [<selectionStateTitle>get[text]] }}}>
+    <<hgsd-pick-list>>
   </$let>
-  </$set>
-  </$let>
-  </div>
 </$reveal>
+</$let>
 \end
 
-\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", none-label:"", none-value:"", group-by:"", none-group-label:"", initial:"", id:"", search-mode:"title", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]", commit-kind:"", commit-tiddler:"", commit-field:"", commit-value:"", commit-clear:"")
-<!-- qualify() hashes the transduction variable chain — identical for every picker within one tiddler — so multiple pickers would share a popup state and all open together. The state title is therefore built deterministically from id + current tiddler, keeping the $:/state/popup/pick- prefix the view-body refresh guard whitelists. none-group-label defaults at runtime because a ) inside a pragma parameter default terminates the parameter list. realm-scope is an EVALUATED FILTER EXPRESSION outputting the scope list (contract in modules/realm-scopes.tid); "" falls back to everything, an unknown variable or broken filter yields an empty picker. The commit-* params opt a call site into instant commits (hgsd-pick-commit): kind "field" sets a single-value field, "append" appends the pick to a list field, "append-to-picked" appends commit-value to the PICKED tiddler's list field; commit-clear additionally blanks a state tiddler's text on commit. -->
+\widget $hgsd.pick(tiddler, field:"hgsd-pick", list-filter, placeholder:"", none-label:"", none-value:"", group-by:"", none-group-label:"", initial:"", id:"", search-mode:"title", focus:"no", realm-scope:"[subfilter<hgsd-realm-selection>]", commit-kind:"", commit-tiddler:"", commit-field:"", commit-value:"", commit-clear:"", accept-actions:"")
+<!-- Siblings share a qualification chain. The popup gate needs the picker id and host, independently of the write target. -->
 <$let none-group-label={{{ [<none-group-label>!match[]else{$:/language/hypergsd/Widgets/PickNoGroup}] }}}>
-<$let none-label={{{ [<none-label>!match[]else{$:/language/hypergsd/Widgets/NoneOption}] }}}>
 <$let pop={{{ [[$:/state/popup/pick-]addsuffix<id>addsuffix[-]addsuffix<currentTiddler>] }}}>
-<<hgsd-pick-ui>>
+<$set name="realm-scope-filter" value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
+  <<hgsd-pick-ui>>
+</$set>
 </$let>
 </$let>
 \end

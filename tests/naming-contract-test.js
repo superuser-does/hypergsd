@@ -41,7 +41,7 @@ wiki.addTiddler({title: "$:/state/popup/pick-scope-GSD/Test", text: "(0,0,0,0)"}
 for (const direction of ["own", "item"]) {
   for (const [scope, expected] of [["", ["Alpha", "Bravo"]], ['realm-scope=""', ["Alpha", "Bravo", "Charlie"]], ['realm-scope="[[$:/GSD/Realm/Work]]"', ["Charlie"]]]) {
     const {c} = render(null, {text: '<$hgsd.pick-append field="gsd_prerequisites" id="scope" direction="' + direction + '" list-filter="[tag[$:/GSD/Action]]" ' + scope + '/>'});
-    const options = findByTag(c, "option").map(element => element.attributes.value).filter(Boolean);
+    const options = findByTag(c, "button").map(element => element.attributes["data-pick"]).filter(Boolean);
     t(direction + " honours " + (scope || "the default realm selection"), options, expected);
   }
 }

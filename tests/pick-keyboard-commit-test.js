@@ -1,7 +1,6 @@
 // pick-keyboard-commit: the keyboard create-vs-commit fork of the pick family
 // ($hgsd.pick-append both directions, $hgsd.pick-field empty and editing states).
-// Fires the keyboard widget's actions string directly (invokeActionString), the
-// canonical fakeDOM equivalent of pressing the bound key (Enter by default).
+// The core keyboard widget supplies the shortcut descriptor to its action dispatcher.
 const $tw = require("/home/yan/tiddlywiki/tw5source/boot/boot.js").TiddlyWiki();
 $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw.boot.startup();
 global.$tw = $tw;
@@ -26,7 +25,7 @@ const fireKey = (w) => {
   (function f(n){ if(!n||keyboardWidget) return; if(Array.isArray(n)) return n.forEach(f);
     const p = n.parseTreeNode; if(p && p.tag === "$keyboard") { keyboardWidget = n; return; } if(n.children) n.children.forEach(f); })(w.children);
   if (!keyboardWidget) throw new Error("no $keyboard found");
-  keyboardWidget.invokeActionString(keyboardWidget.getAttribute("actions"), keyboardWidget, {type: "keydown"});
+  require("./lib/picker").accept(keyboardWidget);
 };
 
 const pickOf = (tmp) => (wiki.getTiddler(tmp) || {fields: {}}).fields["hgsd-pick"];

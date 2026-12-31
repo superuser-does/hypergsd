@@ -25,16 +25,15 @@ function findWidget(predicate, widget = w) {
     if (found) return found;
   }
 }
-const findSelect = () => findWidget(widget => widget.parseTreeNode.tag === "$select" && widget.getAttribute("size") === "8");
+const findResults = () => require("./lib/picker").results(w);
 const openPicker = () => {
   wiki.addTiddler({ title: popup, text: "(0,0,0,0)" });
   refresh(popup);
-  return findSelect();
+  return findResults();
 };
 const choose = (select, title) => {
   if (select) {
-    select.domNodes[0].value = title;
-    select.handleChangeEvent({});
+    require("./lib/picker").pick(select, title);
     refresh(selection, popup, pick);
   }
 };
@@ -45,11 +44,11 @@ t("no project selection includes unassigned references", rows(), [...references]
 openPicker();
 wiki.addTiddler({ title: pick, "hgsd-pick": "Other" });
 refresh(pick);
-const select = findSelect();
-t("live picker search offers only projects", select && select.domNodes[0].children.filter(node => node.tag === "option").map(textOf).filter(text => text.startsWith("ZZ ")), [projects[2]]);
+const select = findResults();
+t("live picker search offers only projects", select.map(button => button.getAttribute("data-pick")).filter(text => text.startsWith("ZZ ")), [projects[2]]);
 wiki.deleteTiddler(pick);
 refresh(pick);
-choose(findSelect(), projects[0]);
+choose(findResults(), projects[0]);
 t("choosing a project immediately narrows references", rows(), [references[0]]);
 choose(openPicker(), projects[1]);
 t("multiple projects match either single-valued field", rows(), references.slice(0, 2));

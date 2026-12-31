@@ -85,16 +85,16 @@ setSelection(null);
 setSelection(null);
 {
   const {c, w} = renderPage();
-  const selectIn = () => findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$select" && String(n.getAttribute("size")) === "8").pop();
-  t("popup closed at render", !!selectIn(), false);
+  const selectIn = () => require("./lib/picker").results(w);
+  t("popup closed at render", !!selectIn().length, false);
   wiki.addTiddler({title: POPUP, text: "(0,0,0,0)"});
   poke(w, POPUP);
   let sel = selectIn();
-  t("popup opens through the gates", !!sel, true);
+  t("popup opens through the gates", !!sel.length, true);
   wiki.addTiddler({title: TEMP, text: "carol", "hgsd-pick": "carol"});
   poke(w, TEMP);
   sel = selectIn();
-  const options = sel ? findWidgets(sel, n => n.parseTreeNode && n.parseTreeNode.type === "element" && n.parseTreeNode.tag === "option").map(n => textOf(n.domNodes && n.domNodes[0] || n)).filter(s => s.indexOf("ZZ ") !== -1) : null;
+  const options = sel.map(button => button.getAttribute("data-pick")).filter(Boolean);
   t("typing narrows candidates through the gates", options, ["ZZ Carol"]);
   wiki.deleteTiddler(TEMP); wiki.deleteTiddler(POPUP);
 }
@@ -108,9 +108,9 @@ setSelection(null);
   const {c, w} = renderPage();
   wiki.addTiddler({title: POPUP, text: "(0,0,0,0)"});
   poke(w, POPUP);
-  const sel = findWidgets(w, n => n.parseTreeNode && n.parseTreeNode.tag === "$select" && String(n.getAttribute("size")) === "8").pop();
-  t("picker select rendered", !!sel, true);
-  if (sel) { sel.domNodes[0].value = "ZZ Carol"; sel.handleChangeEvent({}); }
+  const sel = require("./lib/picker").results(w);
+  t("picker select rendered", !!sel.length, true);
+  require("./lib/picker").pick(sel, "ZZ Carol");
   t("dropdown click commits instantly (fine default on)", wiki.getTiddlerList(SELECTION, "list"), ["ZZ Carol"]);
   t("pick temp cleared after the instant commit", wiki.filterTiddlers("[[" + TEMP + "]get[hgsd-pick]]").join(""), "");
   t("popup closed by the select actions", wiki.getTiddlerText(POPUP), "");
@@ -123,8 +123,8 @@ setSelection(null);
   wiki.addTiddler({title: POPUP, text: "(0,0,0,0)"});
   wiki.deleteTiddler(TEMP);
   const {w: w2} = renderPage();
-  const sel2 = findWidgets(w2, n => n.parseTreeNode && n.parseTreeNode.tag === "$select" && String(n.getAttribute("size")) === "8").pop();
-  if (sel2) { sel2.domNodes[0].value = "ZZ Bob Comp"; sel2.handleChangeEvent({}); }
+  const sel2 = require("./lib/picker").results(w2);
+  require("./lib/picker").pick(sel2, "ZZ Bob Comp");
   t("coarse default off: dropdown fills without committing", wiki.getTiddlerList(SELECTION, "list"), []);
   t("coarse default off: pick retained for the Add step", wiki.filterTiddlers("[[" + TEMP + "]get[hgsd-pick]]").join(""), "ZZ Bob Comp");
   t("coarse default off: popup still closes", wiki.getTiddlerText(POPUP), "");
@@ -141,16 +141,16 @@ setSelection(null);
   poke(w3, TEMP);
   const keyboardWidget = (() => { let foundKeyboard = null; (function f(n) { if (foundKeyboard || !n || typeof n !== "object") return; if (Array.isArray(n)) return n.forEach(f); if (n.parseTreeNode && n.parseTreeNode.tag === "$keyboard") { foundKeyboard = n; return; } (n.children || []).forEach(f); })(w3.children); return foundKeyboard; })();
   t("keyboard bound", keyboardWidget ? (keyboardWidget.getAttribute("key") || "").indexOf("input-accept") !== -1 : false, true);
-  if (keyboardWidget) keyboardWidget.invokeActionString(keyboardWidget.getAttribute("actions"), keyboardWidget, null, {variables: {}});
+  if (keyboardWidget) require("./lib/picker").accept(keyboardWidget);
   t("input-accept commits", wiki.getTiddlerList(SELECTION, "list"), ["ZZ Alice"]);
   // guard: a non-existent pick neither commits nor clears the box
   wiki.addTiddler({title: TEMP, "hgsd-pick": "No Such Contact"});
-  if (keyboardWidget) keyboardWidget.invokeActionString(keyboardWidget.getAttribute("actions"), keyboardWidget, null, {variables: {}});
+  if (keyboardWidget) require("./lib/picker").accept(keyboardWidget);
   t("non-existent pick adds nothing", wiki.getTiddlerList(SELECTION, "list"), ["ZZ Alice"]);
   t("non-existent pick keeps the text", wiki.filterTiddlers("[[" + TEMP + "]get[hgsd-pick]]").join(""), "No Such Contact");
   // a re-pick of a selected contact: the listops append moves the entry, never duplicates
   wiki.addTiddler({title: TEMP, "hgsd-pick": "ZZ Alice"});
-  if (keyboardWidget) keyboardWidget.invokeActionString(keyboardWidget.getAttribute("actions"), keyboardWidget, null, {variables: {}});
+  if (keyboardWidget) require("./lib/picker").accept(keyboardWidget);
   t("re-pick neither duplicates nor sticks", wiki.getTiddlerList(SELECTION, "list"), ["ZZ Alice"]);
   t("re-pick still clears the box", wiki.filterTiddlers("[[" + TEMP + "]get[hgsd-pick]]").join(""), "");
   wiki.deleteTiddler(TEMP); wiki.deleteTiddler(POPUP);
