@@ -56,8 +56,10 @@ The older button procedure names still work. For custom button content, sidebar 
 :The ONE status-pill renderer, used by the unified ui/attributes/status section in both panel and modal contexts: each chassis carries the eventcatcher, and hgsd-handle-click writes `gsd_status` to whatever `data-tiddler` names, plus the per-type memory field guarded to `$:/temp/hypergsd/creation/state`. The section computes the display status per context — the panel reads the live field; the modal runs the memory cascade (per-type field → validated inherited `gsd-status` → type default).
 :Renders the status radio pills as a radio list — a `ul/li` structure with one label-wrapped plain input per status, the label itself the pill (filled by the stylesheet via `:has(input:checked)`) — persisting the per-type selection in `gsd_action_status`/`gsd_project_status`. The status vocabulary is hardcoded in [[$:/plugins/yan/hypergsd/modules/status-sets]]; replace that tiddler wholesale to swap it.
 
-;`hgsd-pick-ui()` / `hgsd-pick-scoped()` / `hgsd-pick-select()` / `hgsd-pick-list()`
-:The picker pipeline behind `<$hgsd.pick>` (popup chrome → realm scoping → select box → option list). See the [[$hgsd.pick|hgsd.pick widget]] page for the public parameter surface.
+;`hgsd-pick-ui()` / `hgsd-pick-results()` / `hgsd-pick-list()`
+:The input and result buttons share one ordered list of scoped matches. The headings are not keyboard stops. See [[$hgsd.pick|hgsd.pick widget]].
+;`hgsd-new-options()` / `hgsd-pick-save()`
+:The first maps the write target for both the create button and keyboard creation. The second saves the draft for Enter, instant result clicks and the explicit Save or Add button. Both are defined in `$:/plugins/yan/hypergsd/modules/widgets/hgsd-pick`.
 
 ! Scope variables provided to extensions
 

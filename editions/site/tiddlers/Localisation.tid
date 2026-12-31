@@ -15,7 +15,7 @@ All user-visible strings live in language tiddlers under the `$:/language/hyperg
 |`Toolbar.multids` |page-toolbar buttons |
 |`Sidebar.multids` |Capture and Review tabs |
 |`NewItem.multids` |new-item modal frame |
-|`Widgets.multids` |pick/pick-field/create-and-add/new-button/realm-picker defaults |
+|`Widgets.multids` |Picker, create-and-add and new-button defaults |
 
 ! Adding a string
 

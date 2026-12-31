@@ -4,9 +4,12 @@ tags: Documentation [[HyperGSD API]]
 
 ! Introduction
 
-A one-row list adder wrapping `<$hgsd.pick>` — the pick family's list member, sibling of `<$hgsd.pick-field>` (the three-state single-value editor). Picking appends one title to a list field; the Add button appears only once a commitable pick is typed — existing title, or any title on hosts without creation (a blank box shows the "new" button alone, and a typed non-existent title leaves create-and-add as the only commit affordance) — and the keyboard shortcut (Enter by default) on a typed non-existent title creates that tiddler and adds it. Used by the DependsOn (`direction="own"`) and Pre-requisite-of (`direction="item"`) panels.
+Use `$hgsd.pick-append` to add one title to a list. Both Add and Enter use the same draft and write target. Pressing Enter with an empty box or only spaces leaves the list and its modification date untouched.
 
-Pressing Enter with an empty box or only spaces leaves the list and its modification date untouched.
+For example, suppose the picker targets `Plan exhibition` and you pick `Book hall`:
+
+* `direction="own"` adds `Book hall` to the list on `Plan exhibition`.
+* `direction="item"` adds `Plan exhibition` to the list on `Book hall`. This works even if the picker is displayed on a third tiddler.
 
 ! Content and Attributes
 
@@ -18,16 +21,27 @@ Pressing Enter with an empty box or only spaces leaves the list and its modifica
 |realm-scope |`[subfilter<hgsd-realm-selection>]` |Use the current realm selection by default, an empty string for all realms, or a filter giving the required scope. Applies in both directions. |
 |direction |`own` |The one semantic bit: `own` appends the picked title to the target's field; `item` appends the target's title to the ''picked'' tiddler's field (the mirror side — the other action gains the pre-requisite) |
 |group-by |(blank) |Field to group the picker's candidates by |
-|none-label |(blank) |Placeholder text of the picker's empty option |
 |search-mode |`extended` |The inner picker's search mode |
-|new-type |(blank) |Type tag for create-and-add / the new button; blank omits both |
+|new-type |(blank) |Registered type name, e.g. `action`. Leave blank to disable creation. |
 |new-status |`next` |Status written to created tiddlers |
 |gsd-status-update |`no` |Pass `yes` to update the caller’s status through the [[new-item modal|hgsd.new-button widget]]. |
 |new-project |(blank) |Project written to created tiddlers (the panels pass the host's `gsd_project`) |
-|new-complete |`false` |Completion written to created tiddlers |
+|new-complete |`false` |Completion passed to the full modal. Inline creation starts incomplete. |
 |tooltip |(blank) |Overrides the new button's tooltip; blank = the generic "Add new «type»". The plain new fallback links the created item per this row's direction through the [[panel-link stamp|hgsd.new-button widget]] and forwards the row target as the calling tiddler |
 |caption |(blank) |Overrides the new button's label; blank = the generic "new" |
 
-! Notes
+! Choosing and creating
 
-The direction bit uses the same vocabulary as `hgsd-prereq-row` (the shared row procedure), so both halves of a caller speak one word. The temp tiddler is `$:/temp/hypergsd/add-<id>-<target>` (transient, per-write-target — two simultaneously open tiddlers never collide) and sits under the prefix the view-body refresh guard whitelists. The keyboard commit routes through `hgsd-pick-keyboard-commit` (see [[$hgsd.pick|hgsd.pick widget]]) — whichever key the row's `$keyboard` binding names, Enter by default: when the typed pick is non-blank, names no existing tiddler and `new-type` is set, the tiddler is created and added exactly as the create-and-add button would (realm/project inheritance included); otherwise the pick is appended as before — the whole fork, existence check included, evaluates only when the key is pressed. The Add button keeps the direct append (its action attributes evaluate only at invoke), with the pick read through literal filter text so a multi-word pick stays one quoted operand.
+The input uses `hgsd-pick` on `$:/temp/hypergsd/add-<id>-<target>`. A result click follows the [[$hgsd.pick|hgsd.pick widget]] pointer settings. Add and Enter do not depend on them.
+
+With `new-type` set, a name that does not yet exist offers create-and-add instead of Add. Enter creates and links the same item. With no `new-type`, typing a name does not create a tiddler. The candidate filter controls suggestions, not validation of all typed input.
+
+! Example
+
+Add a prerequisite to the current action. Set `direction="item"` to make the current action a prerequisite of the picked action instead.
+
+```
+<$hgsd.pick-append id="example-prerequisite" field="gsd_prerequisites"
+  list-filter="[tag[$:/GSD/Action]gsd_complete[false]] -[all[current]]"
+  group-by="gsd_project" new-type="action"/>
+```

@@ -28,18 +28,21 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 
 | !Tiddler | !Effect |
 |`$:/config/hypergsd/filters/realms` |The whole realm view selection: `list` field holds full realm tag titles plus a literal `no-realm` sentinel when realm-less items are included. Missing = all realms + sentinel (pristine); empty = nothing. Written by the review sidebar's checkboxes and Select all/none buttons; read by `$hgsd.list` and the [[realm-scoping boilerplate|Boilerplate: realm scoping]] |
-|`$:/state/hypergsd/creation/default-realm` / `-context` |Inherited realm/context for the capture sidebar and modal (creation side — separate vocabulary from realm-selection) |
+|`$:/state/hypergsd/creation/default-realm` |Capture defaults: `list` holds unprefixed realm names. A single name in `text` also applies. This is independent of Review. |
+|`$:/state/hypergsd/creation/default-context` |With the Contexts plugin, `list` holds context titles. A single title in `text` also applies. |
+|`$:/temp/hypergsd/edit-default-realms` and `$:/temp/hypergsd/edit-default-contexts` |The corresponding Capture input is visible when its editor state contains `open`. |
 |`$:/state/hypergsd/show-completed/<tiddler>` |Per-view lazy toggle for completed sections — and per dashboard page: `$hgsd.toggle` members default to this prefix plus the hosting page's title (override with the widget's `state`/`state-prefix`; the dashboard's completed pair passes explicit `…/actions@<page>` / `…/projects@<page>` states, so the two toggle independently) |
 |`$:/state/hypergsd/edit-<field>-<tiddler>` |Pick-field editor open state |
 |`$:/state/folded/<tiddler>` |''Core's'' per-tiddler fold state — written by the fold bar / fold toolbar button (not by ~HyperGSD). Panel sections set to ''Hidden when folded'' render inside reveals keyed on it, and the lists chassis (`hgsd-dashboard-portions`) folds whole views on it — project/contact views and dashboard pages fold with the tiddler. Session-only; absent means unfolded |
-|`$:/state/popup/pick-<id>-<tiddler>` |Picker popup state (whitelisted in view refresh gates) |
+|`$:/state/popup/pick-<id>-<tiddler>` |Result popup keyed by picker ID and the ambient `currentTiddler`, not necessarily the write target. |
 |`$:/temp/hypergsd/creation/data` |Modal data: non-blank item fields copied on creation |
-|`$:/temp/hypergsd/creation/state` |Modal state: `hgsd-type`, `gsd_action_status`, `gsd_project_status`, `gsd_context` and picker link details |
+|`$:/temp/hypergsd/creation/state` |Modal state: `hgsd-type`, `gsd_action_status`, `gsd_project_status`, `hgsd-realms` (unprefixed names), `gsd_context` (context titles) and picker link details. Removing an initial pill sets `hgsd-realm` or `hgsd-context-defaults` to blank and keeps the remaining choices in the corresponding list. |
 |`$:/keepstate/hypergsd/list-order/<host>/<member>` |Manual row order (`list` field). The member is the full portion member title, or a qualified `inline/<list-heading>` for inline lists. |
 |`$:/temp/hypergsd/creation/title` |Modal title input, kept outside refresh gates |
-|`$:/temp/hypergsd/creation/realm-name` |Modal "new realm" typed name, kept outside refresh gates |
+|`$:/temp/hypergsd/creation/realm-name` |Compatibility input read when the single `hgsd-realm` value is `new`. The realm picker in the modal uses the list instead. |
 |`$:/temp/hypergsd/list-fold/<host>…` |Per-list collapse states |
-|`$:/temp/hypergsd/add-<id>-<tiddler>` |Pick-field "new" flow temp |
+|`$:/temp/hypergsd/add-<id>-<target>` |The field and append editors store the input in `hgsd-pick` on this temporary tiddler. |
+|`$:/temp/hypergsd/pick/<field>/<tiddler>` |Query saved for keyboard preview. The `/selection` and `/refresh` suffixes hold the keyboard input state. |
 
 ! Configuration
 
