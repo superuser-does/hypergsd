@@ -1,0 +1,5 @@
+tags: Vocabulary
+title: Priority key
+type: text/vnd.tiddlywiki
+
+The letter that identifies a [[priority|Priority]]. The [[member|Member]] declares it in `hgsd-priority-key`. An action or project stores the same letter in `gsd_priority`, even if the priority’s name changes.

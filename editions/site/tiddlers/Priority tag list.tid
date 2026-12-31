@@ -1,0 +1,31 @@
+caption: $:/tags/hypergsd/Priorities
+tags: Documentation [[HyperGSD API]]
+title: Priority tag list
+
+The Priorities plugin registers each [[priority|Priority]] through the tag `$:/tags/hypergsd/Priorities`. It supplies [[High|$:/plugins/yan/hypergsd-priorities/priorities/A]], [[Medium|$:/plugins/yan/hypergsd-priorities/priorities/B]] and [[Low|$:/plugins/yan/hypergsd-priorities/priorities/C]]. See [[Adding a priority level]] for a worked example.
+
+! Member fields
+
+Only `hgsd-priority-key` is required in addition to the tag. The member’s title and body do not determine its key or appearance.
+
+|!Field |!Meaning |!Default |
+|`hgsd-priority-key` |Unique [[priority key|Priority key]] from `A` to `Z` |Required |
+|`caption` |Name shown in panels, group headings and Settings |Key |
+|`hgsd-priority-short-name` |[[Short name]] shown in list rows |Caption |
+|`hgsd-priority-fill-colour` |Selected background |`#d9d9d9` |
+|`hgsd-priority-ink-colour` |Text and icons |`#5c5c5c` |
+|`hgsd-priority-line-colour` |Outline in print |`#5c5c5c` |
+
+Names can be plain text or a single reference to a [[language tiddler|Localisation]], such as `{{$:/language/hypergsd/Lists/Priorities/Name/A}}`. Colours use `#` followed by six hexadecimal digits.
+
+! Order and stored values
+
+The plugin ignores drafts and invalid keys. If two members declare the same key, the first in tag order wins. Priorities appear in alphabetical order by key, regardless of the captions or the order of the members.
+
+An action or project stores the key in `gsd_priority`. Clearing the priority removes the field. Removing a registration does not change existing items. For example, `[gsd_priority[D]]` still finds items with key `D` after its member is removed.
+
+! Preferences
+
+Settings → ~HyperGSD → Priorities stores changes separately from the member. Names and colours set there take precedence in that wiki. Exporting the member alone carries its declared values, not those preferences.
+
+A new action or project with no priority inherits its linked project’s registered key, then falls back to the [[default priority|Fields and State]]. If neither key is registered, the [[creation rule|AfterCreation]] leaves the priority unset.

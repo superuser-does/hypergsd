@@ -19,7 +19,7 @@ modified: 20261113191135000
 |gsd_project |''user-defined'' |Value is an existing project title |
 |gsd_contact |''user-defined'' |Value is an existing contact title |
 |gsd_prerequisites |''titlelist'' |Multiple prerequisite action titles |
-|gsd_priority |Registered [[priority key|Adding a priority level]] (A, B or C by default) |Actions and projects with the Priorities plugin |
+|gsd_priority |Registered [[priority key|Priority key]] (A, B or C by default) |Actions and projects with the Priorities plugin |
 |gsd_tickler_date |UTC midnight |Reminder date. See [[Ticklers]] for repeat and history fields |
 
 Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD/Contact`, `$:/GSD/Reference`, or an extension type's own tag. Realms are `$:/GSD/Realm/<name>` tags. Contexts are tags whose tiddlers carry the `GSD/Contexts` tag.
@@ -46,6 +46,7 @@ Type identity is carried by ''tags'': `$:/GSD/Action`, `$:/GSD/Project`, `$:/GSD
 ! Configuration
 
 | !Tiddler | !Default | !Effect |
+|`$:/config/hypergsd/priorities/default` |Unset |[[Priority key]] for a new action or project without an explicit or inherited priority. Only keys in the [[Priority tag list]] apply. |
 |`$:/config/hypergsd/filters/items-under-non-active-projects` |hide |Show (`show`) or hide (`hide`) items under future projects on dashboards; parentless items always show |
 |`$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects` |hide |Show (`show`) or hide (`hide`) completed actions of uncompleted projects on the Cleanup dashboard |
 |`$:/config/hypergsd/ViewPlacement/Action` / `/Project` |bottom |View placement for action / project tiddlers |

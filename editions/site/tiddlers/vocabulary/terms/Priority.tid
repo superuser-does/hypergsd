@@ -2,4 +2,4 @@ tags: Vocabulary
 title: Priority
 type: text/vnd.tiddlywiki
 
-The relative importance of an [[action|Action]] or [[project|Project]]. A [[registered priority|Adding a priority level]] has a key such as `A`, a name, a short name and a position in the priority order.
+The relative importance of an [[action|Action]] or [[project|Project]]. Each [[registered priority|Priority tag list]] has a [[priority key|Priority key]], a [[caption|Caption]] and a [[short name|Short name]]. The key determines its position in the priority order.

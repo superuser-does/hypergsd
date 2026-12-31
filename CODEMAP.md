@@ -13,7 +13,7 @@ HyperGSD derives from GSD5. See `contributors.tid` for attribution and `licence.
 
 The site tiddler **Migrating from HyperGSD 0.15.0** is a standalone wikitext tool. Its preview and confirmed button use the same procedures. It skips existing settings and drafts, leaves local code alone and needs no migration module. See [upgrade checks and rollback](migrations/upgrade-from-0.15.0.md).
 
-Item types and realms are tags. Dashboard membership, layout and extension points are tag-driven. Most UI is wikitext. JavaScript handles refresh admission, list options and ordering, separate windows and the tickler schedule (§2).
+Item types and realms are tags. Dashboard membership, layout and extension points are tag-driven. Most UI is wikitext. JavaScript handles refresh admission, list options and ordering, priority registration, separate windows and the tickler schedule (§2).
 
 ## 1. Identity
 
@@ -26,8 +26,8 @@ Item types and realms are tags. Dashboard membership, layout and extension point
 | Licence | Apache-2.0; inherited GSD5 portions retain the MIT notice. |
 | Core requirement | >= 5.4.0 |
 | Source inventory | `git ls-files plugins` lists tracked members by plugin. |
-| Docs | `readme.tid` is the stub entry point; the API documentation set lives as flat-titled content tiddlers in the site edition's `editions/site/tiddlers/` (tagged `Documentation`/`HyperGSD API`, indexed from `HyperGSD API`) |
-| Vocabulary | `editions/site/tiddlers/vocabulary/` contains `Vocabulary.tid` and `Naming principles.tid`. The index lists definitions tagged `Vocabulary` in the `terms/` subfolder. Each definition uses the term as its title. Where a term also has API documentation, the API page has the suffix ` (API)`. |
+| Docs | Each plugin has a `readme.tid`. In `editions/site/tiddlers/`, `Customise HyperGSD` links to three tag-driven indexes: `Guides` (walkthroughs), `HyperGSD API` (extension contracts) and `Development` (design, conventions, builds and testing). For example, `Adding a priority level` belongs to `Guides`, while `Priority tag list` belongs to `HyperGSD API`. |
+| Vocabulary | `editions/site/tiddlers/vocabulary/Vocabulary.tid` lists non-draft definitions tagged `Vocabulary`, searchable by title and text. Definitions live in `terms/` and use the term as their title. Where titles clash, the API page has the suffix ` (API)`. `Naming principles.tid` sits beside the index and is tagged `Development`, not `Vocabulary`. |
 | Versions | `editions/site/tiddlers/versions/` contains `Version history.tid`, the migration guides and the release-date templates. The `releases/` subfolder holds the numbered release notes tagged `Version history`. |
 | Language | English (en-GB) |
 
@@ -520,7 +520,12 @@ plugins/hypergsd/
 │   The Portion/1 panel loops over keys, showing only the selection when
 │   folded. The row select and panel use generated --priority-* properties.
 │   SortBy and GroupBy order keys alphabetically; unset items come last.
-│   Row and section refresh whitelists admit member and preference edits.
+│   Row and section whitelists use hgsd-priority-change[] for language
+│   edits and current or previously registered titles. A per-wiki set
+│   outlives the global cache so untagging or deleting a member is visible.
+│   tests/priority-members-test.js covers mounted controls; the browser
+│   check in tests/priority-members-browser.js clones Low from the guide.
+│   tests/priority-bench.js compares equal-sized dashboards with 3 or 5 keys.
 │   AfterCreation (modules/after-create/default-priority) reads at invocation
 │   because the new item does not exist at render time. A linked project's
 │   registered key precedes the default; neither replaces an explicit value.
@@ -986,8 +991,10 @@ membership rebuild). The view-panel gate scopes picker temps per panel — the F
 run pair `[prefix[$:/temp/hypergsd/add-]] :and[suffix<currentTiddler>]` (order
 matters: `:and` replaces output so far; later runs append) so typing into one
 panel's picker refreshes only that panel; the pair resolves because refresh.js
-evaluates the whitelist in the gate's own scope (§ refresh.js above). BELOW the
-body gate, every section member transcludes through a PER-MEMBER gate
+evaluates the whitelist in the gate's own scope (§ refresh.js above). The panel
+and modal outer gates collect `hgsd-refresh-whitelist` runs from their respective
+section members. The panel excludes other hosts' `add-` temps after this union.
+Below the body gate, every section member transcludes through a per-member gate
 (hgsd-transclude-member in section-portions.tid): a member carrying an
 `hgsd-refresh-whitelist` field gets its declared runs INSTEAD of the host's
 blanket temp runs (`member-gate-base`, set by view-body for panels and
@@ -1245,6 +1252,9 @@ input; elsewhere Enter activates the focused control. `((hgsd-modal-close))`
 
 | Namespace | Purpose |
 |---|---|
+| `$:/tags/hypergsd/Priorities` | One member per `hgsd-priority-key` (`A`–`Z`). The member declares its caption, short name and colours. See [Priority tag list](editions/site/tiddlers/Priority%20tag%20list.tid). |
+| `$:/config/hypergsd/priorities/default` | Optional key for new actions and projects without an explicit or inherited priority. |
+| `$:/language/hypergsd/Lists/Priorities/{Name,Short}/<key>` and `$:/plugins/yan/hypergsd-priorities/ui/config/colours` | Local Settings overrides for names and the dictionary indexes `<key>`, `<key>-ink` and `<key>-line`. The member remains portable. |
 | `$:/config/hypergsd/creation/navigate-after/action` / `new-project-navigate` | navigate to new tiddler (default yes) |
 | `$:/config/hypergsd/cleanup/include-completed-actions-under-open-projects` | show or hide completed actions of uncompleted projects on Cleanup (default hide) |
 | `$:/config/hypergsd/filters/items-under-non-active-projects` | show or hide items under future projects on dashboards (default hide; parentless items always pass; Dashboards tab checkbox) |

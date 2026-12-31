@@ -9,7 +9,7 @@ description: Use when naming, changing or testing HyperGSD features.
 
 - Use [CODEMAP.md](../../../CODEMAP.md) to find the owning plugin, callers and dependencies. Search for the feature or identifier rather than reading the whole map. Start with sections 2–3 for code organisation and coupling, 4 for the data model, 5–5b for the API, configuration and ambient variables, and 6 for behaviour.
 - Read the relevant [HyperGSD documentation](../../../editions/site/tiddlers/) and [HyperGSD API](../../../editions/site/tiddlers/HyperGSD%20API.tid) page for the intended behaviour and supported extension points. Follow links as well as tag membership. An exported helper is not necessarily public API.
-- Verify the contract in `plugins/` and `tests/`. Trace the declaration through a real caller to the rendered output and writes. If documentation and code disagree, establish the intended behaviour before changing either. Keep the map and affected documentation current under the [editing rules](../my-tiddlywiki-preferences/SKILL.md#workflow). Keep implementation inventories there, not in this skill.
+- Verify the contract in `plugins/` and `tests/`. Trace the declaration through a real caller to the rendered output and writes. If documentation and code disagree, establish the intended behaviour before changing either.
 
 ## Choose names from the Vocabulary
 
@@ -35,6 +35,7 @@ description: Use when naming, changing or testing HyperGSD features.
 
 ## Verify the change
 
+- Review **CODEMAP.md, site documentation and Vocabulary** together before finishing each change. Update affected entries under the [editing rules](../my-tiddlywiki-preferences/SKILL.md#workflow). Check definitions, examples and links when a concept or relationship changes, even if its name stays the same. Keep implementation details in the map, user instructions in Guides and extension contracts in the API. Leave the Vocabulary alone when the existing terms still fit.
 - Use `tests/lib/harness.js` and `node tests/run-all.js <substring>` for focused checks, then `npm test`. The family fixture links to the checkout and needs its external trashbin dependency. `tests/fixture-absent` exercises the main plugin alone. For wiki-test cases inspect `node tests/wiki-tests.js --show <case>` or `--show-after` before recording expectations.
 - Check the actual destination with `widget.getAttribute("tiddler")` or `getAttribute("set")`, then inspect the record. Use array-aware assertions and explicit fixture fields: `gsd_complete[false]` does not match a missing field. A failure may be a regression or a stale fixture. Verify the contract before changing an expectation.
 - Follow [local browser verification](../tiddlywiki-develop-with-playwright/SKILL.md) for interaction, layout and persistence. The Node suite does not run browser scripts. Build with `npm run build:site:dev`; both site servers can save into `editions/site/tiddlers/`. Test writes in a disposable copy, not the source wiki. Check for incidental `$:/StoryList` changes.
