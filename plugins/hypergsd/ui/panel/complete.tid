@@ -18,10 +18,10 @@ title: $:/plugins/yan/hypergsd/ui/panel/complete
     &nbsp;
     <span class="hgsd-slightly-large-text">
       <%if [all[current]gsd_complete[true]] %>
-      <<lingo Complete/MarkedLabel>>&ensp;
-      <span class="gsd-muted gsd-small-text">
-        (<$view field="gsd_comp_date" format="relativedate" />)
-      </span>
+      <<lingo Complete/MarkedLabel>>
+      <%if [all[current]has[gsd_comp_date]] %>
+        &ensp;<span class="gsd-muted gsd-small-text">(<$view field="gsd_comp_date" format="relativedate" />)</span>
+      <%endif%>
       <%else%>
       <<lingo Complete/UnmarkedLabel>>
       <%endif%>

@@ -1,5 +1,5 @@
 "use strict";
-const { boot, makeRender, findByClass, findByTag, t, finish } = require("./lib/harness");
+const { boot, makeRender, findByClass, findByTag, textOf, t, finish } = require("./lib/harness");
 const { $tw, wiki, doc } = boot();
 const render = makeRender(wiki, doc, $tw);
 const view = "$:/plugins/yan/hypergsd/ui/ViewTemplate/view-body";
@@ -35,6 +35,16 @@ t("completing a dependent action does not mark this panel complete", panelComple
 complete(host, "true");
 t("completing the viewed action updates the panel's completion attribute", panelCompletion(), "true");
 t("completing the viewed action does not replace the panel", panel() === originalPanel, true);
+const completionLabel = () => textOf(findByClass(panel(), "hgsd-slightly-large-text")[0]);
+const setCompletionDate = date => {
+  wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler(host), { gsd_comp_date: date }));
+  w.refresh({ [host]: { modified: true } });
+};
+t("missing date leaves only the completed label", completionLabel(), "Completed");
+setCompletionDate("20260820120000000");
+t("the relative date appears in parentheses", /^Completed \(.+\)$/.test(completionLabel()), true);
+setCompletionDate("");
+t("clearing the date removes the whole suffix", completionLabel(), "Completed");
 wiki.addTiddler({ title: hideComplete, text: "hide" });
 w.refresh({ [hideComplete]: { modified: true } });
 t("hiding the Complete section does not change the panel's completion state", panelCompletion(), "true");

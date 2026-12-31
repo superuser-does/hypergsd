@@ -15,6 +15,13 @@
 - Hide a saved option, assert the displayed fallback and row order, then restore visibility and verify the original selection returns without rewriting the stored choice. Separately exercise all `sort-control`/`group-control` combinations: the corresponding live control disappears, but Settings still offers and applies the choice and instance overrides still win. While grouping is active, hiding Group by must not disable include ungrouped.
 - When changing list declarations or caption resolution, compare the exact preference and fold-state titles before and after. Test dashboard mounting, ordinary and template transclusion, and a nested disclosure using the real caller scope, without injecting a dashboard's variables into a direct render.
 
+## Benchmark completion dates on Cleanup
+
+- Separate the Complete panel on an open tiddler from the date suffix on each completed action row. Repeatedly rendering one panel does not measure a populated dashboard. In `tests/panel-completion-test.js`, check missing, populated and cleared `gsd_comp_date` values on the same mounted panel. Keep the space and both parentheses inside the date guard.
+- Seed `GSD/Cleanup: completed items` with hundreds of dated actions linked to completed projects. Use dates older than the configured minimum. Check the undated action separately in its own panel: the age filter excludes it from Cleanup.
+- Count `.gsd-list-item` rows and parenthesised action dates separately. Projects contribute rows but not action dates, and other fragments also use `gsd-muted`. Compare ordered row text before timing. Report visible rows separately from benchmark repetitions.
+- In Chromium, close other story tiddlers, disable animation and alternate warmed variants. Measure opening through layout separately from an unrelated edit. A relative-date filter can run on every refresh even when the date has not changed; compare it with a non-empty field check and `<$view format="relativedate">`.
+
 ## Separate choice construction, row sorting and refresh
 
 - Before timing a filter, pass `wiki.filterTiddlers` the rendered widget that owns its variables. Check `getVariable` there and assert known matches and exclusions independently of the baseline. Two variants can agree on an empty result because neither saw the host title or date.

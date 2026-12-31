@@ -86,6 +86,8 @@ Compare tag membership with the built wiki and follow links by destination. For 
 
 Deliver a full project edition; reduced scratch wikis are for internal comparison. If the standard build lacks useful examples, copy the edition into a disposable directory without a `plugins/` folder. As in `scripts/edition.js`, pass each source plugin as `++<plugin-directory>` before the wiki path; do not stage copies. Use `--load` only on that disposable copy because the filesystem syncer can save writes. Seed a representative case and, if useful, an unaffected comparison. Set `$:/DefaultTiddlers` in the copy so the relevant views open on launch.
 
+For JSON fixtures passed to `--load`, serialise `tags` and `list` with `$tw.utils.stringifyList` rather than supplying arrays. Verify tag membership and rendered rows in the export: a tiddler can load by title without its tags.
+
 Build the single-file export with the edition's normal target. Open the exact export in a fresh browser session without injecting data or appending a navigation fragment. Check that the examples and controls are visible on launch, exercise the feature, and deliver the original export without saving browser changes into it.
 
 For a local server check `npm run serve:site:dev` in the disposable checkout. Inspect the actual listening address and confirm that the expected source was loaded. A stale `plugins/` folder in the staged wiki may auto-load even when it is not listed in `tiddlywiki.info`.
@@ -115,6 +117,7 @@ Use a fresh browser context between independent cases. Within a case, preserve t
 
 Browser-side fixture traps (all bitten in practice):
 
+- When comparing fragment bodies in a disposable browser, use `new $tw.Tiddler(member, {text})` with the original member. A `{title, text}` override drops registration tags and can make a variant look faster by removing the fragment. Confirm the fragment renders in both variants.
 - A crashed page (TiddlyWiki's internal-error modal) plus a `page.goto` can leave the CLI in "does not handle the modal state" — `close` + `open` a fresh session rather than fighting it.
 - A dirty page may prompt on reload. For persistence checks, save an offline copy and open the saved file in a fresh context. Do not dismiss prompts on a user’s wiki.
 - Keep the element handle returned by `page.addStyleTag({content: css})` and remove only that node. A text match can remove the plugin stylesheet as well.
