@@ -63,7 +63,7 @@ title: GSD/Cleanup: completed items
 
 //<<lingo Cleanup/DaysLabel/Prompt>>//
 
-<<lingo Cleanup/DaysLabel>> <$hgsd-cleanup-days
+<<lingo Cleanup/DaysLabel>>&#x2004;<$hgsd-cleanup-days
   label={{$:/language/hypergsd/Dashboards/Cleanup/DaysLabel}}>
 
 <!-- Core !days at zero admits every day except today, including future dates. The previous day keeps the same past completions without admitting future ones. -->
