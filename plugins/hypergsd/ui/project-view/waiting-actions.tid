@@ -8,7 +8,7 @@ title: $:/plugins/yan/hypergsd/ui/project-view/waiting-actions
 
 <!-- section-target keeps the filter and quick-add scoped to the viewed project, independently of the chassis; blank realm-scope keeps the project's own page unscoped. -->
 <$set name="currentTiddler" value=<<section-target>>>
-<$hgsd.list definition=<<thisTiddler>> filter="[gsd_project<currentTiddler>]" group-control="hide"
+<$hgsd.list definition=<<thisTiddler>> refinement-filter="[gsd_project<currentTiddler>]" group-control="hide"
   realm-scope=""
   add-button="<<hgsd-new-button-action waiting>>" />
 </$set>

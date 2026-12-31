@@ -278,7 +278,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
 \end
 
 \widget $hgsd.list()
-<$parameters $params="list-parameters" definition="" filter="" sort-control="show" group-control="show" group-default="" sort-default="">
+<$parameters $params="list-parameters" definition="" refinement-filter="" sort-control="show" group-control="show" group-default="" sort-default="">
 <$let declared-type={{{ [<definition>get[hgsd-type]] }}}
   inline-list={{{ [<list-parameters>jsonindexes[]match[definition]] ~[[yes]] }}}
   declared-caption={{{ [function[hgsd-list-caption],<definition>] }}}
@@ -288,11 +288,11 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   declared-refinement={{{ [<definition>get[hgsd-filter]] }}}
   source-run="[tag<source-tag>]"
   refinement-run="+[function[hgsd-list-refine],<declared-refinement>]"
-  context-run="+[function[hgsd-list-refine],<filter>]">
+  context-run="+[function[hgsd-list-refine],<refinement-filter>]">
 <%if [<source-tag>!match[]] :filter[<declared-caption>!match[]] [<inline-list>match[yes]] %>
 <$parameters
   list-heading=<<declared-caption>>
-  list-filter={{{ [<definition>!match[]then<source-run>] :all[<declared-refinement>!match[]then<refinement-run>] :all[<filter>!match[]then<context-run>] +[join[ ]] }}}
+  list-filter={{{ [<definition>!match[]then<source-run>] :all[<declared-refinement>!match[]then<refinement-run>] :all[<refinement-filter>!match[]then<context-run>] +[join[ ]] }}}
   group-by="" group-state=""
   group-enabled={{{ [<definition>!match[]then[yes]else[no]] }}}
   group-members=""
@@ -310,7 +310,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-list
   view-state-title={{{ [[$:/config/hypergsd/Lists/views/]addsuffix<currentTiddler>addsuffix[/]addsuffix<effective-heading>] }}}
   list-fold-prefix={{{ [[$:/temp/hypergsd/list-fold/]addsuffix<currentTiddler>addsuffix[-]addsuffix<effective-heading>] }}}
   list-default-heading={{{ [[$:/config/hypergsd/Lists/defaults/]addsuffix<effective-heading>] }}}
-  filter-summary={{{ [<source-tag>!match[]] [<declared-refinement>!match[]] [<filter>!match[]] +[join[ → ]] ~[<list-filter>] }}}>
+  filter-summary={{{ [<source-tag>!match[]] [<declared-refinement>!match[]] [<refinement-filter>!match[]] +[join[ → ]] ~[<list-filter>] }}}>
 <$refresh subfilter={{{ [function[hgsd-list-outer-whitelist]] }}}>
 <$set name=realm-scope-filter value=<<realm-scope>> emptyValue="[subfilter<hgsd-realm-all>]">
 <$let hgsd-titles={{{ [function[hgsd-list-eligible]format:titlelist[]join[ ]] }}}>

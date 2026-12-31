@@ -11,5 +11,5 @@ title: $:/plugins/yan/hypergsd/ui/lists/cleanup-actions
 <!-- The page supplies a non-matching prefix when archived rows are visible, so !is[system] would hide too much. Exclude hidden rows before looking up their projects. A missing parent does not block cleanup. -->
 <$let runtime-filter="[regexp:gsd_comp_date[^\d{17}$]!days:gsd_comp_date<age-in-days>!prefix<archived-exclude-prefix>] :filter[get[gsd_project]get[gsd_complete]else[true]match[true]else<show-uncompleted-parent-items>match[true]]">
   <$hgsd.list definition=<<thisTiddler>>
-    filter=<<runtime-filter>>/>
+    refinement-filter=<<runtime-filter>>/>
 </$let>

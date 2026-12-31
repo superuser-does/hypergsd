@@ -1324,6 +1324,17 @@
       "test": "tests/dashboard-list-test.js"
     },
     {
+      "id": "definition-refinement-filter",
+      "status": "in-source",
+      "kind": "contract",
+      "source": "filter",
+      "target": "refinement-filter",
+      "scope": "$hgsd.list with definition",
+      "handling": "review",
+      "note": "Only the extra filter on a definition-based call changes name. Keep hgsd-filter on the definition and list-filter on inline lists.",
+      "test": "tests/list-settings-test.js"
+    },
+    {
       "id": "visibility-list-portion-options",
       "status": "in-source",
       "kind": "contract",

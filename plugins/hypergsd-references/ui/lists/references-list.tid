@@ -9,6 +9,6 @@ title: $:/plugins/yan/hypergsd-references/ui/lists/references-list
 <$let project-gate="[all[]] :filter[get[gsd_project]listed[list]match[$:/config/hypergsd/reference-project-filter/selection]]"
   references-filter={{{ [[$:/config/hypergsd/reference-project-filter/selection]get[list]enlist-input[]limit[1]then<project-gate>] }}}>
   <$hgsd.list definition=<<thisTiddler>>
-    filter=<<references-filter>>
+    refinement-filter=<<references-filter>>
     add-button="<<hgsd-new-button-reference>>" />
 </$let>

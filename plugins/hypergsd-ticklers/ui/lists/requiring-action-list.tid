@@ -15,5 +15,5 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/lists/requiring-action-list
 <$let today=<<now "[UTC]YYYY0MM0DD000000000">>
   runtime-filter="[all[]] :filter[get[gsd_tickler_date]compare:string:lteq<today>] +[sort[gsd_tickler_date]]">
   <$hgsd.list definition=<<thisTiddler>> sort-control="hide"
-    filter=<<runtime-filter>> />
+    refinement-filter=<<runtime-filter>> />
 </$let>

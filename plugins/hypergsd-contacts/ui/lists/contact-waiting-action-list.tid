@@ -5,5 +5,5 @@ hgsd-filter: [gsd_status[waiting]gsd_complete[false]]
 tags: $:/tags/hypergsd/Lists/ContactAction
 title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-waiting-action-list
 
-<$hgsd.list definition=<<thisTiddler>> filter="[gsd_contact<currentTiddler>]" sort-control="hide" group-control="hide"
+<$hgsd.list definition=<<thisTiddler>> refinement-filter="[gsd_contact<currentTiddler>]" sort-control="hide" group-control="hide"
   add-button="<<hgsd-new-button-action waiting>>" />

@@ -17,6 +17,6 @@ title: $:/plugins/yan/hypergsd-ticklers/ui/lists/old-ticklers-list
   hide-text={{$:/language/hypergsd/Lists/Ticklers/Old/Hide}}
   class="hgsd-completed-toggle">
 <$hgsd.list definition=<<tickler-member>> sort-control="hide"
-  filter=<<runtime-filter>> />
+  refinement-filter=<<runtime-filter>> />
 </$hgsd.toggle>
 </$let>

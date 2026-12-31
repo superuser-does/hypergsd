@@ -6,6 +6,6 @@ hgsd-group-default: project
 tags: $:/tags/hypergsd/Lists/ContextAction
 title: $:/plugins/yan/hypergsd-contexts/ui/lists/context-next-action-list
 
-<$hgsd.list definition=<<thisTiddler>> filter="[tag<currentTiddler>]" sort-control="hide" group-control="hide"
+<$hgsd.list definition=<<thisTiddler>> refinement-filter="[tag<currentTiddler>]" sort-control="hide" group-control="hide"
   add-button="<<hgsd-new-button-action>>"
   group-default={{{ [{$:/state/hypergsd/context-group}match[false]then[none]else[project]] }}}/>

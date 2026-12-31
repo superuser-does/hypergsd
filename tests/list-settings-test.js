@@ -165,7 +165,7 @@ add({ title: "A project next action", tags: "$:/GSD/Action", gsd_project: projec
 t("Projects without next actions subtracts using the action collection",
   rows(render(main + "ui/lists/no-next-action")), [projectWithoutNext]);
 
-const narrowed = render(null, { text: '<$hgsd.list definition="' + testMember + '" filter="[match[Action two]]" />' });
+const narrowed = render(null, { text: '<$hgsd.list definition="' + testMember + '" refinement-filter="[match[Action two]]" />' });
 t("A runtime refinement narrows the declared rows", rows(narrowed), [otherAction]);
 add({ ...declaredMember, "hgsd-filter": "[match[Action two]] [match[Action one]] [[Project one]]", "hgsd-sort-default": "default" });
 wiki.deleteTiddler(testDefault);
@@ -173,7 +173,7 @@ t("A union preserves branch order without admitting other GSD types", rows(rende
 add(declaredMember);
 
 add({ ...declaredMember, "hgsd-filter": "[match[Action one]]" });
-const wideningContext = render(null, { text: '<$hgsd.list definition="' + testMember + '" filter="[[Action two]]" />' });
+const wideningContext = render(null, { text: '<$hgsd.list definition="' + testMember + '" refinement-filter="[[Action two]]" />' });
 t("A contextual filter cannot add a row outside the definition", rows(wideningContext), []);
 add(declaredMember);
 const blankDefinition = render(null, { text: '<$hgsd.list definition="" list-filter="[tag[$:/GSD/Action]]" />' });

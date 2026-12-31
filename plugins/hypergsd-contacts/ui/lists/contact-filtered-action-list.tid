@@ -12,5 +12,5 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-filtered-action-list
 <$let contact-gate="[all[]] :filter[get[gsd_contact]listed[list]match[$:/config/hypergsd/filters/contacts]]"
   meeting-filter={{{ [[$:/config/hypergsd/filters/contacts]get[list]enlist-input[]limit[1]then<contact-gate>] }}}>
   <$hgsd.list definition=<<thisTiddler>> group-control="hide"
-    filter=<<meeting-filter>>/>
+    refinement-filter=<<meeting-filter>>/>
 </$let>

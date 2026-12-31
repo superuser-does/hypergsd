@@ -10,7 +10,7 @@ A default does not enable grouping or sorting. Use `group-enabled="yes"` or `sor
 
 |Attribute |Default |Description |h
 |definition |(blank) |Title of the list definition. In the member's own body, use `definition=<<thisTiddler>>`. |
-|filter |(blank) |Optional source-relative filter applied after the definition's filter. It can narrow or reorder, not add rows. |
+|refinement-filter |(blank) |Optional [[refinement|Refinement]] applied after the definition’s `hgsd-filter`. It can narrow or reorder, not add rows. |
 |sort-control |`show` |Set to `hide` to hide the live sort picker without disabling sorting or its Settings default. |
 |group-control |`show` |Set to `hide` to hide the live grouping picker without disabling grouping or its Settings default. |
 |list-heading |— |Inline heading ''declaration'': a `$:/`-prefixed language title (resolved to that tiddler's text) or any other string, taken literally as the heading — a hardcoded heading needs no language tiddler. A missing language tiddler renders the raw title instead of an empty heading, and an older caller's pre-resolved `{{...}}` transclusion passes through the same rule unchanged. The resolved text is the list's identity: it keys the view state, the fold state and the list default, and binds strip members. |
@@ -47,7 +47,7 @@ hgsd-group-default: project
   add-button="<<hgsd-new-button-action>>" />
 ```
 
-A caption can be plain text or a single transclusion of a `$:/` language tiddler. Lists sharing a resolved caption share Settings defaults. The optional `hgsd-sort-default` and `hgsd-group-default` use option keys, for example `title-desc` or `project`. Omit them for natural order and no grouping. For host-specific predicates pass `filter=` to the widget. It receives the rows that already matched the type and declared refinement. `currentTiddler` stays in the caller's context; capture `thisTiddler` before a nested widget changes it if needed.
+A caption can be plain text or a single transclusion of a `$:/` language tiddler. Lists sharing a resolved caption share Settings defaults. The optional `hgsd-sort-default` and `hgsd-group-default` use option keys, for example `title-desc` or `project`. Omit them for natural order and no grouping. The widget’s `refinement-filter` supplies a host-specific condition such as `refinement-filter="[gsd_project<currentTiddler>]"`. It receives the rows that already matched the type and declared refinement. `currentTiddler` stays in the caller's context; capture `thisTiddler` before a nested widget changes it if needed.
 
 Users can transclude the list normally. Use `{{||My list}}` when the transclusion should retain the calling tiddler's context. Settings reads the member fields without rendering its body or evaluating its row filter.
 

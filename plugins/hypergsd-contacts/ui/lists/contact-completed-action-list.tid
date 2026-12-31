@@ -13,6 +13,6 @@ title: $:/plugins/yan/hypergsd-contacts/ui/lists/contact-completed-action-list
   show-text={{$:/language/hypergsd/Lists/ShowCompletedActions}}
   hide-text={{$:/language/hypergsd/Lists/HideCompletedActions}}
   class="hgsd-completed-toggle">
-<$hgsd.list definition=<<list-definition>> filter="[gsd_contact<currentTiddler>]" sort-control="hide" group-control="hide"/> <!-- !is[system] keeps archived rows out (renamed items keep tags, contact link and completion); undated legacy items sink; equal timestamps fall back to the default title order. No add-button: completed items are finished, not captured. -->
+<$hgsd.list definition=<<list-definition>> refinement-filter="[gsd_contact<currentTiddler>]" sort-control="hide" group-control="hide"/> <!-- !is[system] keeps archived rows out (renamed items keep tags, contact link and completion); undated legacy items sink; equal timestamps fall back to the default title order. No add-button: completed items are finished, not captured. -->
 </$hgsd.toggle>
 </$let>
