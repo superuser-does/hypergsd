@@ -159,7 +159,7 @@ wiki.addTiddler({title: "$:/tags/hypergsd/Fragments/Row/Suffix"});
     t("row freeze: unrelated item edit keeps the row node (no rebuild)", inTree(bRow), true);
     const statusButton = (widget, status) => {
       const node = widget.domNodes[0];
-      if (widget.parseTreeNode.tag === "$button" && widget.getVariable("item-title") === "B open"
+      if (widget.parseTreeNode.tag === "$button" && widget.getVariable("target-tiddler") === "B open"
         && node?.attributes["aria-label"] === status) return widget;
       return widget.children.map(child => statusButton(child, status)).find(Boolean);
     };

@@ -5,11 +5,10 @@ title: $:/plugins/yan/hypergsd/ui/list-items/status
 
 \whitespace trim
 
-<$let item-title=<<currentTiddler>>
-  item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Types]] :and[get[hgsd-type]] }}}>
+<$let item-type={{{ [all[current]tags[]] :filter[tag[$:/tags/hypergsd/Types]] :and[get[hgsd-type]] }}}>
 <%if [<item-type>!match[]] %>
 <%if [all[current]gsd_complete[false]] %>
-  <$transclude $variable="hgsd-status-buttons" target-tiddler=<<item-title>> current-type=<<item-type>> presentation="compact" />
+  <$transclude $variable="hgsd-status-buttons" target-tiddler=<<currentTiddler>> current-type=<<item-type>> presentation="compact" />
 <%endif%>
 <%endif%>
 </$let>
