@@ -145,7 +145,7 @@ t("clear ✕ absent once unset", !findClearButton(panel.w));
 
 // the shared procedure also sets values (the future select's path) — fire on the button, the shipped harness pattern
 {
-	const mk = value => { const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$button class="zz">x<$transclude $variable="hgsd-priority-set" item-title="ZZ prio action" priority-value="' + value + '" /></$button>\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget});
+	const mk = value => { const w = wiki.makeWidget(wiki.parseText("text/vnd.tiddlywiki", G + '\n\n<$button class="zz">x<$transclude $variable="hgsd-priority-set" target-tiddler="ZZ prio action" priority-value="' + value + '" /></$button>\n\n</$importvariables>'), {document: doc, parentWidget: $tw.rootWidget});
 		const c = doc.createElement("div"); w.render(c); return w; };
 	let btn = null;
 	(function f(n) { if (btn || !n || typeof n !== "object") return; if (Array.isArray(n)) return n.forEach(f);

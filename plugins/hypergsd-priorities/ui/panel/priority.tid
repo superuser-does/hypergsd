@@ -29,7 +29,7 @@ title: $:/plugins/yan/hypergsd-priorities/ui/panel/priority
     </label>
     <%if [<priority-letter>match<priority-key>then<fold-state>match[show]] %>
     <$button class="tc-btn-invisible hgsd-priority-clear" tooltip={{$:/language/hypergsd/Sections/Priority/Clear/Hint}}>
-      <$transclude $variable="hgsd-priority-set" item-title=<<currentTiddler>> priority-value=""/>
+      <$transclude $variable="hgsd-priority-set" target-tiddler=<<currentTiddler>> priority-value=""/>
       {{$:/core/images/close-button}}
     </$button>
     <%endif%>

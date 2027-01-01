@@ -4,17 +4,15 @@ title: $:/plugins/yan/hypergsd-priorities/modules/priority-sets
 \whitespace trim
 \function hgsd-priority-rank(value) [<value>hgsd-priority[rank]else[0]]
 \function hgsd-priority-seed(item) [<item>get[gsd_project]get[gsd_priority]trim[]hgsd-priority[]] ~[[$:/config/hypergsd/priorities/default]get[text]trim[]hgsd-priority[]]
-\procedure hgsd-priority-set(item-title, priority-value)
+\procedure hgsd-priority-set(target-tiddler, priority-value)
 <%if [<priority-value>minlength[1]] %>
-  <$action-setfield $tiddler={{{ [<item-title>] }}} $field="gsd_priority" $value={{{ [<priority-value>] }}}/>
+  <$action-setfield $tiddler=<<target-tiddler>> $field="gsd_priority" $value=<<priority-value>>/>
 <%else%>
-  <$action-deletefield $tiddler={{{ [<item-title>] }}} $field="gsd_priority"/>
+  <$action-deletefield $tiddler=<<target-tiddler>> $field="gsd_priority"/>
 <%endif%>
 \end
 
 <!-- The panel radios' write handler: the catcher receives the label-forwarded click (the click handler's preventDefault suppresses the native check and its change cascade, so the write rides the click) and the $change binding carries arrow-key selection, which fires change without a click. The dom-data-* variables carry the input's static attributes. -->
 \procedure hgsd-priority-click()
-<$let clicked-tiddler=<<dom-data-tiddler>> clicked-priority=<<dom-data-priority>>>
-<$transclude $variable="hgsd-priority-set" item-title=<<clicked-tiddler>> priority-value=<<clicked-priority>>/>
-</$let>
+<$transclude $variable="hgsd-priority-set" target-tiddler=<<dom-data-tiddler>> priority-value=<<dom-data-priority>>/>
 \end
