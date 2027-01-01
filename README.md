@@ -6,16 +6,16 @@
 
 ## Features
 
-* **Actions and Projects.** Actions can depend on other actions, in both directions. Projects hold actions and other projects.
-* **Realms** Tags in the `$:/GSD/Realm/<name>` format (Personal, Professional) split your items into domains. Items with no realm appear in every realm view.
-* **Capture and Review** Collect actions from the Capture sidebar tab; the new-item modal sets the type, status, project, contact, context and realm before creation. Work through what you captured on the Review tab's dashboards, including cleanup dashboards for stale items. Every dashboard section is a tiddler on a tag list, so sections can be added, removed and reordered, and which sections ship is configurable from the control panel.
-* **Quick pickers.** Projects, contacts, contexts and prerequisites are set through type-to-search pickers. Type a title that does not exist and press <kbd>Enter</kbd>, and the tiddler is created and linked in one move. The way these interact, as well as project dependencies, are what inspired the "Hyper[media]" moniker.
-* **Speed on large wikis:**
+* **Actions and Projects**<br>Actions can depend on other actions, in both directions. Projects hold actions and other projects.
+* **Realms**<br>Tags in the `$:/GSD/Realm/<name>` format (Personal, Professional) split your items into domains. Items with no realm appear in every realm view.
+* **Capture and Review**<br>Collect actions from the Capture sidebar tab; the new-item modal sets the type, status, project, contact, context and realm before creation. Work through what you captured on the Review tab's dashboards, including cleanup dashboards for stale items. Every dashboard section is a tiddler on a tag list, so sections can be added, removed and reordered, and which sections ship is configurable from the control panel.
+* **Quick pickers**<br>Projects, contacts, contexts and prerequisites are set through type-to-search pickers. Type a title that does not exist and press <kbd>Enter</kbd>, and the tiddler is created and linked in one move. The way these interact, as well as project dependencies, are what inspired the "Hyper[media]" moniker.
+* **Speed on large wikis**
    - Dashboards are wrapped in refresh gates (via [Saq Imtiaz's refresh.js](https://gist.github.com/saqimtiaz/e9611a5dd37ac247fc16aa3d4dfb3e23)) that block global updates while you type or search
    - Each list handles its clicks through a single event catcher
    - Item types are tags, so every lookup runs on TiddlyWiki's tag index
    - Completed actions on project and contact pages load on demand.
-* **Extensibility.** Most UI elements are transcluded from  tag lists, and the same methods can be used for your own sub-plugins without overriding a single tiddler. See the _HyperGSD API_ tiddlers on the wiki for more.
+* **Extensibility**<br>Most UI elements are transcluded from  tag lists, and the same methods can be used for your own sub-plugins without overriding a single tiddler. See the _HyperGSD API_ tiddlers on the wiki for more.
 
 HyperGSD re-architects and greatly expands Roma Hicks's [GSD5](https://gsd5.tiddlyhost.com/) plugin, and is part of a line of "GSD" plugins for TiddlyWiki going back to the mid-2000s (including [mGSD](https://mgsd.tiddlyspot.com/), [mGSD1](https://mgsd1.tiddlyspot.com/) and [d-cubed](https://dcubed.ca/Welcome_to_d-cubed.html)).
 GSD5 users can bring their data across to HyperGSD: just import the [migration guide](https://superuser-does.github.io/hypergsd/#Migrating%20from%20GSD5%20to%20HyperGSD) into your GSD5 wiki.
