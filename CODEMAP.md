@@ -86,11 +86,7 @@ plugins/hypergsd/
 │   │                            callers: hgsd-new-options (pick-field's two set
 │   │                            states and pick-append's kind=own/item forks),
 │   │                            the modal's project/contact/context pickers, the
-│   │                            contextualise fragment's combined button (first
-│   │                            caller relying on the fallback tooltip — the
-│   │                            else operand must be the variable title run,
-│   │                            never enlist<>, which word-splits the prose
-│   │                            sandwich) and
+│   │                            contextualise fragment's combined button and
 │   │                            hgsd-pick-save (accepting a choice);
 │   │                            own appends to the specified tiddler, item to
 │   │                            the created tiddler. Both use target-field.
@@ -100,12 +96,11 @@ plugins/hypergsd/
 │   │                            new-action-navigate / new-project-navigate
 │   │                            (every other type stays in place — the modal's
 │   │                            type rule, extended to pickers 2026-10-26);
-│   │                            label via $slot with English default, tooltip
-│   │                            param — i18n hooks; the lingo family branches on
-│   │                            close-state: the editing state (a value
-│   │                            replacement) reads "create «typed» and change"
-│   │                            (CreateChange/*), the empty state and list
-│   │                            rows keep "and add" (CreateAdd/*))
+│   │                            label slot and tooltip parameter. Setting a
+│   │                            populated field uses CreateChange/* for both;
+│   │                            empty fields and lists use CreateAdd/*. Tag
+│   │                            picks clear editor-state. The contextualise
+│   │                            row supplies it only for focus and Escape.
 │   ├── section-portions.tid     Global \procedure core hgsd-portions-core
 │   │                            behind the two thin wrappers
 │   │                            hgsd-section-portions (panel + modal chassis)
@@ -302,6 +297,9 @@ plugins/hypergsd/
 │       │                        the caller's actions; no child means input only.
 │       ├── hgsd-pick-field.tid  $hgsd.pick-field edits a single field. Empty,
 │       │                        set and editing states; Clear removes the field.
+│       │                        hgsd-pick-field-state identifies the editor by
+│       │                        field and target. hgsd-link-created closes it
+│       │                        after a field write from the picker or modal.
 │       ├── hgsd-pick-append.tid $hgsd.pick-append adds the selected title to the
 │       │                        target's list (own) or the target title to the
 │       │                        selected item's list (item). Provides the shared

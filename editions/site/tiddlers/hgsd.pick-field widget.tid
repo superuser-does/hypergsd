@@ -39,6 +39,8 @@ tags: Documentation [[HyperGSD API]]
 
 ! On-the-fly creation
 
-With `new-type` set, a new name offers create-and-add instead of Save. Enter follows the same rule. Both create the item, link it and close the editor. The plain new button opens the full modal and is suppressed inside it.
+With `new-type` set, a new name offers create-and-add instead of Save. Enter follows the same rule. Both create the item, link it and close the editor.
+
+The plain new button opens the full modal and is suppressed inside it. When the modal links a new item to the field, the editor closes. Cancelling the modal or creating an item of a different type leaves the original value and the editor unchanged.
 
 The same shared creation core also serves [[$hgsd.pick-append|hgsd.pick-append widget]]'s add-rows: `hgsd-new-options` (in [[$hgsd.pick|hgsd.pick widget]]) routes the create by `kind` — `field` sets the target's field as here, `own` appends the created title to the target's `gsd_prerequisites` (the Depends-on panel), and `item` seeds the created action's own `gsd_prerequisites` with the target instead of writing any field (the Prerequisite-of mirror).

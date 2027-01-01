@@ -24,10 +24,11 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
   <$action-listops $tiddler={{{ [<created-title>] }}} $field={{{ [<link-field>] }}} $subfilter="[<link-target>]"/>
 <%elseif [<link-kind>match[field]] %>
   <$action-setfield $tiddler={{{ [<link-target>] }}} $field={{{ [<link-field>] }}} $value={{{ [<created-title>] }}}/>
+  <$action-setfield $tiddler={{{ [function[hgsd-pick-field-state],<link-field>,<link-target>text[yes]] }}} text=""/>
 <%endif%>
 \end
 
-\procedure hgsd-create-and-add-actions(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", new-project:"", target-mode:"set")
+\procedure hgsd-create-and-add-actions(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", new-project:"", target-mode:"set")
 <$let base-title={{{ [<typed-pick>trim[]] }}}>
 <%if [<base-title>!match[]] %>
 <$let type-tag={{{ [function[hgsd-type-tag],<new-type>] }}} >
@@ -43,14 +44,12 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
   <%if [<target-mode>match[tag]] %>
     <!-- The pill links to the full title, but the list stores the short name, including any suffix assigned during creation. -->
     <$action-listops $tiddler=<<target-tiddler>> $field=<<target-field>> $subfilter="[<createTiddler-title>removeprefix<tag-prefix>else<createTiddler-title>]"/>
+    <$action-setfield $tiddler=<<editor-state>> text=""/>
   <%elseif [<target-field>!match[]] %>
     <$transclude $variable="hgsd-link-created" created-title={{{ [<createTiddler-title>] }}} link-target={{{ [<target-tiddler>] }}} link-field={{{ [<target-field>] }}} link-kind={{{ [<target-mode>match[append]then[own]] :else[<target-mode>match[set]then[field]else<target-mode>] }}} />
   <%endif%>
   <%if [<pick-tiddler>!match[]] %>
     <$action-deletefield $tiddler={{{ [<pick-tiddler>] }}} $field={{{ [<pick-field>] }}}/>
-  <%endif%>
-  <%if [<close-state>!match[]] %>
-    <$action-setfield $tiddler={{{ [<close-state>] }}} $field="text" $value=""/>
   <%endif%>
   <!-- AfterCreation rules run for picker creations too (new-source="picker"; navigate self-suppresses). Nested so createTiddler-title is in scope. -->
   <$transclude $variable="hgsd-run-after-create" new-title={{{ [<createTiddler-title>] }}} new-type={{{ [<new-type>] }}} calling-tiddler={{{ [<target-tiddler>] }}} new-source="picker" />
@@ -71,22 +70,14 @@ title: $:/plugins/yan/hypergsd/modules/create-and-add
 </$let>
 \end
 
-\procedure hgsd-create-and-add(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", close-state:"", tooltip:"", new-project:"", target-mode:"set")
-<$let hint-a-text={{{ [<target-mode>match[set]then<close-state>!match[]then[$:/language/hypergsd/Widgets/CreateChange/HintA]else[$:/language/hypergsd/Widgets/CreateAdd/HintA]] :map[get[text]] }}}
-  hint-b-text={{{ [<target-mode>match[set]then<close-state>!match[]then[$:/language/hypergsd/Widgets/CreateChange/HintB]else[$:/language/hypergsd/Widgets/CreateAdd/HintB]] :map[get[text]] }}}>
-<!-- The editing state passes close-state, and its commit REPLACES the field's value, so the button reads "create «typed» and change"; the empty state and list rows keep "and add". The fallback branch's else operand is the VARIABLE TITLE RUN, never enlist<> — enlist splits the unquoted prose sandwich into words and in attribute position only the first word survives the filtered transclusion (every shipped caller passes tooltip, so the fallback path rode unexercised until a caller relied on it). -->
-<$let fallback-tooltip={{{ [<hint-a-text>] +[addsuffix[ ]] +[addsuffix<typed-pick>] +[addsuffix[ ]] +[addsuffix<hint-b-text>] }}}
-  btn-tooltip={{{ [<tooltip>!match[]] :else[<fallback-tooltip>] }}}>
-<$button tooltip=<<btn-tooltip>> class="hgsd-create-and-add">
-  <$transclude $variable="hgsd-create-and-add-actions" typed-pick=<<typed-pick>> new-type=<<new-type>> new-status=<<new-status>> target-tiddler=<<target-tiddler>> target-field=<<target-field>> pick-tiddler=<<pick-tiddler>> pick-field=<<pick-field>> close-state=<<close-state>> new-project=<<new-project>> target-mode=<<target-mode>>/>
-  <%if [<target-mode>match[set]then<close-state>!match[]] %>
-  <$slot $name="label">{{$:/language/hypergsd/Widgets/CreateChange/LabelA}}<q><$text text=<<typed-pick>>/></q>{{$:/language/hypergsd/Widgets/CreateChange/LabelB}}</$slot>
-  <%else%>
-  <$slot $name="label">{{$:/language/hypergsd/Widgets/CreateAdd/LabelA}}<q><$text text=<<typed-pick>>/></q>{{$:/language/hypergsd/Widgets/CreateAdd/LabelB}}</$slot>
-  <%endif%>
+\procedure hgsd-create-and-add(typed-pick, new-type, new-status, target-tiddler, target-field:"", pick-tiddler:"", pick-field:"pick", tooltip:"", new-project:"", target-mode:"set")
+<$let lingo-base={{{ [<target-mode>match[set]then<target-tiddler>has<target-field>then[$:/language/hypergsd/Widgets/CreateChange/]else[$:/language/hypergsd/Widgets/CreateAdd/]] }}}
+  fallback-tooltip={{{ [<lingo-base>addsuffix[HintA]get[text]] :all[<typed-pick>] :all[<lingo-base>addsuffix[HintB]get[text]] +[join[ ]] }}}>
+<$button tooltip={{{ [<tooltip>!match[]else<fallback-tooltip>] }}} class="hgsd-create-and-add">
+  <$transclude $variable="hgsd-create-and-add-actions" typed-pick=<<typed-pick>> new-type=<<new-type>> new-status=<<new-status>> target-tiddler=<<target-tiddler>> target-field=<<target-field>> pick-tiddler=<<pick-tiddler>> pick-field=<<pick-field>> new-project=<<new-project>> target-mode=<<target-mode>>/>
+  <$slot $name="label"><<lingo LabelA>><q><$text text=<<typed-pick>>/></q><<lingo LabelB>></$slot>
 </$button>
 <!-- Core's bad-character warning rides the shared shell itself, not per call site: every button-path typed creation (pick-field both states, pick-append rows, direct shell callers such as sub-plugin row fragments, the modal's pickers — and any future surface transcluding this shell) inherits the indicator with zero wiring. The entity carries the gap in inline-flow hosts (the direct callers' clusters; flex-row hosts add their own gap on top). The keyboard fork routes through hgsd-create-and-add-actions at keypress and never renders here — the row's create branch has already shown the icon on the same typed pick. -->
 &nbsp;<$transclude $variable="hgsd-title-warning" typed-value={{{ [<typed-pick>] }}} />
-</$let>
 </$let>
 \end

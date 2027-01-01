@@ -13,12 +13,12 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-tags
     <$transclude $variable={{{ [<accept>match[yes]then[hgsd-create-and-add-actions]else[hgsd-create-and-add]] }}}
       typed-pick=<<tag-title>> new-type=<<new-type>> new-status="next"
       target-tiddler=<<target>> target-field=<<new-link-field>> target-mode="tag"
-      pick-tiddler=<<pick-tiddler-title>> pick-field="hgsd-pick" close-state=<<close-on-add>>/>
+      pick-tiddler=<<pick-tiddler-title>> pick-field="hgsd-pick"/>
   <%elseif [<new-type>match[]] ~[subfilter<list-filter>match<name>addprefix<tag-prefix>!is[draft]] %>
     <%if [<accept>match[yes]] %>
       <$action-listops $tiddler=<<target>> $field=<<new-link-field>> $subfilter="[<name>]"/>
       <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
-      <%if [<close-on-add>!match[]] %><$action-setfield $tiddler=<<close-on-add>> text=""/><%endif%>
+      <$action-setfield $tiddler=<<editor-state>> text=""/>
     <%else%>
       <$button><$transclude $variable="hgsd-tag-options" accept="yes"/>{{$:/language/EditTemplate/Fields/Add/Button}}</$button>
       <%if [<new-type>match[]] %><$transclude $variable="hgsd-title-warning" typed-value=<<typed-name>>/><%endif%>
@@ -77,7 +77,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-tags
   </$list>
 </div>
 <%if [<editor-state>match[]] [<editor-state>get[text]match[open]] %>
-<$let direction="own" group-by="" close-on-add=<<editor-state>>
+<$let direction="own" group-by=""
   list-filter="[subfilter<tag-filter>] -[enlist<picked-tags>]">
   <$transclude $variable="hgsd-append-row" options="hgsd-tag-options" editor-state=<<editor-state>>/>
 </$let>

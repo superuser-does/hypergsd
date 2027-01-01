@@ -30,16 +30,16 @@ title: $:/plugins/yan/hypergsd-contexts/ui/list-items/context
     <$transclude $tiddler="$:/plugins/yan/hypergsd-contexts/images/context" size="1em" />
   </$button>
   <$reveal state=<<contextualise-state>> type="match" text="open">
-    <!-- Keep the editor open for further picks; Escape closes only this copy. -->
+    <!-- The input needs the row state for focus and Escape. Neither the Add button nor Enter should close it. -->
     <$let target=<<currentTiddler>> new-link-field="tags" pick-tiddler-title=<<pick-temp>>
-      new-type="context" tag-prefix="" close-on-add="" picked-tags={{!!tags}}
+      new-type="context" tag-prefix="" editor-state="" picked-tags={{!!tags}}
       list-filter="[tag[GSD/Contexts]] -[enlist<picked-tags>]">
       <div class="hgsd-sizer-droplist">
           <$hgsd.pick tiddler=<<pick-temp>> list-filter=<<list-filter>>
             id={{{ [[contextualise-]addsuffix<current-group>addsuffix[-]addsuffix<list-scope>] }}}
             realm-scope="" editor-state=<<contextualise-state>>>
             <$fill $name="input-label"><span class="hgsd-screen-reader-only">{{$:/language/hypergsd/Lists/Contextualise/Hint}}</span></$fill>
-            <$transclude $variable="hgsd-tag-options" accept="yes"/>
+            <$let editor-state=""><<hgsd-tag-options yes>></$let>
           </$hgsd.pick>
         <<hgsd-tag-options>>
       </div>

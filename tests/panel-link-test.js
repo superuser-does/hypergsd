@@ -7,6 +7,8 @@ $tw.boot.suppressBoot = true; $tw.boot.argv = [__dirname + "/fixture-wiki"]; $tw
 global.$tw = $tw;
 const fd = require("/home/yan/tiddlywiki/tw5source/core/modules/utils/fakedom.js");
 const wiki = $tw.wiki, doc = fd.fakeDocument;
+const {makeRender, findByClass, textOf} = require("./lib/harness");
+const {click} = require("./lib/picker");
 fd.fakeDocument.createElement("div").constructor.prototype.getBoundingClientRect = function() { return {top:0,left:0,bottom:0,right:0,width:0,height:0}; };
 
 wiki.addTiddler({title: "Host action", tags: ["$:/GSD/Action", "$:/GSD/Realm/Home"], gsd_status: "next", gsd_complete: "false"});
@@ -30,6 +32,14 @@ const render = (src, cur) => {
 };
 
 const fireActions = (wid) => { wid.invokeActions(wid, {type: "click"}); };
+
+function buttonByClass(widget, className) {
+  if (widget.parseTreeNode.tag === "$button" && widget.getAttribute("class") === className) return widget;
+  for (const child of widget.children || []) {
+    const button = buttonByClass(child, className);
+    if (button) return button;
+  }
+}
 
 // the plain new fallback's button: a $button whose parse-tree children carry the tm-modal sendmessage
 const findNewButton = (w) => {
@@ -115,6 +125,34 @@ wiki.addTiddler({title: "$:/temp/hypergsd/creation/title", "hgsd-title": "Fresh 
 wiki.addTiddler({title: "$:/temp/hypergsd/creation/data"});
 submitVia(params["gsd-calling-tiddler"], params["gsd-type"], params["gsd-status"], params["gsd-status-update"], params["gsd-complete"] ?? "");
 t("subproject row: viewed project gains the created parent", wiki.getTiddler("Host project").fields.gsd_project, "Fresh Grandparent");
+
+const renderTiddler = makeRender(wiki, doc, $tw);
+const editor = "$:/state/hypergsd/edit-gsd_project-Host project";
+const otherEditor = "$:/state/hypergsd/edit-gsd_project-Host action";
+t("initial assignment needs no editor state", !wiki.tiddlerExists(editor));
+wiki.addTiddler({title: otherEditor, text: "yes"});
+const projectRow = renderTiddler("$:/plugins/yan/hypergsd/ui/attributes/project", {
+  variables: {currentTiddler: "Host project", "section-target": "Host project", "section-type": "project"}
+});
+click(buttonByClass(projectRow.w, "hgsd-change-button"));
+projectRow.w.refresh({[editor]: {modified: true}});
+modalParams = null;
+click(findNewButton(projectRow.w));
+t("opening new keeps the original parent and editor",
+  [wiki.getTiddler("Host project").fields.gsd_project, wiki.getTiddlerText(editor)], ["Fresh Grandparent", "yes"]);
+wiki.setText("$:/temp/hypergsd/creation/title", "hgsd-title", null, "Replacement parent");
+const modal = renderTiddler("$:/plugins/yan/hypergsd/ui/new-gsd-modal", {mode: "block", variables: modalParams});
+click(buttonByClass(modal.w, "gsd-new-modal-btn"));
+projectRow.w.refresh(wiki.changedTiddlers);
+t("creating a replacement closes only the originating editor",
+  [wiki.getTiddler("Host project").fields.gsd_project, wiki.getTiddlerText(editor, ""), wiki.getTiddlerText(otherEditor)],
+  ["Replacement parent", "", "yes"]);
+t("the refreshed row shows the new link and change button",
+  [textOf(findByClass(projectRow.c, "hgsd-pick-field-reveal")[0]), findByClass(projectRow.c, "hgsd-change-button").length],
+  ["Replacement parent", 1]);
+t("the old input and new button are gone",
+  [findByClass(projectRow.c, "hgsd-sizer-select").length, findByClass(projectRow.c, "hgsd-new-hint").length], [0, 0]);
+wiki.deleteTiddler(editor); wiki.deleteTiddler(otherEditor); wiki.deleteTiddler("Replacement parent");
 wiki.deleteTiddler("Fresh Grandparent"); cleanTemps();
 wiki.addTiddler({title: "Host project", tags: ["$:/GSD/Project"], gsd_status: "active", gsd_complete: "false"});
 

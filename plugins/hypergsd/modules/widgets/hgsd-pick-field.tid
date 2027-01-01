@@ -2,6 +2,7 @@ tags: $:/tags/Global
 title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
 
 \whitespace trim
+\function hgsd-pick-field-state(field, target) [[$:/state/hypergsd/edit-]addsuffix<field>addsuffix[-]addsuffix<target>]
 
 \procedure hgsd-new-fallback()
 <!-- The plain new-button for a blank box — the fallback half of the former create/new fork, self-gated (new-type set; pick blank or the temp absent, via the ELSE of the typed fork because a bare [get…match[]] run stays empty over a missing temp). Never renders in a MODAL host: the ambient section-mode every modal section receives gates it out (modals do not stack), so modal sections need no new-button pass; new-button="hide" stays the explicit override for other hosts. -->
@@ -63,12 +64,12 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
         realm-scope=<<realm-scope>>
         id=<<id>>
         editor-state=<<edit-state-title>>>
-        <$transclude $variable="hgsd-pick-save" close-state=<<editor-state>>/>
+        <<hgsd-pick-save>>
       </$hgsd.pick>
       <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
-        <$transclude $variable="hgsd-new-options" close-state=<<edit-state-title>>/>
+        <<hgsd-new-options>>
       <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
-      <$button><$transclude $variable="hgsd-pick-save" close-state=<<edit-state-title>>/>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>
+      <$button><<hgsd-pick-save>>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>
       <%endif%>
       <!-- Cancel rides the SAME flex row, after the commit slot (2026-09-27 — it lived on a line below, which read as "no button to press" in the editor); the plain new fallback comes last -->
       <$button set=<<edit-state-title>> setTo="">{{$:/core/images/cancel-button}} {{$:/language/Buttons/Cancel/Caption}}</$button>
@@ -92,7 +93,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     <<hgsd-pick-save>>
   </$hgsd.pick>
   <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
-    <$transclude $variable="hgsd-new-options" />
+    <<hgsd-new-options>>
   <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <$button><<hgsd-pick-save>>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>
   <%endif%>
@@ -106,7 +107,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
 \widget $hgsd.pick-field(field, tiddler:"", new-button:"show", clear-button:"show", list-filter, id, label:"", group-by:"", ungrouped-heading:"", new-type:"", new-status:"next", gsd-status-update:"no", search-mode:"title", placeholder:"", edit-placeholder:"", realm-scope:"[subfilter<hgsd-realm-selection>]", panel-items:"show")
 <!-- Only the editing state accepts empty Enter as a clear. Keep the empty-state label around the input alone: wrapping the set state would make a caption click activate its clear button. -->
 <$let target={{{ [<tiddler>!match[]else<currentTiddler>] }}}>
-<$let edit-state-title={{{ [[$:/state/hypergsd/edit-]addsuffix<field>addsuffix[-]addsuffix<target>] }}}
+<$let edit-state-title={{{ [function[hgsd-pick-field-state],<field>,<target>] }}}
   pick-tiddler-title={{{ [[$:/temp/hypergsd/add-]addsuffix<id>addsuffix[-]addsuffix<target>] }}}
   new-kind="field" new-link-field={{{ [<field>] }}}>
 <$let current-value={{{ [<target>get<field>] }}}>

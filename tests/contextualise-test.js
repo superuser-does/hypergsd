@@ -253,6 +253,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   require("./lib/picker").pick(sw, "@Phone");
   t("instant commit: option pick appends the tag", wiki.getTiddler("B open").fields.tags.indexOf("@Phone") !== -1, true);
   t("instant commit: draft removed as for Add and Enter", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
+  t("instant commit: row editor stays open for another context", wiki.getTiddlerText(state), "open");
   // fine setting off: option pick is temp-only again (the Add button remains the commit path)
   wiki.addTiddler({title: "$:/config/hypergsd/picker-instant-commit/fine", text: "false"});
   wiki.deleteTiddler("B open"); wiki.addTiddler({title: "B open", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false", gsd_project: "P one"});
@@ -283,6 +284,7 @@ const findButtonByTooltip = (w, tooltip) => findWidgets(w,
   t("context registered", (wiki.getTiddler("Brand new ctx").fields.tags || []).indexOf("GSD/Contexts") !== -1, true);
   t("row tagged with new context", wiki.getTiddler("B open").fields.tags.indexOf("Brand new ctx") !== -1, true);
   t("create removes the pick field", wiki.getTiddler(temp).fields["hgsd-pick"], undefined);
+  t("creating a context keeps the row editor open", wiki.getTiddlerText(state), "open");
 }
 
 // --- 5. known name -> no create button ---

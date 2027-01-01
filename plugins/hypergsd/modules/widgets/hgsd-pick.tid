@@ -5,7 +5,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \whitespace trim
 
 <!-- The button and keyboard paths must agree on which side of a relationship receives a newly created title. -->
-\procedure hgsd-new-options(close-state:"", kind:"field", procedure:"hgsd-create-and-add")
+\procedure hgsd-new-options(kind:"field", procedure:"hgsd-create-and-add")
 <$transclude $variable=<<procedure>>
   typed-pick={{{ [<pick-tiddler-title>get[hgsd-pick]] }}}
   new-type={{{ [<new-type>] }}}
@@ -15,22 +15,18 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
   target-field={{{ [<new-link-field>] }}}
   target-mode={{{ [<kind>match[field]then[set]else<kind>] }}}
   pick-tiddler={{{ [<pick-tiddler-title>] }}}
-  pick-field="hgsd-pick"
-  close-state={{{ [<close-state>] }}}/>
+  pick-field="hgsd-pick"/>
 \end
 
-\procedure hgsd-pick-save(close-state:"")
+\procedure hgsd-pick-save()
 <!-- Only a single-value editor may clear on empty Enter. Whitespace is not a title, but a padded existing title must remain exact. -->
 <$let picked-title={{{ [<pick-tiddler-title>get[hgsd-pick]] }}} link-kind=<<new-kind>>>
 <%if [<picked-title>regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
-  <$transclude $variable="hgsd-new-options" kind=<<link-kind>> close-state=<<close-state>> procedure="hgsd-create-and-add-actions"/>
-<%elseif [<picked-title>regexp[\S]] [<picked-title>match[]then<link-kind>match[field]then<close-state>!match[]] %>
+  <$transclude $variable="hgsd-new-options" kind=<<link-kind>> procedure="hgsd-create-and-add-actions"/>
+<%elseif [<picked-title>regexp[\S]] [<picked-title>match[]then<link-kind>match[field]then<editor-state>!match[]] %>
   <$transclude $variable="hgsd-link-created" created-title=<<picked-title>> link-target=<<target>> link-field=<<new-link-field>> link-kind=<<link-kind>>/>
   <%if [<link-kind>!match[field]] %>
     <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
-  <%endif%>
-  <%if [<close-state>!match[]] %>
-    <$action-setfield $tiddler=<<close-state>> text=""/>
   <%endif%>
 <%endif%>
 </$let>
