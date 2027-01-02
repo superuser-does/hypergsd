@@ -11,7 +11,7 @@ uses the highest reachable `vX.Y.Z` tag unless given `-- --tag vX.Y.Z`. Both ser
 `scripts/edition.js` selects one snapshot for both editions in `build:all:release`.
 HyperGSD derives from GSD5. See `contributors.tid` for attribution and `licence.tid` for the Apache-2.0 licence and inherited MIT notice.
 
-The site tiddler **Migrating from HyperGSD 0.15.0** is a standalone wikitext tool. Its preview and confirmed button use the same procedures. It skips existing settings and drafts, leaves local code alone and needs no migration module. See [upgrade checks and rollback](migrations/upgrade-from-0.15.0.md).
+The site tiddler **Migrating from HyperGSD 0.15.0** is a standalone wikitext tool. Its preview and confirmed button use the same procedures. It skips existing settings and drafts, leaves local code alone and needs no migration module.
 
 Item types and realms are tags. Dashboard membership, layout and extension points are tag-driven. Most UI is wikitext. JavaScript handles refresh admission, list options and ordering, priority registration, separate windows and the tickler schedule (§2).
 
