@@ -5,7 +5,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-append
 \procedure hgsd-append-options(accept:"")
 <%if [<accept>match[yes]] %>
   <<hgsd-pick-save>>
-<%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+<%elseif [<new-type>!match[]then<pick-tiddler-title>get[hgsd-pick]regexp[\S]!is[tiddler]] %>
   <$transclude $variable="hgsd-new-options" kind=<<direction>>/>
 <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <$button><<hgsd-pick-save>>{{$:/language/EditTemplate/Fields/Add/Button}}</$button>

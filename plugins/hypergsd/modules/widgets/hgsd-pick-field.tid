@@ -66,7 +66,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
         editor-state=<<edit-state-title>>>
         <<hgsd-pick-save>>
       </$hgsd.pick>
-      <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+      <%if [<new-type>!match[]then<pick-tiddler-title>get[hgsd-pick]regexp[\S]!is[tiddler]] %>
         <<hgsd-new-options>>
       <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
       <$button><<hgsd-pick-save>>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>
@@ -92,7 +92,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick-field
     <$fill $name="input-label"><span class="hgsd-screen-reader-only"><$text text=<<label>>/></span></$fill>
     <<hgsd-pick-save>>
   </$hgsd.pick>
-  <%if [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+  <%if [<new-type>!match[]then<pick-tiddler-title>get[hgsd-pick]regexp[\S]!is[tiddler]] %>
     <<hgsd-new-options>>
   <%elseif [<pick-tiddler-title>get[hgsd-pick]regexp[\S]] %>
   <$button><<hgsd-pick-save>>{{$:/core/images/done-button}} {{$:/language/Buttons/Save/Caption}}</$button>

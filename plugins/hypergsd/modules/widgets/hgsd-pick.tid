@@ -21,9 +21,9 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
 \procedure hgsd-pick-save()
 <!-- Only a single-value editor may clear on empty Enter. Whitespace is not a title, but a padded existing title must remain exact. -->
 <$let picked-title={{{ [<pick-tiddler-title>get[hgsd-pick]] }}} link-kind=<<new-kind>>>
-<%if [<picked-title>regexp[\S]] :filter[<new-type>!match[]] :and[!is[tiddler]] %>
+<%if [<new-type>!match[]then<picked-title>regexp[\S]!is[tiddler]] %>
   <$transclude $variable="hgsd-new-options" kind=<<link-kind>> procedure="hgsd-create-and-add-actions"/>
-<%elseif [<picked-title>regexp[\S]] [<picked-title>match[]then<link-kind>match[field]then<editor-state>!match[]] %>
+<%elseif [<picked-title>regexp[\S]] ~[<picked-title>match[]then<link-kind>match[field]then<current-value>!match[]] %>
   <$transclude $variable="hgsd-link-created" created-title=<<picked-title>> link-target=<<target>> link-field=<<new-link-field>> link-kind=<<link-kind>>/>
   <%if [<link-kind>!match[field]] %>
     <$action-deletefield $tiddler=<<pick-tiddler-title>> $field="hgsd-pick"/>
@@ -83,7 +83,7 @@ title: $:/plugins/yan/hypergsd/modules/widgets/hgsd-pick
   <$action-deletetiddler $tiddler=<<selectionStateTitle>>/>
 <%else%>
   <<hgsd-pick-close>>
-  <%if [<editor-state>!match[]] %><$action-setfield $tiddler=<<editor-state>> text=""/><%endif%>
+  <$action-setfield $tiddler=<<editor-state>> text=""/>
 <%endif%>
 \end
 \procedure hgsd-pick-list()
