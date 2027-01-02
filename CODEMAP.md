@@ -27,7 +27,7 @@ Item types and realms are tags. Dashboard membership, layout and extension point
 | Core requirement | >= 5.4.0 |
 | Source inventory | `git ls-files plugins` lists tracked members by plugin. |
 | Docs | Each plugin has a `readme.tid`. In `editions/site/tiddlers/`, `Customise HyperGSD` links to three tag-driven indexes: `Guides` (walkthroughs), `HyperGSD API` (extension contracts) and `Development` (design, conventions, builds and testing). For example, `Adding a priority level` belongs to `Guides`, while `Priority tag list` belongs to `HyperGSD API`. |
-| Vocabulary | `editions/site/tiddlers/vocabulary/Vocabulary.tid` lists non-draft definitions tagged `Vocabulary`, searchable by title and text. Definitions live in `terms/` and use the term as their title. Where titles clash, the API page has the suffix ` (API)`. `Naming principles.tid` sits beside the index and is tagged `Development`, not `Vocabulary`. |
+| Vocabulary | `editions/site/tiddlers/vocabulary/Vocabulary.tid` lists non-draft definitions tagged `Vocabulary`, searchable by title and text. Definitions live in `terms/` and use the term as their title. On each definition, `$:/yan/templates/backlinked-terms` lists terms that link to it. Where titles clash, the API page has the suffix ` (API)`. `Naming principles.tid` sits beside the index and is tagged `Development`, not `Vocabulary`. |
 | Versions | `editions/site/tiddlers/versions/` contains `Version history.tid`, the migration guides and the release-date templates. The `releases/` subfolder holds the numbered release notes tagged `Version history`. |
 | Language | English (en-GB) |
 

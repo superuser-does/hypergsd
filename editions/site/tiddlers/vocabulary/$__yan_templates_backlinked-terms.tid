@@ -1,0 +1,15 @@
+code-body: yes
+list-before: $:/core/ui/ViewTemplate/body
+tags: $:/tags/ViewTemplate
+title: $:/yan/templates/backlinked-terms
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+<$let backlinked-terms={{{ [all[current]tag[Vocabulary]backlinks[]tag[Vocabulary]sort[title]] }}}>
+  <%if [(backlinked-terms)] %>
+    <$reveal tag="aside" class="tc-float-right hgsd-backlinked-terms" type="nomatch" stateTitle=<<folded-state>> text="hide">
+      <header>Backlinked terms</header>
+      <<list-links "[(backlinked-terms)]">>
+    </$reveal>
+  <%endif%>
+</$let>

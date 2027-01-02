@@ -1,0 +1,9 @@
+tags: $:/tags/Stylesheet
+title: $:/yan/styles/backlinked-terms
+type: text/css
+
+.hgsd-backlinked-terms {
+  margin-inline-start: 1em;
+  max-inline-size: 45%;
+  overflow-wrap: anywhere;
+}
