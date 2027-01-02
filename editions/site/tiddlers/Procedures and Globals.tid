@@ -47,9 +47,9 @@ The older button procedure names still work. For custom button content, sidebar 
 :Rendering half of `$hgsd.list` (collapsible block, refresh freeze, eventcatcher, flat/grouped branches). `hgsd-titles` must be a pre-formatted titlelist string.
 
 ;`hgsd-handle-click()`
-:Centralised click handler invoked by each region's `<$eventcatcher>`. Dispatches on the `data-hgsd-action` attribute (`complete`, `complete-confirmed`, `status`, `delete`) with `data-tiddler`, `data-status` and `data-hgsd-status-field` parameters. The two completion actions route through `hgsd-handle-complete-event(item-title)` (warning gate → confirm modal → `hgsd-do-complete`), which also applies the optional story close. Extending it requires editing `$:/plugins/yan/hypergsd/modules/event-handler`.
+:Centralised click handler invoked by each region's `<$eventcatcher>`. Dispatches on the `data-hgsd-action` attribute (`complete`, `complete-confirmed`, `status`, `delete`) with `data-tiddler`, `data-status` and `data-hgsd-status-field` parameters. The two completion actions route through `hgsd-handle-complete-event(completing-title)` (warning gate → confirm modal → `hgsd-do-complete`), which also applies the optional story close. Extending it requires editing `$:/plugins/yan/hypergsd/modules/event-handler`.
 
-;`hgsd-handle-complete-event(item-title)` / `hgsd-close-completed(item-title)`
+;`hgsd-handle-complete-event(completing-title)` / `hgsd-close-completed(completing-title)`
 :The completion cluster and its optional epilogue, both in `$:/plugins/yan/hypergsd/modules/event-handler`. `$:/config/hypergsd/close-on-complete` selects the story close mode: `never` (default) leaves the river alone; `own-page` removes the item only when the completing click was its own panel (the warning modal receives `hgsd-from-item` to carry that origin through its confirm button); `always` removes it from any completion surface — lists and alerts included. The removal is a direct `$:/StoryList` list write, not `tm-close-tiddler`.
 
 ;`hgsd-type-gate`

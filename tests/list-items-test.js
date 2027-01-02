@@ -105,18 +105,15 @@ t("open row pill classes (colour hooks)", render().openPillClasses,
 // hover resolves the single-letter glyph (n/w/f) to its word
 t("open row pill titles", render().openPillTitles, ["next", "waiting", "future"]);
 
-// gsd_complete convention (2026-09-03): incomplete is the positive
-// gsd_complete[false] everywhere — every creation path seeds the field, so a
-// missing value is NOT incomplete (no pills, not listed). body-text.tid keeps
-// the one negative check (not type-gated; field-less types like contacts pass).
+// Open lists and status pills require explicit false. A missing field neither hides a contact's body icon nor satisfies a prerequisite.
 wiki.addTiddler({title: "C unseeded", tags: ["$:/GSD/Action"], text: "has body"});
 t("unseeded action row: checkbox+title+body-text, no status pills", render().unseeded, ["checkbox", "title", "body-text"]);
 t("unseeded action not listed as incomplete",
   wiki.filterTiddlers("[all[tiddlers]tag[$:/GSD/Action]gsd_complete[false]]").includes("C unseeded"), false);
-const offenders = wiki.filterTiddlers("[all[shadows+tiddlers]prefix[$:/plugins/yan/hypergsd/]]")
-  .filter(tt => tt !== "$:/plugins/yan/hypergsd/ui/list-items/body-text"
-    && (wiki.getTiddlerText(tt) || "").indexOf("!gsd_complete[true]") !== -1);
-t("no negative gsd_complete checks outside body-text.tid", offenders, []);
+const negativeChecks = wiki.filterTiddlers("[all[shadows+tiddlers]prefix[$:/plugins/yan/hypergsd/]]")
+  .flatMap(title => ((wiki.getTiddlerText(title) || "").match(/!gsd_complete\[true\]/g) || []).map(() => title));
+t("only promotion and the body icon test for the absence of explicit completion", negativeChecks.sort(),
+  ["$:/plugins/yan/hypergsd/modules/event-handler", "$:/plugins/yan/hypergsd/ui/list-items/body-text"]);
 wiki.deleteTiddler("C unseeded");
 // extension hooks: prefix before title, suffix after delete (appended after listed fragments)
 wiki.addTiddler({title: "ZZ ext prefix", tags: ["$:/tags/hypergsd/Fragments/Row/Prefix"], text: "EXT-P"});

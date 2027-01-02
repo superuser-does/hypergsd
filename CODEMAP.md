@@ -45,13 +45,13 @@ plugins/hypergsd/
 │   ├── event-handler.tid        hgsd-handle-click ($:/tags/Global): completion,
 │   │                            delete and legacy status events. Current status
 │   │                            buttons run their own actions.
-│   │                            hgsd-handle-complete-event(item-title) = the
+│   │                            hgsd-handle-complete-event(completing-title) = the
 │   │                            completion cluster (warning gate + confirm modal +
 │   │                            hgsd-do-complete + the optional story close);
-│   │                            hgsd-do-complete(item-title) = the shared completion
+│   │                            hgsd-do-complete(completing-title) = the shared completion
 │   │                            toggle (fields + dependant promotion); completing
 │   │                            gates on the Complete/Warning tag list first;
-│   │                            hgsd-close-completed(item-title) = the optional
+│   │                            hgsd-close-completed(completing-title) = the optional
 │   │                            story-river close, three-mode config
 │   │                            $:/config/hypergsd/close-on-complete (never/
 │   │                            own-page/always — always closes from any origin,
@@ -1202,9 +1202,13 @@ shared status buttons invoke their own actions and do not use this contract.
 
 Completion side-effects — ONE mechanism: raw-HTML checkboxes inside `$eventcatcher` regions
 dispatch to `hgsd-handle-click`, whose `hgsd-do-complete` sets
-gsd_complete/gsd_comp_date (optional date on check, cleared on uncheck), then
-promotes dependants via exact `enlist-input[]match`. Completing (never
-un-completing) first gates on $:/tags/hypergsd/Warnings/Completion — the list
+gsd_complete/gsd_comp_date (optional date on check, cleared on uncheck).
+On completion, `gsd_status[future]` uses the field index before the exact
+`contains:gsd_prerequisites` lookup. Only matching non-draft actions reach
+`:filter`, where `list[!!gsd_prerequisites]` reads each dependant's list.
+The action tree can render before the write, so the check excludes the title
+being completed. Every other title must have `gsd_complete[true]` for promotion.
+Only completion checks $:/tags/hypergsd/Warnings/Completion first — the list
 field is the membership (delete a title to retire the warning, shipped
 built-in included; ui/tags/HyperGSD/Complete/Warning.tid): a tripping member
 (conditions filter, ambient host-title, output = the items to link) pops
@@ -1481,8 +1485,8 @@ inline styles hoisted to classes (.hgsd-toolbar/.context-view-template/
   Status buttons write directly. In the modal, per-type memory takes precedence
   over a valid inherited status and then `hgsd-status-default`.
 - **Prerequisites**: add via picker (enter or ⊕), remove via `listops -subfilter`;
-  completing a prerequisite promotes future→next dependants; the dependants
-  section lists reverse dependencies with exact membership matching.
+  completing the last outstanding prerequisite promotes a Future action to Next.
+  The dependants section lists reverse dependencies with exact membership matching.
 - **Contexts**: any tiddler tagged `GSD/Contexts` becomes a
   context (created from the Contexts dashboard or the modal type dropdown);
   context pages show next, waiting and future actions plus projects.

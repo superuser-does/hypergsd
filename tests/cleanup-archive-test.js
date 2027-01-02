@@ -294,6 +294,9 @@ if (referenceButton) {
 resetFixtures(wiki);
 const prerequisite = "Plan A";
 wiki.addTiddler({title: prerequisite, tags: ["$:/GSD/Action"], gsd_complete: "false"});
+for (const title of ["Other", "Last"]) {
+  wiki.addTiddler({title, tags: ["$:/GSD/Action"], gsd_complete: "true"});
+}
 const dependants = [
   ["Exact", "Other [[Plan A]] [[Plan A]] Last"], ["Stored list", $tw.utils.stringifyList(["Plan A", "Last"])],
   ["Near", "[[Plan AB]] [[My Plan A]] [[plan A]]"], ["Separate", "Plan A"],

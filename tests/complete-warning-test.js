@@ -115,9 +115,14 @@ t("childless: completes directly", [wiki.getTiddler("Quiet project").fields.gsd_
 //    action goes straight through — and still promotes future dependants.
 wiki.addTiddler({title: "Lone action", tags: ["$:/GSD/Action"], gsd_status: "next", gsd_complete: "false"});
 wiki.addTiddler({title: "Waiting dependant", tags: ["$:/GSD/Action"], gsd_status: "future", gsd_complete: "false", gsd_prerequisites: "[[Lone action]]"});
+wiki.addTiddler({title: "Shared dependant", tags: ["$:/GSD/Action"], gsd_status: "future", gsd_complete: "false", gsd_prerequisites: "[[Lone action]] [[Other action]]"});
+const shared = wiki.getTiddler("Shared dependant");
 fireClick("complete", "Lone action");
 t("action host: completes, no modal", [wiki.getTiddler("Lone action").fields.gsd_complete, modalOpened], ["true", null]);
 t("action host: dependant promoted", wiki.getTiddler("Waiting dependant").fields.gsd_status, "next");
+t("first prerequisite leaves the shared Future action untouched", wiki.getTiddler("Shared dependant") === shared, true);
+fireClick("complete", "Other action");
+t("last prerequisite promotes the shared action", wiki.getTiddler("Shared dependant").fields.gsd_status, "next");
 
 // 7. Un-completing never warns: the date write is the pre-existing
 //    then[]-empty-string (not field removal), no modal.
@@ -174,6 +179,17 @@ const warnings = "$:/plugins/yan/hypergsd/modules/complete-warnings/";
 wiki.addTiddler({title: "$:/tags/hypergsd/Warnings/Completion", list: [warnings + "open-actions", "Bare member", warnings + "open-subprojects", warnings + "open-children"]});
 t("overlapping warnings keep first link order and include unset completion flags",
   renderModal("Mixed flags").filter(node => node.tag === "a").map(node => node.text), ["Missing flag", "Blank flag"]);
+
+const blockers = ["Missing flag", "Blank flag", "Missing tiddler"];
+for (const blocker of blockers) {
+  wiki.addTiddler({title: "Needs " + blocker, tags: ["$:/GSD/Action"], gsd_status: "future", gsd_complete: "false",
+    gsd_prerequisites: $tw.utils.stringifyList(["Open action", blocker])});
+}
+fireClick("complete", "Open action");
+t("the common prerequisite completes", wiki.getTiddler("Open action").fields.gsd_complete, "true");
+for (const blocker of blockers) {
+  t(blocker + " blocks promotion", wiki.getTiddler("Needs " + blocker).fields.gsd_status, "future");
+}
 
 console.log(fails === 0 ? "ALL COMPLETE-WARNING CASES PASS" : fails + " FAILURE(S)");
 if (fails) process.exitCode = 1;

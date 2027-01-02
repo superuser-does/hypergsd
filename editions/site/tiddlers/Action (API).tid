@@ -21,6 +21,8 @@ Actions are the basic unit of work. An action is any tiddler tagged `$:/GSD/Acti
 |gsd_contact |''user-defined'' |Delegated-to contact title |
 |gsd_prerequisites |''titlelist'' |Actions that must complete first |
 
+Completing a prerequisite [[promotes|Promotion]] a `future` action to `next` only if every other title in `gsd_prerequisites` has `gsd_complete` set to `true`. A missing tiddler or an unset completion flag blocks promotion.
+
 !! Custom statuses
 
 Replace [[$:/plugins/yan/hypergsd/modules/status-sets]] wholesale — same title, keep the Global tag and both `hgsd-status-set`/`hgsd-status-default` function names, add your per-type runs (single-word statuses), and re-ship the label/glyph `hgsd-status-label`/`hgsd-row-glyph` procedures that live in the same file. The pills on panels and rows, the generated colour rules, modal validation and the per-type memory field follow automatically (open views re-render live via the type gate). Optional: a `$:/language/hypergsd/Sections/Status/<word>` key for the label, a `Lists/Row/<word>` key for the row glyph (falls back to the word itself / its first letter), and `action-<word>`/`-border` keys in the Colours tab. Dashboard lists for a new status are opt-in: ship a list tiddler filtered on `gsd_status[<word>]` via the existing list tag lists.

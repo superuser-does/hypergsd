@@ -2,4 +2,4 @@ tags: Vocabulary
 title: Promotion
 type: text/vnd.tiddlywiki
 
-Moving an [[action|Action]] from [[Future]] to [[Next]]. Completing one of its prerequisites can promote it even while others remain open. Reopening that prerequisite does not reverse the change.
+Moving an [[action|Action]] from [[Future]] to [[Next]]. This happens automatically when you complete its last outstanding [[prerequisite|Prerequisite]]. Reopening a prerequisite does not move the action back to Future.

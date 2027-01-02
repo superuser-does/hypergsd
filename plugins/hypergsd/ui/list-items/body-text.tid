@@ -5,7 +5,7 @@ title: $:/plugins/yan/hypergsd/ui/list-items/body-text
 
 \whitespace trim
 
-<!-- The one deliberate negative gsd_complete check in the plugin: this fragment renders on contact rows, which never carry the field — "not complete" must include "no completion concept". Everywhere else incomplete is gsd_complete[false]. -->
+<!-- Contacts have no completion field, so only explicit completion hides the body icon. -->
 <!-- Type suppression is engine-owned (hgsd-item gates every fragment on it): $:/config/hypergsd/ListItem/type-hide/<full member title> holds hgsd-type values whose rows must not show this fragment — the references plugin seeds it with "reference"; no config tiddler means every type shows it. -->
 <%if [all[current]!field:text[]!gsd_complete[true]] %>
 <div class="gsd-muted" title={{$:/language/hypergsd/Lists/Row/BodyText}}>
